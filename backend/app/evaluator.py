@@ -227,7 +227,14 @@ def check_assertion(
     elif atype == "tool_used_prefix":
         passed = any(name.startswith(str(expected)) for name in actual)
     elif atype == "final_contains":
-        passed = str(expected) in actual
+        needle = str(expected)
+        if needle in actual:
+            passed = True
+        elif re.fullmatch(r"-?\d+(?:\.\d+)?", needle.strip()):
+            normalized = actual.replace(",", "").replace("，", "")
+            passed = needle.strip() in normalized
+        else:
+            passed = False
     elif atype == "final_not_contains":
         passed = str(expected) not in actual
     elif atype == "final_regex":

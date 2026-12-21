@@ -112,3 +112,18 @@ def test_console_error_is_failure():
     result = _run([{"type": "browser_no_console_error", "name": "无控制台错误"}], steps=[step])
     assert result["status"] == "FAIL"
     assert result["failure_category"] == "browser_error"
+
+
+def test_numeric_final_contains_ignores_thousands_separator():
+    chain = {
+        **CHAIN,
+        "final_response": {
+            "status": "observed",
+            "content": "123 × 456 = **56,088**",
+        },
+    }
+    result = _run(
+        [{"type": "final_contains", "value": "56088", "name": "结果正确"}],
+        steps=[_step(chain)],
+    )
+    assert result["status"] == "PASS"

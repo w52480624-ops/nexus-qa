@@ -17,7 +17,7 @@ from app.adapters import (
 )
 from app.config import settings
 from app.db import SessionLocal
-from app.evaluator import evaluate_case
+from app.evaluator import environment_requirements_met, evaluate_case
 from app.models import (
     Defect,
     Environment,
@@ -237,6 +237,52 @@ def _execute_case(
             case.failure_category = "environment_missing"
             case.failure_message = "未配置测试环境"
             case.finished_at = _now()
+            db.commit()
+            return
+        met, missing_env = environment_requirements_met(
+            dict(version.environment_requirements or {}),
+            dict(environment.config or {}),
+        )
+        if not met:
+            message_text = "缺少环境要求: " + ", ".join(missing_env)
+            case.started_at = _now()
+            case.finished_at = _now()
+            case.status = "BLOCKED"
+            case.failure_category = "environment_requirement_missing"
+            case.failure_message = message_text
+            case.evaluation_summary = {
+                "passed": 0,
+                "failed": 0,
+                "blocked": 1,
+                "missing_environment": missing_env,
+            }
+            db.add(
+                EvaluationResult(
+                    case_run_id=case.id,
+                    check_type="environment",
+                    name="environment_requirements",
+                    status="BLOCKED",
+                    expected={"value": version.environment_requirements or {}},
+                    actual={"value": {"missing": missing_env}},
+                    message="当前测试环境未满足场景要求",
+                    evaluator="environment",
+                    evidence_status="missing",
+                )
+            )
+            db.add(
+                ExecutionEvent(
+                    run_id=run.id,
+                    case_run_id=case.id,
+                    type="case.finished",
+                    payload={
+                        "status": "BLOCKED",
+                        "case_run_id": str(case.id),
+                        "scenario_code": case.scenario_code,
+                        "failure_category": case.failure_category,
+                        "failure_message": message_text,
+                    },
+                )
+            )
             db.commit()
             return
         simulated_user = _select_simulated_user(db, version)
