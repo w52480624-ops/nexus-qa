@@ -1,0 +1,67 @@
+{
+  "base": "http://127.0.0.1:18090",
+  "shots": [
+    {
+      "name": "01-dashboard",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/screenshots/01-dashboard.png",
+      "url": "http://127.0.0.1:18090/"
+    },
+    {
+      "name": "02-scenarios",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/screenshots/02-scenarios.png",
+      "url": "http://127.0.0.1:18090/scenarios"
+    },
+    {
+      "name": "03-simulated-users",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/screenshots/03-simulated-users.png",
+      "url": "http://127.0.0.1:18090/users"
+    },
+    {
+      "name": "04-execution",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/screenshots/04-execution.png",
+      "url": "http://127.0.0.1:18090/execution"
+    },
+    {
+      "name": "05-runs",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/screenshots/05-runs.png",
+      "url": "http://127.0.0.1:18090/runs"
+    },
+    {
+      "name": "06-defects",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/screenshots/06-defects.png",
+      "url": "http://127.0.0.1:18090/defects"
+    },
+    {
+      "name": "07-compare",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/screenshots/07-compare.png",
+      "url": "http://127.0.0.1:18090/compare"
+    },
+    {
+      "name": "08-environments",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/screenshots/08-environments.png",
+      "url": "http://127.0.0.1:18090/environments"
+    },
+    {
+      "name": "09-scenario-detail",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/screenshots/09-scenario-detail.png",
+      "url": "http://127.0.0.1:18090/scenarios"
+    },
+    {
+      "name": "10-run-detail",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/screenshots/10-run-detail.png",
+      "url": "http://127.0.0.1:18090/runs/79951f70-d217-4999-b5f1-ba96ab035cab"
+    },
+    {
+      "name": "11-case-evidence",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/screenshots/11-case-evidence.png",
+      "url": "http://127.0.0.1:18090/runs/79951f70-d217-4999-b5f1-ba96ab035cab"
+    },
+    {
+      "name": "12-defect-detail",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/screenshots/12-defect-detail.png",
+      "url": "http://127.0.0.1:18090/defects/545bb8b6-8344-4f3b-982f-7f303fb8cc1c"
+    }
+  ],
+  "console_errors": [],
+  "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab"
+}

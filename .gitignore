@@ -9,7 +9,7 @@ backend/**/__pycache__/
 frontend/node_modules/
 frontend/dist/
 # 运行证据（保留在本地文件系统；报告引用摘要与选定截图）
-evidence/
+/evidence/
 *.log
 *.pid
 .DS_Store

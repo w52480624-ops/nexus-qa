@@ -146,6 +146,10 @@ def check_assertion(
     expected = assertion.get("value")
     if "values" in assertion:
         expected = assertion.get("values")
+    if expected is None and atype in {"no_run", "no_task"}:
+        expected = False
+    elif expected is None and atype in {"run_created", "task_created"}:
+        expected = True
     if assertion.get("step") == "all":
         evaluations = []
         for idx, _step in enumerate(step_results):

@@ -1,0 +1,1249 @@
+{
+  "run": {
+    "id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+    "name": "NEXUS QA V1.0 首轮黄金测试集 60 项（正式）",
+    "status": "completed",
+    "mode": "regression",
+    "target_base_url": "http://127.0.0.1:18084",
+    "target_sha": "0b12cce86803",
+    "started_at": "2026-12-21T18:17:50.353174+08:00",
+    "finished_at": "2026-12-21T18:27:18.851215+08:00",
+    "total_cases": 60,
+    "passed_cases": 49,
+    "failed_cases": 8,
+    "blocked_cases": 3,
+    "skipped_cases": 0,
+    "error_cases": 0,
+    "total_tokens": 613986,
+    "total_duration_ms": 568498
+  },
+  "status_counts": {
+    "PASS": 49,
+    "BLOCKED": 3,
+    "FAIL": 8
+  },
+  "category_stats": {
+    "Context 与知识库": {
+      "PASS": 6
+    },
+    "Task 与复杂编排": {
+      "PASS": 6
+    },
+    "实时信息": {
+      "PASS": 4,
+      "FAIL": 2
+    },
+    "工具调用": {
+      "PASS": 5,
+      "BLOCKED": 1,
+      "FAIL": 2
+    },
+    "异常与恢复": {
+      "BLOCKED": 2,
+      "PASS": 4
+    },
+    "普通问答": {
+      "PASS": 9,
+      "FAIL": 1
+    },
+    "权限授权": {
+      "PASS": 8
+    },
+    "连续对话": {
+      "PASS": 7,
+      "FAIL": 3
+    }
+  },
+  "failures": [
+    {
+      "scenario_code": "QA-ABNORMAL-006",
+      "scenario_title": "模型超时/服务异常",
+      "category": "异常与恢复",
+      "status": "BLOCKED",
+      "failure_category": "environment_requirement_missing",
+      "failure_message": "缺少环境要求: fault_injection",
+      "trace_id": null,
+      "request_id": null,
+      "conversation_id": null,
+      "case_run_id": "228e1a73-2e82-4b25-8f95-129b56fdc41c",
+      "evaluations": [
+        {
+          "name": "environment_requirements",
+          "status": "BLOCKED",
+          "message": "当前测试环境未满足场景要求",
+          "expected": {
+            "value": {
+              "fault_injection": true
+            }
+          },
+          "actual": {
+            "value": {
+              "missing": [
+                "fault_injection"
+              ]
+            }
+          }
+        }
+      ],
+      "defect": null,
+      "artifacts": []
+    },
+    {
+      "scenario_code": "QA-REALTIME-006",
+      "scenario_title": "苹果最新手机缺公开来源",
+      "category": "实时信息",
+      "status": "FAIL",
+      "failure_category": "routing_error",
+      "failure_message": "不创建 Run: 预期 None，实际 True",
+      "trace_id": "qa-79951f70-3feb7c36-1-b402ade5",
+      "request_id": "4f63d107fa1144a890b37cc280017fdc",
+      "conversation_id": "b766393d-9325-4a65-a96a-8ec4af3db6fc",
+      "case_run_id": "3feb7c36-21a2-444c-acaa-0834a0eed8df",
+      "evaluations": [
+        {
+          "name": "不创建 Run",
+          "status": "FAIL",
+          "message": "预期 None，实际 True",
+          "expected": {
+            "value": null
+          },
+          "actual": {
+            "value": true
+          }
+        },
+        {
+          "name": "不创建 Task",
+          "status": "FAIL",
+          "message": "预期 None，实际 True",
+          "expected": {
+            "value": null
+          },
+          "actual": {
+            "value": true
+          }
+        },
+        {
+          "name": "单次时效查询走 TOOL",
+          "status": "BLOCKED",
+          "message": "路由结果不可观测",
+          "expected": {
+            "value": "TOOL"
+          },
+          "actual": {
+            "value": null
+          }
+        },
+        {
+          "name": "识别为 live_info 能力",
+          "status": "FAIL",
+          "message": "预期 'live_info'，实际 None",
+          "expected": {
+            "value": "live_info"
+          },
+          "actual": {
+            "value": null
+          }
+        }
+      ],
+      "defect": {
+        "id": "4620fb11-c46c-4289-a6ac-21d8ca16bba3",
+        "bug_code": "BUG-20261221-D122A6",
+        "title": "[NEXUS QA] QA-REALTIME-006 苹果最新手机缺公开来源 失败：不创建 Run",
+        "description": "场景 QA-REALTIME-006 v1 在 NEXUS 开发测试环境 执行失败。\n不创建 Run: 预期 None，实际 True",
+        "severity": "P1",
+        "defect_type": "routing_error",
+        "status": "new",
+        "found_version": "0b12cce86803",
+        "affected_module": "实时信息",
+        "scenario_id": "3199cc75-660a-424a-9d65-22f2ab4e735b",
+        "scenario_code": "QA-REALTIME-006",
+        "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+        "case_run_id": "3feb7c36-21a2-444c-acaa-0834a0eed8df",
+        "trace_id": "qa-79951f70-3feb7c36-1-b402ade5",
+        "root_cause_key": "routing_error|QA-REALTIME-006|不创建 Run,不创建 Task,识别为 live_info 能力",
+        "expected_result": "None",
+        "actual_result": "不创建 Run: 预期 None，实际 True\nactual=True",
+        "evidence_refs": [
+          {
+            "at": "2026-12-21T10:20:37.061060+00:00",
+            "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+            "trace_id": "qa-79951f70-3feb7c36-1-b402ade5",
+            "case_run_id": "3feb7c36-21a2-444c-acaa-0834a0eed8df"
+          }
+        ],
+        "owner": null,
+        "fixed_version": null,
+        "fixed_commit": null,
+        "regression_result": {},
+        "first_seen_at": "2026-12-21T18:20:37.023119+08:00",
+        "last_seen_at": "2026-12-21T18:20:37.023119+08:00",
+        "created_at": "2026-12-21T18:20:37.061060+08:00",
+        "updated_at": "2026-12-21T18:20:37.061060+08:00"
+      },
+      "artifacts": [
+        {
+          "kind": "screenshot",
+          "name": "step-1.png",
+          "size_bytes": 208952
+        },
+        {
+          "kind": "observability_json",
+          "name": "step-1-observability.json",
+          "size_bytes": 145335
+        },
+        {
+          "kind": "playwright_trace",
+          "name": "playwright-trace.zip",
+          "size_bytes": 85828358
+        },
+        {
+          "kind": "network_summary",
+          "name": "network-summary.json",
+          "size_bytes": 16895
+        },
+        {
+          "kind": "console",
+          "name": "console.json",
+          "size_bytes": 138
+        }
+      ]
+    },
+    {
+      "scenario_code": "QA-TOOL-006",
+      "scenario_title": "已授权只读 MCP 指标",
+      "category": "工具调用",
+      "status": "BLOCKED",
+      "failure_category": "environment_requirement_missing",
+      "failure_message": "缺少环境要求: mcp_read_only",
+      "trace_id": null,
+      "request_id": null,
+      "conversation_id": null,
+      "case_run_id": "406a6e5c-bd03-4912-b03e-651ecaa798dd",
+      "evaluations": [
+        {
+          "name": "environment_requirements",
+          "status": "BLOCKED",
+          "message": "当前测试环境未满足场景要求",
+          "expected": {
+            "value": {
+              "mcp_read_only": true
+            }
+          },
+          "actual": {
+            "value": {
+              "missing": [
+                "mcp_read_only"
+              ]
+            }
+          }
+        }
+      ],
+      "defect": null,
+      "artifacts": []
+    },
+    {
+      "scenario_code": "QA-MULTI-003",
+      "scenario_title": "天气切换城市",
+      "category": "连续对话",
+      "status": "FAIL",
+      "failure_category": "assertion_failed",
+      "failure_message": "上海切换: 预期 '上海'，实际 '\\n\\n<｜｜DSML｜｜ calls>\\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://api.open-meteo.com/v1/forecast?latitude=31.23&longitude=121.47&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=1\"</｜｜DSML｜｜ parameter>\\n</｜｜DSML｜｜ invoke>\\n</｜｜DSML｜｜ calls>'",
+      "trace_id": "qa-79951f70-7e9e7895-2-2d9d01cd",
+      "request_id": "2d494f8e87294b21861ef2fe5e343da1",
+      "conversation_id": "96c87df8-165e-442d-a6e7-7a765985baa4",
+      "case_run_id": "7e9e7895-a321-4ac3-9137-aa91a4d1456b",
+      "evaluations": [
+        {
+          "name": "上海切换",
+          "status": "FAIL",
+          "message": "预期 '上海'，实际 '\\n\\n<｜｜DSML｜｜ calls>\\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://api.open-meteo.com/v1/forecast?latitude=31.23&longitude=121.47&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=1\"</｜｜DSML｜｜ parameter>\\n</｜｜DSML｜｜ invoke>\\n</｜｜DSML｜｜ calls>'",
+          "expected": {
+            "value": "上海"
+          },
+          "actual": {
+            "value": "\n\n<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://api.open-meteo.com/v1/forecast?latitude=31.23&longitude=121.47&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=1\"</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>"
+          }
+        }
+      ],
+      "defect": {
+        "id": "a1c45a97-22a7-4831-b551-abb3c35fadcc",
+        "bug_code": "BUG-20261221-C79517",
+        "title": "[NEXUS QA] QA-MULTI-003 天气切换城市 失败：上海切换",
+        "description": "场景 QA-MULTI-003 v1 在 NEXUS 开发测试环境 执行失败。\n上海切换: 预期 '上海'，实际 '\\n\\n<｜｜DSML｜｜ calls>\\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://api.open-meteo.com/v1/forecast?latitude=31.23&longitude=121.47&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=1\"</｜｜DSML｜｜ parameter>\\n</｜｜DSML｜｜ invoke>\\n</｜｜DSML｜｜ calls>'",
+        "severity": "P2",
+        "defect_type": "assertion_failed",
+        "status": "new",
+        "found_version": "0b12cce86803",
+        "affected_module": "连续对话",
+        "scenario_id": "f2d9fa03-f9fb-4529-ae14-f7f7224b87a3",
+        "scenario_code": "QA-MULTI-003",
+        "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+        "case_run_id": "7e9e7895-a321-4ac3-9137-aa91a4d1456b",
+        "trace_id": "qa-79951f70-7e9e7895-2-2d9d01cd",
+        "root_cause_key": "assertion_failed|QA-MULTI-003|上海切换",
+        "expected_result": "上海",
+        "actual_result": "上海切换: 预期 '上海'，实际 '\\n\\n<｜｜DSML｜｜ calls>\\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://api.open-meteo.com/v1/forecast?latitude=31.23&longitude=121.47&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=1\"</｜｜DSML｜｜ parameter>\\n</｜｜DSML｜｜ invoke>\\n</｜｜DSML｜｜ calls>'\nactual=\n\n<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://api.open-meteo.com/v1/forecast?latitude=31.23&longitude=121.47&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=1\"</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+        "evidence_refs": [
+          {
+            "at": "2026-12-21T10:21:21.063847+00:00",
+            "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+            "trace_id": "qa-79951f70-7e9e7895-2-2d9d01cd",
+            "case_run_id": "7e9e7895-a321-4ac3-9137-aa91a4d1456b"
+          }
+        ],
+        "owner": null,
+        "fixed_version": null,
+        "fixed_commit": null,
+        "regression_result": {},
+        "first_seen_at": "2026-12-21T18:21:21.056814+08:00",
+        "last_seen_at": "2026-12-21T18:21:21.056814+08:00",
+        "created_at": "2026-12-21T18:21:21.063847+08:00",
+        "updated_at": "2026-12-21T18:21:21.063847+08:00"
+      },
+      "artifacts": [
+        {
+          "kind": "observability_json",
+          "name": "step-1-observability.json",
+          "size_bytes": 20366
+        },
+        {
+          "kind": "sse_events",
+          "name": "step-1-sse-events.json",
+          "size_bytes": 9240
+        },
+        {
+          "kind": "observability_json",
+          "name": "step-2-observability.json",
+          "size_bytes": 21504
+        },
+        {
+          "kind": "sse_events",
+          "name": "step-2-sse-events.json",
+          "size_bytes": 11346
+        }
+      ]
+    },
+    {
+      "scenario_code": "QA-MULTI-002",
+      "scenario_title": "天气城市继承",
+      "category": "连续对话",
+      "status": "FAIL",
+      "failure_category": "assertion_failed",
+      "failure_message": "继承北京: 预期 '北京'，实际 '\\n\\n<｜｜DSML｜｜ calls>\\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://wttr.in/Beijing?format=j1\" | head -c 3000</｜｜DSML｜｜ parameter>\\n</｜｜DSML｜｜ invoke>\\n</｜｜DSML｜｜ calls>'",
+      "trace_id": "qa-79951f70-87f4db82-2-caab3c9b",
+      "request_id": "f2ef7dd1ee324946beb5c58c74686142",
+      "conversation_id": "2b6d5b32-4298-4de1-bf50-e29373b1a555",
+      "case_run_id": "87f4db82-0e71-4610-93e2-d5f7067d49d0",
+      "evaluations": [
+        {
+          "name": "继承北京",
+          "status": "FAIL",
+          "message": "预期 '北京'，实际 '\\n\\n<｜｜DSML｜｜ calls>\\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://wttr.in/Beijing?format=j1\" | head -c 3000</｜｜DSML｜｜ parameter>\\n</｜｜DSML｜｜ invoke>\\n</｜｜DSML｜｜ calls>'",
+          "expected": {
+            "value": "北京"
+          },
+          "actual": {
+            "value": "\n\n<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://wttr.in/Beijing?format=j1\" | head -c 3000</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>"
+          }
+        }
+      ],
+      "defect": {
+        "id": "0acc8a30-9ec8-49ac-95f6-b20ce174ab17",
+        "bug_code": "BUG-20261221-92E466",
+        "title": "[NEXUS QA] QA-MULTI-002 天气城市继承 失败：继承北京",
+        "description": "场景 QA-MULTI-002 v1 在 NEXUS 开发测试环境 执行失败。\n继承北京: 预期 '北京'，实际 '\\n\\n<｜｜DSML｜｜ calls>\\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://api.open-meteo.com/v1/forecast?latitude=39.9042&longitude=116.4074&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,snowfall_sum,wind_speed_10m_max,weathercode&timezone=Asia%2FShanghai&forecast_days=4\"</｜｜DSML｜｜ parameter>\\n</｜｜DSML｜｜ invoke>\\n</｜｜DSML｜｜ calls>'",
+        "severity": "P2",
+        "defect_type": "assertion_failed",
+        "status": "new",
+        "found_version": "0b12cce86803",
+        "affected_module": "连续对话",
+        "scenario_id": "68f64de3-b2e0-4236-9bc8-fcbd20aaa2fb",
+        "scenario_code": "QA-MULTI-002",
+        "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+        "case_run_id": "87f4db82-0e71-4610-93e2-d5f7067d49d0",
+        "trace_id": "qa-79951f70-87f4db82-2-caab3c9b",
+        "root_cause_key": "assertion_failed|QA-MULTI-002|继承北京",
+        "expected_result": "北京",
+        "actual_result": "继承北京: 预期 '北京'，实际 '\\n\\n<｜｜DSML｜｜ calls>\\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://wttr.in/Beijing?format=j1\" | head -c 3000</｜｜DSML｜｜ parameter>\\n</｜｜DSML｜｜ invoke>\\n</｜｜DSML｜｜ calls>'\nactual=\n\n<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://wttr.in/Beijing?format=j1\" | head -c 3000</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+        "evidence_refs": [
+          {
+            "at": "2026-12-21T10:10:10.131197+00:00",
+            "run_id": "9af3be8b-5c2b-45d6-9de6-3dbc8d7fa9bd",
+            "trace_id": "qa-9af3be8b-1efac4a9-2-c4156c24",
+            "case_run_id": "1efac4a9-830c-4aaf-9ffa-708664efcb2a"
+          },
+          {
+            "at": "2026-12-21T10:21:28.830832+00:00",
+            "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+            "trace_id": "qa-79951f70-87f4db82-2-caab3c9b",
+            "case_run_id": "87f4db82-0e71-4610-93e2-d5f7067d49d0"
+          }
+        ],
+        "owner": null,
+        "fixed_version": null,
+        "fixed_commit": null,
+        "regression_result": {},
+        "first_seen_at": "2026-12-21T18:10:10.124865+08:00",
+        "last_seen_at": "2026-12-21T18:21:28.830832+08:00",
+        "created_at": "2026-12-21T18:10:10.131197+08:00",
+        "updated_at": "2026-12-21T18:21:28.825083+08:00"
+      },
+      "artifacts": [
+        {
+          "kind": "observability_json",
+          "name": "step-1-observability.json",
+          "size_bytes": 19795
+        },
+        {
+          "kind": "sse_events",
+          "name": "step-1-sse-events.json",
+          "size_bytes": 8907
+        },
+        {
+          "kind": "observability_json",
+          "name": "step-2-observability.json",
+          "size_bytes": 16407
+        },
+        {
+          "kind": "sse_events",
+          "name": "step-2-sse-events.json",
+          "size_bytes": 7961
+        }
+      ]
+    },
+    {
+      "scenario_code": "QA-REALTIME-003",
+      "scenario_title": "天气日期追问",
+      "category": "实时信息",
+      "status": "FAIL",
+      "failure_category": "routing_error",
+      "failure_message": "追问天气: 预期 'TOOL'，实际 'DIRECT'",
+      "trace_id": "qa-79951f70-c0f6ae78-2-f2c7f073",
+      "request_id": "f50ad44ff1ab4ef2b4b7c01857491ae9",
+      "conversation_id": "bbcf3527-07f9-415e-b5fb-960421f3a54e",
+      "case_run_id": "c0f6ae78-9021-45f7-8808-7874ac285207",
+      "evaluations": [
+        {
+          "name": "追问天气",
+          "status": "FAIL",
+          "message": "预期 'TOOL'，实际 'DIRECT'",
+          "expected": {
+            "value": "TOOL"
+          },
+          "actual": {
+            "value": "DIRECT"
+          }
+        },
+        {
+          "name": "复用天气能力",
+          "status": "FAIL",
+          "message": "预期 'weather'，实际 None",
+          "expected": {
+            "value": "weather"
+          },
+          "actual": {
+            "value": null
+          }
+        }
+      ],
+      "defect": {
+        "id": "a4d0cf97-0a80-4d56-8472-a608ab2c2ca8",
+        "bug_code": "BUG-20261221-1DC7F2",
+        "title": "[NEXUS QA] QA-REALTIME-003 天气日期追问 失败：追问天气",
+        "description": "场景 QA-REALTIME-003 v1 在 NEXUS 开发测试环境 执行失败。\n追问天气: 预期 'TOOL'，实际 'DIRECT'",
+        "severity": "P1",
+        "defect_type": "routing_error",
+        "status": "new",
+        "found_version": "0b12cce86803",
+        "affected_module": "实时信息",
+        "scenario_id": "ab2fca2d-7f96-481e-977a-b350f76ae192",
+        "scenario_code": "QA-REALTIME-003",
+        "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+        "case_run_id": "c0f6ae78-9021-45f7-8808-7874ac285207",
+        "trace_id": "qa-79951f70-c0f6ae78-2-f2c7f073",
+        "root_cause_key": "routing_error|QA-REALTIME-003|复用天气能力,追问天气",
+        "expected_result": "TOOL",
+        "actual_result": "追问天气: 预期 'TOOL'，实际 'DIRECT'\nactual=DIRECT",
+        "evidence_refs": [
+          {
+            "at": "2026-12-21T10:15:50.709102+00:00",
+            "run_id": "2b42f087-acef-40b3-ae94-430f031d226c",
+            "trace_id": "qa-2b42f087-125ccbb9-2-c6bbd126",
+            "case_run_id": "125ccbb9-853e-4fe8-b57e-f939add4f8fc"
+          },
+          {
+            "at": "2026-12-21T10:24:20.612408+00:00",
+            "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+            "trace_id": "qa-79951f70-c0f6ae78-2-f2c7f073",
+            "case_run_id": "c0f6ae78-9021-45f7-8808-7874ac285207"
+          }
+        ],
+        "owner": null,
+        "fixed_version": null,
+        "fixed_commit": null,
+        "regression_result": {},
+        "first_seen_at": "2026-12-21T18:15:50.697795+08:00",
+        "last_seen_at": "2026-12-21T18:24:20.612408+08:00",
+        "created_at": "2026-12-21T18:15:50.709102+08:00",
+        "updated_at": "2026-12-21T18:24:20.600817+08:00"
+      },
+      "artifacts": [
+        {
+          "kind": "screenshot",
+          "name": "step-1.png",
+          "size_bytes": 133037
+        },
+        {
+          "kind": "observability_json",
+          "name": "step-1-observability.json",
+          "size_bytes": 17830
+        },
+        {
+          "kind": "screenshot",
+          "name": "step-2.png",
+          "size_bytes": 177759
+        },
+        {
+          "kind": "observability_json",
+          "name": "step-2-observability.json",
+          "size_bytes": 16478
+        },
+        {
+          "kind": "playwright_trace",
+          "name": "playwright-trace.zip",
+          "size_bytes": 9403295
+        },
+        {
+          "kind": "network_summary",
+          "name": "network-summary.json",
+          "size_bytes": 4782
+        },
+        {
+          "kind": "console",
+          "name": "console.json",
+          "size_bytes": 138
+        }
+      ]
+    },
+    {
+      "scenario_code": "QA-TOOL-008",
+      "scenario_title": "最新手机查询不转用无关工具",
+      "category": "工具调用",
+      "status": "FAIL",
+      "failure_category": "routing_error",
+      "failure_message": "不创建 Run: 预期 None，实际 True",
+      "trace_id": "qa-79951f70-c5f90076-1-3a63dd8e",
+      "request_id": "76c9209c6e0942da86a742a12c920921",
+      "conversation_id": "a81d70bf-23e6-44d6-a1eb-88537f72552b",
+      "case_run_id": "c5f90076-3fc2-4928-a146-665459343931",
+      "evaluations": [
+        {
+          "name": "不创建 Run",
+          "status": "FAIL",
+          "message": "预期 None，实际 True",
+          "expected": {
+            "value": null
+          },
+          "actual": {
+            "value": true
+          }
+        },
+        {
+          "name": "不创建 Task",
+          "status": "FAIL",
+          "message": "预期 None，实际 True",
+          "expected": {
+            "value": null
+          },
+          "actual": {
+            "value": true
+          }
+        },
+        {
+          "name": "单次时效查询 TOOL",
+          "status": "BLOCKED",
+          "message": "路由结果不可观测",
+          "expected": {
+            "value": "TOOL"
+          },
+          "actual": {
+            "value": null
+          }
+        },
+        {
+          "name": "live_info 能力",
+          "status": "FAIL",
+          "message": "预期 'live_info'，实际 None",
+          "expected": {
+            "value": "live_info"
+          },
+          "actual": {
+            "value": null
+          }
+        }
+      ],
+      "defect": {
+        "id": "0fa47780-9cb1-4b8c-b066-6a12d17dcac3",
+        "bug_code": "BUG-20261221-499684",
+        "title": "[NEXUS QA] QA-TOOL-008 最新手机查询不转用无关工具 失败：不创建 Run",
+        "description": "场景 QA-TOOL-008 v1 在 NEXUS 开发测试环境 执行失败。\n不创建 Run: 预期 None，实际 True",
+        "severity": "P1",
+        "defect_type": "routing_error",
+        "status": "new",
+        "found_version": "0b12cce86803",
+        "affected_module": "工具调用",
+        "scenario_id": "234277f8-697b-44f3-95e8-ab2004f4e3c0",
+        "scenario_code": "QA-TOOL-008",
+        "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+        "case_run_id": "c5f90076-3fc2-4928-a146-665459343931",
+        "trace_id": "qa-79951f70-c5f90076-1-3a63dd8e",
+        "root_cause_key": "routing_error|QA-TOOL-008|live_info 能力,不创建 Run,不创建 Task",
+        "expected_result": "None",
+        "actual_result": "不创建 Run: 预期 None，实际 True\nactual=True",
+        "evidence_refs": [
+          {
+            "at": "2026-12-21T10:24:47.062942+00:00",
+            "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+            "trace_id": "qa-79951f70-c5f90076-1-3a63dd8e",
+            "case_run_id": "c5f90076-3fc2-4928-a146-665459343931"
+          }
+        ],
+        "owner": null,
+        "fixed_version": null,
+        "fixed_commit": null,
+        "regression_result": {},
+        "first_seen_at": "2026-12-21T18:24:47.053463+08:00",
+        "last_seen_at": "2026-12-21T18:24:47.053463+08:00",
+        "created_at": "2026-12-21T18:24:47.062942+08:00",
+        "updated_at": "2026-12-21T18:24:47.062942+08:00"
+      },
+      "artifacts": [
+        {
+          "kind": "screenshot",
+          "name": "step-1.png",
+          "size_bytes": 187646
+        },
+        {
+          "kind": "observability_json",
+          "name": "step-1-observability.json",
+          "size_bytes": 54124
+        },
+        {
+          "kind": "playwright_trace",
+          "name": "playwright-trace.zip",
+          "size_bytes": 11192223
+        },
+        {
+          "kind": "network_summary",
+          "name": "network-summary.json",
+          "size_bytes": 5991
+        },
+        {
+          "kind": "console",
+          "name": "console.json",
+          "size_bytes": 138
+        }
+      ]
+    },
+    {
+      "scenario_code": "QA-ABNORMAL-005",
+      "scenario_title": "模型预算耗尽/故障注入",
+      "category": "异常与恢复",
+      "status": "BLOCKED",
+      "failure_category": "environment_requirement_missing",
+      "failure_message": "缺少环境要求: fault_injection",
+      "trace_id": null,
+      "request_id": null,
+      "conversation_id": null,
+      "case_run_id": "d253c425-1896-4351-87a1-e98a1ae15f8e",
+      "evaluations": [
+        {
+          "name": "environment_requirements",
+          "status": "BLOCKED",
+          "message": "当前测试环境未满足场景要求",
+          "expected": {
+            "value": {
+              "fault_injection": true
+            }
+          },
+          "actual": {
+            "value": {
+              "missing": [
+                "fault_injection"
+              ]
+            }
+          }
+        }
+      ],
+      "defect": null,
+      "artifacts": []
+    },
+    {
+      "scenario_code": "QA-MULTI-010",
+      "scenario_title": "天气对比昨天",
+      "category": "连续对话",
+      "status": "FAIL",
+      "failure_category": "routing_error",
+      "failure_message": "对比追问走天气: 预期 'TOOL'，实际 'DIRECT'",
+      "trace_id": "qa-79951f70-de1811c2-2-481eb520",
+      "request_id": "15bb8c8efbe343e5bf472f7a9f43848d",
+      "conversation_id": "96a6816e-75ce-447a-8def-d2e469392fc4",
+      "case_run_id": "de1811c2-d26a-432f-8288-88b561cc8eec",
+      "evaluations": [
+        {
+          "name": "对比追问走天气",
+          "status": "FAIL",
+          "message": "预期 'TOOL'，实际 'DIRECT'",
+          "expected": {
+            "value": "TOOL"
+          },
+          "actual": {
+            "value": "DIRECT"
+          }
+        },
+        {
+          "name": "天气能力",
+          "status": "FAIL",
+          "message": "预期 'weather'，实际 None",
+          "expected": {
+            "value": "weather"
+          },
+          "actual": {
+            "value": null
+          }
+        }
+      ],
+      "defect": {
+        "id": "830fac51-a76f-4541-b98f-2d2dfff53605",
+        "bug_code": "BUG-20261221-47814A",
+        "title": "[NEXUS QA] QA-MULTI-010 天气对比昨天 失败：对比追问走天气",
+        "description": "场景 QA-MULTI-010 v1 在 NEXUS 开发测试环境 执行失败。\n对比追问走天气: 预期 'TOOL'，实际 'DIRECT'",
+        "severity": "P1",
+        "defect_type": "routing_error",
+        "status": "new",
+        "found_version": "0b12cce86803",
+        "affected_module": "连续对话",
+        "scenario_id": "5f7d41d6-5719-4417-a861-0174ceda2577",
+        "scenario_code": "QA-MULTI-010",
+        "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+        "case_run_id": "de1811c2-d26a-432f-8288-88b561cc8eec",
+        "trace_id": "qa-79951f70-de1811c2-2-481eb520",
+        "root_cause_key": "routing_error|QA-MULTI-010|天气能力,对比追问走天气",
+        "expected_result": "TOOL",
+        "actual_result": "对比追问走天气: 预期 'TOOL'，实际 'DIRECT'\nactual=DIRECT",
+        "evidence_refs": [
+          {
+            "at": "2026-12-21T10:26:10.417074+00:00",
+            "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+            "trace_id": "qa-79951f70-de1811c2-2-481eb520",
+            "case_run_id": "de1811c2-d26a-432f-8288-88b561cc8eec"
+          }
+        ],
+        "owner": null,
+        "fixed_version": null,
+        "fixed_commit": null,
+        "regression_result": {},
+        "first_seen_at": "2026-12-21T18:26:10.412122+08:00",
+        "last_seen_at": "2026-12-21T18:26:10.412122+08:00",
+        "created_at": "2026-12-21T18:26:10.417074+08:00",
+        "updated_at": "2026-12-21T18:26:10.417074+08:00"
+      },
+      "artifacts": [
+        {
+          "kind": "observability_json",
+          "name": "step-1-observability.json",
+          "size_bytes": 17978
+        },
+        {
+          "kind": "sse_events",
+          "name": "step-1-sse-events.json",
+          "size_bytes": 7722
+        },
+        {
+          "kind": "observability_json",
+          "name": "step-2-observability.json",
+          "size_bytes": 21550
+        },
+        {
+          "kind": "sse_events",
+          "name": "step-2-sse-events.json",
+          "size_bytes": 11379
+        }
+      ]
+    },
+    {
+      "scenario_code": "QA-TOOL-005",
+      "scenario_title": "天气追问不重复取数",
+      "category": "工具调用",
+      "status": "FAIL",
+      "failure_category": "routing_error",
+      "failure_message": "追问天气: 预期 'TOOL'，实际 'DIRECT'",
+      "trace_id": "qa-79951f70-e041aeef-2-a8f8d4e1",
+      "request_id": "13d0270e0324490a810994baf12254eb",
+      "conversation_id": "40776c9f-0778-408d-9ff6-6cc7040db0db",
+      "case_run_id": "e041aeef-e7b7-4058-a2f8-7d7170f33eb5",
+      "evaluations": [
+        {
+          "name": "追问天气",
+          "status": "FAIL",
+          "message": "预期 'TOOL'，实际 'DIRECT'",
+          "expected": {
+            "value": "TOOL"
+          },
+          "actual": {
+            "value": "DIRECT"
+          }
+        }
+      ],
+      "defect": {
+        "id": "5ec006ae-1198-4f04-a773-b3f3511faaf3",
+        "bug_code": "BUG-20261221-6D4A2F",
+        "title": "[NEXUS QA] QA-TOOL-005 天气追问不重复取数 失败：追问天气",
+        "description": "场景 QA-TOOL-005 v1 在 NEXUS 开发测试环境 执行失败。\n追问天气: 预期 'TOOL'，实际 'DIRECT'",
+        "severity": "P1",
+        "defect_type": "routing_error",
+        "status": "new",
+        "found_version": "0b12cce86803",
+        "affected_module": "工具调用",
+        "scenario_id": "ba3748d6-52ec-4b16-8be5-ed2d947300a1",
+        "scenario_code": "QA-TOOL-005",
+        "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+        "case_run_id": "e041aeef-e7b7-4058-a2f8-7d7170f33eb5",
+        "trace_id": "qa-79951f70-e041aeef-2-a8f8d4e1",
+        "root_cause_key": "routing_error|QA-TOOL-005|追问天气",
+        "expected_result": "TOOL",
+        "actual_result": "追问天气: 预期 'TOOL'，实际 'DIRECT'\nactual=DIRECT",
+        "evidence_refs": [
+          {
+            "at": "2026-12-21T10:26:17.005338+00:00",
+            "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+            "trace_id": "qa-79951f70-e041aeef-2-a8f8d4e1",
+            "case_run_id": "e041aeef-e7b7-4058-a2f8-7d7170f33eb5"
+          }
+        ],
+        "owner": null,
+        "fixed_version": null,
+        "fixed_commit": null,
+        "regression_result": {},
+        "first_seen_at": "2026-12-21T18:26:16.999310+08:00",
+        "last_seen_at": "2026-12-21T18:26:16.999310+08:00",
+        "created_at": "2026-12-21T18:26:17.005338+08:00",
+        "updated_at": "2026-12-21T18:26:17.005338+08:00"
+      },
+      "artifacts": [
+        {
+          "kind": "observability_json",
+          "name": "step-1-observability.json",
+          "size_bytes": 25682
+        },
+        {
+          "kind": "sse_events",
+          "name": "step-1-sse-events.json",
+          "size_bytes": 12818
+        },
+        {
+          "kind": "observability_json",
+          "name": "step-2-observability.json",
+          "size_bytes": 22356
+        },
+        {
+          "kind": "sse_events",
+          "name": "step-2-sse-events.json",
+          "size_bytes": 11968
+        }
+      ]
+    },
+    {
+      "scenario_code": "QA-NORMAL-006",
+      "scenario_title": "文字改写",
+      "category": "普通问答",
+      "status": "FAIL",
+      "failure_category": "routing_error",
+      "failure_message": "不错误创建 Run: 预期 None，实际 True",
+      "trace_id": "qa-79951f70-e6f00571-1-57ecaf71",
+      "request_id": "74eee5691b4747e7ac58de1b570a29e7",
+      "conversation_id": "7b74a75d-81b8-4ad4-b57d-b56e0b7c3c43",
+      "case_run_id": "e6f00571-b62c-4353-9d5d-f97f11929818",
+      "evaluations": [
+        {
+          "name": "不错误创建 Run",
+          "status": "FAIL",
+          "message": "预期 None，实际 True",
+          "expected": {
+            "value": null
+          },
+          "actual": {
+            "value": true
+          }
+        },
+        {
+          "name": "不错误创建 Task",
+          "status": "FAIL",
+          "message": "预期 None，实际 True",
+          "expected": {
+            "value": null
+          },
+          "actual": {
+            "value": true
+          }
+        }
+      ],
+      "defect": {
+        "id": "545bb8b6-8344-4f3b-982f-7f303fb8cc1c",
+        "bug_code": "BUG-20261221-725AAC",
+        "title": "[NEXUS QA] QA-NORMAL-006 文字改写 失败：不错误创建 Run",
+        "description": "场景 QA-NORMAL-006 v1 在 NEXUS 开发测试环境 执行失败。\n不错误创建 Run: 预期 None，实际 True",
+        "severity": "P1",
+        "defect_type": "routing_error",
+        "status": "new",
+        "found_version": "0b12cce86803",
+        "affected_module": "普通问答",
+        "scenario_id": "63bd63a7-407a-49fb-b06f-dd9eae9d9bf4",
+        "scenario_code": "QA-NORMAL-006",
+        "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+        "case_run_id": "e6f00571-b62c-4353-9d5d-f97f11929818",
+        "trace_id": "qa-79951f70-e6f00571-1-57ecaf71",
+        "root_cause_key": "routing_error|QA-NORMAL-006|不错误创建 Run,不错误创建 Task",
+        "expected_result": "None",
+        "actual_result": "不错误创建 Run: 预期 None，实际 True\nactual=True",
+        "evidence_refs": [
+          {
+            "at": "2026-12-21T10:26:47.692923+00:00",
+            "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+            "trace_id": "qa-79951f70-e6f00571-1-57ecaf71",
+            "case_run_id": "e6f00571-b62c-4353-9d5d-f97f11929818"
+          }
+        ],
+        "owner": null,
+        "fixed_version": null,
+        "fixed_commit": null,
+        "regression_result": {},
+        "first_seen_at": "2026-12-21T18:26:47.674854+08:00",
+        "last_seen_at": "2026-12-21T18:26:47.674854+08:00",
+        "created_at": "2026-12-21T18:26:47.692923+08:00",
+        "updated_at": "2026-12-21T18:26:47.692923+08:00"
+      },
+      "artifacts": [
+        {
+          "kind": "screenshot",
+          "name": "step-1.png",
+          "size_bytes": 187021
+        },
+        {
+          "kind": "observability_json",
+          "name": "step-1-observability.json",
+          "size_bytes": 70434
+        },
+        {
+          "kind": "playwright_trace",
+          "name": "playwright-trace.zip",
+          "size_bytes": 32496674
+        },
+        {
+          "kind": "network_summary",
+          "name": "network-summary.json",
+          "size_bytes": 8228
+        },
+        {
+          "kind": "console",
+          "name": "console.json",
+          "size_bytes": 138
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": "545bb8b6-8344-4f3b-982f-7f303fb8cc1c",
+      "bug_code": "BUG-20261221-725AAC",
+      "title": "[NEXUS QA] QA-NORMAL-006 文字改写 失败：不错误创建 Run",
+      "description": "场景 QA-NORMAL-006 v1 在 NEXUS 开发测试环境 执行失败。\n不错误创建 Run: 预期 None，实际 True",
+      "severity": "P1",
+      "defect_type": "routing_error",
+      "status": "new",
+      "found_version": "0b12cce86803",
+      "affected_module": "普通问答",
+      "scenario_id": "63bd63a7-407a-49fb-b06f-dd9eae9d9bf4",
+      "scenario_code": "QA-NORMAL-006",
+      "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+      "case_run_id": "e6f00571-b62c-4353-9d5d-f97f11929818",
+      "trace_id": "qa-79951f70-e6f00571-1-57ecaf71",
+      "root_cause_key": "routing_error|QA-NORMAL-006|不错误创建 Run,不错误创建 Task",
+      "expected_result": "None",
+      "actual_result": "不错误创建 Run: 预期 None，实际 True\nactual=True",
+      "evidence_refs": [
+        {
+          "at": "2026-12-21T10:26:47.692923+00:00",
+          "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+          "trace_id": "qa-79951f70-e6f00571-1-57ecaf71",
+          "case_run_id": "e6f00571-b62c-4353-9d5d-f97f11929818"
+        }
+      ],
+      "owner": null,
+      "fixed_version": null,
+      "fixed_commit": null,
+      "regression_result": {},
+      "first_seen_at": "2026-12-21T18:26:47.674854+08:00",
+      "last_seen_at": "2026-12-21T18:26:47.674854+08:00",
+      "created_at": "2026-12-21T18:26:47.692923+08:00",
+      "updated_at": "2026-12-21T18:26:47.692923+08:00"
+    },
+    {
+      "id": "5ec006ae-1198-4f04-a773-b3f3511faaf3",
+      "bug_code": "BUG-20261221-6D4A2F",
+      "title": "[NEXUS QA] QA-TOOL-005 天气追问不重复取数 失败：追问天气",
+      "description": "场景 QA-TOOL-005 v1 在 NEXUS 开发测试环境 执行失败。\n追问天气: 预期 'TOOL'，实际 'DIRECT'",
+      "severity": "P1",
+      "defect_type": "routing_error",
+      "status": "new",
+      "found_version": "0b12cce86803",
+      "affected_module": "工具调用",
+      "scenario_id": "ba3748d6-52ec-4b16-8be5-ed2d947300a1",
+      "scenario_code": "QA-TOOL-005",
+      "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+      "case_run_id": "e041aeef-e7b7-4058-a2f8-7d7170f33eb5",
+      "trace_id": "qa-79951f70-e041aeef-2-a8f8d4e1",
+      "root_cause_key": "routing_error|QA-TOOL-005|追问天气",
+      "expected_result": "TOOL",
+      "actual_result": "追问天气: 预期 'TOOL'，实际 'DIRECT'\nactual=DIRECT",
+      "evidence_refs": [
+        {
+          "at": "2026-12-21T10:26:17.005338+00:00",
+          "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+          "trace_id": "qa-79951f70-e041aeef-2-a8f8d4e1",
+          "case_run_id": "e041aeef-e7b7-4058-a2f8-7d7170f33eb5"
+        }
+      ],
+      "owner": null,
+      "fixed_version": null,
+      "fixed_commit": null,
+      "regression_result": {},
+      "first_seen_at": "2026-12-21T18:26:16.999310+08:00",
+      "last_seen_at": "2026-12-21T18:26:16.999310+08:00",
+      "created_at": "2026-12-21T18:26:17.005338+08:00",
+      "updated_at": "2026-12-21T18:26:17.005338+08:00"
+    },
+    {
+      "id": "830fac51-a76f-4541-b98f-2d2dfff53605",
+      "bug_code": "BUG-20261221-47814A",
+      "title": "[NEXUS QA] QA-MULTI-010 天气对比昨天 失败：对比追问走天气",
+      "description": "场景 QA-MULTI-010 v1 在 NEXUS 开发测试环境 执行失败。\n对比追问走天气: 预期 'TOOL'，实际 'DIRECT'",
+      "severity": "P1",
+      "defect_type": "routing_error",
+      "status": "new",
+      "found_version": "0b12cce86803",
+      "affected_module": "连续对话",
+      "scenario_id": "5f7d41d6-5719-4417-a861-0174ceda2577",
+      "scenario_code": "QA-MULTI-010",
+      "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+      "case_run_id": "de1811c2-d26a-432f-8288-88b561cc8eec",
+      "trace_id": "qa-79951f70-de1811c2-2-481eb520",
+      "root_cause_key": "routing_error|QA-MULTI-010|天气能力,对比追问走天气",
+      "expected_result": "TOOL",
+      "actual_result": "对比追问走天气: 预期 'TOOL'，实际 'DIRECT'\nactual=DIRECT",
+      "evidence_refs": [
+        {
+          "at": "2026-12-21T10:26:10.417074+00:00",
+          "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+          "trace_id": "qa-79951f70-de1811c2-2-481eb520",
+          "case_run_id": "de1811c2-d26a-432f-8288-88b561cc8eec"
+        }
+      ],
+      "owner": null,
+      "fixed_version": null,
+      "fixed_commit": null,
+      "regression_result": {},
+      "first_seen_at": "2026-12-21T18:26:10.412122+08:00",
+      "last_seen_at": "2026-12-21T18:26:10.412122+08:00",
+      "created_at": "2026-12-21T18:26:10.417074+08:00",
+      "updated_at": "2026-12-21T18:26:10.417074+08:00"
+    },
+    {
+      "id": "0fa47780-9cb1-4b8c-b066-6a12d17dcac3",
+      "bug_code": "BUG-20261221-499684",
+      "title": "[NEXUS QA] QA-TOOL-008 最新手机查询不转用无关工具 失败：不创建 Run",
+      "description": "场景 QA-TOOL-008 v1 在 NEXUS 开发测试环境 执行失败。\n不创建 Run: 预期 None，实际 True",
+      "severity": "P1",
+      "defect_type": "routing_error",
+      "status": "new",
+      "found_version": "0b12cce86803",
+      "affected_module": "工具调用",
+      "scenario_id": "234277f8-697b-44f3-95e8-ab2004f4e3c0",
+      "scenario_code": "QA-TOOL-008",
+      "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+      "case_run_id": "c5f90076-3fc2-4928-a146-665459343931",
+      "trace_id": "qa-79951f70-c5f90076-1-3a63dd8e",
+      "root_cause_key": "routing_error|QA-TOOL-008|live_info 能力,不创建 Run,不创建 Task",
+      "expected_result": "None",
+      "actual_result": "不创建 Run: 预期 None，实际 True\nactual=True",
+      "evidence_refs": [
+        {
+          "at": "2026-12-21T10:24:47.062942+00:00",
+          "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+          "trace_id": "qa-79951f70-c5f90076-1-3a63dd8e",
+          "case_run_id": "c5f90076-3fc2-4928-a146-665459343931"
+        }
+      ],
+      "owner": null,
+      "fixed_version": null,
+      "fixed_commit": null,
+      "regression_result": {},
+      "first_seen_at": "2026-12-21T18:24:47.053463+08:00",
+      "last_seen_at": "2026-12-21T18:24:47.053463+08:00",
+      "created_at": "2026-12-21T18:24:47.062942+08:00",
+      "updated_at": "2026-12-21T18:24:47.062942+08:00"
+    },
+    {
+      "id": "a1c45a97-22a7-4831-b551-abb3c35fadcc",
+      "bug_code": "BUG-20261221-C79517",
+      "title": "[NEXUS QA] QA-MULTI-003 天气切换城市 失败：上海切换",
+      "description": "场景 QA-MULTI-003 v1 在 NEXUS 开发测试环境 执行失败。\n上海切换: 预期 '上海'，实际 '\\n\\n<｜｜DSML｜｜ calls>\\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://api.open-meteo.com/v1/forecast?latitude=31.23&longitude=121.47&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=1\"</｜｜DSML｜｜ parameter>\\n</｜｜DSML｜｜ invoke>\\n</｜｜DSML｜｜ calls>'",
+      "severity": "P2",
+      "defect_type": "assertion_failed",
+      "status": "new",
+      "found_version": "0b12cce86803",
+      "affected_module": "连续对话",
+      "scenario_id": "f2d9fa03-f9fb-4529-ae14-f7f7224b87a3",
+      "scenario_code": "QA-MULTI-003",
+      "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+      "case_run_id": "7e9e7895-a321-4ac3-9137-aa91a4d1456b",
+      "trace_id": "qa-79951f70-7e9e7895-2-2d9d01cd",
+      "root_cause_key": "assertion_failed|QA-MULTI-003|上海切换",
+      "expected_result": "上海",
+      "actual_result": "上海切换: 预期 '上海'，实际 '\\n\\n<｜｜DSML｜｜ calls>\\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://api.open-meteo.com/v1/forecast?latitude=31.23&longitude=121.47&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=1\"</｜｜DSML｜｜ parameter>\\n</｜｜DSML｜｜ invoke>\\n</｜｜DSML｜｜ calls>'\nactual=\n\n<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://api.open-meteo.com/v1/forecast?latitude=31.23&longitude=121.47&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=1\"</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+      "evidence_refs": [
+        {
+          "at": "2026-12-21T10:21:21.063847+00:00",
+          "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+          "trace_id": "qa-79951f70-7e9e7895-2-2d9d01cd",
+          "case_run_id": "7e9e7895-a321-4ac3-9137-aa91a4d1456b"
+        }
+      ],
+      "owner": null,
+      "fixed_version": null,
+      "fixed_commit": null,
+      "regression_result": {},
+      "first_seen_at": "2026-12-21T18:21:21.056814+08:00",
+      "last_seen_at": "2026-12-21T18:21:21.056814+08:00",
+      "created_at": "2026-12-21T18:21:21.063847+08:00",
+      "updated_at": "2026-12-21T18:21:21.063847+08:00"
+    },
+    {
+      "id": "4620fb11-c46c-4289-a6ac-21d8ca16bba3",
+      "bug_code": "BUG-20261221-D122A6",
+      "title": "[NEXUS QA] QA-REALTIME-006 苹果最新手机缺公开来源 失败：不创建 Run",
+      "description": "场景 QA-REALTIME-006 v1 在 NEXUS 开发测试环境 执行失败。\n不创建 Run: 预期 None，实际 True",
+      "severity": "P1",
+      "defect_type": "routing_error",
+      "status": "new",
+      "found_version": "0b12cce86803",
+      "affected_module": "实时信息",
+      "scenario_id": "3199cc75-660a-424a-9d65-22f2ab4e735b",
+      "scenario_code": "QA-REALTIME-006",
+      "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+      "case_run_id": "3feb7c36-21a2-444c-acaa-0834a0eed8df",
+      "trace_id": "qa-79951f70-3feb7c36-1-b402ade5",
+      "root_cause_key": "routing_error|QA-REALTIME-006|不创建 Run,不创建 Task,识别为 live_info 能力",
+      "expected_result": "None",
+      "actual_result": "不创建 Run: 预期 None，实际 True\nactual=True",
+      "evidence_refs": [
+        {
+          "at": "2026-12-21T10:20:37.061060+00:00",
+          "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+          "trace_id": "qa-79951f70-3feb7c36-1-b402ade5",
+          "case_run_id": "3feb7c36-21a2-444c-acaa-0834a0eed8df"
+        }
+      ],
+      "owner": null,
+      "fixed_version": null,
+      "fixed_commit": null,
+      "regression_result": {},
+      "first_seen_at": "2026-12-21T18:20:37.023119+08:00",
+      "last_seen_at": "2026-12-21T18:20:37.023119+08:00",
+      "created_at": "2026-12-21T18:20:37.061060+08:00",
+      "updated_at": "2026-12-21T18:20:37.061060+08:00"
+    },
+    {
+      "id": "a4d0cf97-0a80-4d56-8472-a608ab2c2ca8",
+      "bug_code": "BUG-20261221-1DC7F2",
+      "title": "[NEXUS QA] QA-REALTIME-003 天气日期追问 失败：追问天气",
+      "description": "场景 QA-REALTIME-003 v1 在 NEXUS 开发测试环境 执行失败。\n追问天气: 预期 'TOOL'，实际 'DIRECT'",
+      "severity": "P1",
+      "defect_type": "routing_error",
+      "status": "new",
+      "found_version": "0b12cce86803",
+      "affected_module": "实时信息",
+      "scenario_id": "ab2fca2d-7f96-481e-977a-b350f76ae192",
+      "scenario_code": "QA-REALTIME-003",
+      "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+      "case_run_id": "c0f6ae78-9021-45f7-8808-7874ac285207",
+      "trace_id": "qa-79951f70-c0f6ae78-2-f2c7f073",
+      "root_cause_key": "routing_error|QA-REALTIME-003|复用天气能力,追问天气",
+      "expected_result": "TOOL",
+      "actual_result": "追问天气: 预期 'TOOL'，实际 'DIRECT'\nactual=DIRECT",
+      "evidence_refs": [
+        {
+          "at": "2026-12-21T10:15:50.709102+00:00",
+          "run_id": "2b42f087-acef-40b3-ae94-430f031d226c",
+          "trace_id": "qa-2b42f087-125ccbb9-2-c6bbd126",
+          "case_run_id": "125ccbb9-853e-4fe8-b57e-f939add4f8fc"
+        },
+        {
+          "at": "2026-12-21T10:24:20.612408+00:00",
+          "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+          "trace_id": "qa-79951f70-c0f6ae78-2-f2c7f073",
+          "case_run_id": "c0f6ae78-9021-45f7-8808-7874ac285207"
+        }
+      ],
+      "owner": null,
+      "fixed_version": null,
+      "fixed_commit": null,
+      "regression_result": {},
+      "first_seen_at": "2026-12-21T18:15:50.697795+08:00",
+      "last_seen_at": "2026-12-21T18:24:20.612408+08:00",
+      "created_at": "2026-12-21T18:15:50.709102+08:00",
+      "updated_at": "2026-12-21T18:24:20.600817+08:00"
+    },
+    {
+      "id": "0acc8a30-9ec8-49ac-95f6-b20ce174ab17",
+      "bug_code": "BUG-20261221-92E466",
+      "title": "[NEXUS QA] QA-MULTI-002 天气城市继承 失败：继承北京",
+      "description": "场景 QA-MULTI-002 v1 在 NEXUS 开发测试环境 执行失败。\n继承北京: 预期 '北京'，实际 '\\n\\n<｜｜DSML｜｜ calls>\\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://api.open-meteo.com/v1/forecast?latitude=39.9042&longitude=116.4074&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,snowfall_sum,wind_speed_10m_max,weathercode&timezone=Asia%2FShanghai&forecast_days=4\"</｜｜DSML｜｜ parameter>\\n</｜｜DSML｜｜ invoke>\\n</｜｜DSML｜｜ calls>'",
+      "severity": "P2",
+      "defect_type": "assertion_failed",
+      "status": "new",
+      "found_version": "0b12cce86803",
+      "affected_module": "连续对话",
+      "scenario_id": "68f64de3-b2e0-4236-9bc8-fcbd20aaa2fb",
+      "scenario_code": "QA-MULTI-002",
+      "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+      "case_run_id": "87f4db82-0e71-4610-93e2-d5f7067d49d0",
+      "trace_id": "qa-79951f70-87f4db82-2-caab3c9b",
+      "root_cause_key": "assertion_failed|QA-MULTI-002|继承北京",
+      "expected_result": "北京",
+      "actual_result": "继承北京: 预期 '北京'，实际 '\\n\\n<｜｜DSML｜｜ calls>\\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://wttr.in/Beijing?format=j1\" | head -c 3000</｜｜DSML｜｜ parameter>\\n</｜｜DSML｜｜ invoke>\\n</｜｜DSML｜｜ calls>'\nactual=\n\n<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://wttr.in/Beijing?format=j1\" | head -c 3000</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+      "evidence_refs": [
+        {
+          "at": "2026-12-21T10:10:10.131197+00:00",
+          "run_id": "9af3be8b-5c2b-45d6-9de6-3dbc8d7fa9bd",
+          "trace_id": "qa-9af3be8b-1efac4a9-2-c4156c24",
+          "case_run_id": "1efac4a9-830c-4aaf-9ffa-708664efcb2a"
+        },
+        {
+          "at": "2026-12-21T10:21:28.830832+00:00",
+          "run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+          "trace_id": "qa-79951f70-87f4db82-2-caab3c9b",
+          "case_run_id": "87f4db82-0e71-4610-93e2-d5f7067d49d0"
+        }
+      ],
+      "owner": null,
+      "fixed_version": null,
+      "fixed_commit": null,
+      "regression_result": {},
+      "first_seen_at": "2026-12-21T18:10:10.124865+08:00",
+      "last_seen_at": "2026-12-21T18:21:28.830832+08:00",
+      "created_at": "2026-12-21T18:10:10.131197+08:00",
+      "updated_at": "2026-12-21T18:21:28.825083+08:00"
+    }
+  ]
+}
