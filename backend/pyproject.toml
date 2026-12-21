@@ -1,0 +1,51 @@
+[project]
+name = "nexus-qa-backend"
+version = "1.0.0"
+description = "NEXUS QA — independent Agent testing and quality management platform"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "sqlalchemy>=2.0.36",
+    "psycopg[binary]>=3.2.3",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "alembic>=1.20.1",
+    "httpx>=0.29.0",
+    "cryptography>=51.0.0",
+    "playwright>=1.50.0",
+    "python-multipart>=0.0.20",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3.0", "pytest-asyncio>=1.5.0", "ruff>=0.7.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/api.py" = ["B008"]
+"app/security.py" = ["B008"]
+"app/adapters.py" = ["E501"]
+"app/models.py" = ["E501"]
+"app/nexus_client.py" = ["E501"]
+"app/runner.py" = ["E501"]
+"app/seed_data.py" = ["E501"]
+"app/evaluator.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]
