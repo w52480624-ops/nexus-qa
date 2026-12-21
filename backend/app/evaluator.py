@@ -44,6 +44,79 @@ def _chain(step_result: dict[str, Any] | None) -> dict[str, Any] | None:
     return None
 
 
+def _observation_missing(reason: str, category: str = "observation_missing") -> tuple:
+    return None, category, reason
+
+
+def _section_observed(
+    chain: dict[str, Any] | None, section: str, label: str
+) -> tuple[dict[str, Any] | None, str | None]:
+    if chain is None:
+        return None, "NEXUS QA 观测链路不可用"
+    block = chain.get(section)
+    if not isinstance(block, dict):
+        return None, f"{label}区块缺失，无法确认观测结果"
+    status = block.get("status")
+    if status == "inferred":
+        return None, f"{label}仅为 inferred 推断，不能作为 observed 断言依据"
+    if status == "missing":
+        return None, f"{label}观测标记为 missing，无法确认结果"
+    if status != "observed":
+        return None, f"{label}观测状态不可确认（{status or '缺失'}）"
+    evidence_status = block.get("evidence_status")
+    if evidence_status is not None and evidence_status != "observed":
+        if evidence_status == "inferred":
+            return None, f"{label}证据状态为 inferred，不能作为 observed 断言依据"
+        return None, f"{label}证据状态为 {evidence_status}，无法确认结果"
+    return block, None
+
+
+def _identity_value(chain: dict[str, Any] | None, key: str, label: str) -> tuple[Any, str | None]:
+    if chain is None:
+        return None, "NEXUS QA 观测链路不可用"
+    identity = chain.get("identity")
+    if not isinstance(identity, dict):
+        return None, f"{label} identity 区块缺失，无法确认是否为零结果"
+    if key not in identity:
+        return None, f"identity.{key} 字段缺失，无法确认{label}"
+    value = identity[key]
+    if key in {"task_ids", "execution_ids"} and not isinstance(value, list):
+        return None, f"identity.{key} 不是列表，无法确认{label}"
+    if key == "intelligence_run_id" and value is not None and not isinstance(value, str):
+        return None, f"identity.{key} 类型异常，无法确认{label}"
+    return value, None
+
+
+def _tasks_section_conflict(chain: dict[str, Any] | None, label: str) -> str | None:
+    """identity 已表达零结果时，若相邻 tasks 区块明确 missing/inferred 仍需阻断。"""
+    if not isinstance(chain, dict) or "tasks" not in chain:
+        return None
+    block = chain.get("tasks")
+    if not isinstance(block, dict):
+        return f"tasks 区块异常，无法确认{label}"
+    status = block.get("status")
+    if status == "inferred":
+        return "tasks 仅为 inferred 推断，不能作为 observed 断言依据"
+    if status == "missing":
+        return f"tasks 观测标记为 missing，无法确认{label}"
+    if status != "observed":
+        return f"tasks 观测状态不可确认（{status or '缺失'}），无法确认{label}"
+    evidence_status = block.get("evidence_status")
+    if evidence_status is not None and evidence_status != "observed":
+        return f"tasks 证据状态为 {evidence_status}，无法确认{label}"
+    return None
+
+
+def _tool_items(chain: dict[str, Any] | None) -> tuple[list[dict[str, Any]] | None, str | None]:
+    block, reason = _section_observed(chain, "tool_calls", "工具调用")
+    if reason:
+        return None, reason
+    assert block is not None
+    if "items" not in block or not isinstance(block["items"], list):
+        return None, "tool_calls.items 字段缺失或不是列表，无法确认工具调用结果"
+    return block["items"], None
+
+
 def _actual_for_assertion(
     assertion: dict[str, Any], step_result: dict[str, Any] | None
 ) -> tuple[Any, str | None, str | None]:
@@ -51,11 +124,17 @@ def _actual_for_assertion(
     chain = _chain(step_result)
     atype = str(assertion.get("type") or "")
     if atype == "browser_no_console_error":
-        return (
-            step_result.get("browser", {}).get("console_errors", []) if step_result else [],
-            "browser_error",
-            None,
-        )
+        if not step_result:
+            return _observation_missing("步骤结果缺失，无法确认浏览器控制台证据")
+        mode = str(step_result.get("execution_mode") or "")
+        if mode == "api":
+            return _observation_missing("API 模式未采集浏览器控制台证据")
+        browser = step_result.get("browser")
+        if not isinstance(browser, dict):
+            return _observation_missing("浏览器证据区块缺失，无法确认控制台错误")
+        if "console_errors" not in browser or not isinstance(browser["console_errors"], list):
+            return _observation_missing("browser.console_errors 字段缺失，无法确认控制台错误")
+        return browser["console_errors"], "browser_error", None
     if atype in {
         "final_contains",
         "final_not_contains",
@@ -63,56 +142,68 @@ def _actual_for_assertion(
         "final_non_empty",
         "final_min_length",
     }:
-        if chain is None:
-            return None, "observation_missing", "NEXUS QA 观测链路不可用"
-        if _dig(chain, "final_response", "status") != "observed":
-            return None, "observation_missing", "最终回答未观测到"
-        content = str(_dig(chain, "final_response", "content") or "")
-        if atype in {"final_contains", "final_not_contains", "final_regex"}:
-            return content, None, None
-        if atype == "final_non_empty":
-            return content, None, None
-        return content, None, None
+        block, reason = _section_observed(chain, "final_response", "最终回答")
+        if reason:
+            return _observation_missing(reason)
+        assert block is not None
+        if "content" not in block or not isinstance(block["content"], str):
+            return _observation_missing("final_response.content 字段缺失，无法确认最终回答")
+        return block["content"], None, None
     if atype == "request_contains":
-        if chain is None:
-            return None, "observation_missing", "NEXUS QA 观测链路不可用"
-        return _dig(chain, "request", "content") or "", "observation_missing", None
+        block, reason = _section_observed(chain, "request", "用户请求")
+        if reason:
+            return _observation_missing(reason)
+        assert block is not None
+        if "content" not in block or not isinstance(block["content"], str):
+            return _observation_missing("request.content 字段缺失，无法确认请求文本")
+        return block["content"], "observation_missing", None
     if atype in {"route", "route_in", "route_not_in"}:
-        if chain is None:
-            return None, "observation_missing", "NEXUS QA 观测链路不可用"
-        route = _dig(chain, "routing", "route")
-        if not route:
-            return None, "observation_missing", "路由结果不可观测"
-        return route, "routing_error", None
+        block, reason = _section_observed(chain, "routing", "路由")
+        if reason:
+            return _observation_missing(reason)
+        assert block is not None
+        if "route" not in block or not block.get("route"):
+            return _observation_missing("路由结果不可观测")
+        return block["route"], "routing_error", None
     if atype in {"data_capability", "data_capability_in"}:
-        if chain is None:
-            return None, "observation_missing", "NEXUS QA 观测链路不可用"
-        value = _dig(chain, "routing", "data_capability") or _dig(
-            chain, "routing", "diagnostics", "data_capability"
-        )
-        if value is None and _dig(chain, "routing", "status") != "observed":
-            return None, "observation_missing", "数据能力结果不可观测"
-        return value, "routing_error", None
+        block, reason = _section_observed(chain, "routing", "路由")
+        if reason:
+            return _observation_missing(reason)
+        assert block is not None
+        diagnostics = block.get("diagnostics")
+        if "data_capability" in block:
+            return block.get("data_capability"), "routing_error", None
+        if isinstance(diagnostics, dict) and "data_capability" in diagnostics:
+            return diagnostics.get("data_capability"), "routing_error", None
+        return _observation_missing("routing.data_capability 字段缺失，无法确认数据能力")
     if atype in {"no_run", "run_created"}:
-        if chain is None:
-            return None, "observation_missing", "NEXUS QA 观测链路不可用"
-        run_id = _dig(chain, "identity", "intelligence_run_id")
+        run_id, reason = _identity_value(chain, "intelligence_run_id", " Run 状态")
+        if reason:
+            return _observation_missing(reason)
+        if run_id is None:
+            conflict = _tasks_section_conflict(chain, " Run 状态")
+            if conflict:
+                return _observation_missing(conflict)
         return bool(run_id), "routing_error", None
     if atype in {"no_task", "task_created"}:
-        if chain is None:
-            return None, "observation_missing", "NEXUS QA 观测链路不可用"
-        task_ids = _dig(chain, "identity", "task_ids") or []
+        task_ids, reason = _identity_value(chain, "task_ids", " Task 状态")
+        if reason:
+            return _observation_missing(reason)
+        if not task_ids:
+            conflict = _tasks_section_conflict(chain, " Task 状态")
+            if conflict:
+                return _observation_missing(conflict)
         return bool(task_ids), "task_error", None
     if atype in {"max_tool_calls", "min_tool_calls", "tool_call_count"}:
-        if chain is None:
-            return None, "observation_missing", "NEXUS QA 观测链路不可用"
-        count = len(_dig(chain, "tool_calls", "items") or [])
-        return count, "tool_error", None
+        items, reason = _tool_items(chain)
+        if reason:
+            return _observation_missing(reason)
+        return len(items or []), "tool_error", None
     if atype in {"tool_used", "tool_not_used", "tool_used_prefix"}:
-        if chain is None:
-            return None, "observation_missing", "NEXUS QA 观测链路不可用"
-        items = _dig(chain, "tool_calls", "items") or []
-        names = [str(item.get("tool_name")) for item in items if item.get("tool_name")]
+        items, reason = _tool_items(chain)
+        if reason:
+            return _observation_missing(reason)
+        names = [str(item.get("tool_name")) for item in (items or []) if item.get("tool_name")]
         return names, "tool_error", None
     if atype in {
         "status",
@@ -122,19 +213,40 @@ def _actual_for_assertion(
         "error_code",
         "error_code_in",
     }:
-        if chain is None:
-            return None, "observation_missing", "NEXUS QA 观测链路不可用"
+        block, reason = _section_observed(chain, "terminal", "终态")
+        if reason:
+            return _observation_missing(reason)
+        assert block is not None
         if atype.startswith("status"):
-            return _dig(chain, "terminal", "state"), "terminal_error", None
+            if "state" not in block or block.get("state") is None:
+                return _observation_missing("terminal.state 字段缺失，无法确认终态")
+            return block.get("state"), "terminal_error", None
         if atype.startswith("result_status"):
-            return _dig(chain, "terminal", "result_status"), "terminal_error", None
-        return _dig(chain, "terminal", "error", "code"), "terminal_error", None
+            if "result_status" not in block or block.get("result_status") is None:
+                return _observation_missing("terminal.result_status 字段缺失，无法确认终态结果")
+            return block.get("result_status"), "terminal_error", None
+        if "error" not in block:
+            return _observation_missing("terminal.error 字段缺失，无法确认错误码")
+        error = block.get("error")
+        if error is None:
+            return None, "terminal_error", None
+        if not isinstance(error, dict):
+            return _observation_missing("terminal.error 结构异常，无法确认错误码")
+        if "code" not in error:
+            return _observation_missing("terminal.error.code 字段缺失，无法确认错误码")
+        return error.get("code"), "terminal_error", None
     if atype == "terminal_no_error":
-        if chain is None:
-            return None, "observation_missing", "NEXUS QA 观测链路不可用"
-        return _dig(chain, "terminal", "error"), "terminal_error", None
+        block, reason = _section_observed(chain, "terminal", "终态")
+        if reason:
+            return _observation_missing(reason)
+        assert block is not None
+        if "error" not in block:
+            return _observation_missing("terminal.error 字段缺失，无法确认是否存在终态错误")
+        return block.get("error"), "terminal_error", None
     if atype == "max_steps":
-        return len(step_result.get("steps", [])) if step_result else 0, "evaluation_error", None
+        if not step_result or not isinstance(step_result.get("steps"), list):
+            return _observation_missing("步骤列表字段缺失，无法确认步骤数")
+        return len(step_result["steps"]), "evaluation_error", None
     return None, "evaluation_error", f"未知断言类型: {atype}"
 
 

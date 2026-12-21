@@ -1,0 +1,22 @@
+{
+  "task": "NEXUS-QA-V10-FIRST-RUN-REVIEW",
+  "status": "recorded_not_changed_in_this_task",
+  "items": [
+    {
+      "id": "OBS-DEP-01",
+      "component": "NEXUS QA observability v1 (qa_observability.py build_chain)",
+      "problem": "无工具调用时 tool_calls.status/evidence_status 被置为 missing，无法区分“成功观测到零调用”与“工具调用不可观测”",
+      "impact": "离线重判将 QA-NORMAL-001、QA-NORMAL-003、QA-TOOL-007 的“不调用工具”判定由 PASS 收口为 BLOCKED",
+      "needed": "在工具调用集合已成功读取的情况下输出稳定零结果表示（例如 status=observed、count=0、items=[]、evidence_status=observed），仅真正不可观测时标 missing",
+      "handling_now": "QA 评估器在现有契约下按“不能确认即 BLOCKED”收口；本次未修改 NEXUS 观测分支，未并行改动 Conversation PR #19"
+    },
+    {
+      "id": "OBS-DEP-02",
+      "component": "NEXUS QA observability v1 routing section",
+      "problem": "DEEP 路由链路的 routing 区块缺少 data_capability 字段（仅部分链路在 diagnostics 中带该字段）",
+      "impact": "QA-REALTIME-006 与 QA-TOOL-008 的 data_capability 判定项由 FAIL 收口为 BLOCKED（案例总体仍为 FAIL）",
+      "needed": "在 routing 区块稳定输出 data_capability 键（无能力时显式为 null），或明确 evidence_index 中该字段状态",
+      "handling_now": "QA 评估器对缺字段标 BLOCKED；未修改 NEXUS 观测分支"
+    }
+  ]
+}

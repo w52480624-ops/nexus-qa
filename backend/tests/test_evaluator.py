@@ -22,7 +22,12 @@ CHAIN = {
     },
     "routing": {"route": "DIRECT", "status": "observed"},
     "tool_calls": {"status": "observed", "items": []},
-    "terminal": {"state": "completed", "result_status": "SUCCESS", "error": None},
+    "terminal": {
+        "status": "observed",
+        "state": "completed",
+        "result_status": "SUCCESS",
+        "error": None,
+    },
 }
 
 
@@ -92,7 +97,12 @@ def test_step_specific_assertions_and_tool_checks():
     step_chain = {
         **CHAIN,
         "tool_calls": {"status": "observed", "items": [{"tool_name": "shell_exec"}]},
-        "terminal": {"state": "completed", "result_status": "SUCCESS", "error": None},
+        "terminal": {
+            "status": "observed",
+            "state": "completed",
+            "result_status": "SUCCESS",
+            "error": None,
+        },
     }
     steps = [_step(), {**_step(step_chain), "input": "第二步"}]
     result = _run(
