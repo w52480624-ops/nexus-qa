@@ -1,0 +1,20 @@
+E       AssertionError: assert 'FAIL' == 'BLOCKED'
+E         
+E         - BLOCKED
+E         + FAIL
+
+tests/test_observation_boundaries.py:237: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_observation_boundaries.py::test_missing_whole_tool_calls_block_is_blocked_for_zero_tool_assertion
+FAILED tests/test_observation_boundaries.py::test_explicitly_missing_tool_calls_section_is_blocked_even_with_empty_items
+FAILED tests/test_observation_boundaries.py::test_inferred_tool_calls_section_cannot_pass_observed_zero_tool_assertion
+FAILED tests/test_observation_boundaries.py::test_missing_task_identity_field_is_blocked_for_no_task_assertion
+FAILED tests/test_observation_boundaries.py::test_observed_empty_task_identity_passes_no_task_and_blocks_inferred_tasks_section
+FAILED tests/test_observation_boundaries.py::test_task_created_requires_task_identity_field_and_detects_present_task
+FAILED tests/test_observation_boundaries.py::test_missing_terminal_section_is_blocked_for_terminal_no_error_assertion
+FAILED tests/test_observation_boundaries.py::test_terminal_observation_status_and_error_field_are_required
+FAILED tests/test_observation_boundaries.py::test_no_run_requires_identity_field_and_positive_observed_null_passes
+FAILED tests/test_observation_boundaries.py::test_browser_no_console_error_requires_real_browser_observation
+FAILED tests/test_observation_boundaries.py::test_missing_terminal_and_final_content_are_blocked_for_other_assertions
+FAILED tests/test_observation_boundaries.py::test_missing_data_capability_field_is_blocked_instead_of_failed
+12 failed, 3 passed in 0.04s

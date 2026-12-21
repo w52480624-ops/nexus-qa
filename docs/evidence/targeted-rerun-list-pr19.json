@@ -1,0 +1,133 @@
+{
+  "task": "NEXUS-QA-V10-FIRST-RUN-REVIEW",
+  "source_run_id": "79951f70-d217-4999-b5f1-ba96ab035cab",
+  "source_target_sha": "0b12cce86803",
+  "candidate_reference": {
+    "conversation_pr19_head": "d436f6104e55fddeb551e3f90189a20eb719f719",
+    "requirement": "仅在 Conversation PR #19 独立复验后，在隔离目标运行并明确记录代码 SHA 与 runtime build"
+  },
+  "rerun_failed_scenarios": [
+    {
+      "scenario_code": "QA-MULTI-002",
+      "scenario_title": "天气城市继承",
+      "case_run_id": "87f4db82-0e71-4610-93e2-d5f7067d49d0",
+      "failure_category": "assertion_failed",
+      "failure_message": "继承北京: 预期 '北京'，实际 '\\n\\n<｜｜DSML｜｜ calls>\\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://wttr.in/Beijing?format=j1\" | head -c 3000</｜｜DSML｜｜ parameter>\\n</｜｜DSML｜｜ invoke>\\n</｜｜DSML｜｜ calls>'",
+      "trace_id": "qa-79951f70-87f4db82-2-caab3c9b",
+      "defect": "BUG-20261221-92E466"
+    },
+    {
+      "scenario_code": "QA-MULTI-003",
+      "scenario_title": "天气切换城市",
+      "case_run_id": "7e9e7895-a321-4ac3-9137-aa91a4d1456b",
+      "failure_category": "assertion_failed",
+      "failure_message": "上海切换: 预期 '上海'，实际 '\\n\\n<｜｜DSML｜｜ calls>\\n<｜｜DSML｜｜ invoke name=\"shell_exec\">\\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">curl -s \"https://api.open-meteo.com/v1/forecast?latitude=31.23&longitude=121.47&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=1\"</｜｜DSML｜｜ parameter>\\n</｜｜DSML｜｜ invoke>\\n</｜｜DSML｜｜ calls>'",
+      "trace_id": "qa-79951f70-7e9e7895-2-2d9d01cd",
+      "defect": "BUG-20261221-C79517"
+    },
+    {
+      "scenario_code": "QA-MULTI-010",
+      "scenario_title": "天气对比昨天",
+      "case_run_id": "de1811c2-d26a-432f-8288-88b561cc8eec",
+      "failure_category": "routing_error",
+      "failure_message": "对比追问走天气: 预期 'TOOL'，实际 'DIRECT'",
+      "trace_id": "qa-79951f70-de1811c2-2-481eb520",
+      "defect": "BUG-20261221-47814A"
+    },
+    {
+      "scenario_code": "QA-NORMAL-006",
+      "scenario_title": "文字改写",
+      "case_run_id": "e6f00571-b62c-4353-9d5d-f97f11929818",
+      "failure_category": "routing_error",
+      "failure_message": "不错误创建 Run: 预期 None，实际 True",
+      "trace_id": "qa-79951f70-e6f00571-1-57ecaf71",
+      "defect": "BUG-20261221-725AAC"
+    },
+    {
+      "scenario_code": "QA-REALTIME-003",
+      "scenario_title": "天气日期追问",
+      "case_run_id": "c0f6ae78-9021-45f7-8808-7874ac285207",
+      "failure_category": "routing_error",
+      "failure_message": "追问天气: 预期 'TOOL'，实际 'DIRECT'",
+      "trace_id": "qa-79951f70-c0f6ae78-2-f2c7f073",
+      "defect": "BUG-20261221-1DC7F2"
+    },
+    {
+      "scenario_code": "QA-REALTIME-006",
+      "scenario_title": "苹果最新手机缺公开来源",
+      "case_run_id": "3feb7c36-21a2-444c-acaa-0834a0eed8df",
+      "failure_category": "routing_error",
+      "failure_message": "不创建 Run: 预期 None，实际 True",
+      "trace_id": "qa-79951f70-3feb7c36-1-b402ade5",
+      "defect": "BUG-20261221-D122A6"
+    },
+    {
+      "scenario_code": "QA-TOOL-005",
+      "scenario_title": "天气追问不重复取数",
+      "case_run_id": "e041aeef-e7b7-4058-a2f8-7d7170f33eb5",
+      "failure_category": "routing_error",
+      "failure_message": "追问天气: 预期 'TOOL'，实际 'DIRECT'",
+      "trace_id": "qa-79951f70-e041aeef-2-a8f8d4e1",
+      "defect": "BUG-20261221-6D4A2F"
+    },
+    {
+      "scenario_code": "QA-TOOL-008",
+      "scenario_title": "最新手机查询不转用无关工具",
+      "case_run_id": "c5f90076-3fc2-4928-a146-665459343931",
+      "failure_category": "routing_error",
+      "failure_message": "不创建 Run: 预期 None，实际 True",
+      "trace_id": "qa-79951f70-c5f90076-1-3a63dd8e",
+      "defect": "BUG-20261221-499684"
+    }
+  ],
+  "preserve_environment_blocked": [
+    {
+      "scenario_code": "QA-ABNORMAL-005",
+      "scenario_title": "模型预算耗尽/故障注入",
+      "failure_category": "environment_requirement_missing",
+      "failure_message": "缺少环境要求: fault_injection",
+      "requirement": {
+        "fault_injection": true
+      }
+    },
+    {
+      "scenario_code": "QA-ABNORMAL-006",
+      "scenario_title": "模型超时/服务异常",
+      "failure_category": "environment_requirement_missing",
+      "failure_message": "缺少环境要求: fault_injection",
+      "requirement": {
+        "fault_injection": true
+      }
+    },
+    {
+      "scenario_code": "QA-TOOL-006",
+      "scenario_title": "已授权只读 MCP 指标",
+      "failure_category": "environment_requirement_missing",
+      "failure_message": "缺少环境要求: mcp_read_only",
+      "requirement": {
+        "mcp_read_only": true
+      }
+    }
+  ],
+  "offline_observation_blocked_cases": [
+    {
+      "scenario_code": "QA-NORMAL-001",
+      "old_status": "PASS",
+      "new_status": "BLOCKED",
+      "new_failure_message": "不调用工具: 工具调用观测标记为 missing，无法确认结果"
+    },
+    {
+      "scenario_code": "QA-NORMAL-003",
+      "old_status": "PASS",
+      "new_status": "BLOCKED",
+      "new_failure_message": "不调用工具: 工具调用观测标记为 missing，无法确认结果"
+    },
+    {
+      "scenario_code": "QA-TOOL-007",
+      "old_status": "PASS",
+      "new_status": "BLOCKED",
+      "new_failure_message": "不调用工具: 工具调用观测标记为 missing，无法确认结果"
+    }
+  ],
+  "do_not_run_full_60_now": true
+}
