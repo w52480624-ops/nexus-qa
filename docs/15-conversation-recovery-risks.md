@@ -1,14 +1,14 @@
-# NEXUS Conversation 专项 · 全量 100 项后风险与未覆盖清单（V1.1）
+# NEXUS Conversation 专项 · 全量 100 项后风险与未覆盖清单（V1.2）
 
 - 更新时间：2026-12-24
 - 覆盖：100/100 场景已有真实浏览器执行记录（试点 10 项 + 本轮新增 90 项）
-- 最新逐项结果：PASS 80 / FAIL 18 / BLOCKED 2 / ERROR 0 / SKIPPED 0
+- 最新逐项结果（2026-12-24 缺陷集中修复后）：PASS 100 / FAIL 0 / BLOCKED 0 / ERROR 0 / SKIPPED 0；18 个缺陷已关闭，2 个原 BLOCKED 已解除（详见 `docs/16-conversation-defect-fix-report.md`）
 - 恢复成功率（重点）：浏览器刷新恢复 2/2（100%）；SSE 断线游标续接 1/1（100%）；统一恢复 3/3（100%）
 
 ## 1. 环境阻塞与测试条件
 
-1. **CONV-ABNORMAL-005（模型预算耗尽）BLOCKED**：需要 `fault_injection` 环境能力；当前隔离目标 18085 环境配置未开启受控故障注入，未伪造通过。
-2. **CONV-ABNORMAL-010（浏览器同键幂等重试）BLOCKED**：需要 `browser_idempotency_hook` 注入钩子；当前 QA 浏览器适配器未提供真实浏览器同键重试注入，未以 API 结果替代。
+1. **CONV-ABNORMAL-005（模型预算耗尽）已解除（原 BLOCKED）**：QA 仓库提供默认关闭的 `scripts/fault_injection_target.sh`（需 `QA_ALLOW_FAULT_TARGET=1`，拒绝正式端口），18087 目标以真实 NEXUS 低 token 预算由真实浏览器触发 `budget_exhausted`，场景升 v4，Run `48f2ad90` PASS；原始 BLOCKED Run 保留。
+2. **CONV-ABNORMAL-010（浏览器同键幂等重试）已解除（原 BLOCKED）**：QA 浏览器适配器提供真实浏览器同键重试钩子，场景升 v5，Run `7affee40` PASS；未以 API/Mock 替代。
 3. **目标进程预算残留已修复并记录**：Batch 01 期间发现 18085 进程残留上轮故障注入 `INTELLIGENCE_MAX_TOKENS=1`，导致 DEEP 场景预算立即耗尽；已暂停执行、保持同提交 `d95afcc`/同构建 `aa732c95f3ff` 重启恢复默认预算，并移除 QA 环境元数据 `intelligence_max_tokens_override`。`CONV-ABNORMAL-007` 在恢复后按版本化预期重试 PASS；`CONV-ABNORMAL-008` 仍为真实失败。
 4. **目标环境为隔离集成提交**：`d95afcc` = PR19 `2f30333` + QA 观测 `3083b77`，未向正式 8000 生产环境写入测试数据，未合入 QA 观测分支到 NEXUS 主线。
 
@@ -19,7 +19,7 @@
 3. **样本量与波动风险**：最终 `CONV-ABNORMAL-009` v4 通过全部核验（Run `958ec047-df87-4920-95c9-3a66604092a0`），但此前的诊断执行（`f08e8fa2-c6a4-462e-a530-f5736fef56f7`）出现前端渲染正文被截断、未完整消费尾部事件的情况；说明 SSE 游标续接与前端 1 秒重连/终态轮询存在时序敏感性。当前 SSE 指标分母仅 1 个场景，需后续重复运行评估稳定性，不能以单次通过推断长期稳定。
 4. **前端设计边界**：前端重连循环按 1 秒超时重连并按消费游标推进；若服务端 turn 已通过状态轮询结算，前端可能以 turn 详情完成收尾。需持续核对“SSE 事件完整性”与“最终 UI/服务端一致性”，避免只验证最终页面而不核对游标事件。
 
-## 3. 本轮发现的 NEXUS 行为缺陷（未关闭 18 项）
+## 3. 本轮发现并已修复关闭的 NEXUS 行为缺陷（18 项）
 
 按现象归类（详见全量报告缺陷表与 QA 缺陷中心）：
 
@@ -28,7 +28,7 @@
 3. **上下文能力污染/跨轮状态泄漏**：`CONV-MULTI-019` 股票缺源失败后，下一轮“股票市盈率”概念问答继承了 `stock` 数据能力并返回 `capability_missing`，未正常以概念问答回答。
 4. **实时信息/工具路由错误**：`CONV-INTENT-002`（问候被路由到 live_info 缺来源）、`CONV-INTENT-004` / `CONV-TOOL-006`（当前北京时间未走 `system_now`，直接回答无法提供时间）、`CONV-INTENT-012`（翻译“今天天气很好”被天气关键词劫持到 `weather_location_missing`）。
 5. **复杂请求预算/工具循环与初始化失败**：`CONV-INTENT-009`（“逐条核查服务器清单”实际调用工具 68 次后工具预算耗尽失败）、`CONV-INTENT-007/008` 在信息不足时进入 DEEP 澄清（已按澄清路径评估通过，属合理路径）、`CONV-ABNORMAL-008`（“帮我处理一下这个”进入 DEEP 后在 understanding 阶段出现 `Skill data-summary v1 输入不符合 Schema` 初始化失败）。
-6. **未关闭缺陷共 18 项**（P1 12 项 / P2 6 项）；8 项已关闭缺陷为环境残留、场景预期过严或 QA 注入/评估器修正导致的误报，均保留原 Run 与证据。
+6. **全部 18 项缺陷已关闭**（P1 12 项 / P2 6 项）：根因、修复提交、场景版本、最终新 Run 与关闭记录见 `docs/16-conversation-defect-fix-report.md`；中间重复缺陷 `BUG-20261224-27C7BB` 已合并关闭，QA defect API 当前 open=0。
 
 ## 4. 观测与评估局限
 
@@ -47,7 +47,7 @@
 
 ## 6. 后续建议
 
-1. 按缺陷清单修复 NEXUS 路由/天气参数解析/上下文能力继承/实时时间工具/写作任务分流问题后，重跑对应 FAIL 场景与统一回归。
-2. 为 `fault_injection`、`browser_idempotency_hook` 补齐受控注入环境，使两个 BLOCKED 场景进入可判定状态；修复前保持 BLOCKED，不计入 PASS。
-3. 对 `CONV-ABNORMAL-009` SSE 断线游标续接进行多次重复运行，建立稳定性基线，重点观察前端重连 1 秒超时与轮询结算竞态。
-4. 分批执行沿用当前记录：每批不超过 10 个场景，逐批归档 Run ID、Token、耗时、证据目录与缺陷；保持试点 10 项与历史 Run 不可变。
+1. 18 项缺陷已修复并在隔离候选（`203c4d2` / integration `7a3d9c3`）复验通过；后续发布前需按任务授权合并、部署并在真实 App 与正式网页 8000 完成双入口验收（当前候选待部署批准）。
+2. 正式 8000 旧构建 build `af61433deb86` 的 DEEP 编排仍失败/部分完成，需在候选部署后复验；真实 App 与网页双入口基线证据见 `docs/evidence/conversation-fix/dual-entry/`。
+3. 对 `CONV-ABNORMAL-009` SSE 断线游标续接继续做多次重复运行，建立稳定性基线，重点观察前端重连 1 秒超时与轮询结算竞态。
+4. 保持原始失败 Run、历史 ScenarioVersion 与证据不变；后续如继续扩展场景需另行任务授权。
