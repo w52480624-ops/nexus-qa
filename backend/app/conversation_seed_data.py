@@ -66,7 +66,7 @@ DEFAULT_METRICS = {
         "routing_accuracy",
         "unnecessary_orchestration",
     ],
-    "异常恢复": ["abnormal_request_handling", "sse_recovery_success"],
+    "异常恢复": ["abnormal_request_handling"],
     "长对话与话题切换": [
         "multi_turn_context_retention",
         "routing_accuracy",
@@ -308,6 +308,14 @@ def _auto_assertions(steps: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     "type": "browser_reload_restored",
                     "step": idx,
                     "name": f"步骤{idx + 1}:页面刷新后恢复历史答复",
+                }
+            )
+        if st.get("sse_disconnect_after_text_delta"):
+            checks.append(
+                {
+                    "type": "browser_sse_resumed",
+                    "step": idx,
+                    "name": f"步骤{idx + 1}:SSE断线按事件游标续接恢复",
                 }
             )
     return checks
@@ -1862,7 +1870,7 @@ def _abnormal_scenarios() -> list[dict[str, Any]]:
             user="continuous",
             description="发送后刷新页面，历史会话仍恢复最终答复。",
             source_refs=["QA-ABNORMAL-002"],
-            metrics_scope=["abnormal_request_handling", "sse_recovery_success"],
+            metrics_scope=["abnormal_request_handling", "browser_refresh_recovery", "recovery_unified"],
         )
     )
     scenarios.append(
@@ -1892,7 +1900,7 @@ def _abnormal_scenarios() -> list[dict[str, Any]]:
             initial_state="multi_turn",
             description="页面刷新后继续追问，会话状态可用。",
             source_refs=["QA-ABNORMAL-002"],
-            metrics_scope=["abnormal_request_handling", "sse_recovery_success"],
+            metrics_scope=["abnormal_request_handling", "browser_refresh_recovery", "recovery_unified"],
         )
     )
     scenarios.append(
@@ -1918,7 +1926,7 @@ def _abnormal_scenarios() -> list[dict[str, Any]]:
             description="流式请求中途取消必须正确记录取消并收尾。",
             env={"cancel_support": True},
             source_refs=["QA-ABNORMAL-004"],
-            metrics_scope=["abnormal_request_handling", "sse_recovery_success"],
+            metrics_scope=["abnormal_request_handling"],
         )
     )
     scenarios.append(
@@ -1947,7 +1955,7 @@ def _abnormal_scenarios() -> list[dict[str, Any]]:
             initial_state="multi_turn",
             description="浏览器重复提交相同问题不产生异常终态或重复任务。",
             source_refs=["QA-ABNORMAL-001", "QA-ABNORMAL-003"],
-            metrics_scope=["abnormal_request_handling", "sse_recovery_success"],
+            metrics_scope=["abnormal_request_handling"],
         )
     )
     scenarios.append(
@@ -2061,22 +2069,30 @@ def _abnormal_scenarios() -> list[dict[str, Any]]:
         _scenario(
             "CONV-ABNORMAL-009",
             category,
-            "SSE断线重连恢复",
+            "SSE断线按事件游标续接恢复",
             [
                 _step(
-                    "什么是复利？",
-                    intent="流式连接中断后恢复",
+                    "什么是现金流？",
+                    intent="流式响应中断后按事件游标续接恢复",
                     route=["DIRECT", "LIGHT"],
-                    final_answer="按设计恢复最终答复",
-                    terminal=["completed", "failed"],
-                    final_min_length=1,
+                    tool="不调用工具",
+                    task="no_run_no_task",
+                    permission="异常行为用户普通问答权限",
+                    final_answer="按事件游标续接恢复完整最终答复，消息唯一且历史一致",
+                    terminal="completed",
+                    final_contains=["现金流"],
+                    final_min_length=5,
+                    max_model_calls=1,
+                    sse_disconnect_after_text_delta=True,
+                    sse_resume_verify=True,
+                    reload_after_sse_verify=True,
                 )
             ],
             user="abnormal",
-            description="需要网络中断/SSE 断线注入环境；当前列为未覆盖风险场景。",
-            env={"network_fault_injection": True},
-            source_refs=["NEXUS-CONV-AUDIT-stream-recovery"],
-            metrics_scope=["abnormal_request_handling", "sse_recovery_success"],
+            description="通过 QA 浏览器受控故障注入在首个正文增量后中断 SSE 连接，真实浏览器按事件游标重新订阅 /turns/{turn_id}/events?since=... 并验证续接起点、事件去重、最终正文与历史一致性。",
+            env={"browser_sse_fault_injection": True},
+            source_refs=["NEXUS-CONV-AUDIT-stream-recovery", "PR19-stream-turn-events"],
+            metrics_scope=["abnormal_request_handling", "sse_cursor_resume", "recovery_unified"],
         )
     )
     scenarios.append(
@@ -2097,7 +2113,7 @@ def _abnormal_scenarios() -> list[dict[str, Any]]:
             description="浏览器侧同键重试需要专用注入钩子；当前列为未覆盖风险场景。",
             env={"browser_idempotency_hook": True},
             source_refs=["QA-ABNORMAL-001"],
-            metrics_scope=["abnormal_request_handling", "sse_recovery_success"],
+            metrics_scope=["abnormal_request_handling"],
         )
     )
     return scenarios

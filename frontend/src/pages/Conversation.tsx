@@ -13,6 +13,7 @@ interface ConversationMetric {
   denominator: number
   rate: number | null
   status_counts: Record<string, number>
+  excluded_status_counts?: Record<string, number>
   scope_total: number
   evaluated_total: number
   not_evaluated_total: number
@@ -40,6 +41,10 @@ interface ConversationReport {
       policy: string
     }
     metrics: ConversationMetric[]
+    recovery?: {
+      policy: string
+      metrics: ConversationMetric[]
+    }
     cases?: Array<any>
   }
   recent_runs: Array<any>
@@ -176,6 +181,73 @@ export default function ConversationPage() {
           </div>
         </div>
       </div>
+
+      {report.recovery && (
+        <>
+          <Alert
+            style={{ marginBottom: 16 }}
+            type="warning"
+            showIcon
+            message="重点指标：Conversation 恢复成功率（页面刷新恢复与 SSE 断线游标续接分别计算，互不替代；BLOCKED / ERROR / SKIPPED 排除出分母并单独列出）"
+            description={report.recovery.policy}
+          />
+          <div className="qa-card" style={{ marginBottom: 16 }}>
+            <h3 className="qa-section-title">恢复成功率分项与统一口径</h3>
+            <Table
+              rowKey="key"
+              size="small"
+              pagination={false}
+              dataSource={report.recovery.metrics}
+              expandable={{
+                expandedRowRender: (record) => (
+                  <div style={{ fontSize: 12, lineHeight: 1.8 }}>
+                    <div><b>计算规则：</b>{record.rule}</div>
+                    <div><b>证据来源：</b>{record.evidence_source}</div>
+                    {record.excluded_status_counts && (
+                      <div><b>排除状态：</b>{Object.entries(record.excluded_status_counts).map(([k, v]) => `${k} ${v}`).join(' · ')}</div>
+                    )}
+                    {record.detail && <div><b>说明：</b>{record.detail}</div>}
+                  </div>
+                ),
+              }}
+              columns={[
+                { title: '恢复指标', dataIndex: 'name', width: 260 },
+                {
+                  title: '当前值', dataIndex: 'rate', width: 110,
+                  render: (value: number | null) => (
+                    <span style={{ fontWeight: 700, color: value === null ? '#9ca3af' : value >= 90 ? '#16a34a' : value >= 60 ? '#d97706' : '#dc2626' }}>
+                      {value === null ? 'N/A' : `${value}%`}
+                    </span>
+                  ),
+                },
+                { title: '分子 / 分母', width: 120, render: (_: any, record: ConversationMetric) => `${record.numerator} / ${record.denominator}` },
+                {
+                  title: '排除状态', width: 220,
+                  render: (_: any, record: ConversationMetric) => (
+                    record.excluded_status_counts ? (
+                      <Space size={4} wrap>
+                        {Object.entries(record.excluded_status_counts).filter(([, count]) => count > 0).map(([status, count]) => (
+                          <Tag key={status} color={CASE_STATUS_COLOR[status] || 'default'}>{status} {count}</Tag>
+                        ))}
+                      </Space>
+                    ) : '—'
+                  ),
+                },
+                {
+                  title: '状态分布',
+                  render: (_: any, record: ConversationMetric) => (
+                    <Space size={4} wrap>
+                      {Object.entries(record.status_counts).filter(([, count]) => count > 0).map(([status, count]) => (
+                        <Tag key={status} color={CASE_STATUS_COLOR[status] || 'default'}>{status} {count}</Tag>
+                      ))}
+                    </Space>
+                  ),
+                },
+              ]}
+            />
+          </div>
+        </>
+      )}
 
       <div className="qa-card" style={{ marginBottom: 16 }}>
         <h3 className="qa-section-title">Conversation 专项 12 项质量指标</h3>

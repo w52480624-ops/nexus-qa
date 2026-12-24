@@ -24,7 +24,7 @@ from app.conversation_seed_data import (
     SUITE_DESCRIPTION,
     SUITE_NAME,
 )
-from app.evaluator import EVALUATOR_VERSION
+from app.evaluator import EVALUATOR_VERSION, browser_sse_resumed_checks
 from app.models import (
     Defect,
     EvidenceArtifact,
@@ -112,12 +112,12 @@ METRIC_DEFINITIONS: list[dict[str, Any]] = [
         "evidence_source": "TestCaseRun.status + EvaluationResult(status/status_in/final_*) + observability terminal.state/result_status",
     },
     {
-        "key": "sse_recovery_success_rate",
-        "scope_key": "sse_recovery_success",
-        "name": "SSE/交互恢复成功率",
+        "key": "conversation_recovery_success_rate",
+        "scope_key": "recovery_unified",
+        "name": "统一恢复成功率",
         "direction": "higher",
-        "rule": "分子=范围内状态为 PASS 且恢复证据满足（刷新步骤存在刷新后历史答复截图/文本，或取消步骤终态合法收尾）的案例数；分母=范围内全部已执行案例数。",
-        "evidence_source": "step_results.browser.reload_evidence + 刷新后截图 + observability terminal + TestCaseRun.status",
+        "rule": "恢复范围=页面刷新恢复场景∪SSE断线游标续接场景；分子=状态为 PASS 且对应刷新/游标续接证据核验通过的案例数；分母=恢复范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 作为排除状态单独列出，不计入分子与分母。页面刷新与SSE断线分别计算，互不替代。",
+        "evidence_source": "刷新：step_results.browser.reload_evidence + step-N-after-reload.png；SSE：browser.chat_streams/turn_event_streams/server_history + sse-metrics.json + reconnect-metrics.json + playwright-trace.zip + network-summary.json",
     },
     {
         "key": "abnormal_request_handling_rate",
@@ -134,6 +134,34 @@ METRIC_DEFINITIONS: list[dict[str, Any]] = [
         "direction": "lower",
         "rule": "分子=范围内任一步观测模型调用数超过该步 max_model_calls 的案例数；分母=范围内至少一步模型调用数可观测的案例数（不可观测不计入分母）。",
         "evidence_source": "observability model_calls.summary.diagnostics.model_calls + 场景 steps.max_model_calls",
+    },
+]
+
+
+RECOVERY_METRIC_DEFINITIONS: list[dict[str, Any]] = [
+    {
+        "key": "browser_refresh_recovery_rate",
+        "scope_key": "browser_refresh_recovery",
+        "name": "浏览器刷新后的对话恢复成功率",
+        "direction": "higher",
+        "rule": "范围=包含 reload_after 步骤的刷新恢复场景；分子=PASS 且所有刷新步骤 reload_evidence 显示 assistant_messages>=1 且正文非空；分母=范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。",
+        "evidence_source": "step_results.browser.reload_evidence + step-N-after-reload.png + observability 链路 + TestCaseRun.status/EvaluationResult",
+    },
+    {
+        "key": "sse_cursor_resume_rate",
+        "scope_key": "sse_cursor_resume",
+        "name": "SSE断线后按事件游标续接成功率",
+        "direction": "higher",
+        "rule": "范围=包含 sse_disconnect_after_text_delta 步骤的真实浏览器 SSE 断线场景；分子=PASS 且 browser_sse_resumed 全部核验项通过（已注入断线、断点前已收到正文增量、消费游标>0、重连续接 since>=消费游标且事件有序无重复、增量合并正文完整、会话消息唯一、服务端终态 completed）；分母=范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。不得以页面刷新场景替代本指标。",
+        "evidence_source": "browser.chat_streams(injectedCut/cutBeforeDone/lastEventId/deltaText) + browser.turn_event_streams(since/eventIds/sawTerminal/deltaText) + browser.server_history + sse-metrics.json + reconnect-metrics.json + playwright-trace.zip + network-summary.json",
+    },
+    {
+        "key": "conversation_recovery_success_rate",
+        "scope_key": "recovery_unified",
+        "name": "统一恢复成功率",
+        "direction": "higher",
+        "rule": "范围=浏览器刷新恢复场景∪SSE断线游标续接场景；分子=状态为 PASS 且每个所属恢复类型的证据核验均通过的案例数；分母=恢复范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。",
+        "evidence_source": "刷新恢复证据 + SSE 断线游标续接证据（分别核验，不相互替代）",
     },
 ]
 
@@ -354,6 +382,132 @@ def _scope(ctx_cases: list[dict[str, Any]], key: str) -> list[dict[str, Any]]:
     return selected
 
 
+def _recovery_membership(ctx: dict[str, Any]) -> tuple[bool, bool]:
+    steps = _steps_meta(ctx)
+    scopes = set((ctx.get("initial_context") or {}).get("metrics_scope") or [])
+    has_refresh = any(bool(step.get("reload_after")) for step in steps) or (
+        "browser_refresh_recovery" in scopes
+    )
+    has_sse = any(bool(step.get("sse_disconnect_after_text_delta")) for step in steps) or (
+        "sse_cursor_resume" in scopes
+    )
+    return has_refresh, has_sse
+
+
+def _refresh_recovery_ok(ctx: dict[str, Any]) -> bool:
+    steps = _steps_meta(ctx)
+    indices = [idx for idx, step in enumerate(steps) if step.get("reload_after")]
+    if not indices:
+        return False
+    return all(_reload_restored_ok(ctx, idx) for idx in indices)
+
+
+def _sse_resume_ok(ctx: dict[str, Any]) -> bool:
+    steps = _steps_meta(ctx)
+    results = _step_results(ctx)
+    indices = [
+        idx for idx, step in enumerate(steps) if step.get("sse_disconnect_after_text_delta")
+    ]
+    if not indices:
+        return False
+    for idx in indices:
+        if idx >= len(results):
+            return False
+        check = browser_sse_resumed_checks(results[idx])
+        if not check.get("ok"):
+            return False
+    return True
+
+
+def _recovery_scope(ctx_cases: list[dict[str, Any]], key: str) -> list[dict[str, Any]]:
+    selected = []
+    for ctx in ctx_cases:
+        refresh, sse = _recovery_membership(ctx)
+        if key == "browser_refresh_recovery" and refresh:
+            selected.append(ctx)
+        elif key == "sse_cursor_resume" and sse:
+            selected.append(ctx)
+        elif key == "recovery_unified" and (refresh or sse):
+            selected.append(ctx)
+    return selected
+
+
+def _recovery_metric_out(
+    definition: dict[str, Any],
+    scope_cases: list[dict[str, Any]],
+    ok_fn,
+) -> dict[str, Any]:
+    evaluated = [
+        ctx
+        for ctx in scope_cases
+        if str(ctx.get("status") or "").upper() in {"PASS", "FAIL"}
+    ]
+    numerator = sum(
+        1
+        for ctx in evaluated
+        if str(ctx.get("status") or "").upper() == "PASS" and ok_fn(ctx)
+    )
+    denominator = len(evaluated)
+    rate = round(numerator / denominator * 100, 2) if denominator else None
+    counts = _status_counts(scope_cases)
+    excluded_keys = ("BLOCKED", "ERROR", "SKIPPED")
+    excluded = {key: counts.get(key, 0) for key in excluded_keys}
+    pending = counts.get("PENDING", 0) + counts.get("pending", 0)
+    if pending:
+        excluded["PENDING"] = pending
+    return {
+        "key": definition["key"],
+        "name": definition["name"],
+        "direction": definition["direction"],
+        "rule": definition["rule"],
+        "evidence_source": definition["evidence_source"],
+        "numerator": numerator,
+        "denominator": denominator,
+        "rate": rate,
+        "status_counts": counts,
+        "excluded_status_counts": excluded,
+        "scope_total": len(scope_cases),
+        "evaluated_total": denominator,
+        "not_evaluated_total": sum(excluded.values()),
+        "detail": "分母仅包含 PASS/FAIL 已判定案例；BLOCKED/ERROR/SKIPPED 不计入通过且单独列出",
+    }
+
+
+def _unified_recovery_ok(ctx: dict[str, Any]) -> bool:
+    refresh, sse = _recovery_membership(ctx)
+    if not refresh and not sse:
+        return False
+    if refresh and not _refresh_recovery_ok(ctx):
+        return False
+    if sse and not _sse_resume_ok(ctx):
+        return False
+    return True
+
+
+def _compute_recovery_metrics(ctx_cases: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    by_key = {item["key"]: item for item in RECOVERY_METRIC_DEFINITIONS}
+    refresh_scope = _recovery_scope(ctx_cases, "browser_refresh_recovery")
+    sse_scope = _recovery_scope(ctx_cases, "sse_cursor_resume")
+    unified_scope = _recovery_scope(ctx_cases, "recovery_unified")
+    return [
+        _recovery_metric_out(
+            by_key["browser_refresh_recovery_rate"],
+            refresh_scope,
+            _refresh_recovery_ok,
+        ),
+        _recovery_metric_out(
+            by_key["sse_cursor_resume_rate"],
+            sse_scope,
+            _sse_resume_ok,
+        ),
+        _recovery_metric_out(
+            by_key["conversation_recovery_success_rate"],
+            unified_scope,
+            _unified_recovery_ok,
+        ),
+    ]
+
+
 def _compute_metrics(ctx_cases: list[dict[str, Any]]) -> list[dict[str, Any]]:
     by_key = {item["key"]: item for item in METRIC_DEFINITIONS}
     metrics: list[dict[str, Any]] = []
@@ -531,29 +685,11 @@ def _compute_metrics(ctx_cases: list[dict[str, Any]]) -> list[dict[str, Any]]:
             numerator += 1
     metrics.append(_metric_out(defn, scope_cases=scope, numerator=numerator, denominator=len(scope)))
 
-    # 10. SSE/交互恢复成功率
-    defn = by_key["sse_recovery_success_rate"]
-    scope = _scope(ctx_cases, defn["scope_key"])
-    numerator = 0
-    for ctx in scope:
-        if str(ctx.get("status") or "").upper() != "PASS":
-            continue
-        steps = _steps_meta(ctx)
-        reload_ok = True
-        for idx, step in enumerate(steps):
-            if step.get("reload_after") and not _reload_restored_ok(ctx, idx):
-                reload_ok = False
-                break
-        if reload_ok:
-            numerator += 1
+    # 10. 统一恢复成功率（页面刷新与 SSE 断线分别核验，互不替代）
+    defn = by_key["conversation_recovery_success_rate"]
+    scope = _recovery_scope(ctx_cases, "recovery_unified")
     metrics.append(
-        _metric_out(
-            defn,
-            scope_cases=scope,
-            numerator=numerator,
-            denominator=len(scope),
-            detail="刷新类场景需 PASS 且刷新后历史答复证据满足；其余恢复场景需 PASS",
-        )
+        _recovery_metric_out(defn, scope, _unified_recovery_ok)
     )
 
     # 11. 异常请求正确处理率
@@ -718,6 +854,10 @@ def compute_metrics_for_run(
             "policy": "BLOCKED / ERROR / SKIPPED 均不计入通过；各指标分母在 metrics[].rule 明确声明",
         },
         "metrics": metrics,
+        "recovery": {
+            "policy": "页面刷新恢复与 SSE 断线游标续接分别计算；分子仅统计 PASS 且对应恢复证据核验通过的已判定案例；BLOCKED/ERROR/SKIPPED 排除出分母并单独列出；不得以刷新恢复替代 SSE 断线续接。",
+            "metrics": _compute_recovery_metrics(contexts) if contexts else _empty_recovery_metrics(),
+        },
     }
 
 
@@ -739,6 +879,28 @@ def _empty_metrics() -> list[dict[str, Any]]:
             "detail": "尚未执行 Conversation 专项用例",
         }
         for definition in METRIC_DEFINITIONS
+    ]
+
+
+def _empty_recovery_metrics() -> list[dict[str, Any]]:
+    return [
+        {
+            "key": definition["key"],
+            "name": definition["name"],
+            "direction": definition["direction"],
+            "rule": definition["rule"],
+            "evidence_source": definition["evidence_source"],
+            "numerator": 0,
+            "denominator": 0,
+            "rate": None,
+            "status_counts": {"PASS": 0, "FAIL": 0, "BLOCKED": 0, "SKIPPED": 0, "ERROR": 0},
+            "excluded_status_counts": {"BLOCKED": 0, "ERROR": 0, "SKIPPED": 0},
+            "scope_total": 0,
+            "evaluated_total": 0,
+            "not_evaluated_total": 0,
+            "detail": "尚未执行 Conversation 恢复类场景",
+        }
+        for definition in RECOVERY_METRIC_DEFINITIONS
     ]
 
 
@@ -822,6 +984,10 @@ def build_conversation_report(
                     "policy": "BLOCKED / ERROR / SKIPPED 均不计入通过；各指标分母在 metrics[].rule 明确声明",
                 },
                 "metrics": _empty_metrics(),
+                "recovery": {
+                    "policy": "页面刷新恢复与 SSE 断线游标续接分别计算；BLOCKED/ERROR/SKIPPED 不计入通过",
+                    "metrics": _empty_recovery_metrics(),
+                },
             }
         ),
         "recent_runs": [

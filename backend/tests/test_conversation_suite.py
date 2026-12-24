@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-from app.conversation_metrics import _compute_metrics
+from app.conversation_metrics import _compute_metrics, _compute_recovery_metrics
 from app.conversation_seed_data import (
     CATEGORY_COUNTS,
     CONVERSATION_SUITE,
@@ -240,7 +240,7 @@ def test_conversation_metrics_tool_and_reload_evidence_rules():
         _ctx(
             "CONV-R1",
             "PASS",
-            scope=["sse_recovery_success", "abnormal_request_handling"],
+            scope=["browser_refresh_recovery", "recovery_unified", "abnormal_request_handling"],
             steps=[{"reload_after": True}],
             step_results=[reload_step_result],
             category="异常恢复",
@@ -248,7 +248,7 @@ def test_conversation_metrics_tool_and_reload_evidence_rules():
         _ctx(
             "CONV-R2",
             "PASS",
-            scope=["sse_recovery_success", "abnormal_request_handling"],
+            scope=["browser_refresh_recovery", "recovery_unified", "abnormal_request_handling"],
             steps=[{"reload_after": True}],
             step_results=[{"browser": {}}],
             category="异常恢复",
@@ -258,8 +258,121 @@ def test_conversation_metrics_tool_and_reload_evidence_rules():
     tool = metrics["tool_selection_accuracy"]
     assert tool["denominator"] == 1
     assert tool["numerator"] == 1
-    sse = metrics["sse_recovery_success_rate"]
-    assert sse["denominator"] == 2
-    assert sse["numerator"] == 1
+    unified = metrics["conversation_recovery_success_rate"]
+    assert unified["denominator"] == 2
+    assert unified["numerator"] == 1
+    recovery = _by_key(_compute_recovery_metrics(contexts))
+    refresh = recovery["browser_refresh_recovery_rate"]
+    assert refresh["denominator"] == 2 and refresh["numerator"] == 1
+    sse = recovery["sse_cursor_resume_rate"]
+    assert sse["denominator"] == 0 and sse["rate"] is None
     abnormal = metrics["abnormal_request_handling_rate"]
     assert abnormal["numerator"] == 2
+
+
+def _sse_browser_evidence(*, complete: bool = True) -> dict:
+    final_text = "现金流是企业一定期间现金流入流出情况"
+    terminal_events = [101, 102, 103] if complete else [101, 102]
+    latest_text = final_text if complete else "现金流是企业一定期间"
+    return {
+        "sse": {
+            "injectedCut": True,
+            "sawTextDelta": True,
+            "cutBeforeDone": True,
+            "lastEventId": 100,
+            "eventIds": [90, 99, 100],
+            "deltaText": "现金流是",
+        },
+        "chat_streams": [
+            {
+                "injectedCut": True,
+                "sawTextDelta": True,
+                "cutBeforeDone": True,
+                "lastEventId": 100,
+                "eventIds": [90, 99, 100],
+                "deltaText": "现金流是",
+            }
+        ],
+        "turn_event_streams": [
+            {
+                "status": 200,
+                "since": 100,
+                "sawTerminal": complete,
+                "eventIds": terminal_events,
+                "eventTypes": ["message.text.delta", "turn.result"] if complete else ["message.text.delta"],
+                "deltaText": "企业一定期间现金流入流出情况" if complete else "企业一定期间",
+            }
+        ],
+        "server_history": {
+            "conversation_id": "conv-1",
+            "assistant_messages": 1 if complete else 2,
+            "latest_assistant_content": latest_text,
+        },
+        "history_after_reload": {
+            "assistant_messages": 1 if complete else 0,
+            "last_assistant_text": latest_text,
+        },
+        "assistant_messages": 1 if complete else 2,
+        "last_assistant_text": latest_text,
+    }
+
+def test_recovery_metrics_separate_refresh_and_sse_cursor_resume():
+    refresh_step = {"reload_after": True}
+    sse_step = {"sse_disconnect_after_text_delta": True}
+    chain = {
+        "final_response": {"status": "observed", "content": "现金流是企业一定期间现金流入流出情况"},
+        "terminal": {"status": "observed", "state": "completed"},
+        "events": {
+            "turn_events": [
+                {"id": 99, "type": "turn.accepted"},
+                {"id": 100, "type": "message.text.delta"},
+                {"id": 101, "type": "message.text.delta"},
+                {"id": 102, "type": "message.text.delta"},
+                {"id": 103, "type": "turn.result"},
+            ]
+        },
+    }
+    contexts = [
+        _ctx(
+            "CONV-REFRESH",
+            "PASS",
+            scope=["browser_refresh_recovery", "recovery_unified"],
+            steps=[refresh_step],
+            step_results=[{"browser": {"reload_evidence": {"assistant_messages": 1, "last_assistant_text": "复利"}}}],
+            category="异常恢复",
+        ),
+        _ctx(
+            "CONV-SSE-PASS",
+            "PASS",
+            scope=["sse_cursor_resume", "recovery_unified"],
+            steps=[sse_step],
+            step_results=[{"browser": _sse_browser_evidence(), "chain": chain}],
+            category="异常恢复",
+        ),
+        _ctx(
+            "CONV-SSE-FAIL",
+            "FAIL",
+            scope=["sse_cursor_resume", "recovery_unified"],
+            steps=[sse_step],
+            step_results=[{"browser": _sse_browser_evidence(complete=False), "chain": chain}],
+            category="异常恢复",
+        ),
+        _ctx(
+            "CONV-SSE-BLOCKED",
+            "BLOCKED",
+            scope=["sse_cursor_resume", "recovery_unified"],
+            steps=[sse_step],
+            step_results=[{"browser": {}}],
+            category="异常恢复",
+        ),
+    ]
+    recovery = _by_key(_compute_recovery_metrics(contexts))
+    refresh = recovery["browser_refresh_recovery_rate"]
+    assert refresh["numerator"] == 1 and refresh["denominator"] == 1
+    sse = recovery["sse_cursor_resume_rate"]
+    # BLOCKED 不计入分母；FAIL 计入分母但不计入分子
+    assert sse["numerator"] == 1 and sse["denominator"] == 2
+    assert sse["excluded_status_counts"]["BLOCKED"] == 1
+    unified = recovery["conversation_recovery_success_rate"]
+    assert unified["numerator"] == 2 and unified["denominator"] == 3
+    assert unified["excluded_status_counts"]["BLOCKED"] == 1

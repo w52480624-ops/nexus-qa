@@ -7,8 +7,176 @@ from typing import Any
 
 import httpx
 
-EVALUATOR_VERSION = "1.1-conversation-20261224"
+EVALUATOR_VERSION = "1.2-conversation-recovery-20261224"
 EVALUATOR = f"rules@{EVALUATOR_VERSION}"
+
+def _normalize_conversation_text(text: str) -> str:
+    cleaned = re.sub(r"[`*#>\-]+", "", text or "")
+    cleaned = re.sub(r"(?m)^\s*\d+[.、]\s*", "", cleaned)
+    cleaned = re.sub(r"\s+", "", cleaned)
+    return cleaned
+
+
+def _plain_answer_complete(ui_text: str, final_text: str) -> bool:
+    ui = _normalize_conversation_text(ui_text)
+    final = _normalize_conversation_text(final_text)
+    if not ui or not final:
+        return False
+    tail_len = min(20, len(final))
+    if tail_len and final[-tail_len:] not in ui:
+        return False
+    return len(ui) >= max(1, int(len(final) * 0.8))
+
+
+def browser_sse_resumed_checks(step_result: dict[str, Any] | None) -> dict[str, Any]:
+    """核验浏览器受控 SSE 断线后的游标续接证据。"""
+    if not isinstance(step_result, dict):
+        return {"ok": False, "checks": {"browser_evidence_present": False}}
+    browser = step_result.get("browser")
+    if not isinstance(browser, dict):
+        return {"ok": False, "checks": {"browser_evidence_present": False}}
+    chat_streams = browser.get("chat_streams")
+    if not isinstance(chat_streams, list):
+        chat_streams = [browser.get("sse")] if isinstance(browser.get("sse"), dict) else []
+    chat_streams = [item for item in chat_streams if isinstance(item, dict)]
+    turn_streams = browser.get("turn_event_streams")
+    if not isinstance(turn_streams, list):
+        turn_streams = []
+    turn_streams = [item for item in turn_streams if isinstance(item, dict)]
+    server_history = browser.get("server_history")
+    if not isinstance(server_history, dict):
+        server_history = {}
+    history_after_reload = browser.get("history_after_reload")
+    if not isinstance(history_after_reload, dict):
+        history_after_reload = {}
+    chain = step_result.get("chain") if isinstance(step_result.get("chain"), dict) else {}
+    final_text = str(_dig(chain, "final_response", "content", default="") or "")
+    terminal_state = str(_dig(chain, "terminal", "state", default="") or "")
+    ui_text = str(browser.get("last_assistant_text") or "")
+    cut = next((item for item in chat_streams if item.get("injectedCut") is True), None)
+    consumed_cursor = 0
+    if cut is not None:
+        consumed_cursor = int(cut.get("lastEventId") or 0)
+    cut_ok = bool(
+        cut is not None
+        and cut.get("sawTextDelta") is True
+        and cut.get("cutBeforeDone") is True
+    )
+    resumed_streams = [
+        item
+        for item in turn_streams
+        if item.get("status") == 200
+        and isinstance(item.get("since"), (int, float))
+        and int(item.get("since") or 0) > 0
+    ]
+    all_streams_ordered = True
+    cursor_progression_ok = True
+    last_since = -1
+    for item in sorted(
+        [s for s in turn_streams if isinstance(s.get("since"), (int, float))],
+        key=lambda s: int(s.get("startedAt") or 0),
+    ):
+        ids = [int(value) for value in (item.get("eventIds") or [])]
+        if ids != sorted(ids) or len(ids) != len(set(ids)):
+            all_streams_ordered = False
+        since = int(item.get("since") or 0)
+        if since < last_since:
+            cursor_progression_ok = False
+        if ids and any(event_id <= since for event_id in ids):
+            cursor_progression_ok = False
+        last_since = max(last_since, since)
+    resume_start_cursors = [int(item.get("since") or 0) for item in resumed_streams]
+    cursor_start_valid = bool(resume_start_cursors) and any(
+        cursor > 0 and cursor <= consumed_cursor + 1 for cursor in resume_start_cursors
+    )
+    # 事件完整性：与 NEXUS 观测链路中的 turn_events 对照
+    turn_events = []
+    events_block = chain.get("events")
+    if isinstance(events_block, dict):
+        turn_events = events_block.get("turn_events") or []
+    full_event_ids = sorted(
+        {
+            int(item.get("id"))
+            for item in turn_events
+            if isinstance(item, dict) and isinstance(item.get("id"), int)
+        }
+    )
+    observed_ids: set[int] = set()
+    stream_event_ids: list[int] = []
+    if cut is not None:
+        stream_event_ids.extend(int(x) for x in (cut.get("eventIds") or []))
+    for item in turn_streams:
+        stream_event_ids.extend(int(x) for x in (item.get("eventIds") or []))
+    observed_ids = set(stream_event_ids)
+    missing_event_ids = [item for item in full_event_ids if item not in observed_ids]
+    duplicate_event_ids = sorted(
+        {item for item in stream_event_ids if stream_event_ids.count(item) > 1}
+    )
+    complete_event_sequence = bool(full_event_ids) and not missing_event_ids
+    server_assistant_count = server_history.get("assistant_messages")
+    message_unique = bool(
+        server_assistant_count == 1
+        and str(server_history.get("latest_assistant_content") or "").strip()
+    )
+    server_content_complete = bool(
+        final_text.strip()
+        and str(server_history.get("latest_assistant_content") or "").strip() == final_text.strip()
+    )
+    final_ui_complete = _plain_answer_complete(ui_text, final_text)
+    # 重复正文渲染检测：最终答复开头一段在页面中不应重复出现
+    plain_final = _normalize_conversation_text(final_text)
+    plain_ui = _normalize_conversation_text(ui_text)
+    prefix = plain_final[: min(20, len(plain_final))]
+    duplicate_rendered = bool(prefix and plain_ui.count(prefix) > 1)
+    history_reload_complete = bool(
+        int(history_after_reload.get("assistant_messages") or 0) >= 1
+        and _plain_answer_complete(
+            str(history_after_reload.get("last_assistant_text") or ""), final_text
+        )
+    )
+    checks: dict[str, Any] = {
+        "fault_injected": bool(cut is not None),
+        "cut_after_text_delta_before_done": cut_ok,
+        "consumed_cursor_observed": consumed_cursor > 0,
+        "resume_stream_observed": bool(resumed_streams),
+        "resume_start_cursor_valid": bool(cursor_start_valid),
+        "resume_cursor_progression_valid": bool(cursor_progression_ok),
+        "resume_event_order_valid": bool(all_streams_ordered),
+        "complete_event_sequence": bool(complete_event_sequence),
+        "duplicate_event_dedup_ok": bool(message_unique and not duplicate_rendered),
+        "final_text_complete": bool(final_ui_complete),
+        "server_content_complete": bool(server_content_complete),
+        "message_unique": bool(message_unique),
+        "history_after_reload_complete": bool(history_reload_complete),
+        "server_terminal_completed": terminal_state == "completed",
+        "server_history_present": bool(server_history.get("conversation_id")),
+    }
+    terminal_streams = [
+        item for item in resumed_streams if item.get("sawTerminal") is True
+    ]
+    checks["resume_terminal_stream_observed"] = bool(terminal_streams)
+    return {
+        "ok": all(bool(value) for value in checks.values()),
+        "checks": checks,
+        "summary": {
+            "consumed_cursor": consumed_cursor,
+            "resume_start_cursors": resume_start_cursors,
+            "observed_event_count": len(observed_ids),
+            "full_event_count": len(full_event_ids),
+            "missing_event_ids": missing_event_ids,
+            "duplicate_event_ids": duplicate_event_ids,
+            "terminal_stream_count": len(terminal_streams),
+            "cut_stream": cut,
+            "resume_streams": turn_streams,
+            "server_history": {
+                "message_count": server_history.get("message_count"),
+                "user_messages": server_history.get("user_messages"),
+                "assistant_messages": server_history.get("assistant_messages"),
+            },
+            "ui_text_length": len(ui_text),
+            "final_text_length": len(final_text),
+        },
+    }
 
 def _dig(obj: Any, *path: str, default: Any = None) -> Any:
     cur = obj
@@ -125,6 +293,16 @@ def _actual_for_assertion(
     """返回 (actual, failure_category, missing_reason)。"""
     chain = _chain(step_result)
     atype = str(assertion.get("type") or "")
+    if atype == "browser_sse_resumed":
+        if not step_result:
+            return _observation_missing("步骤结果缺失，无法确认 SSE 断线续接证据")
+        mode = str(step_result.get("execution_mode") or "")
+        if mode == "api":
+            return _observation_missing("API 模式未采集浏览器 SSE 断线续接证据")
+        browser = step_result.get("browser")
+        if not isinstance(browser, dict):
+            return _observation_missing("浏览器证据区块缺失，无法确认 SSE 断线续接")
+        return browser_sse_resumed_checks(step_result), "recovery_error", None
     if atype == "browser_reload_restored":
         if not step_result:
             return _observation_missing("步骤结果缺失，无法确认页面刷新恢复结果")
@@ -400,6 +578,8 @@ def check_assertion(
             and int(actual.get("assistant_messages") or 0) >= 1
             and bool(str(actual.get("last_assistant_text") or "").strip())
         )
+    elif atype == "browser_sse_resumed":
+        passed = isinstance(actual, dict) and actual.get("ok") is True
     elif atype == "max_steps":
         passed = actual <= int(expected)
     result = {

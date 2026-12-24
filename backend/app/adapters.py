@@ -386,20 +386,132 @@ def run_browser_case(
         tracing.start(screenshots=True, snapshots=True, sources=False)
         page = context.new_page()
         page.add_init_script(
-            """
+            r"""
             (() => {
               window.__qaSseMetrics = [];
+              window.__qaTurnEventStreams = [];
+              window.__qaFaultControl = { sseCutAfterTextDelta: false };
               const origFetch = window.fetch ? window.fetch.bind(window) : null;
               if (!origFetch) return;
+              const parseEvents = (record, text) => {
+                for (const line of text.split('\n')) {
+                  if (!line.startsWith('data:')) continue;
+                  const raw = line.slice(5).trim();
+                  if (!raw) continue;
+                  let evt;
+                  try { evt = JSON.parse(raw); } catch (err) { continue; }
+                  if (typeof evt.id === 'number') record.eventIds.push(evt.id);
+                  if (Array.isArray(record.eventTypes)) record.eventTypes.push(evt.type || '');
+                  if (evt.type === 'message.text.delta' || evt.type === 'text') {
+                    if (!record.sawTextDelta) {
+                      record.sawTextDelta = true;
+                      record.firstTextDeltaAt = Date.now();
+                      record.firstTextDeltaMs = Math.round(performance.now() - record.startedPerf);
+                    }
+                    if (typeof evt.text === 'string') record.deltaText += evt.text;
+                  }
+                  if (evt.type === 'done') record.sawDone = true;
+                  if (evt.type === 'turn.result' || evt.type === 'turn.error' || evt.type === 'done') {
+                    record.sawTerminal = true;
+                  }
+                }
+              };
+              const wrapStream = (sourceResponse, record, mode) => {
+                const reader = sourceResponse.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = '';
+                let closed = false;
+                const stream = new ReadableStream({
+                  async pull(controller) {
+                    try {
+                      const { value, done } = await reader.read();
+                      if (done) {
+                        if (!record.endedAt) {
+                          record.endedAt = Date.now();
+                          record.durationMs = Math.round(performance.now() - record.startedPerf);
+                        }
+                        if (!closed) { closed = true; controller.close(); }
+                        return;
+                      }
+                      if (value) {
+                        if (record.firstChunkAt === null) {
+                          record.firstChunkAt = Date.now();
+                          record.firstChunkMs = Math.round(performance.now() - record.startedPerf);
+                        }
+                        record.chunkCount += 1;
+                        record.bytes += value.length || 0;
+                        buffer += decoder.decode(value, { stream: true });
+                        buffer = buffer.replace(/\r\n/g, '\n');
+                        let idx = buffer.indexOf('\n\n');
+                        while (idx !== -1) {
+                          const frame = buffer.slice(0, idx);
+                          buffer = buffer.slice(idx + 2);
+                          parseEvents(record, frame);
+                          idx = buffer.indexOf('\n\n');
+                        }
+                      }
+                      if (record.eventIds.length) {
+                        record.lastEventId = record.eventIds[record.eventIds.length - 1];
+                      }
+                      if (record.sawTextDelta && record.firstTokenMs === null) {
+                        record.firstTokenMs = record.firstTextDeltaMs;
+                      }
+                      controller.enqueue(value);
+                      if (
+                        mode === 'chat' &&
+                        window.__qaFaultControl.sseCutAfterTextDelta &&
+                        record.sawTextDelta &&
+                        !record.injectedCut
+                      ) {
+                        record.injectedCut = true;
+                        record.cutReason = 'qa_browser_fetch_stream_disconnect_after_first_text_delta';
+                        record.cutBeforeDone = !record.sawDone;
+                        window.__qaFaultControl.sseCutAfterTextDelta = false;
+                        record.endedAt = Date.now();
+                        record.durationMs = Math.round(performance.now() - record.startedPerf);
+                        try { await reader.cancel(); } catch (err) { record.cancelError = String(err); }
+                        if (!closed) { closed = true; controller.close(); }
+                      }
+                    } catch (err) {
+                      record.error = String(err);
+                      if (!record.endedAt) {
+                        record.endedAt = Date.now();
+                        record.durationMs = Math.round(performance.now() - record.startedPerf);
+                      }
+                      if (String(err).toLowerCase().includes('abort')) {
+                        record.aborted = true;
+                        record.abortReason = String(err);
+                      }
+                      if (!closed) {
+                        closed = true;
+                        try { controller.error(err); } catch (err2) { record.controllerError = String(err2); }
+                      }
+                    }
+                  },
+                  cancel(reason) {
+                    record.cancelledByClient = String(reason || '');
+                    try { reader.cancel(reason); } catch (err) { record.cancelError = String(err); }
+                  },
+                });
+                return new Response(stream, {
+                  status: sourceResponse.status,
+                  statusText: sourceResponse.statusText,
+                  headers: sourceResponse.headers,
+                });
+              };
               window.fetch = async (...args) => {
                 const url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url) || '';
-                const isStream = String(url).includes('/api/v1/chat/stream');
+                const urlStr = String(url);
+                const isChatStream = urlStr.includes('/api/v1/chat/stream');
+                const turnMatch = urlStr.match(/\/api\/v1\/conversations\/([^/]+)\/turns\/([^/]+)\/events/);
+                const isTurnEvents = Boolean(turnMatch);
                 const startedPerf = performance.now();
                 const response = await origFetch(...args);
-                if (!isStream) return response;
+                if (!isChatStream && !isTurnEvents) return response;
                 const record = {
-                  url: String(url),
+                  url: urlStr,
                   startedAt: Date.now(),
+                  startedPerf,
                   status: response.status,
                   firstChunkAt: null,
                   firstChunkMs: null,
@@ -407,60 +519,39 @@ def run_browser_case(
                   firstTextDeltaMs: null,
                   firstTokenMs: null,
                   sawTextDelta: false,
+                  sawTerminal: false,
+                  sawDone: false,
                   endedAt: null,
                   durationMs: null,
                   chunkCount: 0,
                   bytes: 0,
+                  eventIds: [],
+                  eventTypes: [],
+                  deltaText: '',
+                  injectedCut: false,
+                  cutBeforeDone: null,
+                  conversationId: turnMatch ? turnMatch[1] : null,
+                  turnId: turnMatch ? turnMatch[2] : null,
+                  since: null,
                 };
-                window.__qaSseMetrics.push(record);
-                try {
-                  const clone = response.clone();
-                  const reader = clone.body && clone.body.getReader ? clone.body.getReader() : null;
-                  if (reader) {
-                    (async () => {
-                      const decoder = new TextDecoder();
-                      let textBuffer = '';
-                      try {
-                        while (true) {
-                          const { value, done } = await reader.read();
-                          if (done) break;
-                          if (value) {
-                            if (record.firstChunkAt === null) {
-                              record.firstChunkAt = Date.now();
-                              record.firstChunkMs = Math.round(performance.now() - startedPerf);
-                            }
-                            record.chunkCount += 1;
-                            record.bytes += value.length || 0;
-                            try {
-                              textBuffer += decoder.decode(value, { stream: true });
-                              if (
-                                !record.sawTextDelta &&
-                                (textBuffer.includes('"type":"message.text.delta"') ||
-                                  textBuffer.includes('"type": "message.text.delta"') ||
-                                  textBuffer.includes('"type":"text"') ||
-                                  textBuffer.includes('"type": "text"'))
-                              ) {
-                                record.sawTextDelta = true;
-                                record.firstTextDeltaAt = Date.now();
-                                record.firstTextDeltaMs = Math.round(performance.now() - startedPerf);
-                                record.firstTokenMs = record.firstTextDeltaMs;
-                              }
-                            } catch (err) {
-                              record.decodeError = String(err);
-                            }
-                          }
-                        }
-                      } catch (err) {
-                        record.error = String(err);
-                      }
-                      record.endedAt = Date.now();
-                      record.durationMs = Math.round(performance.now() - startedPerf);
-                    })();
+                if (isTurnEvents) {
+                  try {
+                    const parsedUrl = new URL(urlStr, window.location.origin);
+                    const sinceRaw = parsedUrl.searchParams.get('since');
+                    record.since = sinceRaw === null ? null : Number(sinceRaw);
+                  } catch (err) {
+                    record.urlParseError = String(err);
                   }
+                  window.__qaTurnEventStreams.push(record);
+                } else {
+                  window.__qaSseMetrics.push(record);
+                }
+                try {
+                  return wrapStream(response, record, isChatStream ? 'chat' : 'turn_events');
                 } catch (err) {
                   record.error = String(err);
+                  return response;
                 }
-                return response;
               };
             })();
             """
@@ -548,6 +639,20 @@ def run_browser_case(
                     timeout=timeout_ms,
                 )
                 started = time.time()
+                try:
+                    sse_index_before = int(
+                        page.evaluate("() => (window.__qaSseMetrics || []).length")
+                    )
+                    turn_events_index_before = int(
+                        page.evaluate("() => (window.__qaTurnEventStreams || []).length")
+                    )
+                except Exception:
+                    sse_index_before = 0
+                    turn_events_index_before = 0
+                if step.get("sse_disconnect_after_text_delta"):
+                    page.evaluate(
+                        "() => { window.__qaFaultControl = window.__qaFaultControl || {}; window.__qaFaultControl.sseCutAfterTextDelta = true; }"
+                    )
                 with page.expect_request(
                     lambda req: "/api/v1/chat/stream" in req.url and req.method == "POST",
                     timeout=min(20000, timeout_ms),
@@ -624,6 +729,31 @@ def run_browser_case(
                         except Exception:
                             pass
                     page.wait_for_timeout(500)
+                if step.get("sse_disconnect_after_text_delta"):
+                    reconnect_deadline = time.time() + min(
+                        20.0, float(version.timeout_seconds or 180)
+                    )
+                    while time.time() < reconnect_deadline:
+                        try:
+                            recovery_state = page.evaluate(
+                                """(sseStart, turnStart) => {
+                                  const chats = (window.__qaSseMetrics || []).slice(sseStart);
+                                  const streams = (window.__qaTurnEventStreams || []).slice(turnStart);
+                                  return {
+                                    cut: chats.some((item) => item.injectedCut === true),
+                                    resumed: streams.some(
+                                      (item) => typeof item.since === 'number' && item.since > 0 && item.sawTerminal === true
+                                    ),
+                                  };
+                                }""",
+                                sse_index_before,
+                                turn_events_index_before,
+                            )
+                            if recovery_state.get("cut") and recovery_state.get("resumed"):
+                                break
+                        except Exception:
+                            pass
+                        page.wait_for_timeout(300)
                 # 等待页面显示最终回复
                 try:
                     page.wait_for_timeout(600)
@@ -661,13 +791,60 @@ def run_browser_case(
                 conversation_id = (chain or {}).get("identity", {}).get(
                     "conversation_id"
                 ) or conversation_id
-                sse_metrics = None
                 try:
-                    sse_metrics = page.evaluate(
-                        "() => { const items = window.__qaSseMetrics || []; return items.length ? items[items.length - 1] : null; }"
+                    all_chat_streams = page.evaluate("() => window.__qaSseMetrics || []")
+                    all_turn_streams = page.evaluate(
+                        "() => window.__qaTurnEventStreams || []"
                     )
                 except Exception:
-                    sse_metrics = None
+                    all_chat_streams = []
+                    all_turn_streams = []
+                new_chat_streams = all_chat_streams[sse_index_before:] if isinstance(all_chat_streams, list) else []
+                new_turn_streams = (
+                    all_turn_streams[turn_events_index_before:]
+                    if isinstance(all_turn_streams, list)
+                    else []
+                )
+                sse_metrics = new_chat_streams[-1] if new_chat_streams else None
+                server_history = None
+                if (
+                    observer_api is not None
+                    and conversation_id
+                    and (step.get("sse_disconnect_after_text_delta") or step.get("reload_after"))
+                ):
+                    try:
+                        hist_resp = observer_api.get(
+                            f"/api/v1/conversations/{conversation_id}"
+                        )
+                        if hist_resp.status_code == 200:
+                            detail = hist_resp.json()
+                            messages = list(detail.get("messages") or [])
+                            assistant_messages = [
+                                item for item in messages if item.get("role") == "assistant"
+                            ]
+                            user_messages = [
+                                item for item in messages if item.get("role") == "user"
+                            ]
+                            server_history = {
+                                "conversation_id": conversation_id,
+                                "message_count": len(messages),
+                                "user_messages": len(user_messages),
+                                "assistant_messages": len(assistant_messages),
+                                "latest_assistant_content": str(
+                                    (assistant_messages[-1] or {}).get("content") or ""
+                                )
+                                if assistant_messages
+                                else "",
+                                "message_ids": [str(item.get("id")) for item in messages],
+                                "pending": bool(detail.get("pending")),
+                            }
+                        else:
+                            server_history = {
+                                "status": hist_resp.status_code,
+                                "error": "读取会话历史失败",
+                            }
+                    except Exception as exc:  # noqa: BLE001
+                        server_history = {"error": f"{type(exc).__name__}: {exc}"}
                 step_record = {
                     "step_index": index,
                     "input": content,
@@ -688,6 +865,9 @@ def run_browser_case(
                         "url": page.url,
                         "screenshot": str(screenshot_path),
                         "sse": sse_metrics,
+                        "chat_streams": new_chat_streams,
+                        "turn_event_streams": new_turn_streams,
+                        "server_history": server_history,
                     },
                 }
                 step_results.append(step_record)
@@ -701,6 +881,30 @@ def run_browser_case(
                             "assistant_count": assistant_count,
                         },
                     )
+                if step.get("reload_after_sse_verify"):
+                    page.reload(wait_until="domcontentloaded", timeout=timeout_ms)
+                    page.wait_for_selector(".nx-workspace", timeout=timeout_ms)
+                    page.wait_for_timeout(900)
+                    hist_count = page.locator(".nx-msg-assistant").count()
+                    hist_text = ""
+                    if hist_count:
+                        hist_text = page.locator(".nx-msg-assistant").last.inner_text()
+                    hist_shot = case_dir / f"step-{index + 1}-after-history-reload.png"
+                    page.screenshot(path=str(hist_shot), full_page=False)
+                    artifacts.append(
+                        {
+                            "kind": "screenshot",
+                            "name": f"step-{index + 1}-after-history-reload.png",
+                            "path": str(hist_shot),
+                            "content_type": "image/png",
+                        }
+                    )
+                    step_record["browser"]["history_after_reload"] = {
+                        "url": page.url,
+                        "assistant_messages": hist_count,
+                        "last_assistant_text": hist_text,
+                        "screenshot": str(hist_shot),
+                    }
                 if step.get("reload_after"):
                     page.reload(wait_until="domcontentloaded", timeout=timeout_ms)
                     page.wait_for_selector(".nx-workspace", timeout=timeout_ms)
@@ -746,6 +950,20 @@ def run_browser_case(
                     "kind": "sse_metrics",
                     "name": "sse-metrics.json",
                     "path": str(sse_path),
+                    "content_type": "application/json",
+                }
+            )
+            try:
+                all_turn_event_streams = page.evaluate("() => window.__qaTurnEventStreams || []")
+            except Exception:
+                all_turn_event_streams = []
+            reconnect_path = case_dir / "reconnect-metrics.json"
+            _write_json(reconnect_path, all_turn_event_streams)
+            artifacts.append(
+                {
+                    "kind": "reconnect_metrics",
+                    "name": "reconnect-metrics.json",
+                    "path": str(reconnect_path),
                     "content_type": "application/json",
                 }
             )
