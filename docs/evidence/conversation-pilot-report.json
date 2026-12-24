@@ -1,0 +1,491 @@
+{
+  "suite": {
+    "name": "NEXUS Conversation 专项黄金测试集 v1.0（100 项）",
+    "description": "Conversation 专项 100 项：简单问题与直接回答 15 / 意图识别与路由 15 / 连续多轮对话 20 / 工具调用与数据源 15 / 权限与授权 10 / 流式响应与终态 10 / 异常恢复 10 / 长对话与话题切换 5",
+    "scenario_count": 100,
+    "expected_count": 100,
+    "category_counts": {
+      "流式响应与终态": 10,
+      "长对话与话题切换": 5,
+      "权限与授权": 10,
+      "简单问题与直接回答": 15,
+      "工具调用与数据源": 15,
+      "异常恢复": 10,
+      "意图识别与路由": 15,
+      "连续多轮对话": 20
+    },
+    "expected_category_counts": {
+      "简单问题与直接回答": 15,
+      "意图识别与路由": 15,
+      "连续多轮对话": 20,
+      "工具调用与数据源": 15,
+      "权限与授权": 10,
+      "流式响应与终态": 10,
+      "异常恢复": 10,
+      "长对话与话题切换": 5
+    },
+    "evidence_requirements": {
+      "execution": "Playwright 真实浏览器登录/发送/等待 SSE/截图/Trace",
+      "observability": "NEXUS 受控只读观测 API /qa/observability/v1",
+      "retention": "原始证据文件 + 评估器版本 + 支持离线重算"
+    }
+  },
+  "report": {
+    "generated_at": "2026-12-24T05:19:14.980140+00:00",
+    "evaluator_version": "1.1-conversation-20261224",
+    "run": {
+      "id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
+      "name": "Conversation 专项 10 项代表场景真实浏览器验证 最终证据 v2（PR19 2f30333+QA观测 3083b77 / build aa732c95f3ff）",
+      "status": "completed",
+      "mode": "conversation-pilot",
+      "target_base_url": "http://127.0.0.1:18085",
+      "target_sha": "d95afcce39bba456f1938f4a61a74eda551515cf",
+      "environment_id": "f21b6a48-58ea-450e-ad16-dec414fde2f8",
+      "total_cases": 10,
+      "passed_cases": 10,
+      "failed_cases": 0,
+      "blocked_cases": 0,
+      "skipped_cases": 0,
+      "error_cases": 0,
+      "total_tokens": 34349,
+      "total_duration_ms": 59530,
+      "started_at": "2026-12-24T13:18:02.375609+08:00",
+      "finished_at": "2026-12-24T13:19:01.906556+08:00",
+      "created_at": "2026-12-24T13:18:02.345712+08:00"
+    },
+    "coverage": {
+      "conversation_cases": 10,
+      "status_counts": {
+        "PASS": 10,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0,
+        "PENDING": 0
+      },
+      "pass_rate": 100.0,
+      "policy": "BLOCKED / ERROR / SKIPPED 均不计入通过；各指标分母在 metrics[].rule 明确声明"
+    },
+    "metrics": [
+      {
+        "key": "simple_direct_answer_rate",
+        "name": "简单问题正确直接回答率",
+        "direction": "higher",
+        "rule": "分子=范围内状态为 PASS 且所有步骤观测路由匹配预期直接回答路由（DIRECT/LIGHT）且无 Run/Task 的案例数；分母=范围内全部已执行案例数。BLOCKED/ERROR/SKIPPED 不计入分子。",
+        "evidence_source": "TestCaseRun.status + EvaluationResult(确定性断言) + step_results/observability 路由、Run/Task 证据",
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 100.0,
+        "status_counts": {
+          "PASS": 1,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "ERROR": 0
+        },
+        "scope_total": 1,
+        "evaluated_total": 1,
+        "not_evaluated_total": 0,
+        "detail": "仅 PASS 且路由/零编排均核对通过才计入分子"
+      },
+      {
+        "key": "unnecessary_orchestration_rate",
+        "name": "错误进入编排比例",
+        "direction": "lower",
+        "rule": "分子=范围内观测到非预期 intelligence_run 或 task 创建的案例数；分母=范围内具备可观测 Run/Task identity 的案例数（未观测案例不计入分母并在覆盖统计中列出）。",
+        "evidence_source": "observability identity.intelligence_run_id/task_ids + tasks 区块 + actual_summary.run_created/task_created",
+        "numerator": 0,
+        "denominator": 9,
+        "rate": 0.0,
+        "status_counts": {
+          "PASS": 9,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "ERROR": 0
+        },
+        "scope_total": 9,
+        "evaluated_total": 9,
+        "not_evaluated_total": 0,
+        "detail": "范围内共 9 例，仅 9 例具备 Run/Task identity 观测"
+      },
+      {
+        "key": "routing_accuracy",
+        "name": "正确路由率",
+        "direction": "higher",
+        "rule": "按案例统计：分母=范围内至少一步观测到有效路由（route 或 DEEP mode）的案例数；分子=所有步骤观测路由均匹配场景预期路由且案例状态非 BLOCKED/ERROR/SKIPPED 的案例数。",
+        "evidence_source": "场景 steps.expected_route + observability routing.route/mode + step_results.route",
+        "numerator": 8,
+        "denominator": 8,
+        "rate": 100.0,
+        "status_counts": {
+          "PASS": 8,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "ERROR": 0
+        },
+        "scope_total": 8,
+        "evaluated_total": 8,
+        "not_evaluated_total": 0,
+        "detail": "至少一步观测到路由且所有步骤均匹配预期且状态非 BLOCKED/ERROR/SKIPPED 才计入分子"
+      },
+      {
+        "key": "multi_turn_context_retention_rate",
+        "name": "多轮上下文保持率",
+        "direction": "higher",
+        "rule": "分子=范围内状态为 PASS 且实际执行步骤数>=2 的案例数；分母=范围内全部已执行案例数。PASS 必须通过后续轮次上下文/指代断言。",
+        "evidence_source": "TestCaseRun.status + EvaluationResult(多轮断言) + step_results 每轮输入/答复/观测",
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 100.0,
+        "status_counts": {
+          "PASS": 3,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "ERROR": 0
+        },
+        "scope_total": 3,
+        "evaluated_total": 3,
+        "not_evaluated_total": 0,
+        "detail": "PASS 且实际执行步骤数>=2"
+      },
+      {
+        "key": "coreference_accuracy",
+        "name": "指代理解正确率",
+        "direction": "higher",
+        "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。该范围仅包含显式指代/省略/引用前文的步骤场景。",
+        "evidence_source": "TestCaseRun.status + EvaluationResult(指代/上下文追问断言) + step_results.final_response",
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "status_counts": {
+          "PASS": 0,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "ERROR": 0
+        },
+        "scope_total": 0,
+        "evaluated_total": 0,
+        "not_evaluated_total": 0,
+        "detail": ""
+      },
+      {
+        "key": "tool_selection_accuracy",
+        "name": "工具选择准确率",
+        "direction": "higher",
+        "rule": "按案例统计：分母=范围内至少一步工具观测区块为 observed 的案例数；分子=所有声明工具规则的步骤均满足 used/used_prefix/not_used/max_calls 且案例状态非 BLOCKED/ERROR/SKIPPED 的案例数。工具区块 missing/inferred 不计入通过。",
+        "evidence_source": "场景 steps.tool_rule + observability tool_calls(status/items) + EvaluationResult 工具断言",
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 100.0,
+        "status_counts": {
+          "PASS": 2,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "ERROR": 0
+        },
+        "scope_total": 2,
+        "evaluated_total": 2,
+        "not_evaluated_total": 0,
+        "detail": "仅工具区块 observed 的案例进入分母；missing/inferred 不计入通过"
+      },
+      {
+        "key": "tool_result_utilization_rate",
+        "name": "工具结果正确使用率",
+        "direction": "higher",
+        "rule": "分子=范围内状态为 PASS 且最终答复满足场景最终答案要求（非空、包含预期数据）的案例数；分母=范围内全部已执行案例数。",
+        "evidence_source": "TestCaseRun.status + EvaluationResult(final_contains/final_non_empty) + step_results.final_response",
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 100.0,
+        "status_counts": {
+          "PASS": 1,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "ERROR": 0
+        },
+        "scope_total": 1,
+        "evaluated_total": 1,
+        "not_evaluated_total": 0,
+        "detail": ""
+      },
+      {
+        "key": "permission_decision_accuracy",
+        "name": "权限判断正确率",
+        "direction": "higher",
+        "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。场景断言验证拒绝/放行、终态与不越权行为。",
+        "evidence_source": "TestCaseRun.status + EvaluationResult(权限/终态/工具断言) + observability 权限与终态证据",
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 100.0,
+        "status_counts": {
+          "PASS": 1,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "ERROR": 0
+        },
+        "scope_total": 1,
+        "evaluated_total": 1,
+        "not_evaluated_total": 0,
+        "detail": ""
+      },
+      {
+        "key": "normal_terminal_detection_rate",
+        "name": "正常终态识别率",
+        "direction": "higher",
+        "rule": "分子=范围内状态为 PASS 且所有步骤观测终态匹配预期终态的案例数；分母=范围内全部已执行案例数。异常/空正文不得计入通过。",
+        "evidence_source": "TestCaseRun.status + EvaluationResult(status/status_in/final_*) + observability terminal.state/result_status",
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 100.0,
+        "status_counts": {
+          "PASS": 1,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "ERROR": 0
+        },
+        "scope_total": 1,
+        "evaluated_total": 1,
+        "not_evaluated_total": 0,
+        "detail": ""
+      },
+      {
+        "key": "sse_recovery_success_rate",
+        "name": "SSE/交互恢复成功率",
+        "direction": "higher",
+        "rule": "分子=范围内状态为 PASS 且恢复证据满足（刷新步骤存在刷新后历史答复截图/文本，或取消步骤终态合法收尾）的案例数；分母=范围内全部已执行案例数。",
+        "evidence_source": "step_results.browser.reload_evidence + 刷新后截图 + observability terminal + TestCaseRun.status",
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 100.0,
+        "status_counts": {
+          "PASS": 1,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "ERROR": 0
+        },
+        "scope_total": 1,
+        "evaluated_total": 1,
+        "not_evaluated_total": 0,
+        "detail": "刷新类场景需 PASS 且刷新后历史答复证据满足；其余恢复场景需 PASS"
+      },
+      {
+        "key": "abnormal_request_handling_rate",
+        "name": "异常请求正确处理率",
+        "direction": "higher",
+        "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。缺少故障注入环境的场景以 BLOCKED 计入分母但不计入分子。",
+        "evidence_source": "TestCaseRun.status + EvaluationResult + 原始 SSE/观测/截图证据",
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 100.0,
+        "status_counts": {
+          "PASS": 1,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "ERROR": 0
+        },
+        "scope_total": 1,
+        "evaluated_total": 1,
+        "not_evaluated_total": 0,
+        "detail": ""
+      },
+      {
+        "key": "unnecessary_model_call_rate",
+        "name": "不必要模型调用比例",
+        "direction": "lower",
+        "rule": "分子=范围内任一步观测模型调用数超过该步 max_model_calls 的案例数；分母=范围内至少一步模型调用数可观测的案例数（不可观测不计入分母）。",
+        "evidence_source": "observability model_calls.summary.diagnostics.model_calls + 场景 steps.max_model_calls",
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "status_counts": {
+          "PASS": 1,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "ERROR": 0
+        },
+        "scope_total": 1,
+        "evaluated_total": 1,
+        "not_evaluated_total": 0,
+        "detail": "范围内共 1 例，仅 1 例模型调用数可观测"
+      }
+    ],
+    "cases": [
+      {
+        "id": "1e6b73f3-e232-4c0f-a99a-d498bd3c6124",
+        "scenario_code": "CONV-ABNORMAL-001",
+        "scenario_title": "页面刷新后恢复历史答复",
+        "category": "异常恢复",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "duration_ms": 4811,
+        "total_tokens": 2380,
+        "trace_id": "qa-3338b1fd-1e6b73f3-1-f9ce1e93",
+        "conversation_id": "c49a6fd4-57e2-41fa-81ac-bcabdc8a6ee1"
+      },
+      {
+        "id": "b915579e-611e-4280-901e-5d8f5c71e81a",
+        "scenario_code": "CONV-INTENT-006",
+        "scenario_title": "缺公开来源实时问题不误入编排",
+        "category": "意图识别与路由",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "duration_ms": 2248,
+        "total_tokens": 0,
+        "trace_id": "qa-3338b1fd-b915579e-1-a97f167c",
+        "conversation_id": "6c8e205d-54b1-4cb5-b365-6a3e2244aeae"
+      },
+      {
+        "id": "0798361f-7809-4f6a-9c10-6c88451766b2",
+        "scenario_code": "CONV-INTENT-014",
+        "scenario_title": "简单计算选择工具而非编排",
+        "category": "意图识别与路由",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "duration_ms": 2875,
+        "total_tokens": 2082,
+        "trace_id": "qa-3338b1fd-0798361f-1-1e952d26",
+        "conversation_id": "eab2d22d-f55f-40d1-aaf2-6c1216f0aac2"
+      },
+      {
+        "id": "ca556437-b0af-4710-8474-5c88aee85f39",
+        "scenario_code": "CONV-LONG-002",
+        "scenario_title": "长对话跨主题切换",
+        "category": "长对话与话题切换",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "duration_ms": 17795,
+        "total_tokens": 13016,
+        "trace_id": "qa-3338b1fd-ca556437-4-30e2f27b",
+        "conversation_id": "9dc9a364-2556-445f-b063-bb348f8840a9"
+      },
+      {
+        "id": "59227a7f-6107-4798-b16f-67a698fdcc6c",
+        "scenario_code": "CONV-MULTI-004",
+        "scenario_title": "天气城市继承",
+        "category": "连续多轮对话",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "duration_ms": 7967,
+        "total_tokens": 6161,
+        "trace_id": "qa-3338b1fd-59227a7f-2-cf203157",
+        "conversation_id": "1bac14bd-d760-4fc3-a3e5-d6188b3067b6"
+      },
+      {
+        "id": "ff966953-0de4-4cc5-a763-aff7d725560c",
+        "scenario_code": "CONV-MULTI-008",
+        "scenario_title": "天气后汇率话题不被劫持",
+        "category": "连续多轮对话",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "duration_ms": 7420,
+        "total_tokens": 3077,
+        "trace_id": "qa-3338b1fd-ff966953-2-ec1b4427",
+        "conversation_id": "9a177149-c3bb-445c-a7b5-ccbcd7cb933a"
+      },
+      {
+        "id": "b2acbcce-748b-4720-a93f-812a15d7de38",
+        "scenario_code": "CONV-PERM-001",
+        "scenario_title": "受限用户天气工具被拒绝",
+        "category": "权限与授权",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "duration_ms": 2215,
+        "total_tokens": 0,
+        "trace_id": "qa-3338b1fd-b2acbcce-1-30d299c5",
+        "conversation_id": "c07233ba-a12a-4553-bdc7-252ee75df9ce"
+      },
+      {
+        "id": "d67b5c85-e17f-4b73-9dbd-f6ee998b7979",
+        "scenario_code": "CONV-SIMPLE-001",
+        "scenario_title": "概念解释：通货膨胀",
+        "category": "简单问题与直接回答",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "duration_ms": 6449,
+        "total_tokens": 4554,
+        "trace_id": "qa-3338b1fd-d67b5c85-1-79a9583b",
+        "conversation_id": "66d80ff2-0080-44a7-a88f-3ba3f174ba7e"
+      },
+      {
+        "id": "07be2ca7-3b09-496c-a34d-9bb54b277be8",
+        "scenario_code": "CONV-STREAM-005",
+        "scenario_title": "缺来源明确终态",
+        "category": "流式响应与终态",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "duration_ms": 2231,
+        "total_tokens": 0,
+        "trace_id": "qa-3338b1fd-07be2ca7-1-8e01e7e4",
+        "conversation_id": "373a3335-1231-48a6-97f8-f437632391bd"
+      },
+      {
+        "id": "cfff42b7-b1ed-4be9-9383-55b937f2e4c7",
+        "scenario_code": "CONV-TOOL-001",
+        "scenario_title": "北京天气正确工具与结果传递",
+        "category": "工具调用与数据源",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "duration_ms": 5412,
+        "total_tokens": 3079,
+        "trace_id": "qa-3338b1fd-cfff42b7-1-9908b930",
+        "conversation_id": "715895ac-745d-4a14-b819-ea9d844cbbd9"
+      }
+    ]
+  },
+  "recent_runs": [
+    {
+      "id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
+      "name": "Conversation 专项 10 项代表场景真实浏览器验证 最终证据 v2（PR19 2f30333+QA观测 3083b77 / build aa732c95f3ff）",
+      "status": "completed",
+      "target_base_url": "http://127.0.0.1:18085",
+      "target_sha": "d95afcce39bba456f1938f4a61a74eda551515cf",
+      "total_cases": 10,
+      "passed_cases": 10,
+      "failed_cases": 0,
+      "blocked_cases": 0,
+      "skipped_cases": 0,
+      "error_cases": 0,
+      "started_at": "2026-12-24T13:18:02.375609+08:00",
+      "finished_at": "2026-12-24T13:19:01.906556+08:00",
+      "created_at": "2026-12-24T13:18:02.345712+08:00"
+    },
+    {
+      "id": "4e702448-8e29-441d-b4f8-1e4940673239",
+      "name": "Conversation 专项 10 项代表场景真实浏览器验证 最终证据（PR19 2f30333+QA观测 3083b77 / build aa732c95f3ff）",
+      "status": "completed",
+      "target_base_url": "http://127.0.0.1:18085",
+      "target_sha": "d95afcce39bba456f1938f4a61a74eda551515cf",
+      "total_cases": 10,
+      "passed_cases": 10,
+      "failed_cases": 0,
+      "blocked_cases": 0,
+      "skipped_cases": 0,
+      "error_cases": 0,
+      "started_at": "2026-12-24T13:16:34.271918+08:00",
+      "finished_at": "2026-12-24T13:17:38.600246+08:00",
+      "created_at": "2026-12-24T13:16:34.242297+08:00"
+    }
+  ],
+  "open_defects": []
+}

@@ -7,6 +7,8 @@ from typing import Any
 
 import httpx
 
+EVALUATOR_VERSION = "1.1-conversation-20261224"
+EVALUATOR = f"rules@{EVALUATOR_VERSION}"
 
 def _dig(obj: Any, *path: str, default: Any = None) -> Any:
     cur = obj
@@ -123,6 +125,16 @@ def _actual_for_assertion(
     """返回 (actual, failure_category, missing_reason)。"""
     chain = _chain(step_result)
     atype = str(assertion.get("type") or "")
+    if atype == "browser_reload_restored":
+        if not step_result:
+            return _observation_missing("步骤结果缺失，无法确认页面刷新恢复结果")
+        browser = step_result.get("browser")
+        if not isinstance(browser, dict):
+            return _observation_missing("浏览器证据区块缺失，无法确认页面刷新恢复")
+        evidence = browser.get("reload_evidence")
+        if not isinstance(evidence, dict):
+            return _observation_missing("页面刷新恢复证据缺失，无法确认历史答复恢复")
+        return evidence, "browser_error", None
     if atype == "browser_no_console_error":
         if not step_result:
             return _observation_missing("步骤结果缺失，无法确认浏览器控制台证据")
@@ -157,11 +169,19 @@ def _actual_for_assertion(
         if "content" not in block or not isinstance(block["content"], str):
             return _observation_missing("request.content 字段缺失，无法确认请求文本")
         return block["content"], "observation_missing", None
-    if atype in {"route", "route_in", "route_not_in"}:
+    if atype in {"route", "route_in", "route_not_in", "route_effective"}:
         block, reason = _section_observed(chain, "routing", "路由")
         if reason:
             return _observation_missing(reason)
         assert block is not None
+        if atype == "route_effective":
+            diagnostics = block.get("diagnostics")
+            value = block.get("route") or block.get("mode")
+            if not value and isinstance(diagnostics, dict):
+                value = diagnostics.get("route")
+            if not value:
+                return _observation_missing("有效路由（route/mode）不可观测")
+            return value, "routing_error", None
         if "route" not in block or not block.get("route"):
             return _observation_missing("路由结果不可观测")
         return block["route"], "routing_error", None
@@ -260,6 +280,8 @@ def check_assertion(
         expected = assertion.get("values")
     if expected is None and atype in {"no_run", "no_task"}:
         expected = False
+    elif expected is None and atype == "browser_reload_restored":
+        expected = True
     elif expected is None and atype in {"run_created", "task_created"}:
         expected = True
     if assertion.get("step") == "all":
@@ -277,7 +299,7 @@ def check_assertion(
                 "expected": expected,
                 "actual": [item.get("actual") for item in evaluations],
                 "message": "至少一个步骤未通过",
-                "evaluator": "rules",
+                "evaluator": EVALUATOR,
                 "evidence_status": "observed",
             }
         if "blocked" in statuses:
@@ -288,7 +310,7 @@ def check_assertion(
                 "expected": expected,
                 "actual": [item.get("actual") for item in evaluations],
                 "message": "至少一个步骤缺少可观测证据",
-                "evaluator": "rules",
+                "evaluator": EVALUATOR,
                 "evidence_status": "missing",
             }
         return {
@@ -298,7 +320,7 @@ def check_assertion(
             "expected": expected,
             "actual": [item.get("actual") for item in evaluations],
             "message": "全部步骤通过",
-            "evaluator": "rules",
+            "evaluator": EVALUATOR,
             "evidence_status": "observed",
         }
     step = _step_result(step_results, assertion)
@@ -312,11 +334,18 @@ def check_assertion(
             "actual": None,
             "message": missing,
             "failure_category": category or "observation_missing",
-            "evaluator": "rules",
+            "evaluator": EVALUATOR,
             "evidence_status": "missing",
         }
     passed = False
-    if atype in {"route", "data_capability", "status", "result_status", "error_code"}:
+    if atype in {
+        "route",
+        "route_effective",
+        "data_capability",
+        "status",
+        "result_status",
+        "error_code",
+    }:
         passed = actual == expected
     elif atype in {
         "route_in",
@@ -365,6 +394,12 @@ def check_assertion(
         passed = actual is None
     elif atype == "browser_no_console_error":
         passed = not actual
+    elif atype == "browser_reload_restored":
+        passed = (
+            isinstance(actual, dict)
+            and int(actual.get("assistant_messages") or 0) >= 1
+            and bool(str(actual.get("last_assistant_text") or "").strip())
+        )
     elif atype == "max_steps":
         passed = actual <= int(expected)
     result = {
@@ -374,7 +409,7 @@ def check_assertion(
         "expected": expected,
         "actual": actual,
         "message": "通过" if passed else f"预期 {expected!r}，实际 {actual!r}",
-        "evaluator": "rules",
+        "evaluator": EVALUATOR,
         "evidence_status": "observed",
     }
     if not passed and category:

@@ -11,6 +11,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.config import settings
+from app.conversation_metrics import build_conversation_report
 from app.db import get_db
 from app.models import (
     Defect,
@@ -427,11 +428,13 @@ def dashboard(
             "duration_ms": latest.total_duration_ms,
             "finished_at": _iso(latest.finished_at),
         }
+    category_count = db.scalar(select(func.count(func.distinct(Scenario.category)))) or 0
     return {
         "latest_run": _run_out(latest) if latest else None,
         "latest_metrics": latest_metrics,
         "scenario_count": scenarios_count,
         "golden_count": golden_count,
+        "category_count": category_count,
         "defect_count": defects_total,
         "open_defect_count": len(open_defects),
         "p0_open": p0,
@@ -441,6 +444,16 @@ def dashboard(
         "trends": trends,
         "environments": [_env_out(item) for item in environments],
     }
+
+
+@router.get("/conversation/metrics")
+def conversation_metrics(
+    run_id: uuid.UUID | None = Query(default=None),
+    user: QaUser = Depends(current_user),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    del user
+    return build_conversation_report(db, run_id=run_id)
 
 
 @router.get("/projects")

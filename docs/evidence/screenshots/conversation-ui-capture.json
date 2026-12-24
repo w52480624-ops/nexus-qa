@@ -1,0 +1,26 @@
+{
+  "base": "http://127.0.0.1:18090",
+  "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
+  "shots": [
+    {
+      "name": "13-conversation-metrics",
+      "path": "docs/evidence/screenshots/13-conversation-metrics.png",
+      "url": "http://127.0.0.1:18090/conversation?run=3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
+      "title": "Conversation 专项指标"
+    },
+    {
+      "name": "14-conversation-scenarios",
+      "path": "docs/evidence/screenshots/14-conversation-scenarios.png",
+      "url": "http://127.0.0.1:18090/scenarios",
+      "title": "测试场景库"
+    },
+    {
+      "name": "16-conversation-run-detail",
+      "path": "docs/evidence/screenshots/16-conversation-run-detail.png",
+      "url": "http://127.0.0.1:18090/runs/3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
+      "title": "Conversation 专项 10 项代表场景真实浏览器验证 最终证据 v2（PR19 2f30333+QA观测 3083b77 / build aa732c95f3ff）"
+    }
+  ],
+  "console_errors": [],
+  "metrics_page_excerpt": "NEXUS QA\nAgent 自动化测试与质量管理平台\n质量总览\nConversation 专项\n测试场景库\n模拟用户\n执行中心\n运行历史\n缺陷管理\n版本质量对比\n环境与设置\nQA 管理员\nadmin · qa-admin@nexus.local\n退出登录\nConversation 专项指标\nNEXUS Conversation 专项黄金测试集 v1.0（100 项） · 场景 100/100 · 评估器 1.1-conversation-20261224\nConversation 专项 10 项代表场景真实浏览器验证 最终证据 v2（PR19 2f30333+QA观测 3083b77 / build aa732c95f3ff） · completed · 2026/12/24 13:18:02\n指标口径：BLOCKED / ERROR / SKIPPED 永不计入通过；每个指标均声明分母、计算规则与证据来源，原始证据与评估器版本可追溯并支持离线重算。\n专项用例数\n10\n黄金场景库共 100 项 · 8 个分类\n本轮通过率\n100%\nPASS 10 / FAIL 0 / BLOCKED 0 / ERROR 0 / SKIPPED 0\n当前运行批次\nConversation 专项 10 项代表场景真实浏览器验证 最终证据 v2（PR19 2f30333+QA观测 3083b77 / build aa732c95f3ff）\ncompleted · http://127.0.0.1:18085 · d95afcce39bb\n本轮耗时 / Token\n59.5 s\n34349 tokens\n未关闭缺陷\n0\n当前专项运行关联缺陷\n专项场景分布\n分类\t场景数\t目标\n流式响应与终态\t10\t10\n长对话与话题切换\t5\t5\n权限与授权\t10\t10\n简单问题与直接回答\t15\t15\n工具调用与数"
+}

@@ -4,7 +4,6 @@ import { PlusOutlined, ReloadOutlined, EditOutlined } from '@ant-design/icons'
 import { api, formatDateTime } from '../api'
 import type { Scenario } from '../types'
 
-const CATEGORIES = ['普通问答', '实时信息', '连续对话', '工具调用', '权限授权', 'Context 与知识库', 'Task 与复杂编排', '异常与恢复']
 
 function pretty(value: any) {
   return JSON.stringify(value ?? {}, null, 2)
@@ -13,6 +12,7 @@ function pretty(value: any) {
 export default function ScenariosPage() {
   const { message } = App.useApp()
   const [rows, setRows] = useState<Scenario[]>([])
+  const [categories, setCategories] = useState<string[]>([])
   const [loading, setLoading] = useState(false)
   const [category, setCategory] = useState<string | undefined>()
   const [keyword, setKeyword] = useState('')
@@ -38,6 +38,7 @@ export default function ScenariosPage() {
     }
   }
   useEffect(() => {
+    api<string[]>('/scenarios/categories').then(setCategories).catch(() => {})
     load()
   }, [category])
 
@@ -153,8 +154,8 @@ export default function ScenariosPage() {
   }
 
   const grouped = useMemo(() => {
-    return CATEGORIES.map((cat) => ({ cat, count: rows.filter((r) => r.category === cat).length }))
-  }, [rows])
+    return categories.map((cat) => ({ cat, count: rows.filter((r) => r.category === cat).length }))
+  }, [rows, categories])
 
   return (
     <div>
@@ -180,7 +181,7 @@ export default function ScenariosPage() {
             value={category}
             onChange={setCategory}
             style={{ width: 160 }}
-            options={CATEGORIES.map((c) => ({ label: c, value: c }))}
+            options={categories.map((c) => ({ label: c, value: c }))}
           />
           <Button icon={<ReloadOutlined />} onClick={load}>刷新</Button>
           <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>新建场景</Button>
@@ -292,7 +293,7 @@ export default function ScenariosPage() {
               <Input />
             </Form.Item>
             <Form.Item label="分类" name="category" rules={[{ required: true }]}>
-              <Select options={CATEGORIES.map((c) => ({ label: c, value: c }))} />
+              <Select options={categories.map((c) => ({ label: c, value: c }))} />
             </Form.Item>
             <Form.Item label="优先级" name="priority">
               <Select options={['P0', 'P1', 'P2', 'P3'].map((p) => ({ label: p, value: p }))} />

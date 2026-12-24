@@ -385,6 +385,86 @@ def run_browser_case(
         tracing = context.tracing
         tracing.start(screenshots=True, snapshots=True, sources=False)
         page = context.new_page()
+        page.add_init_script(
+            """
+            (() => {
+              window.__qaSseMetrics = [];
+              const origFetch = window.fetch ? window.fetch.bind(window) : null;
+              if (!origFetch) return;
+              window.fetch = async (...args) => {
+                const url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url) || '';
+                const isStream = String(url).includes('/api/v1/chat/stream');
+                const startedPerf = performance.now();
+                const response = await origFetch(...args);
+                if (!isStream) return response;
+                const record = {
+                  url: String(url),
+                  startedAt: Date.now(),
+                  status: response.status,
+                  firstChunkAt: null,
+                  firstChunkMs: null,
+                  firstTextDeltaAt: null,
+                  firstTextDeltaMs: null,
+                  firstTokenMs: null,
+                  sawTextDelta: false,
+                  endedAt: null,
+                  durationMs: null,
+                  chunkCount: 0,
+                  bytes: 0,
+                };
+                window.__qaSseMetrics.push(record);
+                try {
+                  const clone = response.clone();
+                  const reader = clone.body && clone.body.getReader ? clone.body.getReader() : null;
+                  if (reader) {
+                    (async () => {
+                      const decoder = new TextDecoder();
+                      let textBuffer = '';
+                      try {
+                        while (true) {
+                          const { value, done } = await reader.read();
+                          if (done) break;
+                          if (value) {
+                            if (record.firstChunkAt === null) {
+                              record.firstChunkAt = Date.now();
+                              record.firstChunkMs = Math.round(performance.now() - startedPerf);
+                            }
+                            record.chunkCount += 1;
+                            record.bytes += value.length || 0;
+                            try {
+                              textBuffer += decoder.decode(value, { stream: true });
+                              if (
+                                !record.sawTextDelta &&
+                                (textBuffer.includes('"type":"message.text.delta"') ||
+                                  textBuffer.includes('"type": "message.text.delta"') ||
+                                  textBuffer.includes('"type":"text"') ||
+                                  textBuffer.includes('"type": "text"'))
+                              ) {
+                                record.sawTextDelta = true;
+                                record.firstTextDeltaAt = Date.now();
+                                record.firstTextDeltaMs = Math.round(performance.now() - startedPerf);
+                                record.firstTokenMs = record.firstTextDeltaMs;
+                              }
+                            } catch (err) {
+                              record.decodeError = String(err);
+                            }
+                          }
+                        }
+                      } catch (err) {
+                        record.error = String(err);
+                      }
+                      record.endedAt = Date.now();
+                      record.durationMs = Math.round(performance.now() - startedPerf);
+                    })();
+                  }
+                } catch (err) {
+                  record.error = String(err);
+                }
+                return response;
+              };
+            })();
+            """
+        )
         page.on(
             "console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None
         )
@@ -581,6 +661,13 @@ def run_browser_case(
                 conversation_id = (chain or {}).get("identity", {}).get(
                     "conversation_id"
                 ) or conversation_id
+                sse_metrics = None
+                try:
+                    sse_metrics = page.evaluate(
+                        "() => { const items = window.__qaSseMetrics || []; return items.length ? items[items.length - 1] : null; }"
+                    )
+                except Exception:
+                    sse_metrics = None
                 step_record = {
                     "step_index": index,
                     "input": content,
@@ -600,6 +687,7 @@ def run_browser_case(
                         "page_errors": list(page_errors),
                         "url": page.url,
                         "screenshot": str(screenshot_path),
+                        "sse": sse_metrics,
                     },
                 }
                 step_results.append(step_record)
@@ -617,6 +705,26 @@ def run_browser_case(
                     page.reload(wait_until="domcontentloaded", timeout=timeout_ms)
                     page.wait_for_selector(".nx-workspace", timeout=timeout_ms)
                     page.wait_for_timeout(800)
+                    reload_assistant_count = page.locator(".nx-msg-assistant").count()
+                    reload_last_text = ""
+                    if reload_assistant_count:
+                        reload_last_text = page.locator(".nx-msg-assistant").last.inner_text()
+                    reload_shot = case_dir / f"step-{index + 1}-after-reload.png"
+                    page.screenshot(path=str(reload_shot), full_page=False)
+                    artifacts.append(
+                        {
+                            "kind": "screenshot",
+                            "name": f"step-{index + 1}-after-reload.png",
+                            "path": str(reload_shot),
+                            "content_type": "image/png",
+                        }
+                    )
+                    step_record["browser"]["reload_evidence"] = {
+                        "url": page.url,
+                        "assistant_messages": reload_assistant_count,
+                        "last_assistant_text": reload_last_text,
+                        "screenshot": str(reload_shot),
+                    }
                 if (
                     step.get("cancel_after_ms")
                     and not cancel_sent
@@ -627,6 +735,20 @@ def run_browser_case(
                     conv_id = (chain.get("identity") or {}).get("conversation_id")
                     if turn_id and conv_id:
                         observer_api.post(f"/api/v1/conversations/{conv_id}/turns/{turn_id}/cancel")
+            try:
+                all_sse_metrics = page.evaluate("() => window.__qaSseMetrics || []")
+            except Exception:
+                all_sse_metrics = []
+            sse_path = case_dir / "sse-metrics.json"
+            _write_json(sse_path, all_sse_metrics)
+            artifacts.append(
+                {
+                    "kind": "sse_metrics",
+                    "name": "sse-metrics.json",
+                    "path": str(sse_path),
+                    "content_type": "application/json",
+                }
+            )
             trace_path = case_dir / "playwright-trace.zip"
             tracing.stop(path=str(trace_path))
             artifacts.append(

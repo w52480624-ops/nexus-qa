@@ -10,6 +10,7 @@ interface DashboardData {
   latest_metrics: any
   scenario_count: number
   golden_count: number
+  category_count?: number
   defect_count: number
   open_defect_count: number
   p0_open: number
@@ -77,7 +78,7 @@ export default function DashboardPage() {
         <div className="qa-card">
           <div className="qa-metric-label">测试场景 / 黄金场景</div>
           <div className="qa-metric-value">{data.scenario_count} <span style={{ fontSize: 14, color: '#6b7280', fontWeight: 400 }}>/ {data.golden_count}</span></div>
-          <div className="qa-metric-sub">8 个分类 · 首批 60 个黄金场景</div>
+          <div className="qa-metric-sub">{data.category_count ?? 8} 个分类 · 当前 {data.golden_count} 个黄金场景</div>
         </div>
         <div className="qa-card">
           <div className="qa-metric-label">未关闭缺陷</div>

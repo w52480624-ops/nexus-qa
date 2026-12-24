@@ -6,6 +6,7 @@ import {
   ExperimentOutlined,
   HistoryOutlined,
   LogoutOutlined,
+  MessageOutlined,
   PlayCircleOutlined,
   SettingOutlined,
   SwapOutlined,
@@ -25,6 +26,7 @@ import DefectsPage from './pages/Defects'
 import ComparePage from './pages/Compare'
 import EnvironmentsPage from './pages/Environments'
 import DefectDetailPage from './pages/DefectDetail'
+import ConversationPage from './pages/Conversation'
 
 interface AuthState {
   user: QaUser | null
@@ -38,6 +40,7 @@ export function useAuth() {
 
 const NAV_ITEMS = [
   { to: '/', label: '质量总览', icon: <DashboardOutlined />, end: true },
+  { to: '/conversation', label: 'Conversation 专项', icon: <MessageOutlined /> },
   { to: '/scenarios', label: '测试场景库', icon: <ExperimentOutlined /> },
   { to: '/users', label: '模拟用户', icon: <TeamOutlined /> },
   { to: '/execution', label: '执行中心', icon: <PlayCircleOutlined /> },
@@ -135,6 +138,7 @@ export default function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route element={<RequireAuth />}>
           <Route index element={<DashboardPage />} />
+          <Route path="conversation" element={<ConversationPage />} />
           <Route path="scenarios" element={<ScenariosPage />} />
           <Route path="users" element={<SimulatedUsersPage />} />
           <Route path="execution" element={<ExecutionPage />} />

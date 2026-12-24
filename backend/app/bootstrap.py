@@ -3,6 +3,10 @@ from __future__ import annotations
 from sqlalchemy import select
 
 from app.config import settings
+from app.conversation_seed_data import (
+    CONVERSATION_SUITE,
+    conversation_scenarios,
+)
 from app.db import Base, SessionLocal, engine
 from app.models import (
     Environment,
@@ -131,6 +135,175 @@ def seed_scenarios() -> int:
         db.close()
 
 
+def seed_conversation_scenarios() -> int:
+    db = SessionLocal()
+    try:
+        created = 0
+        for item in conversation_scenarios():
+            existing = db.scalar(
+                select(Scenario).where(Scenario.scenario_code == item["scenario_code"])
+            )
+            if existing is not None:
+                continue
+            scenario = Scenario(
+                scenario_code=item["scenario_code"],
+                category=item["category"],
+                title=item["title"],
+                description=item["description"],
+                priority=item["priority"],
+                owner="NEXUS QA",
+                current_version=1,
+                is_golden=item["is_golden"],
+            )
+            db.add(scenario)
+            db.flush()
+            user = db.scalar(
+                select(SimulatedUser).where(
+                    SimulatedUser.user_type == item["simulated_user_type"],
+                    SimulatedUser.is_builtin.is_(True),
+                )
+            )
+            db.add(
+                ScenarioVersion(
+                    scenario_id=scenario.id,
+                    version=1,
+                    category=item["category"],
+                    title=item["title"],
+                    description=item["description"],
+                    priority=item["priority"],
+                    simulated_user_id=user.id if user else None,
+                    simulated_user_type=item["simulated_user_type"],
+                    tool_permissions=item["tool_permissions"],
+                    initial_context=item["initial_context"],
+                    steps=item["steps"],
+                    expected_behavior=item["expected_behavior"],
+                    forbidden_behavior=item["forbidden_behavior"],
+                    assertions=item["assertions"],
+                    evaluations=item["evaluations"],
+                    evidence_requirements=item["evidence_requirements"],
+                    timeout_seconds=item["timeout_seconds"],
+                    max_tokens=item["max_tokens"],
+                    execution_mode=item["execution_mode"],
+                    is_golden=item["is_golden"],
+                    environment_requirements=item["environment_requirements"],
+                    created_by="system",
+                )
+            )
+            created += 1
+        suite = db.scalar(select(TestSuite).where(TestSuite.name == CONVERSATION_SUITE["name"]))
+        if suite is None:
+            db.add(TestSuite(**CONVERSATION_SUITE))
+        db.commit()
+        return created
+    finally:
+        db.close()
+
+
+def _conversation_version_kwargs(item: dict, user_id, version_no: int) -> dict:
+    return {
+        "version": version_no,
+        "category": item["category"],
+        "title": item["title"],
+        "description": item["description"],
+        "priority": item["priority"],
+        "simulated_user_id": user_id,
+        "simulated_user_type": item["simulated_user_type"],
+        "tool_permissions": item["tool_permissions"],
+        "initial_context": item["initial_context"],
+        "steps": item["steps"],
+        "expected_behavior": item["expected_behavior"],
+        "forbidden_behavior": item["forbidden_behavior"],
+        "assertions": item["assertions"],
+        "evaluations": item["evaluations"],
+        "evidence_requirements": item["evidence_requirements"],
+        "timeout_seconds": item["timeout_seconds"],
+        "max_tokens": item["max_tokens"],
+        "execution_mode": item["execution_mode"],
+        "is_golden": item["is_golden"],
+        "environment_requirements": item["environment_requirements"],
+        "created_by": "system",
+    }
+
+
+def sync_conversation_scenarios() -> dict[str, int]:
+    """按场景版本规则同步 Conversation 专项场景：变更生成新版本而非覆盖历史。"""
+    db = SessionLocal()
+    try:
+        created = updated = unchanged = 0
+        for item in conversation_scenarios():
+            user = db.scalar(
+                select(SimulatedUser).where(
+                    SimulatedUser.user_type == item["simulated_user_type"],
+                    SimulatedUser.is_builtin.is_(True),
+                )
+            )
+            existing = db.scalar(
+                select(Scenario).where(Scenario.scenario_code == item["scenario_code"])
+            )
+            if existing is None:
+                scenario = Scenario(
+                    scenario_code=item["scenario_code"],
+                    category=item["category"],
+                    title=item["title"],
+                    description=item["description"],
+                    priority=item["priority"],
+                    owner="NEXUS QA",
+                    current_version=1,
+                    is_golden=item["is_golden"],
+                )
+                db.add(scenario)
+                db.flush()
+                db.add(
+                    ScenarioVersion(
+                        scenario_id=scenario.id,
+                        **_conversation_version_kwargs(item, user.id if user else None, 1),
+                    )
+                )
+                created += 1
+                continue
+            current = db.scalar(
+                select(ScenarioVersion)
+                .where(ScenarioVersion.scenario_id == existing.id)
+                .order_by(ScenarioVersion.version.desc())
+                .limit(1)
+            )
+            desired = _conversation_version_kwargs(item, user.id if user else None, 0)
+            desired.pop("version", None)
+            desired.pop("created_by", None)
+            differs = current is None or any(
+                getattr(current, key) != value for key, value in desired.items()
+            )
+            if differs:
+                latest_version = current.version if current else 0
+                new_version = ScenarioVersion(
+                    scenario_id=existing.id,
+                    **_conversation_version_kwargs(
+                        item, user.id if user else None, latest_version + 1
+                    ),
+                )
+                existing.category = item["category"]
+                existing.title = item["title"]
+                existing.description = item["description"]
+                existing.priority = item["priority"]
+                existing.is_golden = item["is_golden"]
+                existing.current_version = latest_version + 1
+                db.add(new_version)
+                updated += 1
+            else:
+                unchanged += 1
+        suite = db.scalar(select(TestSuite).where(TestSuite.name == CONVERSATION_SUITE["name"]))
+        if suite is None:
+            db.add(TestSuite(**CONVERSATION_SUITE))
+        else:
+            suite.description = CONVERSATION_SUITE["description"]
+            suite.scenario_codes = CONVERSATION_SUITE["scenario_codes"]
+            suite.is_golden = True
+        db.commit()
+        return {"created": created, "updated": updated, "unchanged": unchanged}
+    finally:
+        db.close()
+
+
 def seed_default_project_environment() -> Environment:
     db = SessionLocal()
     try:
@@ -194,11 +367,13 @@ def bootstrap_all() -> dict[str, object]:
     ensure_admin()
     users = seed_simulated_users()
     created = seed_scenarios()
+    conversation_created = seed_conversation_scenarios()
     env = seed_default_project_environment()
     return {
         "admin_email": settings.qa_admin_email,
         "simulated_users": len(users),
         "scenarios_created": created,
+        "conversation_scenarios_created": conversation_created,
         "environment": env.name,
     }
 

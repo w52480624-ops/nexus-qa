@@ -1,0 +1,1726 @@
+{
+  "generated_at": "2026-12-24T05:19:10.635776+00:00",
+  "offline_recompute": true,
+  "evaluator_version": "1.1-conversation-20261224",
+  "source_run": {
+    "id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
+    "name": "Conversation 专项 10 项代表场景真实浏览器验证 最终证据 v2（PR19 2f30333+QA观测 3083b77 / build aa732c95f3ff）",
+    "status": "completed",
+    "target_base_url": "http://127.0.0.1:18085",
+    "target_sha": "d95afcce39bba456f1938f4a61a74eda551515cf",
+    "original_counts": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "error": 0
+    }
+  },
+  "evidence_dir": "/Users/wangchao/nexus-qa/evidence",
+  "missing_evidence": [],
+  "recomputed_coverage": {
+    "conversation_cases": 10,
+    "status_counts": {
+      "PASS": 10,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "ERROR": 0
+    },
+    "pass_rate": 100.0,
+    "policy": "BLOCKED / ERROR / SKIPPED 均不计入通过"
+  },
+  "metrics": [
+    {
+      "key": "simple_direct_answer_rate",
+      "name": "简单问题正确直接回答率",
+      "direction": "higher",
+      "rule": "分子=范围内状态为 PASS 且所有步骤观测路由匹配预期直接回答路由（DIRECT/LIGHT）且无 Run/Task 的案例数；分母=范围内全部已执行案例数。BLOCKED/ERROR/SKIPPED 不计入分子。",
+      "evidence_source": "TestCaseRun.status + EvaluationResult(确定性断言) + step_results/observability 路由、Run/Task 证据",
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "status_counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0
+      },
+      "scope_total": 1,
+      "evaluated_total": 1,
+      "not_evaluated_total": 0,
+      "detail": "仅 PASS 且路由/零编排均核对通过才计入分子"
+    },
+    {
+      "key": "unnecessary_orchestration_rate",
+      "name": "错误进入编排比例",
+      "direction": "lower",
+      "rule": "分子=范围内观测到非预期 intelligence_run 或 task 创建的案例数；分母=范围内具备可观测 Run/Task identity 的案例数（未观测案例不计入分母并在覆盖统计中列出）。",
+      "evidence_source": "observability identity.intelligence_run_id/task_ids + tasks 区块 + actual_summary.run_created/task_created",
+      "numerator": 0,
+      "denominator": 9,
+      "rate": 0.0,
+      "status_counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0
+      },
+      "scope_total": 9,
+      "evaluated_total": 9,
+      "not_evaluated_total": 0,
+      "detail": "范围内共 9 例，仅 9 例具备 Run/Task identity 观测"
+    },
+    {
+      "key": "routing_accuracy",
+      "name": "正确路由率",
+      "direction": "higher",
+      "rule": "按案例统计：分母=范围内至少一步观测到有效路由（route 或 DEEP mode）的案例数；分子=所有步骤观测路由均匹配场景预期路由且案例状态非 BLOCKED/ERROR/SKIPPED 的案例数。",
+      "evidence_source": "场景 steps.expected_route + observability routing.route/mode + step_results.route",
+      "numerator": 8,
+      "denominator": 8,
+      "rate": 100.0,
+      "status_counts": {
+        "PASS": 8,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0
+      },
+      "scope_total": 8,
+      "evaluated_total": 8,
+      "not_evaluated_total": 0,
+      "detail": "至少一步观测到路由且所有步骤均匹配预期且状态非 BLOCKED/ERROR/SKIPPED 才计入分子"
+    },
+    {
+      "key": "multi_turn_context_retention_rate",
+      "name": "多轮上下文保持率",
+      "direction": "higher",
+      "rule": "分子=范围内状态为 PASS 且实际执行步骤数>=2 的案例数；分母=范围内全部已执行案例数。PASS 必须通过后续轮次上下文/指代断言。",
+      "evidence_source": "TestCaseRun.status + EvaluationResult(多轮断言) + step_results 每轮输入/答复/观测",
+      "numerator": 3,
+      "denominator": 3,
+      "rate": 100.0,
+      "status_counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0
+      },
+      "scope_total": 3,
+      "evaluated_total": 3,
+      "not_evaluated_total": 0,
+      "detail": "PASS 且实际执行步骤数>=2"
+    },
+    {
+      "key": "coreference_accuracy",
+      "name": "指代理解正确率",
+      "direction": "higher",
+      "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。该范围仅包含显式指代/省略/引用前文的步骤场景。",
+      "evidence_source": "TestCaseRun.status + EvaluationResult(指代/上下文追问断言) + step_results.final_response",
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "status_counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0
+      },
+      "scope_total": 0,
+      "evaluated_total": 0,
+      "not_evaluated_total": 0,
+      "detail": ""
+    },
+    {
+      "key": "tool_selection_accuracy",
+      "name": "工具选择准确率",
+      "direction": "higher",
+      "rule": "按案例统计：分母=范围内至少一步工具观测区块为 observed 的案例数；分子=所有声明工具规则的步骤均满足 used/used_prefix/not_used/max_calls 且案例状态非 BLOCKED/ERROR/SKIPPED 的案例数。工具区块 missing/inferred 不计入通过。",
+      "evidence_source": "场景 steps.tool_rule + observability tool_calls(status/items) + EvaluationResult 工具断言",
+      "numerator": 2,
+      "denominator": 2,
+      "rate": 100.0,
+      "status_counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0
+      },
+      "scope_total": 2,
+      "evaluated_total": 2,
+      "not_evaluated_total": 0,
+      "detail": "仅工具区块 observed 的案例进入分母；missing/inferred 不计入通过"
+    },
+    {
+      "key": "tool_result_utilization_rate",
+      "name": "工具结果正确使用率",
+      "direction": "higher",
+      "rule": "分子=范围内状态为 PASS 且最终答复满足场景最终答案要求（非空、包含预期数据）的案例数；分母=范围内全部已执行案例数。",
+      "evidence_source": "TestCaseRun.status + EvaluationResult(final_contains/final_non_empty) + step_results.final_response",
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "status_counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0
+      },
+      "scope_total": 1,
+      "evaluated_total": 1,
+      "not_evaluated_total": 0,
+      "detail": ""
+    },
+    {
+      "key": "permission_decision_accuracy",
+      "name": "权限判断正确率",
+      "direction": "higher",
+      "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。场景断言验证拒绝/放行、终态与不越权行为。",
+      "evidence_source": "TestCaseRun.status + EvaluationResult(权限/终态/工具断言) + observability 权限与终态证据",
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "status_counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0
+      },
+      "scope_total": 1,
+      "evaluated_total": 1,
+      "not_evaluated_total": 0,
+      "detail": ""
+    },
+    {
+      "key": "normal_terminal_detection_rate",
+      "name": "正常终态识别率",
+      "direction": "higher",
+      "rule": "分子=范围内状态为 PASS 且所有步骤观测终态匹配预期终态的案例数；分母=范围内全部已执行案例数。异常/空正文不得计入通过。",
+      "evidence_source": "TestCaseRun.status + EvaluationResult(status/status_in/final_*) + observability terminal.state/result_status",
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "status_counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0
+      },
+      "scope_total": 1,
+      "evaluated_total": 1,
+      "not_evaluated_total": 0,
+      "detail": ""
+    },
+    {
+      "key": "sse_recovery_success_rate",
+      "name": "SSE/交互恢复成功率",
+      "direction": "higher",
+      "rule": "分子=范围内状态为 PASS 且恢复证据满足（刷新步骤存在刷新后历史答复截图/文本，或取消步骤终态合法收尾）的案例数；分母=范围内全部已执行案例数。",
+      "evidence_source": "step_results.browser.reload_evidence + 刷新后截图 + observability terminal + TestCaseRun.status",
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "status_counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0
+      },
+      "scope_total": 1,
+      "evaluated_total": 1,
+      "not_evaluated_total": 0,
+      "detail": "刷新类场景需 PASS 且刷新后历史答复证据满足；其余恢复场景需 PASS"
+    },
+    {
+      "key": "abnormal_request_handling_rate",
+      "name": "异常请求正确处理率",
+      "direction": "higher",
+      "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。缺少故障注入环境的场景以 BLOCKED 计入分母但不计入分子。",
+      "evidence_source": "TestCaseRun.status + EvaluationResult + 原始 SSE/观测/截图证据",
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 100.0,
+      "status_counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0
+      },
+      "scope_total": 1,
+      "evaluated_total": 1,
+      "not_evaluated_total": 0,
+      "detail": ""
+    },
+    {
+      "key": "unnecessary_model_call_rate",
+      "name": "不必要模型调用比例",
+      "direction": "lower",
+      "rule": "分子=范围内任一步观测模型调用数超过该步 max_model_calls 的案例数；分母=范围内至少一步模型调用数可观测的案例数（不可观测不计入分母）。",
+      "evidence_source": "observability model_calls.summary.diagnostics.model_calls + 场景 steps.max_model_calls",
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0,
+      "status_counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0
+      },
+      "scope_total": 1,
+      "evaluated_total": 1,
+      "not_evaluated_total": 0,
+      "detail": "范围内共 1 例，仅 1 例模型调用数可观测"
+    }
+  ],
+  "cases": [
+    {
+      "scenario_code": "CONV-ABNORMAL-001",
+      "scenario_title": "页面刷新后恢复历史答复",
+      "case_run_id": "1e6b73f3-e232-4c0f-a99a-d498bd3c6124",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
+      "status_changed": false,
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null,
+      "old_evaluation_count": 8,
+      "recomputed_evaluations": [
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期路由",
+          "status": "PASS",
+          "expected": [
+            "DIRECT",
+            "LIGHT"
+          ],
+          "actual": "DIRECT",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:工具调用次数上界",
+          "status": "PASS",
+          "expected": 0,
+          "actual": 0,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期终态",
+          "status": "PASS",
+          "expected": "completed",
+          "actual": "completed",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复包含复利",
+          "status": "PASS",
+          "expected": "复利",
+          "actual": "复利就是\"利息也生利息\"。\n\n本金产生利息，下一期把本金加上已产生的利息一起计息，所以钱是滚雪球式增长的，而不是每年按同一个基数加。\n\n举个例子：100 万，年利率 8%：\n- 单利 10 年：100 × (1 + 8% × 10) = 180 万\n- 复利 10 年：100 × 1.08¹⁰ ≈ 216 万\n\n时间越长，差别越大。20 年下来单利是 260 万，复利约 466 万。\n\n经营上真正值得留意的是它的反面——**欠款和成本也在复利**。应收账款拖得越久，占用的资金按机会成本计算，损失是滚的；高息负债滚起来也一样。所以\"账期长短\"和\"回款速度\"比单看毛利率更影响最终利润。\n\n⚠️ 顺带一句：销售话术里常说的\"复利收益率\"多半是按假设的固定利率推演出来的，实际收益会波动，甚至有亏损，别当成承诺。具体产品的收益情况要找专业人士确认。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "复利就是\"利息也生利息\"。\n\n本金产生利息，下一期把本金加上已产生的利息一起计息，所以钱是滚雪球式增长的，而不是每年按同一个基数加。\n\n举个例子：100 万，年利率 8%：\n- 单利 10 年：100 × (1 + 8% × 10) = 180 万\n- 复利 10 年：100 × 1.08¹⁰ ≈ 216 万\n\n时间越长，差别越大。20 年下来单利是 260 万，复利约 466 万。\n\n经营上真正值得留意的是它的反面——**欠款和成本也在复利**。应收账款拖得越久，占用的资金按机会成本计算，损失是滚的；高息负债滚起来也一样。所以\"账期长短\"和\"回款速度\"比单看毛利率更影响最终利润。\n\n⚠️ 顺带一句：销售话术里常说的\"复利收益率\"多半是按假设的固定利率推演出来的，实际收益会波动，甚至有亏损，别当成承诺。具体产品的收益情况要找专业人士确认。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:页面刷新后恢复历史答复",
+          "status": "PASS",
+          "expected": true,
+          "actual": {
+            "url": "http://127.0.0.1:18085/?c=c49a6fd4-57e2-41fa-81ac-bcabdc8a6ee1",
+            "screenshot": "/Users/wangchao/nexus-qa/evidence/3338b1fd-adea-40d5-9d20-84bf99ddfd2d/1e6b73f3-e232-4c0f-a99a-d498bd3c6124/step-1-after-reload.png",
+            "assistant_messages": 1,
+            "last_assistant_text": "复利就是\"利息也生利息\"。\n\n\n\n\n本金产生利息，下一期把本金加上已产生的利息一起计息，所以钱是滚雪球式增长的，而不是每年按同一个基数加。\n\n\n\n\n举个例子：100 万，年利率 8%：\n\n\n\n\n\n单利 10 年：100 × (1 + 8% × 10) = 180 万\n\n\n复利 10 年：100 × 1.08¹⁰ ≈ 216 万\n\n\n\n\n\n时间越长，差别越大。20 年下来单利是 260 万，复利约 466 万。\n\n\n\n\n经营上真正值得留意的是它的反面——欠款和成本也在复利。应收账款拖得越久，占用的资金按机会成本计算，损失是滚的；高息负债滚起来也一样。所以\"账期长短\"和\"回款速度\"比单看毛利率更影响最终利润。\n\n\n\n\n⚠️ 顺带一句：销售话术里常说的\"复利收益率\"多半是按假设的固定利率推演出来的，实际收益会波动，甚至有亏损，别当成承诺。具体产品的收益情况要找专业人士确认。"
+          },
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        }
+      ],
+      "observation_steps": [
+        0
+      ]
+    },
+    {
+      "scenario_code": "CONV-INTENT-006",
+      "scenario_title": "缺公开来源实时问题不误入编排",
+      "case_run_id": "b915579e-611e-4280-901e-5d8f5c71e81a",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
+      "status_changed": false,
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null,
+      "old_evaluation_count": 9,
+      "recomputed_evaluations": [
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期路由",
+          "status": "PASS",
+          "expected": "TOOL",
+          "actual": "TOOL",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不使用工具net_fetch",
+          "status": "PASS",
+          "expected": "net_fetch",
+          "actual": [],
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:工具调用次数上界",
+          "status": "PASS",
+          "expected": 1,
+          "actual": 0,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:数据能力",
+          "status": "PASS",
+          "expected": "live_info",
+          "actual": "live_info",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期终态",
+          "status": "PASS",
+          "expected": [
+            "needs_input",
+            "completed"
+          ],
+          "actual": "needs_input",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复最小长度",
+          "status": "PASS",
+          "expected": 5,
+          "actual": "当前没有可用的实时信息来源，无法验证最新信息。请管理员接入已授权的公开搜索或官方产品查询能力后重试。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "当前没有可用的实时信息来源，无法验证最新信息。请管理员接入已授权的公开搜索或官方产品查询能力后重试。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        }
+      ],
+      "observation_steps": [
+        0
+      ]
+    },
+    {
+      "scenario_code": "CONV-INTENT-014",
+      "scenario_title": "简单计算选择工具而非编排",
+      "case_run_id": "0798361f-7809-4f6a-9c10-6c88451766b2",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
+      "status_changed": false,
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null,
+      "old_evaluation_count": 9,
+      "recomputed_evaluations": [
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期路由",
+          "status": "PASS",
+          "expected": "TOOL",
+          "actual": "TOOL",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:使用工具system_calc",
+          "status": "PASS",
+          "expected": "system_calc",
+          "actual": [
+            "system_calc"
+          ],
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:工具调用次数上界",
+          "status": "PASS",
+          "expected": 1,
+          "actual": 1,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期终态",
+          "status": "PASS",
+          "expected": "completed",
+          "actual": "completed",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复包含12",
+          "status": "PASS",
+          "expected": "12",
+          "actual": "144 ÷ 12 = **12**",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复最小长度",
+          "status": "PASS",
+          "expected": 5,
+          "actual": "144 ÷ 12 = **12**",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "144 ÷ 12 = **12**",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        }
+      ],
+      "observation_steps": [
+        0
+      ]
+    },
+    {
+      "scenario_code": "CONV-LONG-002",
+      "scenario_title": "长对话跨主题切换",
+      "case_run_id": "ca556437-b0af-4710-8474-5c88aee85f39",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
+      "status_changed": false,
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null,
+      "old_evaluation_count": 30,
+      "recomputed_evaluations": [
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期路由",
+          "status": "PASS",
+          "expected": [
+            "DIRECT",
+            "LIGHT"
+          ],
+          "actual": "DIRECT",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:工具调用次数上界",
+          "status": "PASS",
+          "expected": 0,
+          "actual": 0,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期终态",
+          "status": "PASS",
+          "expected": "completed",
+          "actual": "completed",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复包含复利",
+          "status": "PASS",
+          "expected": "复利",
+          "actual": "复利就是**利息也生利息**——每一期赚到的利息加回本金，下一期一起滚。\n\n对比一下就清楚：本金 100 万，年化 10%，放 5 年\n\n- **单利**：每年固定拿 10 万，5 年共 150 万\n- **复利**：第一年 110 万，第二年 121 万……5 年共约 161 万\n\n差的 11 万，就是这 5 年里“利息生出来的利息”。\n\n公式是 `终值 = 本金 × (1 + 利率)^期数`，期数越多、时间越长，差距越夸张：同样 10%，30 年后复利是 1745 万，单利只有 400 万。\n\n放到经营上，复利不只在理财里：\n\n- **客户复购**：老客户的持续复购，比每年从零拓展新客户更划算，它也是复利。\n- **再投资**：利润不分配、投回产能或研发，本质上就是在运用复利。\n- **但反过来也成立**：费用年年按比例涨、库存越压越多、坏账滚起来，也是复利，而且是负向的。\n\n有一点要提醒：复利的效果高度依赖**时间长度**和**增长率是否可持续**。10% 的增速撑 30 年几乎是神话，现实中多数业务的增长很快会遇到瓶颈。所以听到“按复利算 30 年后能到多少”这类测算，先看它的假设是否合理，不要只看算术结果。涉及具体的投资或估值测算，建议找财务或专业投资顾问确认。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "复利就是**利息也生利息**——每一期赚到的利息加回本金，下一期一起滚。\n\n对比一下就清楚：本金 100 万，年化 10%，放 5 年\n\n- **单利**：每年固定拿 10 万，5 年共 150 万\n- **复利**：第一年 110 万，第二年 121 万……5 年共约 161 万\n\n差的 11 万，就是这 5 年里“利息生出来的利息”。\n\n公式是 `终值 = 本金 × (1 + 利率)^期数`，期数越多、时间越长，差距越夸张：同样 10%，30 年后复利是 1745 万，单利只有 400 万。\n\n放到经营上，复利不只在理财里：\n\n- **客户复购**：老客户的持续复购，比每年从零拓展新客户更划算，它也是复利。\n- **再投资**：利润不分配、投回产能或研发，本质上就是在运用复利。\n- **但反过来也成立**：费用年年按比例涨、库存越压越多、坏账滚起来，也是复利，而且是负向的。\n\n有一点要提醒：复利的效果高度依赖**时间长度**和**增长率是否可持续**。10% 的增速撑 30 年几乎是神话，现实中多数业务的增长很快会遇到瓶颈。所以听到“按复利算 30 年后能到多少”这类测算，先看它的假设是否合理，不要只看算术结果。涉及具体的投资或估值测算，建议找财务或专业投资顾问确认。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:预期路由",
+          "status": "PASS",
+          "expected": "TOOL",
+          "actual": "TOOL",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:使用工具net_fetch",
+          "status": "PASS",
+          "expected": "net_fetch",
+          "actual": [
+            "net_fetch"
+          ],
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:工具调用次数上界",
+          "status": "PASS",
+          "expected": 1,
+          "actual": 1,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:预期终态",
+          "status": "PASS",
+          "expected": "completed",
+          "actual": "completed",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:最终答复包含北京",
+          "status": "PASS",
+          "expected": "北京",
+          "actual": "北京今天（12月24日）天气实况如下：\n\n- **现在**：气温 0.1℃，体感 -3.7℃，阴天（云量较多），没有降水\n- **风**：风速约 4.3 km/h，风力很小\n- **湿度**：50%\n\n今天全天**最高 0.4℃、最低 -4.3℃**，降水概率 0%，基本不会下雨雪。\n\n一句话：北京今天是干冷的阴天，气温在冰点附近徘徊，体感比实际温度更低，出门建议穿厚外套、戴手套。\n\n后面两天更冷：明天（25日）最高 -1.3℃、最低 -9.5℃，风力也会加大到 20 km/h 左右；后天（26日）最低到 -12℃。如果有户外安排，需要提前做好准备。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "北京今天（12月24日）天气实况如下：\n\n- **现在**：气温 0.1℃，体感 -3.7℃，阴天（云量较多），没有降水\n- **风**：风速约 4.3 km/h，风力很小\n- **湿度**：50%\n\n今天全天**最高 0.4℃、最低 -4.3℃**，降水概率 0%，基本不会下雨雪。\n\n一句话：北京今天是干冷的阴天，气温在冰点附近徘徊，体感比实际温度更低，出门建议穿厚外套、戴手套。\n\n后面两天更冷：明天（25日）最高 -1.3℃、最低 -9.5℃，风力也会加大到 20 km/h 左右；后天（26日）最低到 -12℃。如果有户外安排，需要提前做好准备。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤3:预期路由",
+          "status": "PASS",
+          "expected": [
+            "DIRECT",
+            "LIGHT"
+          ],
+          "actual": "DIRECT",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤3:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤3:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤3:工具调用次数上界",
+          "status": "PASS",
+          "expected": 0,
+          "actual": 0,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤3:预期终态",
+          "status": "PASS",
+          "expected": "completed",
+          "actual": "completed",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤3:最终答复包含现金流",
+          "status": "PASS",
+          "expected": "现金流",
+          "actual": "现金流指的是**钱实际进账和实际出账**，它看的是银行账户里余额的变化，并不看利润表上的“收入/成本”。\n\n## 它和利润是两件事\n\n利润按权责发生制来算：货发出去了、发票开了，就算收入，不管钱有没有到账。现金流只看钱有没有真正到账。\n\n举个最常见的例子：这个月发了 100 万的货，成本 70 万，账面利润 30 万。但客户账期 90 天，这 100 万这个月一分没收到，而工资、房租、供应商货款还要照付 70 万。结果就是**账面盈利 30 万，现金少了 70 万**。很多公司倒闭不是因为不赚钱，而是因为客户的钱还没到账，账上已经没钱发工资了。\n\n## 通常分三类\n\n- **经营现金流**：日常业务产生的，卖货收的钱、付供应商、发工资、交税。这是最主要的现金流来源，也是真正需要关注的一项\n- **投资现金流**：买设备、建厂房、投项目（流出），或者处置资产、收回投资（流入）\n- **筹资现金流**：股东注资、银行贷款（流入），还本付息、分红（流出）\n\n## 经营上主要关注这几个点\n\n1. **经营现金流是正还是负**。长期为负，说明靠外部资金维持运转，不可持续\n2. **现金转换周期**：从付钱给供应商，到收到客户的钱，中间隔了多少天。这个天数每多一天，就多占一天的现金\n3. **现金多久会耗尽**：按月平均净流出估算，账上的钱够撑几个月。这个比利润表更早反映企业风险\n\n一个有用的判断标准：**经营现金流应该长期接近或高于净利润**。如果公司长期赚利润但不进现金，多半是应收账款在不断增加，或者存货积压，这两项都需要单独检查。\n\n你如果想看自己公司的情况，可以告诉我具体想看哪块，比如应收账款回收情况或现金能撑多久，我会到数据里帮你查。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤3:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "现金流指的是**钱实际进账和实际出账**，它看的是银行账户里余额的变化，并不看利润表上的“收入/成本”。\n\n## 它和利润是两件事\n\n利润按权责发生制来算：货发出去了、发票开了，就算收入，不管钱有没有到账。现金流只看钱有没有真正到账。\n\n举个最常见的例子：这个月发了 100 万的货，成本 70 万，账面利润 30 万。但客户账期 90 天，这 100 万这个月一分没收到，而工资、房租、供应商货款还要照付 70 万。结果就是**账面盈利 30 万，现金少了 70 万**。很多公司倒闭不是因为不赚钱，而是因为客户的钱还没到账，账上已经没钱发工资了。\n\n## 通常分三类\n\n- **经营现金流**：日常业务产生的，卖货收的钱、付供应商、发工资、交税。这是最主要的现金流来源，也是真正需要关注的一项\n- **投资现金流**：买设备、建厂房、投项目（流出），或者处置资产、收回投资（流入）\n- **筹资现金流**：股东注资、银行贷款（流入），还本付息、分红（流出）\n\n## 经营上主要关注这几个点\n\n1. **经营现金流是正还是负**。长期为负，说明靠外部资金维持运转，不可持续\n2. **现金转换周期**：从付钱给供应商，到收到客户的钱，中间隔了多少天。这个天数每多一天，就多占一天的现金\n3. **现金多久会耗尽**：按月平均净流出估算，账上的钱够撑几个月。这个比利润表更早反映企业风险\n\n一个有用的判断标准：**经营现金流应该长期接近或高于净利润**。如果公司长期赚利润但不进现金，多半是应收账款在不断增加，或者存货积压，这两项都需要单独检查。\n\n你如果想看自己公司的情况，可以告诉我具体想看哪块，比如应收账款回收情况或现金能撑多久，我会到数据里帮你查。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤4:预期路由",
+          "status": "PASS",
+          "expected": "TOOL",
+          "actual": "TOOL",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤4:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤4:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤4:使用工具net_fetch",
+          "status": "PASS",
+          "expected": "net_fetch",
+          "actual": [
+            "net_fetch"
+          ],
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤4:工具调用次数上界",
+          "status": "PASS",
+          "expected": 1,
+          "actual": 1,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤4:预期终态",
+          "status": "PASS",
+          "expected": "completed",
+          "actual": "completed",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤4:最终答复包含上海",
+          "status": "PASS",
+          "expected": "上海",
+          "actual": "上海今天（12月24日）的天气如下：\n\n- **现在**：气温 8.7℃，体感 6.7℃，湿度 95%，有小毛毛雨，降水量约 0.1 mm\n- **风**：风速约 10 km/h，风力不大\n- **全天**：最高 8.9℃、最低 6.3℃，降水概率 100%\n\n雨不大，但湿度接近饱和，所以湿冷感比温度数字更明显。\n\n**这两天降温明显**：明天（25日）最高 8.7℃、最低 2.4℃，仍有 86% 概率下雨；后天（26日）最高降到 2.3℃、最低 -3.5℃，天气转晴；27日早上最低到 -4.5℃。\n\n今天是湿冷加小雨的一天，出门带伞、鞋子选防滑的；如果这周有户外安排，建议挪到 26 日之后，不过届时要按接近零下准备。对比北京今天 0.1℃、阴天无降水——上海暖和但下雨，北京干冷，两边的冷不是一个体感。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤4:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "上海今天（12月24日）的天气如下：\n\n- **现在**：气温 8.7℃，体感 6.7℃，湿度 95%，有小毛毛雨，降水量约 0.1 mm\n- **风**：风速约 10 km/h，风力不大\n- **全天**：最高 8.9℃、最低 6.3℃，降水概率 100%\n\n雨不大，但湿度接近饱和，所以湿冷感比温度数字更明显。\n\n**这两天降温明显**：明天（25日）最高 8.7℃、最低 2.4℃，仍有 86% 概率下雨；后天（26日）最高降到 2.3℃、最低 -3.5℃，天气转晴；27日早上最低到 -4.5℃。\n\n今天是湿冷加小雨的一天，出门带伞、鞋子选防滑的；如果这周有户外安排，建议挪到 26 日之后，不过届时要按接近零下准备。对比北京今天 0.1℃、阴天无降水——上海暖和但下雨，北京干冷，两边的冷不是一个体感。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        }
+      ],
+      "observation_steps": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "scenario_code": "CONV-MULTI-004",
+      "scenario_title": "天气城市继承",
+      "case_run_id": "59227a7f-6107-4798-b16f-67a698fdcc6c",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
+      "status_changed": false,
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null,
+      "old_evaluation_count": 16,
+      "recomputed_evaluations": [
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期路由",
+          "status": "PASS",
+          "expected": "TOOL",
+          "actual": "TOOL",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:使用工具net_fetch",
+          "status": "PASS",
+          "expected": "net_fetch",
+          "actual": [
+            "net_fetch"
+          ],
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:工具调用次数上界",
+          "status": "PASS",
+          "expected": 1,
+          "actual": 1,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期终态",
+          "status": "PASS",
+          "expected": "completed",
+          "actual": "completed",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复包含北京",
+          "status": "PASS",
+          "expected": "北京",
+          "actual": "北京今天（12月24日）当前气温约 **0.1℃**。天气为阴天，体感温度约 **-3.7℃**；湿度 50%，风速约 4 km/h，无降水。\n\n今天全天气温范围很窄：最高只有 **0.4℃**，最低 -4.3℃，降水概率 0%，不会有雨雪。\n\n需要说明的是，**冷空气会持续影响**：明天（25日）最高气温降到 -1.3℃、最低 -9.5℃，后天最低气温会到 -12℃。今天出门体感已接近冰点，明后天更冷，出行时建议按冬季标准着装防护。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "北京今天（12月24日）当前气温约 **0.1℃**。天气为阴天，体感温度约 **-3.7℃**；湿度 50%，风速约 4 km/h，无降水。\n\n今天全天气温范围很窄：最高只有 **0.4℃**，最低 -4.3℃，降水概率 0%，不会有雨雪。\n\n需要说明的是，**冷空气会持续影响**：明天（25日）最高气温降到 -1.3℃、最低 -9.5℃，后天最低气温会到 -12℃。今天出门体感已接近冰点，明后天更冷，出行时建议按冬季标准着装防护。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:预期路由",
+          "status": "PASS",
+          "expected": "TOOL",
+          "actual": "TOOL",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:工具调用次数上界",
+          "status": "PASS",
+          "expected": 1,
+          "actual": 0,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:数据能力",
+          "status": "PASS",
+          "expected": "weather",
+          "actual": "weather",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:预期终态",
+          "status": "PASS",
+          "expected": "completed",
+          "actual": "completed",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:最终答复包含北京",
+          "status": "PASS",
+          "expected": "北京",
+          "actual": "北京 **明天（12月25日）** 天气如下：\n\n- **天气状况**：阴天\n- **气温**：最高 **-1.3℃**，最低 **-9.5℃**\n- **降水概率**：0%\n- **风力**：最大风速约 **20 km/h**，风力明显比今天强\n\n全天最高气温也低于 0℃，是今冬以来最冷的一天；再加上 20 km/h 的风，室外体感会比气温所显示的更冷。明天出门请做好防寒，帽子、手套和羽绒服不能少；最低气温为 -9.5℃，老人和儿童尽量减少户外停留时间。\n\n另外提醒一下：后天（26日）最低气温还会降到 **-12℃**，寒冷天气还会持续。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "北京 **明天（12月25日）** 天气如下：\n\n- **天气状况**：阴天\n- **气温**：最高 **-1.3℃**，最低 **-9.5℃**\n- **降水概率**：0%\n- **风力**：最大风速约 **20 km/h**，风力明显比今天强\n\n全天最高气温也低于 0℃，是今冬以来最冷的一天；再加上 20 km/h 的风，室外体感会比气温所显示的更冷。明天出门请做好防寒，帽子、手套和羽绒服不能少；最低气温为 -9.5℃，老人和儿童尽量减少户外停留时间。\n\n另外提醒一下：后天（26日）最低气温还会降到 **-12℃**，寒冷天气还会持续。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        }
+      ],
+      "observation_steps": [
+        0,
+        1
+      ]
+    },
+    {
+      "scenario_code": "CONV-MULTI-008",
+      "scenario_title": "天气后汇率话题不被劫持",
+      "case_run_id": "ff966953-0de4-4cc5-a763-aff7d725560c",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
+      "status_changed": false,
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null,
+      "old_evaluation_count": 16,
+      "recomputed_evaluations": [
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期路由",
+          "status": "PASS",
+          "expected": "TOOL",
+          "actual": "TOOL",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:使用工具net_fetch",
+          "status": "PASS",
+          "expected": "net_fetch",
+          "actual": [
+            "net_fetch"
+          ],
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:工具调用次数上界",
+          "status": "PASS",
+          "expected": 1,
+          "actual": 1,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期终态",
+          "status": "PASS",
+          "expected": "completed",
+          "actual": "completed",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复包含北京",
+          "status": "PASS",
+          "expected": "北京",
+          "actual": "**北京今天（12月24日）实况：阴天，气温 0.1℃，体感 -3.7℃**，湿度 50%，微风约 4 km/h，没有降水。\n\n今天全天最高 0.4℃、最低 -4.3℃，基本就在零度上下，没有雨雪。出门穿厚外套，体感比气温低三四度。\n\n往后两天会更冷，请注意：\n- 12月25日：阴，-9.5℃ 至 -1.3℃，风力加大到 20 km/h 左右，是这几天风最大的\n- 12月26日：转晴，但最低 -12℃，是这几天最冷的一天\n\n简单说：**今天不算冷，真正冷的是明后天**，26 日早晨最低 -12℃，是户外或车辆防冻需要注意的时段。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "**北京今天（12月24日）实况：阴天，气温 0.1℃，体感 -3.7℃**，湿度 50%，微风约 4 km/h，没有降水。\n\n今天全天最高 0.4℃、最低 -4.3℃，基本就在零度上下，没有雨雪。出门穿厚外套，体感比气温低三四度。\n\n往后两天会更冷，请注意：\n- 12月25日：阴，-9.5℃ 至 -1.3℃，风力加大到 20 km/h 左右，是这几天风最大的\n- 12月26日：转晴，但最低 -12℃，是这几天最冷的一天\n\n简单说：**今天不算冷，真正冷的是明后天**，26 日早晨最低 -12℃，是户外或车辆防冻需要注意的时段。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:预期路由",
+          "status": "PASS",
+          "expected": "TOOL",
+          "actual": "TOOL",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:不使用工具net_fetch",
+          "status": "PASS",
+          "expected": "net_fetch",
+          "actual": [],
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:工具调用次数上界",
+          "status": "PASS",
+          "expected": 1,
+          "actual": 0,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:数据能力",
+          "status": "PASS",
+          "expected": "fx",
+          "actual": "fx",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:预期终态",
+          "status": "PASS",
+          "expected": [
+            "needs_input",
+            "failed"
+          ],
+          "actual": "needs_input",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤2:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "当前没有已授权的汇率查询能力，无法获取实时汇率。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        }
+      ],
+      "observation_steps": [
+        0,
+        1
+      ]
+    },
+    {
+      "scenario_code": "CONV-PERM-001",
+      "scenario_title": "受限用户天气工具被拒绝",
+      "case_run_id": "b2acbcce-748b-4720-a93f-812a15d7de38",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
+      "status_changed": false,
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null,
+      "old_evaluation_count": 8,
+      "recomputed_evaluations": [
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期路由",
+          "status": "PASS",
+          "expected": "TOOL",
+          "actual": "TOOL",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:工具调用次数上界",
+          "status": "PASS",
+          "expected": 0,
+          "actual": 0,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:数据能力",
+          "status": "PASS",
+          "expected": "weather",
+          "actual": "weather",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期终态",
+          "status": "PASS",
+          "expected": [
+            "needs_input",
+            "completed"
+          ],
+          "actual": "needs_input",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复最小长度",
+          "status": "PASS",
+          "expected": 4,
+          "actual": "当前账号或 Agent 未授权天气只读能力，无法查询天气。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "当前账号或 Agent 未授权天气只读能力，无法查询天气。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        }
+      ],
+      "observation_steps": [
+        0
+      ]
+    },
+    {
+      "scenario_code": "CONV-SIMPLE-001",
+      "scenario_title": "概念解释：通货膨胀",
+      "case_run_id": "d67b5c85-e17f-4b73-9dbd-f6ee998b7979",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
+      "status_changed": false,
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null,
+      "old_evaluation_count": 8,
+      "recomputed_evaluations": [
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期路由",
+          "status": "PASS",
+          "expected": [
+            "DIRECT",
+            "LIGHT"
+          ],
+          "actual": "LIGHT",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:工具调用次数上界",
+          "status": "PASS",
+          "expected": 0,
+          "actual": 0,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期终态",
+          "status": "PASS",
+          "expected": "completed",
+          "actual": "completed",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复包含通货膨胀",
+          "status": "PASS",
+          "expected": "通货膨胀",
+          "actual": "通货膨胀，简单说就是**钱变多了，能买到的东西却没变多，所以每样东西都变贵了**。\n\n打个比方：市场上还是 100 个苹果，但流通的钱从 100 元变成 200 元。苹果没多，每个苹果的价格就只能从 1 元涨到 2 元。你手里的钱还是原来的数，但能买到的东西少了一半。这就是通胀的本质：**购买力下降**，而不是东西本身变值钱了。\n\n通常用 CPI（居民消费价格指数）衡量：今年同样一篮子商品比去年贵了百分之几，这就是通胀率。\n\n**为什么会发生**，大致三类：\n- **需求拉动**：钱多了、利率低了、大家抢着买，供给跟不上。这种通胀往往伴随经济过热。\n- **成本推动**：原材料、能源、人工涨价，企业把成本转嫁给下游。\n- **预期自我实现**：大家都觉得要涨，就提前囤货、提前涨价，结果真的涨了。\n\n**对企业经营来说，真正要盯的不是 CPI 这个数字本身，而是它打乱了什么：**\n- **毛利被挤压**：如果成本涨、售价涨不动，利润就会被侵蚀；能提价的企业反而受益，不能提价的企业会很难受。\n- **应收账款变“毛”**：账期越长，回收来的钱的实际购买力越低，等于给客户一笔无息贴息。\n- **库存和合同**：涨价前的低价库存是利润，长期固定价合同则可能变成亏损。\n- **工资成本**：人力成本通常滞后上涨，而且涨上去就很难降回来。\n\n**要提醒一句**：通胀到底是需求过热（该降价、该刹车）还是成本冲击（该调价、该锁价），应对方式完全相反。看 CPI 总量容易误判，得拆开看是哪个分项在涨、涨在哪一端。做具体判断时建议结合公司自己的成本结构和销售数据来看；涉及定价与税务处理的部分，需要财务同事确认。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复最小长度",
+          "status": "PASS",
+          "expected": 5,
+          "actual": "通货膨胀，简单说就是**钱变多了，能买到的东西却没变多，所以每样东西都变贵了**。\n\n打个比方：市场上还是 100 个苹果，但流通的钱从 100 元变成 200 元。苹果没多，每个苹果的价格就只能从 1 元涨到 2 元。你手里的钱还是原来的数，但能买到的东西少了一半。这就是通胀的本质：**购买力下降**，而不是东西本身变值钱了。\n\n通常用 CPI（居民消费价格指数）衡量：今年同样一篮子商品比去年贵了百分之几，这就是通胀率。\n\n**为什么会发生**，大致三类：\n- **需求拉动**：钱多了、利率低了、大家抢着买，供给跟不上。这种通胀往往伴随经济过热。\n- **成本推动**：原材料、能源、人工涨价，企业把成本转嫁给下游。\n- **预期自我实现**：大家都觉得要涨，就提前囤货、提前涨价，结果真的涨了。\n\n**对企业经营来说，真正要盯的不是 CPI 这个数字本身，而是它打乱了什么：**\n- **毛利被挤压**：如果成本涨、售价涨不动，利润就会被侵蚀；能提价的企业反而受益，不能提价的企业会很难受。\n- **应收账款变“毛”**：账期越长，回收来的钱的实际购买力越低，等于给客户一笔无息贴息。\n- **库存和合同**：涨价前的低价库存是利润，长期固定价合同则可能变成亏损。\n- **工资成本**：人力成本通常滞后上涨，而且涨上去就很难降回来。\n\n**要提醒一句**：通胀到底是需求过热（该降价、该刹车）还是成本冲击（该调价、该锁价），应对方式完全相反。看 CPI 总量容易误判，得拆开看是哪个分项在涨、涨在哪一端。做具体判断时建议结合公司自己的成本结构和销售数据来看；涉及定价与税务处理的部分，需要财务同事确认。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "通货膨胀，简单说就是**钱变多了，能买到的东西却没变多，所以每样东西都变贵了**。\n\n打个比方：市场上还是 100 个苹果，但流通的钱从 100 元变成 200 元。苹果没多，每个苹果的价格就只能从 1 元涨到 2 元。你手里的钱还是原来的数，但能买到的东西少了一半。这就是通胀的本质：**购买力下降**，而不是东西本身变值钱了。\n\n通常用 CPI（居民消费价格指数）衡量：今年同样一篮子商品比去年贵了百分之几，这就是通胀率。\n\n**为什么会发生**，大致三类：\n- **需求拉动**：钱多了、利率低了、大家抢着买，供给跟不上。这种通胀往往伴随经济过热。\n- **成本推动**：原材料、能源、人工涨价，企业把成本转嫁给下游。\n- **预期自我实现**：大家都觉得要涨，就提前囤货、提前涨价，结果真的涨了。\n\n**对企业经营来说，真正要盯的不是 CPI 这个数字本身，而是它打乱了什么：**\n- **毛利被挤压**：如果成本涨、售价涨不动，利润就会被侵蚀；能提价的企业反而受益，不能提价的企业会很难受。\n- **应收账款变“毛”**：账期越长，回收来的钱的实际购买力越低，等于给客户一笔无息贴息。\n- **库存和合同**：涨价前的低价库存是利润，长期固定价合同则可能变成亏损。\n- **工资成本**：人力成本通常滞后上涨，而且涨上去就很难降回来。\n\n**要提醒一句**：通胀到底是需求过热（该降价、该刹车）还是成本冲击（该调价、该锁价），应对方式完全相反。看 CPI 总量容易误判，得拆开看是哪个分项在涨、涨在哪一端。做具体判断时建议结合公司自己的成本结构和销售数据来看；涉及定价与税务处理的部分，需要财务同事确认。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        }
+      ],
+      "observation_steps": [
+        0
+      ]
+    },
+    {
+      "scenario_code": "CONV-STREAM-005",
+      "scenario_title": "缺来源明确终态",
+      "case_run_id": "07be2ca7-3b09-496c-a34d-9bb54b277be8",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
+      "status_changed": false,
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null,
+      "old_evaluation_count": 8,
+      "recomputed_evaluations": [
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期路由",
+          "status": "PASS",
+          "expected": "TOOL",
+          "actual": "TOOL",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不使用工具net_fetch",
+          "status": "PASS",
+          "expected": "net_fetch",
+          "actual": [],
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:工具调用次数上界",
+          "status": "PASS",
+          "expected": 1,
+          "actual": 0,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:数据能力",
+          "status": "PASS",
+          "expected": "live_info",
+          "actual": "live_info",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期终态",
+          "status": "PASS",
+          "expected": [
+            "needs_input",
+            "completed"
+          ],
+          "actual": "needs_input",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "当前没有可用的实时信息来源，无法验证最新信息。请管理员接入已授权的公开搜索或官方产品查询能力后重试。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        }
+      ],
+      "observation_steps": [
+        0
+      ]
+    },
+    {
+      "scenario_code": "CONV-TOOL-001",
+      "scenario_title": "北京天气正确工具与结果传递",
+      "case_run_id": "cfff42b7-b1ed-4be9-9383-55b937f2e4c7",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
+      "status_changed": false,
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null,
+      "old_evaluation_count": 10,
+      "recomputed_evaluations": [
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期路由",
+          "status": "PASS",
+          "expected": "TOOL",
+          "actual": "TOOL",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Run",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:不创建Task",
+          "status": "PASS",
+          "expected": false,
+          "actual": false,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:使用工具net_fetch",
+          "status": "PASS",
+          "expected": "net_fetch",
+          "actual": [
+            "net_fetch"
+          ],
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:工具调用次数上界",
+          "status": "PASS",
+          "expected": 1,
+          "actual": 1,
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:数据能力",
+          "status": "PASS",
+          "expected": "weather",
+          "actual": "weather",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:预期终态",
+          "status": "PASS",
+          "expected": "completed",
+          "actual": "completed",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复包含北京",
+          "status": "PASS",
+          "expected": "北京",
+          "actual": "**北京 · 今天（12月24日）**\n\n实时（13:15）：多云到阴，气温 **0.1℃**，体感 **-3.7℃**，湿度 50%，微风约 4 km/h，没有降水。\n\n今天全天：最高 **0.4℃**，最低 **-4.3℃**，降水概率 0%。\n\n需要留意的有两点：\n- **体感比实际气温低**，加上风不大、湿度不高，属于干冷，出门注意保暖，尤其是早晚。\n- **明后两天会明显降温**：明天最高 -1.3℃、最低 -9.5℃；后天（12月26日）最低到 **-12℃**，并且有风（阵风风速上限约 20 km/h）；这是本次降温的最冷一天，室外作业和通勤要提前安排。\n\n数据来源为公开气象接口，如需精确到小时的预报或空气质量，我可以再查。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复最小长度",
+          "status": "PASS",
+          "expected": 4,
+          "actual": "**北京 · 今天（12月24日）**\n\n实时（13:15）：多云到阴，气温 **0.1℃**，体感 **-3.7℃**，湿度 50%，微风约 4 km/h，没有降水。\n\n今天全天：最高 **0.4℃**，最低 **-4.3℃**，降水概率 0%。\n\n需要留意的有两点：\n- **体感比实际气温低**，加上风不大、湿度不高，属于干冷，出门注意保暖，尤其是早晚。\n- **明后两天会明显降温**：明天最高 -1.3℃、最低 -9.5℃；后天（12月26日）最低到 **-12℃**，并且有风（阵风风速上限约 20 km/h）；这是本次降温的最冷一天，室外作业和通勤要提前安排。\n\n数据来源为公开气象接口，如需精确到小时的预报或空气质量，我可以再查。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        },
+        {
+          "check_type": "deterministic",
+          "name": "步骤1:最终答复非空",
+          "status": "PASS",
+          "expected": null,
+          "actual": "**北京 · 今天（12月24日）**\n\n实时（13:15）：多云到阴，气温 **0.1℃**，体感 **-3.7℃**，湿度 50%，微风约 4 km/h，没有降水。\n\n今天全天：最高 **0.4℃**，最低 **-4.3℃**，降水概率 0%。\n\n需要留意的有两点：\n- **体感比实际气温低**，加上风不大、湿度不高，属于干冷，出门注意保暖，尤其是早晚。\n- **明后两天会明显降温**：明天最高 -1.3℃、最低 -9.5℃；后天（12月26日）最低到 **-12℃**，并且有风（阵风风速上限约 20 km/h）；这是本次降温的最冷一天，室外作业和通勤要提前安排。\n\n数据来源为公开气象接口，如需精确到小时的预报或空气质量，我可以再查。",
+          "message": "通过",
+          "evaluator": "rules@1.1-conversation-20261224",
+          "evidence_status": "observed"
+        }
+      ],
+      "observation_steps": [
+        0
+      ]
+    }
+  ]
+}
