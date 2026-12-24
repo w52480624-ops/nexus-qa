@@ -240,16 +240,20 @@ def main() -> int:
         )
         lines += ["", "## 4. 各运行批次与预算", ""]
         lines += _md_table(
-            ["Run ID", "名称", "结果", "场景数", "Token", "耗时 ms", "证据目录"],
+            ["Run ID", "名称", "实际执行场景（状态 / 场景版本）", "结果", "场景数", "Token", "耗时 ms", "目标 SHA/证据目录"],
             [
                 [
                     run["run_id"],
                     run["name"],
+                    "<br>".join(
+                        f"{item['scenario_code']} ({item['status']} v{item['scenario_version']})"
+                        for item in run.get("scenario_details", [])
+                    ),
                     f"PASS {run['passed_cases']} / FAIL {run['failed_cases']} / BLOCKED {run['blocked_cases']} / ERROR {run['error_cases']} / SKIPPED {run['skipped_cases']}",
                     run["total_cases"],
                     run["total_tokens"],
                     run["total_duration_ms"],
-                    run["evidence_dir"],
+                    f"{run.get('target_sha') or '—'}<br>{run['evidence_dir']}",
                 ]
                 for run in report["runs"]
             ],

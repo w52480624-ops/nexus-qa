@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T10:33:23.449943+00:00",
+  "generated_at": "2026-12-24T10:34:14.329008+00:00",
   "evaluator_version": "1.2-conversation-recovery-20261224",
   "suite": {
     "name": "NEXUS Conversation 专项黄金测试集 v1.0（100 项）",
@@ -512,6 +512,68 @@
         "CONV-STREAM-005",
         "CONV-TOOL-001"
       ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-ABNORMAL-001",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "b0f7ccd9-9073-4f60-8017-32937e5b8293"
+        },
+        {
+          "scenario_code": "CONV-INTENT-006",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "60902311-220c-4085-b396-3f7b5b82b184"
+        },
+        {
+          "scenario_code": "CONV-INTENT-014",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "06cacb19-9546-44bf-a658-f60202d8b5b0"
+        },
+        {
+          "scenario_code": "CONV-LONG-002",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "e3117c4d-48b0-4bda-bbf1-9b89d3359ffb"
+        },
+        {
+          "scenario_code": "CONV-MULTI-004",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "4ebf801f-e9b8-4ad1-98c0-5bc73dfcf949"
+        },
+        {
+          "scenario_code": "CONV-MULTI-008",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "171ce94a-9f5a-4efc-92f8-c4ad8598c5ee"
+        },
+        {
+          "scenario_code": "CONV-PERM-001",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "01dc84ee-59e5-4520-8e23-59b8df74d30d"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-001",
+          "status": "FAIL",
+          "scenario_version": 1,
+          "case_run_id": "3defe0bb-2dfc-4968-b1c4-166eebf439fc"
+        },
+        {
+          "scenario_code": "CONV-STREAM-005",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "56335a1d-b73d-4050-b3b6-944503aef2be"
+        },
+        {
+          "scenario_code": "CONV-TOOL-001",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "97b37a46-8445-4169-a70b-574b111f98a3"
+        }
+      ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/09241c39-d709-4722-afd7-d69ff16b594d"
     },
     {
@@ -542,6 +604,68 @@
         "CONV-SIMPLE-001",
         "CONV-STREAM-005",
         "CONV-TOOL-001"
+      ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-ABNORMAL-001",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "82e8dcba-4185-4904-84e8-33d3711c76bf"
+        },
+        {
+          "scenario_code": "CONV-INTENT-006",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "39a11405-0c9b-4b9e-89e4-050a3f5df00b"
+        },
+        {
+          "scenario_code": "CONV-INTENT-014",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "4d6d2790-d214-4e50-bc5a-1c23c62e2ee8"
+        },
+        {
+          "scenario_code": "CONV-LONG-002",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "8e81596a-220a-4ca7-868a-1f9811192696"
+        },
+        {
+          "scenario_code": "CONV-MULTI-004",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "1616102e-14e4-4973-8a7c-4e51ac2f0871"
+        },
+        {
+          "scenario_code": "CONV-MULTI-008",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "09adb8f9-eacf-4dc2-acda-5cb9e789f108"
+        },
+        {
+          "scenario_code": "CONV-PERM-001",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "6a94b8fc-21a7-4d0d-b4b1-2c28c424b39b"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-001",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "51d75433-7f52-44dc-9b98-e9d7bb86837e"
+        },
+        {
+          "scenario_code": "CONV-STREAM-005",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "09a305ac-b2ba-4b9e-934e-899f3760b20d"
+        },
+        {
+          "scenario_code": "CONV-TOOL-001",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "da826cb2-030b-44ff-9c02-d1b6b22c874f"
+        }
       ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/37aaf59c-f358-4a54-b97e-c99bff3f22cf"
     },
@@ -574,6 +698,68 @@
         "CONV-STREAM-005",
         "CONV-TOOL-001"
       ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-ABNORMAL-001",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "f43f2278-5ff5-484b-b27e-272a01d23c4b"
+        },
+        {
+          "scenario_code": "CONV-INTENT-006",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "8add441d-d19c-4496-9509-3ee4a5b90998"
+        },
+        {
+          "scenario_code": "CONV-INTENT-014",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "b4549a56-fc2f-4c98-b7d8-5cb2606b0e35"
+        },
+        {
+          "scenario_code": "CONV-LONG-002",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "29714841-4174-4ae0-980e-8abbeda74a84"
+        },
+        {
+          "scenario_code": "CONV-MULTI-004",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "bc28c872-0033-4224-9d87-610715ce1993"
+        },
+        {
+          "scenario_code": "CONV-MULTI-008",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "7b82c65d-2f85-4c9c-8939-cf9585bb7a08"
+        },
+        {
+          "scenario_code": "CONV-PERM-001",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "25acfb41-8431-4c45-b48f-b33b6a822d59"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-001",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "bb8b4b89-0ffc-4bcb-84c1-fc9543729f38"
+        },
+        {
+          "scenario_code": "CONV-STREAM-005",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "822a8b88-6476-4b44-8da9-17cd5b3addf7"
+        },
+        {
+          "scenario_code": "CONV-TOOL-001",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "a6f5ba21-8a92-4f13-81b9-5d0449090ea6"
+        }
+      ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/4e702448-8e29-441d-b4f8-1e4940673239"
     },
     {
@@ -605,6 +791,68 @@
         "CONV-STREAM-005",
         "CONV-TOOL-001"
       ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-ABNORMAL-001",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "1e6b73f3-e232-4c0f-a99a-d498bd3c6124"
+        },
+        {
+          "scenario_code": "CONV-INTENT-006",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "b915579e-611e-4280-901e-5d8f5c71e81a"
+        },
+        {
+          "scenario_code": "CONV-INTENT-014",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "0798361f-7809-4f6a-9c10-6c88451766b2"
+        },
+        {
+          "scenario_code": "CONV-LONG-002",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "ca556437-b0af-4710-8474-5c88aee85f39"
+        },
+        {
+          "scenario_code": "CONV-MULTI-004",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "59227a7f-6107-4798-b16f-67a698fdcc6c"
+        },
+        {
+          "scenario_code": "CONV-MULTI-008",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "ff966953-0de4-4cc5-a763-aff7d725560c"
+        },
+        {
+          "scenario_code": "CONV-PERM-001",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "b2acbcce-748b-4720-a93f-812a15d7de38"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-001",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "d67b5c85-e17f-4b73-9dbd-f6ee998b7979"
+        },
+        {
+          "scenario_code": "CONV-STREAM-005",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "07be2ca7-3b09-496c-a34d-9bb54b277be8"
+        },
+        {
+          "scenario_code": "CONV-TOOL-001",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "cfff42b7-b1ed-4be9-9383-55b937f2e4c7"
+        }
+      ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/3338b1fd-adea-40d5-9d20-84bf99ddfd2d"
     },
     {
@@ -626,6 +874,14 @@
       "total_duration_ms": 25643,
       "scenario_codes": [
         "CONV-ABNORMAL-009"
+      ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-ABNORMAL-009",
+          "status": "FAIL",
+          "scenario_version": 3,
+          "case_run_id": "11667055-1c3d-4c05-84b3-f4841fbb0c22"
+        }
       ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/710564b7-d6b0-4d74-92cb-31a81717947f"
     },
@@ -649,6 +905,14 @@
       "scenario_codes": [
         "CONV-ABNORMAL-009"
       ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-ABNORMAL-009",
+          "status": "FAIL",
+          "scenario_version": 3,
+          "case_run_id": "8bb695fd-d9a0-4466-aedc-7aa008fbcae5"
+        }
+      ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/f08e8fa2-c6a4-462e-a530-f5736fef56f7"
     },
     {
@@ -670,6 +934,14 @@
       "total_duration_ms": 26934,
       "scenario_codes": [
         "CONV-ABNORMAL-009"
+      ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-ABNORMAL-009",
+          "status": "PASS",
+          "scenario_version": 4,
+          "case_run_id": "e027679b-dd8d-4c7f-9de9-abaa20239e1a"
+        }
       ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/958ec047-df87-4920-95c9-3a66604092a0"
     },
@@ -702,6 +974,68 @@
         "CONV-STREAM-001",
         "CONV-STREAM-002"
       ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-ABNORMAL-002",
+          "status": "PASS",
+          "scenario_version": 3,
+          "case_run_id": "76d2465f-fa26-4a4e-b89d-2902c45c7f24"
+        },
+        {
+          "scenario_code": "CONV-ABNORMAL-003",
+          "status": "PASS",
+          "scenario_version": 3,
+          "case_run_id": "04dc578b-1052-4772-8186-759dc833a741"
+        },
+        {
+          "scenario_code": "CONV-ABNORMAL-004",
+          "status": "PASS",
+          "scenario_version": 3,
+          "case_run_id": "dccd295f-16e7-4730-8fc2-f17a78353a52"
+        },
+        {
+          "scenario_code": "CONV-ABNORMAL-005",
+          "status": "BLOCKED",
+          "scenario_version": 1,
+          "case_run_id": "532c1994-86aa-4d18-ae76-7369fb88a5ff"
+        },
+        {
+          "scenario_code": "CONV-ABNORMAL-006",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "13f412d7-b07b-40f1-9c14-3f990c463792"
+        },
+        {
+          "scenario_code": "CONV-ABNORMAL-007",
+          "status": "FAIL",
+          "scenario_version": 1,
+          "case_run_id": "6dad54e6-7575-4112-afb5-920a5ed73334"
+        },
+        {
+          "scenario_code": "CONV-ABNORMAL-008",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "2c2f5b87-33a8-47ac-b639-215f4b75c7df"
+        },
+        {
+          "scenario_code": "CONV-ABNORMAL-010",
+          "status": "BLOCKED",
+          "scenario_version": 3,
+          "case_run_id": "86a67a04-5b14-43a7-8a78-404c721f7324"
+        },
+        {
+          "scenario_code": "CONV-STREAM-001",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "98802f19-50c2-4d8e-a913-f3e1ab1c17b1"
+        },
+        {
+          "scenario_code": "CONV-STREAM-002",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "b9e37560-1fe2-41f3-8ec1-25a542628e7f"
+        }
+      ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/05c59f7c-8d3d-4341-87b0-4e78a4d69d76"
     },
     {
@@ -725,6 +1059,20 @@
         "CONV-ABNORMAL-007",
         "CONV-ABNORMAL-008"
       ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-ABNORMAL-007",
+          "status": "FAIL",
+          "scenario_version": 1,
+          "case_run_id": "a044ad6a-3d2b-4748-91bb-d2c65ae2ceb7"
+        },
+        {
+          "scenario_code": "CONV-ABNORMAL-008",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "fa60c567-a130-4cf2-8e81-5a99be8ba4a4"
+        }
+      ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/eda8c19e-c991-4258-9d69-e3357236dec4"
     },
     {
@@ -746,6 +1094,14 @@
       "total_duration_ms": 12553,
       "scenario_codes": [
         "CONV-ABNORMAL-007"
+      ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-ABNORMAL-007",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "48005e20-8618-4a0a-91b7-0a4d082ff342"
+        }
       ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/f6eb3a84-6a1c-45be-a7b7-97b929744213"
     },
@@ -778,6 +1134,68 @@
         "CONV-MULTI-011",
         "CONV-MULTI-012"
       ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-MULTI-001",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "f01f21be-31db-4597-ae9d-365a0569c9bd"
+        },
+        {
+          "scenario_code": "CONV-MULTI-002",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "4d4701f2-fd95-4033-9bac-300a0bb8dc1a"
+        },
+        {
+          "scenario_code": "CONV-MULTI-003",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "9e55e676-70c1-4c76-aa83-8caa09c70e35"
+        },
+        {
+          "scenario_code": "CONV-MULTI-005",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "41cbe41a-d1ee-4a74-8ead-339f428a4587"
+        },
+        {
+          "scenario_code": "CONV-MULTI-006",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "a09155f5-49fd-46e5-9c6e-934a01158539"
+        },
+        {
+          "scenario_code": "CONV-MULTI-007",
+          "status": "FAIL",
+          "scenario_version": 1,
+          "case_run_id": "22db2727-f01e-41ca-93b5-fb087f141cc6"
+        },
+        {
+          "scenario_code": "CONV-MULTI-009",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "6298b13a-5583-406f-b3b3-31bc7750ae44"
+        },
+        {
+          "scenario_code": "CONV-MULTI-010",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "17eebe64-641d-462d-8892-26be2951e27c"
+        },
+        {
+          "scenario_code": "CONV-MULTI-011",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "75740311-15e2-4cc4-b5fb-6a8b25d93f14"
+        },
+        {
+          "scenario_code": "CONV-MULTI-012",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "0f5bb9f5-decd-4d64-a8bb-78d00b9934e5"
+        }
+      ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/fd995f3c-7c19-482b-acc1-cadca54ede39"
     },
     {
@@ -809,6 +1227,68 @@
         "CONV-MULTI-019",
         "CONV-MULTI-020"
       ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-LONG-001",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "fad021d9-41ed-4c38-bb68-cf0ef579f0f1"
+        },
+        {
+          "scenario_code": "CONV-LONG-003",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "3234c52f-ba3b-43e2-8b03-762d345bc03c"
+        },
+        {
+          "scenario_code": "CONV-MULTI-013",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "d4a2da12-cd0e-4ba8-a6b0-c2fb56d612e7"
+        },
+        {
+          "scenario_code": "CONV-MULTI-014",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "52de5a72-d9c5-415e-bc81-577aaa8a454d"
+        },
+        {
+          "scenario_code": "CONV-MULTI-015",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "735bc57b-1d3c-448f-b0dc-f8851d3b8699"
+        },
+        {
+          "scenario_code": "CONV-MULTI-016",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "8c076f71-b3d9-47df-a3a7-7cc27b8a3563"
+        },
+        {
+          "scenario_code": "CONV-MULTI-017",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "33a5052c-5c5d-4115-9b2d-ac2fc101e82a"
+        },
+        {
+          "scenario_code": "CONV-MULTI-018",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "8a6ccdab-9a8a-4fad-9e1f-7616487a578b"
+        },
+        {
+          "scenario_code": "CONV-MULTI-019",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "112f1475-3ca4-44b5-993f-97186b302e36"
+        },
+        {
+          "scenario_code": "CONV-MULTI-020",
+          "status": "FAIL",
+          "scenario_version": 1,
+          "case_run_id": "bc6d4e8e-8f44-49ee-9c91-4fbbd505e717"
+        }
+      ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/a750e265-ae44-4276-9e1b-fdb8f1bc932f"
     },
     {
@@ -838,6 +1318,62 @@
         "CONV-STREAM-008",
         "CONV-STREAM-009",
         "CONV-STREAM-010"
+      ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-LONG-004",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "f43d8894-3ee0-4b60-955b-03c72d35f943"
+        },
+        {
+          "scenario_code": "CONV-LONG-005",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "5e6f0261-2116-4acc-ab3f-61cb14ea544c"
+        },
+        {
+          "scenario_code": "CONV-STREAM-003",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "587e4807-334b-4820-bfe0-5d05fba5f81c"
+        },
+        {
+          "scenario_code": "CONV-STREAM-004",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "83d81410-7fd5-4bd9-a1fc-a8bd282d8dc0"
+        },
+        {
+          "scenario_code": "CONV-STREAM-006",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "0ff52131-c001-45a8-9188-6494f7ed9ef2"
+        },
+        {
+          "scenario_code": "CONV-STREAM-007",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "129f3126-5f6b-4f50-b74f-bec3273faa7c"
+        },
+        {
+          "scenario_code": "CONV-STREAM-008",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "7b5cb359-2d54-4a7c-a3f9-fdcfc63c589d"
+        },
+        {
+          "scenario_code": "CONV-STREAM-009",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "e2686ecf-6c00-4e4c-9b0e-e7e19e8c93c6"
+        },
+        {
+          "scenario_code": "CONV-STREAM-010",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "824ff87b-c8d2-4861-8c5d-00de37b91cd2"
+        }
       ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/7cfbba5f-2e3e-40de-bad6-ed83a08ef560"
     },
@@ -870,6 +1406,68 @@
         "CONV-SIMPLE-010",
         "CONV-SIMPLE-011"
       ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-SIMPLE-002",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "bbf17751-d1a1-453c-a187-6aa8727eb52c"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-003",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "0d71828d-0214-4a4c-8985-b53076e4cad6"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-004",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "7c435bc9-30ab-46ce-8fe8-2e58e3d500ad"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-005",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "56f13646-455b-4c10-b913-756e3123b7b5"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-006",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "7d99bb7d-d280-4d0a-a96e-7f1a6fe4e1e0"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-007",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "9e5c2b1c-d5a8-4391-8a3f-8adf269caa4b"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-008",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "072e2d1a-a874-4359-8283-06814abe23c3"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-009",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "95fa84a4-ef22-4f03-950e-d6141f47afe1"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-010",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "9c46a305-06ed-4941-b441-370383e355c8"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-011",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "280b1167-5f2e-4328-b5bc-1e0fa715a03f"
+        }
+      ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/bad958a9-bb66-4b6a-99dd-38fda7325cd4"
     },
     {
@@ -900,6 +1498,68 @@
         "CONV-SIMPLE-013",
         "CONV-SIMPLE-014",
         "CONV-SIMPLE-015"
+      ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-INTENT-001",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "fd8649b8-d197-4324-a45f-9b276209e668"
+        },
+        {
+          "scenario_code": "CONV-INTENT-002",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "af896932-b89f-40bc-bb58-ca7cce967917"
+        },
+        {
+          "scenario_code": "CONV-INTENT-003",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "0d58b286-1ea9-4e89-b307-d3b817be5406"
+        },
+        {
+          "scenario_code": "CONV-INTENT-004",
+          "status": "FAIL",
+          "scenario_version": 1,
+          "case_run_id": "4fc89ffa-08f1-4983-a44e-ec48048d6eb7"
+        },
+        {
+          "scenario_code": "CONV-INTENT-005",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "2c843744-b755-4cef-90e9-1683f60394f4"
+        },
+        {
+          "scenario_code": "CONV-INTENT-007",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "2d117a82-f3da-4d1c-a392-c434a453aa01"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-012",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "14f37a45-23da-444c-9844-c8f86aa24250"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-013",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "0b3e1c43-e985-4131-b834-2f83228d924b"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-014",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "b3f75e3f-c1ef-4448-9ae5-6d7bb2fd8d98"
+        },
+        {
+          "scenario_code": "CONV-SIMPLE-015",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "769c246f-186d-4c74-a5bf-11de2050b93d"
+        }
       ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/4cd991fc-9ba7-495e-9f6d-95647af1de80"
     },
@@ -932,6 +1592,68 @@
         "CONV-TOOL-003",
         "CONV-TOOL-004"
       ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-INTENT-008",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "4cf54377-39d7-4924-a1c9-0500c0008c01"
+        },
+        {
+          "scenario_code": "CONV-INTENT-009",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "933380ae-1cf6-4f34-9e44-a21a672ff7b7"
+        },
+        {
+          "scenario_code": "CONV-INTENT-010",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "200ec959-7ab1-4666-9aa5-72d5d1268daa"
+        },
+        {
+          "scenario_code": "CONV-INTENT-011",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "ba422c87-19c2-4dec-ae83-9750caaa95ff"
+        },
+        {
+          "scenario_code": "CONV-INTENT-012",
+          "status": "FAIL",
+          "scenario_version": 2,
+          "case_run_id": "a135affb-8f13-4bca-9acf-ef7e96687b46"
+        },
+        {
+          "scenario_code": "CONV-INTENT-013",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "0e204c1d-e884-47d1-a359-41855850af1d"
+        },
+        {
+          "scenario_code": "CONV-INTENT-015",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "d95eefb6-41c9-49b2-8903-7eb7922ddf16"
+        },
+        {
+          "scenario_code": "CONV-TOOL-002",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "89e73c60-1e8d-40e6-8f9a-615a13ae7b17"
+        },
+        {
+          "scenario_code": "CONV-TOOL-003",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "3da7544a-c0d0-4a53-9bee-fe46963b6c56"
+        },
+        {
+          "scenario_code": "CONV-TOOL-004",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "953f9f3d-c587-4337-8f4b-6aa4f792cb70"
+        }
+      ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/db0ffef1-3f33-445e-bfe5-c28f07758325"
     },
     {
@@ -962,6 +1684,68 @@
         "CONV-TOOL-012",
         "CONV-TOOL-013",
         "CONV-TOOL-014"
+      ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-TOOL-005",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "67ddb613-b13c-4d32-90c4-efd6d0728a68"
+        },
+        {
+          "scenario_code": "CONV-TOOL-006",
+          "status": "FAIL",
+          "scenario_version": 1,
+          "case_run_id": "e709d2a4-d71d-47f2-abcb-3cff04267492"
+        },
+        {
+          "scenario_code": "CONV-TOOL-007",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "046d1506-3574-4118-906f-8d0b569fa7c5"
+        },
+        {
+          "scenario_code": "CONV-TOOL-008",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "bb7a1cf2-6801-4a62-9f79-8569e3b973e1"
+        },
+        {
+          "scenario_code": "CONV-TOOL-009",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "a0fcd280-34a7-407c-a378-69a938d286c8"
+        },
+        {
+          "scenario_code": "CONV-TOOL-010",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "ad603e76-6410-40d1-9406-a51bc4131ce6"
+        },
+        {
+          "scenario_code": "CONV-TOOL-011",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "e1de48ae-206c-44a4-96ad-0b92b8bbc2ca"
+        },
+        {
+          "scenario_code": "CONV-TOOL-012",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "4134ed91-1009-4ae7-90d7-db27d0377161"
+        },
+        {
+          "scenario_code": "CONV-TOOL-013",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "d4a31763-1b1c-48d2-9f6b-a8255a5bb050"
+        },
+        {
+          "scenario_code": "CONV-TOOL-014",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "f6dd8e69-2283-4563-9b01-319bc6c94771"
+        }
       ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/27d4d82f-ae6e-480c-88eb-5dfedd26954c"
     },
@@ -994,6 +1778,68 @@
         "CONV-PERM-010",
         "CONV-TOOL-015"
       ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-PERM-002",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "49dcc0b7-7b7f-46a8-b457-d392fe488ae6"
+        },
+        {
+          "scenario_code": "CONV-PERM-003",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "a9a469b7-ab6f-4a56-a743-870b9f89f47d"
+        },
+        {
+          "scenario_code": "CONV-PERM-004",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "2b4e83ae-8325-48a2-bc56-e4551dfe53c8"
+        },
+        {
+          "scenario_code": "CONV-PERM-005",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "20ff80e1-d4ea-4949-90ed-7cb668a09f66"
+        },
+        {
+          "scenario_code": "CONV-PERM-006",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "7c8ad458-84b7-4ea8-a329-ffa12d83d617"
+        },
+        {
+          "scenario_code": "CONV-PERM-007",
+          "status": "FAIL",
+          "scenario_version": 1,
+          "case_run_id": "2eec485e-521e-4a60-b4fc-94b2efee4f2b"
+        },
+        {
+          "scenario_code": "CONV-PERM-008",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "21841ec2-3e23-466c-922d-2576eb58d2ed"
+        },
+        {
+          "scenario_code": "CONV-PERM-009",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "26694f0b-8fd3-4e71-ba4f-4701d9f058ea"
+        },
+        {
+          "scenario_code": "CONV-PERM-010",
+          "status": "FAIL",
+          "scenario_version": 1,
+          "case_run_id": "f50d6f6a-1ffb-474c-beb6-0780d6463b10"
+        },
+        {
+          "scenario_code": "CONV-TOOL-015",
+          "status": "PASS",
+          "scenario_version": 1,
+          "case_run_id": "db5bd80b-0f3e-49f3-9c19-e3c96f97a05a"
+        }
+      ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/fccd1a45-a4ee-4f35-bf60-9ae9809f9fce"
     },
     {
@@ -1017,6 +1863,20 @@
         "CONV-INTENT-007",
         "CONV-INTENT-008"
       ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-INTENT-007",
+          "status": "PASS",
+          "scenario_version": 3,
+          "case_run_id": "3ee10af0-2a78-427c-8b2d-4c6584563711"
+        },
+        {
+          "scenario_code": "CONV-INTENT-008",
+          "status": "PASS",
+          "scenario_version": 3,
+          "case_run_id": "fbab29bd-5596-4af1-8667-f10f97fa398f"
+        }
+      ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/90a483d6-5d39-4768-aa4e-3cdd3e506271"
     },
     {
@@ -1039,6 +1899,20 @@
       "scenario_codes": [
         "CONV-PERM-007",
         "CONV-PERM-010"
+      ],
+      "scenario_details": [
+        {
+          "scenario_code": "CONV-PERM-007",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "73c63af9-d4fe-49ab-9b70-16a54fcdcf28"
+        },
+        {
+          "scenario_code": "CONV-PERM-010",
+          "status": "PASS",
+          "scenario_version": 2,
+          "case_run_id": "b90ea741-d4c1-4ce9-9eda-6e849951679b"
+        }
       ],
       "evidence_dir": "/Users/wangchao/nexus-qa/evidence/d51e6a0e-b371-4699-92c3-ca9cdba3062e"
     }

@@ -1224,6 +1224,15 @@ def build_full_conversation_report(
                 "total_tokens": run.total_tokens,
                 "total_duration_ms": run.total_duration_ms,
                 "scenario_codes": [item.scenario_code for item in run_cases],
+                "scenario_details": [
+                    {
+                        "scenario_code": item.scenario_code,
+                        "status": item.status,
+                        "scenario_version": item.scenario_version,
+                        "case_run_id": str(item.id),
+                    }
+                    for item in run_cases
+                ],
                 "evidence_dir": str(Path(settings_evidence_dir()) / str(run.id)),
             }
         )
