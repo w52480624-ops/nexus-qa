@@ -171,7 +171,7 @@ def main() -> int:
             "",
             f"- 生成时间：{report['generated_at']}",
             f"- 评估器版本：`{report['evaluator_version']}`",
-            "- 目标环境：`http://127.0.0.1:18085`（隔离集成目标 `d95afcce39bba456f1938f4a61a74eda551515cf`，构建 `aa732c95f3ff`）",
+            "- 目标环境：前序全量基线 `http://127.0.0.1:18085`（集成目标 `d95afcce39bba456f1938f4a61a74eda551515cf`，构建 `aa732c95f3ff`）；缺陷修复复验 `http://127.0.0.1:18086`（NEXUS fix `203c4d2` + QA 观测 `3083b77`，构建 `202c3f46c7e4`）；受控故障注入 `http://127.0.0.1:18087`。",
             "- 平台验证状态：macOS 实机（Playwright/Chrome headless）已验证；Linux 实机暂缓/未验证。",
             "",
             "## 1. 覆盖与状态汇总",
@@ -184,8 +184,9 @@ def main() -> int:
             "### 试点 10 项与新增 90 项",
             "",
             f"- 试点 Run：`{report['pilot_vs_remaining']['pilot_run_id']}`，"
-            f"{report['pilot_vs_remaining']['pilot_count']} 项，状态 {report['pilot_vs_remaining']['pilot_status_counts']}",
-            f"- 本轮新增 90 项最新逐项结果：{report['pilot_vs_remaining']['remaining_status_counts']}",
+            f"{report['pilot_vs_remaining']['pilot_count']} 项，原始状态 {report['pilot_vs_remaining']['pilot_status_counts']}；"
+            f"当前最新逐项状态 {report['pilot_vs_remaining']['pilot_latest_status_counts']}",
+            f"- 其余 90 项最新逐项结果：{report['pilot_vs_remaining']['remaining_status_counts']}",
             "",
             "### 分类覆盖",
             "",
@@ -361,9 +362,10 @@ def main() -> int:
             )
         lines += ["", "## 9. 未覆盖风险与边界", ""]
         lines += [
-            "- 环境阻塞：CONV-ABNORMAL-005（fault_injection 缺失）、CONV-ABNORMAL-010（browser_idempotency_hook 缺失）如实 BLOCKED，未计入通过。",
+            "- 原 2 项环境阻塞已解除：CONV-ABNORMAL-005 在 `http://127.0.0.1:18087` 受控故障注入目标（真实 NEXUS 低 token 预算）通过；CONV-ABNORMAL-010 通过真实浏览器同键重试钩子验证通过；原始 BLOCKED Run 仍保留。",
+            "- 18 项修复缺陷均已关联最终候选新 Run 并关闭；中间重试产生的重复 defect 记录（BUG-20261224-27C7BB）按同场景同根因合并关闭，保留原始 Run 与证据。",
             "- 目标环境预算基线：Batch 01 期间发现 18085 残留 INTELLIGENCE_MAX_TOKENS=1；已暂停并恢复同提交/同构建正常预算后重试，相关记录见 `docs/evidence/conversation-batches/baseline-and-env-note.json`。",
-            "- 失败场景中，NEXUS 行为问题保留为未关闭缺陷；场景预期/评估器问题通过新版本修正并保留历史 Run 与证据。",
+            "- 本轮修复复验评估器为 `1.3-tool-dedupe-20261224`：修复跨来源工具调用重复计数；场景预期修正保留旧版本与历史 Run。",
             "- 响应效率指标已基于现有证据离线计算（不重跑已通过场景）；模型调用数缺失按 missing 单列，未以 0 替代。",
             "- Linux 实机验证暂缓/未验证；未配置模型质量评分器；观测契约仍缺内部上下文检索/权限允许事件等（详见 `docs/15-conversation-recovery-risks.md`）。",
         ]

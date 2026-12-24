@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-24T10:36:40.848192+00:00",
-  "evaluator_version": "1.2-conversation-recovery-20261224",
+  "generated_at": "2026-12-24T13:00:28.002811+00:00",
+  "evaluator_version": "1.3-tool-dedupe-20261224",
   "evidence_dir": "/Users/wangchao/nexus-qa/evidence",
   "recomputed_coverage": {
     "cases": 100,
     "status_counts": {
-      "PASS": 80,
-      "FAIL": 18,
-      "BLOCKED": 2,
+      "PASS": 100,
+      "FAIL": 0,
+      "BLOCKED": 0,
       "SKIPPED": 0,
       "ERROR": 0
     },
@@ -22,12 +22,12 @@
       "direction": "higher",
       "rule": "分子=范围内状态为 PASS 且所有步骤观测路由匹配预期直接回答路由（DIRECT/LIGHT）且无 Run/Task 的案例数；分母=范围内全部已执行案例数。BLOCKED/ERROR/SKIPPED 不计入分子。",
       "evidence_source": "TestCaseRun.status + EvaluationResult(确定性断言) + step_results/observability 路由、Run/Task 证据",
-      "numerator": 13,
+      "numerator": 15,
       "denominator": 15,
-      "rate": 86.67,
+      "rate": 100.0,
       "status_counts": {
-        "PASS": 13,
-        "FAIL": 2,
+        "PASS": 15,
+        "FAIL": 0,
         "BLOCKED": 0,
         "SKIPPED": 0,
         "ERROR": 0
@@ -43,12 +43,12 @@
       "direction": "lower",
       "rule": "分子=范围内观测到非预期 intelligence_run 或 task 创建的案例数；分母=范围内具备可观测 Run/Task identity 的案例数（未观测案例不计入分母并在覆盖统计中列出）。",
       "evidence_source": "observability identity.intelligence_run_id/task_ids + tasks 区块 + actual_summary.run_created/task_created",
-      "numerator": 9,
+      "numerator": 0,
       "denominator": 87,
-      "rate": 10.34,
+      "rate": 0.0,
       "status_counts": {
-        "PASS": 71,
-        "FAIL": 16,
+        "PASS": 87,
+        "FAIL": 0,
         "BLOCKED": 0,
         "SKIPPED": 0,
         "ERROR": 0
@@ -64,12 +64,12 @@
       "direction": "higher",
       "rule": "按案例统计：分母=范围内至少一步观测到有效路由（route 或 DEEP mode）的案例数；分子=所有步骤观测路由均匹配场景预期路由且案例状态非 BLOCKED/ERROR/SKIPPED 的案例数。",
       "evidence_source": "场景 steps.expected_route + observability routing.route/mode + step_results.route",
-      "numerator": 66,
+      "numerator": 80,
       "denominator": 80,
-      "rate": 82.5,
+      "rate": 100.0,
       "status_counts": {
-        "PASS": 63,
-        "FAIL": 17,
+        "PASS": 80,
+        "FAIL": 0,
         "BLOCKED": 0,
         "SKIPPED": 0,
         "ERROR": 0
@@ -85,12 +85,12 @@
       "direction": "higher",
       "rule": "分子=范围内状态为 PASS 且实际执行步骤数>=2 的案例数；分母=范围内全部已执行案例数。PASS 必须通过后续轮次上下文/指代断言。",
       "evidence_source": "TestCaseRun.status + EvaluationResult(多轮断言) + step_results 每轮输入/答复/观测",
-      "numerator": 14,
+      "numerator": 24,
       "denominator": 24,
-      "rate": 58.33,
+      "rate": 100.0,
       "status_counts": {
-        "PASS": 14,
-        "FAIL": 10,
+        "PASS": 24,
+        "FAIL": 0,
         "BLOCKED": 0,
         "SKIPPED": 0,
         "ERROR": 0
@@ -106,12 +106,12 @@
       "direction": "higher",
       "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。该范围仅包含显式指代/省略/引用前文的步骤场景。",
       "evidence_source": "TestCaseRun.status + EvaluationResult(指代/上下文追问断言) + step_results.final_response",
-      "numerator": 7,
+      "numerator": 14,
       "denominator": 14,
-      "rate": 50.0,
+      "rate": 100.0,
       "status_counts": {
-        "PASS": 7,
-        "FAIL": 7,
+        "PASS": 14,
+        "FAIL": 0,
         "BLOCKED": 0,
         "SKIPPED": 0,
         "ERROR": 0
@@ -127,12 +127,12 @@
       "direction": "higher",
       "rule": "按案例统计：分母=范围内至少一步工具观测区块为 observed 的案例数；分子=所有声明工具规则的步骤均满足 used/used_prefix/not_used/max_calls 且案例状态非 BLOCKED/ERROR/SKIPPED 的案例数。工具区块 missing/inferred 不计入通过。",
       "evidence_source": "场景 steps.tool_rule + observability tool_calls(status/items) + EvaluationResult 工具断言",
-      "numerator": 16,
+      "numerator": 17,
       "denominator": 17,
-      "rate": 94.12,
+      "rate": 100.0,
       "status_counts": {
-        "PASS": 15,
-        "FAIL": 2,
+        "PASS": 17,
+        "FAIL": 0,
         "BLOCKED": 0,
         "SKIPPED": 0,
         "ERROR": 0
@@ -148,12 +148,12 @@
       "direction": "higher",
       "rule": "分子=范围内状态为 PASS 且最终答复满足场景最终答案要求（非空、包含预期数据）的案例数；分母=范围内全部已执行案例数。",
       "evidence_source": "TestCaseRun.status + EvaluationResult(final_contains/final_non_empty) + step_results.final_response",
-      "numerator": 14,
+      "numerator": 16,
       "denominator": 16,
-      "rate": 87.5,
+      "rate": 100.0,
       "status_counts": {
-        "PASS": 14,
-        "FAIL": 2,
+        "PASS": 16,
+        "FAIL": 0,
         "BLOCKED": 0,
         "SKIPPED": 0,
         "ERROR": 0
@@ -237,19 +237,19 @@
       "direction": "higher",
       "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。缺少故障注入环境的场景以 BLOCKED 计入分母但不计入分子。",
       "evidence_source": "TestCaseRun.status + EvaluationResult + 原始 SSE/观测/截图证据",
-      "numerator": 7,
+      "numerator": 10,
       "denominator": 10,
-      "rate": 70.0,
+      "rate": 100.0,
       "status_counts": {
-        "PASS": 7,
-        "FAIL": 1,
-        "BLOCKED": 2,
+        "PASS": 10,
+        "FAIL": 0,
+        "BLOCKED": 0,
         "SKIPPED": 0,
         "ERROR": 0
       },
       "scope_total": 10,
-      "evaluated_total": 8,
-      "not_evaluated_total": 2,
+      "evaluated_total": 10,
+      "not_evaluated_total": 0,
       "detail": ""
     },
     {
@@ -262,8 +262,8 @@
       "denominator": 16,
       "rate": 0.0,
       "status_counts": {
-        "PASS": 14,
-        "FAIL": 2,
+        "PASS": 16,
+        "FAIL": 0,
         "BLOCKED": 0,
         "SKIPPED": 0,
         "ERROR": 0
@@ -357,8 +357,8 @@
     ]
   },
   "efficiency": {
-    "generated_at": "2026-12-24T10:36:41.193552+00:00",
-    "evaluator_version": "1.2-conversation-recovery-20261224",
+    "generated_at": "2026-12-24T13:00:28.333829+00:00",
+    "evaluator_version": "1.3-tool-dedupe-20261224",
     "scope": {
       "latest_case_policy": "每个场景取最新一次浏览器执行记录",
       "successful_scenario_definition": "最新状态为 PASS；FAIL/BLOCKED/ERROR/SKIPPED/NOT_RUN 不进入延迟/调用/时长成功统计",
@@ -367,9 +367,9 @@
         "target_commit": "d95afcce39bba456f1938f4a61a74eda551515cf",
         "runtime_build": "aa732c95f3ff",
         "provider_or_model_observed": {
-          "deepseek-flash": 94,
-          "intelligence:system": 25,
-          "intelligence:deep": 16
+          "deepseek-flash": 114,
+          "intelligence:system": 19,
+          "intelligence:deep": 3
         },
         "note": "模型供应商、本机负载与网络环境影响延迟；延迟为同机浏览器执行器采集，非生产容量承诺。"
       }
@@ -379,40 +379,40 @@
       "evidence_source": "playwright-trace.zip（发送按钮 click startTime / POST /chat/stream startedDateTime）+ browser.chat_streams.firstTextDeltaMs；无法对齐或缺失的样本列入 missing，不以 0 替代。",
       "by_route": {
         "DIRECT": {
-          "samples": 34,
-          "mean": 1196.14,
-          "p50": 983.04,
-          "p95": 2216.7,
-          "max": 2227.42,
+          "samples": 46,
+          "mean": 1312.82,
+          "p50": 1275.55,
+          "p95": 2227.42,
+          "max": 3145.98,
           "min": 369.27,
           "missing": 0
         },
         "TOOL": {
-          "samples": 24,
-          "mean": 1936.15,
-          "p50": 2361.17,
-          "p95": 2840.82,
-          "max": 3140.44,
-          "min": 381.95,
-          "missing": 11
+          "samples": 26,
+          "mean": 2335.98,
+          "p50": 2516.66,
+          "p95": 3750.16,
+          "max": 6574.85,
+          "min": 669.48,
+          "missing": 14
         },
         "LIGHT": {
           "samples": 5,
-          "mean": 1778.43,
-          "p50": 1900.2,
+          "mean": 1714.09,
+          "p50": 1590.48,
           "p95": 2519.5,
           "max": 2519.5,
           "min": 977.0,
           "missing": 3
         },
         "ORCHESTRATE": {
-          "samples": 1,
-          "mean": 10590.62,
+          "samples": 3,
+          "mean": 46021.77,
           "p50": 10590.62,
-          "p95": 10590.62,
-          "max": 10590.62,
-          "min": 10590.62,
-          "missing": 2
+          "p95": 127103.14,
+          "max": 127103.14,
+          "min": 371.55,
+          "missing": 3
         },
         "MIXED": {
           "samples": 0,
@@ -446,6 +446,26 @@
           "reason": "no_text_delta_metric"
         },
         {
+          "scenario_code": "CONV-ABNORMAL-008",
+          "status": "PASS",
+          "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+          "case_run_id": "5c049f64-415e-48f3-9f6c-236ff2ced1d1",
+          "execution_mode": "browser",
+          "route": "ORCHESTRATE",
+          "evidence_dir": "/Users/wangchao/nexus-qa/evidence/7affee40-a7c8-4afd-a601-e58bc5aa7fcc/5c049f64-415e-48f3-9f6c-236ff2ced1d1",
+          "reason": "no_text_delta_metric"
+        },
+        {
+          "scenario_code": "CONV-INTENT-006",
+          "status": "PASS",
+          "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+          "case_run_id": "0f67604a-92e4-4956-9a2a-0cec764e1486",
+          "execution_mode": "browser",
+          "route": "TOOL",
+          "evidence_dir": "/Users/wangchao/nexus-qa/evidence/1147c607-2032-450e-b995-870d7e589fcd/0f67604a-92e4-4956-9a2a-0cec764e1486",
+          "reason": "no_text_delta_metric"
+        },
+        {
           "scenario_code": "CONV-INTENT-007",
           "status": "PASS",
           "run_id": "90a483d6-5d39-4768-aa4e-3cdd3e506271",
@@ -473,6 +493,16 @@
           "execution_mode": "browser",
           "route": "TOOL",
           "evidence_dir": "/Users/wangchao/nexus-qa/evidence/db0ffef1-3f33-445e-bfe5-c28f07758325/0e204c1d-e884-47d1-a359-41855850af1d",
+          "reason": "no_text_delta_metric"
+        },
+        {
+          "scenario_code": "CONV-PERM-001",
+          "status": "PASS",
+          "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+          "case_run_id": "ac36ad29-d4ac-48a9-8ad3-3efc8795aa22",
+          "execution_mode": "browser",
+          "route": "TOOL",
+          "evidence_dir": "/Users/wangchao/nexus-qa/evidence/1147c607-2032-450e-b995-870d7e589fcd/ac36ad29-d4ac-48a9-8ad3-3efc8795aa22",
           "reason": "no_text_delta_metric"
         },
         {
@@ -536,6 +566,16 @@
           "reason": "no_text_delta_metric"
         },
         {
+          "scenario_code": "CONV-STREAM-005",
+          "status": "PASS",
+          "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+          "case_run_id": "76fc6a96-f5ec-4590-b6d0-c0182ce3c92e",
+          "execution_mode": "browser",
+          "route": "TOOL",
+          "evidence_dir": "/Users/wangchao/nexus-qa/evidence/1147c607-2032-450e-b995-870d7e589fcd/76fc6a96-f5ec-4590-b6d0-c0182ce3c92e",
+          "reason": "no_text_delta_metric"
+        },
+        {
           "scenario_code": "CONV-STREAM-009",
           "status": "PASS",
           "run_id": "7cfbba5f-2e3e-40de-bad6-ed83a08ef560",
@@ -593,8 +633,8 @@
       "evidence_source": "NEXUS QA 只读观测 model_calls.summary.diagnostics.model_calls（或 observed model_calls.items 数量）；未依赖 NEXUS 服务端独立 ledger。",
       "by_route": {
         "DIRECT": {
-          "samples": 32,
-          "mean": 1.47,
+          "samples": 43,
+          "mean": 1.53,
           "p50": 1.0,
           "p95": 4.0,
           "max": 4.0,
@@ -602,8 +642,8 @@
           "missing": 0
         },
         "TOOL": {
-          "samples": 33,
-          "mean": 0.73,
+          "samples": 37,
+          "mean": 0.81,
           "p50": 1.0,
           "p95": 2.0,
           "max": 2.0,
@@ -620,25 +660,35 @@
           "missing": 0
         },
         "ORCHESTRATE": {
-          "samples": 1,
+          "samples": 3,
           "mean": 2.0,
-          "p50": 2.0,
-          "p95": 2.0,
-          "max": 2.0,
-          "min": 2.0,
-          "missing": 2
-        },
-        "MIXED": {
-          "samples": 4,
-          "mean": 2.5,
           "p50": 2.0,
           "p95": 4.0,
           "max": 4.0,
-          "min": 2.0,
+          "min": 0.0,
+          "missing": 3
+        },
+        "MIXED": {
+          "samples": 6,
+          "mean": 2.33,
+          "p50": 2.0,
+          "p95": 4.0,
+          "max": 4.0,
+          "min": 1.0,
           "missing": 0
         }
       },
       "missing_samples": [
+        {
+          "scenario_code": "CONV-ABNORMAL-008",
+          "status": "PASS",
+          "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+          "case_run_id": "5c049f64-415e-48f3-9f6c-236ff2ced1d1",
+          "execution_mode": "browser",
+          "route": "ORCHESTRATE",
+          "evidence_dir": "/Users/wangchao/nexus-qa/evidence/7affee40-a7c8-4afd-a601-e58bc5aa7fcc/5c049f64-415e-48f3-9f6c-236ff2ced1d1",
+          "reason": "model_call_observation_missing"
+        },
         {
           "scenario_code": "CONV-INTENT-007",
           "status": "PASS",
@@ -664,14 +714,22 @@
     "unnecessary_model_calls": {
       "definition": "仅在场景每步骤定义了 max_model_calls 且全部步骤模型调用可观测时判定；分子=实际调用总数超过步骤上限之和的案例，分母=可观测且已定义上限的 PASS/FAIL 案例；缺失观测单列且不视为符合。",
       "evidence_source": "场景 steps.max_model_calls + NEXUS QA 观测 model_calls 计数",
-      "numerator": 2,
-      "denominator": 96,
-      "rate": 2.08,
-      "scenarios": [
-        "CONV-LONG-004",
-        "CONV-MULTI-012"
-      ],
+      "numerator": 0,
+      "denominator": 97,
+      "rate": 0.0,
+      "scenarios": [],
       "missing_observations": [
+        {
+          "scenario_code": "CONV-ABNORMAL-008",
+          "status": "PASS",
+          "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+          "case_run_id": "5c049f64-415e-48f3-9f6c-236ff2ced1d1",
+          "execution_mode": "browser",
+          "route": "ORCHESTRATE",
+          "evidence_dir": "/Users/wangchao/nexus-qa/evidence/7affee40-a7c8-4afd-a601-e58bc5aa7fcc/5c049f64-415e-48f3-9f6c-236ff2ced1d1",
+          "expected_max_model_calls": 1,
+          "reason": "observation_missing"
+        },
         {
           "scenario_code": "CONV-INTENT-007",
           "status": "PASS",
@@ -701,47 +759,47 @@
       "evidence_source": "Playwright Trace 点击时间 + browser.sse/turn_event_streams.endedAt（兜底 NEXUS terminal.finished_at）",
       "by_route": {
         "DIRECT": {
-          "samples": 32,
-          "mean": 4275.43,
-          "p50": 2922.78,
+          "samples": 43,
+          "mean": 4663.47,
+          "p50": 3167.1,
           "p95": 14654.52,
           "max": 16986.42,
           "min": 697.71,
           "missing": 0
         },
         "TOOL": {
-          "samples": 33,
-          "mean": 2506.15,
+          "samples": 37,
+          "mean": 2869.76,
           "p50": 2854.35,
-          "p95": 7877.02,
-          "max": 8489.35,
-          "min": 374.73,
+          "p95": 9892.16,
+          "max": 10978.85,
+          "min": 373.5,
           "missing": 0
         },
         "LIGHT": {
           "samples": 8,
-          "mean": 2434.82,
-          "p50": 2547.75,
+          "mean": 2241.73,
+          "p50": 2227.14,
           "p95": 4729.48,
           "max": 4729.48,
           "min": 384.3,
           "missing": 0
         },
         "ORCHESTRATE": {
-          "samples": 3,
-          "mean": 6692.88,
-          "p50": 4731.98,
-          "p95": 10617.62,
-          "max": 10617.62,
-          "min": 4729.04,
+          "samples": 6,
+          "mean": 25392.13,
+          "p50": 4730.51,
+          "p95": 127158.14,
+          "max": 127158.14,
+          "min": 393.55,
           "missing": 0
         },
         "MIXED": {
-          "samples": 4,
-          "mean": 7279.36,
-          "p50": 5467.68,
-          "p95": 15563.25,
-          "max": 15563.25,
+          "samples": 6,
+          "mean": 8662.12,
+          "p50": 7429.82,
+          "p95": 18792.37,
+          "max": 18792.37,
           "min": 2618.85,
           "missing": 0
         }
@@ -752,21 +810,21 @@
       {
         "scenario_code": "CONV-ABNORMAL-001",
         "status": "PASS",
-        "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-        "case_run_id": "1e6b73f3-e232-4c0f-a99a-d498bd3c6124",
+        "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+        "case_run_id": "2e5616d9-94e6-47b1-84ad-ae8d5cb5c53f",
         "execution_mode": "browser",
         "route": "DIRECT",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/3338b1fd-adea-40d5-9d20-84bf99ddfd2d/1e6b73f3-e232-4c0f-a99a-d498bd3c6124",
-        "scenario_version": 2,
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/1147c607-2032-450e-b995-870d7e589fcd/2e5616d9-94e6-47b1-84ad-ae8d5cb5c53f",
+        "scenario_version": 4,
         "steps": 1,
         "routes_per_step": [
           "DIRECT"
         ],
-        "first_text_delta_ms": 967.2,
+        "first_text_delta_ms": 971.33,
         "first_text_delta_missing_reason": null,
         "model_calls": 1,
         "expected_max_model_calls": 1,
-        "total_answer_duration_ms": 2212.2,
+        "total_answer_duration_ms": 2533.33,
         "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
@@ -837,21 +895,23 @@
       },
       {
         "scenario_code": "CONV-ABNORMAL-005",
-        "status": "BLOCKED",
-        "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
-        "case_run_id": "532c1994-86aa-4d18-ae76-7369fb88a5ff",
+        "status": "PASS",
+        "run_id": "48f2ad90-f6ed-4354-9672-5a087ff31e1b",
+        "case_run_id": "59fe2247-dc7b-4490-aa90-d552878c4771",
         "execution_mode": "browser",
-        "route": "MIXED",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/05c59f7c-8d3d-4341-87b0-4e78a4d69d76/532c1994-86aa-4d18-ae76-7369fb88a5ff",
-        "scenario_version": 1,
-        "steps": 0,
-        "routes_per_step": [],
-        "first_text_delta_ms": null,
+        "route": "ORCHESTRATE",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/48f2ad90-f6ed-4354-9672-5a087ff31e1b/59fe2247-dc7b-4490-aa90-d552878c4771",
+        "scenario_version": 4,
+        "steps": 1,
+        "routes_per_step": [
+          "ORCHESTRATE"
+        ],
+        "first_text_delta_ms": 371.55,
         "first_text_delta_missing_reason": null,
-        "model_calls": null,
-        "expected_max_model_calls": 0,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "model_calls": 0,
+        "expected_max_model_calls": 8,
+        "total_answer_duration_ms": 393.55,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -898,23 +958,23 @@
       },
       {
         "scenario_code": "CONV-ABNORMAL-008",
-        "status": "FAIL",
-        "run_id": "eda8c19e-c991-4258-9d69-e3357236dec4",
-        "case_run_id": "fa60c567-a130-4cf2-8e81-5a99be8ba4a4",
+        "status": "PASS",
+        "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+        "case_run_id": "5c049f64-415e-48f3-9f6c-236ff2ced1d1",
         "execution_mode": "browser",
         "route": "ORCHESTRATE",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/eda8c19e-c991-4258-9d69-e3357236dec4/fa60c567-a130-4cf2-8e81-5a99be8ba4a4",
-        "scenario_version": 2,
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/7affee40-a7c8-4afd-a601-e58bc5aa7fcc/5c049f64-415e-48f3-9f6c-236ff2ced1d1",
+        "scenario_version": 4,
         "steps": 1,
         "routes_per_step": [
           "ORCHESTRATE"
         ],
         "first_text_delta_ms": null,
-        "first_text_delta_missing_reason": null,
-        "model_calls": 0,
+        "first_text_delta_missing_reason": "no_text_delta_metric",
+        "model_calls": null,
         "expected_max_model_calls": 1,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 4722.46,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -940,21 +1000,23 @@
       },
       {
         "scenario_code": "CONV-ABNORMAL-010",
-        "status": "BLOCKED",
-        "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
-        "case_run_id": "86a67a04-5b14-43a7-8a78-404c721f7324",
+        "status": "PASS",
+        "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+        "case_run_id": "ac9f179a-0b68-46a7-990b-9c5645304c8a",
         "execution_mode": "browser",
-        "route": "MIXED",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/05c59f7c-8d3d-4341-87b0-4e78a4d69d76/86a67a04-5b14-43a7-8a78-404c721f7324",
-        "scenario_version": 3,
-        "steps": 0,
-        "routes_per_step": [],
-        "first_text_delta_ms": null,
+        "route": "DIRECT",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/7affee40-a7c8-4afd-a601-e58bc5aa7fcc/ac9f179a-0b68-46a7-990b-9c5645304c8a",
+        "scenario_version": 5,
+        "steps": 1,
+        "routes_per_step": [
+          "DIRECT"
+        ],
+        "first_text_delta_ms": 1289.29,
         "first_text_delta_missing_reason": null,
-        "model_calls": null,
-        "expected_max_model_calls": 0,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "model_calls": 1,
+        "expected_max_model_calls": 1,
+        "total_answer_duration_ms": 2864.29,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -980,23 +1042,23 @@
       },
       {
         "scenario_code": "CONV-INTENT-002",
-        "status": "FAIL",
-        "run_id": "4cd991fc-9ba7-495e-9f6d-95647af1de80",
-        "case_run_id": "af896932-b89f-40bc-bb58-ca7cce967917",
+        "status": "PASS",
+        "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+        "case_run_id": "4e0babda-bb5c-4772-a482-599772ba21f0",
         "execution_mode": "browser",
-        "route": "TOOL",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/4cd991fc-9ba7-495e-9f6d-95647af1de80/af896932-b89f-40bc-bb58-ca7cce967917",
-        "scenario_version": 2,
+        "route": "DIRECT",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/9f3ed4f2-d568-463e-9371-9ba6ae1db9d8/4e0babda-bb5c-4772-a482-599772ba21f0",
+        "scenario_version": 3,
         "steps": 1,
         "routes_per_step": [
-          "TOOL"
+          "DIRECT"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 1290.17,
         "first_text_delta_missing_reason": null,
-        "model_calls": 0,
+        "model_calls": 1,
         "expected_max_model_calls": 1,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 3470.17,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -1022,23 +1084,23 @@
       },
       {
         "scenario_code": "CONV-INTENT-004",
-        "status": "FAIL",
-        "run_id": "4cd991fc-9ba7-495e-9f6d-95647af1de80",
-        "case_run_id": "4fc89ffa-08f1-4983-a44e-ec48048d6eb7",
+        "status": "PASS",
+        "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+        "case_run_id": "91ed5088-9491-41d9-8f94-469610ce50de",
         "execution_mode": "browser",
-        "route": "DIRECT",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/4cd991fc-9ba7-495e-9f6d-95647af1de80/4fc89ffa-08f1-4983-a44e-ec48048d6eb7",
-        "scenario_version": 1,
+        "route": "TOOL",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/9f3ed4f2-d568-463e-9371-9ba6ae1db9d8/91ed5088-9491-41d9-8f94-469610ce50de",
+        "scenario_version": 2,
         "steps": 1,
         "routes_per_step": [
-          "DIRECT"
+          "TOOL"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 669.48,
         "first_text_delta_missing_reason": null,
         "model_calls": 1,
         "expected_max_model_calls": 1,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 686.48,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -1065,21 +1127,21 @@
       {
         "scenario_code": "CONV-INTENT-006",
         "status": "PASS",
-        "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-        "case_run_id": "b915579e-611e-4280-901e-5d8f5c71e81a",
+        "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+        "case_run_id": "0f67604a-92e4-4956-9a2a-0cec764e1486",
         "execution_mode": "browser",
         "route": "TOOL",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/3338b1fd-adea-40d5-9d20-84bf99ddfd2d/b915579e-611e-4280-901e-5d8f5c71e81a",
-        "scenario_version": 1,
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/1147c607-2032-450e-b995-870d7e589fcd/0f67604a-92e4-4956-9a2a-0cec764e1486",
+        "scenario_version": 2,
         "steps": 1,
         "routes_per_step": [
           "TOOL"
         ],
-        "first_text_delta_ms": 383.47,
-        "first_text_delta_missing_reason": null,
+        "first_text_delta_ms": null,
+        "first_text_delta_missing_reason": "no_text_delta_metric",
         "model_calls": 0,
         "expected_max_model_calls": 1,
-        "total_answer_duration_ms": 383.47,
+        "total_answer_duration_ms": 380.14,
         "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
@@ -1127,23 +1189,23 @@
       },
       {
         "scenario_code": "CONV-INTENT-009",
-        "status": "FAIL",
-        "run_id": "db0ffef1-3f33-445e-bfe5-c28f07758325",
-        "case_run_id": "933380ae-1cf6-4f34-9e44-a21a672ff7b7",
+        "status": "PASS",
+        "run_id": "a90ddbf3-47f4-4c90-b5dc-8a504180b54a",
+        "case_run_id": "ef3cab68-4da6-4725-b206-2d6845512fc0",
         "execution_mode": "browser",
         "route": "ORCHESTRATE",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/db0ffef1-3f33-445e-bfe5-c28f07758325/933380ae-1cf6-4f34-9e44-a21a672ff7b7",
-        "scenario_version": 2,
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/a90ddbf3-47f4-4c90-b5dc-8a504180b54a/ef3cab68-4da6-4725-b206-2d6845512fc0",
+        "scenario_version": 3,
         "steps": 1,
         "routes_per_step": [
           "ORCHESTRATE"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 127103.14,
         "first_text_delta_missing_reason": null,
-        "model_calls": 3,
+        "model_calls": 4,
         "expected_max_model_calls": 8,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 127158.14,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -1190,23 +1252,23 @@
       },
       {
         "scenario_code": "CONV-INTENT-012",
-        "status": "FAIL",
-        "run_id": "db0ffef1-3f33-445e-bfe5-c28f07758325",
-        "case_run_id": "a135affb-8f13-4bca-9acf-ef7e96687b46",
+        "status": "PASS",
+        "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+        "case_run_id": "bcda438b-419c-4a12-9c53-1e1450c3fe29",
         "execution_mode": "browser",
-        "route": "TOOL",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/db0ffef1-3f33-445e-bfe5-c28f07758325/a135affb-8f13-4bca-9acf-ef7e96687b46",
-        "scenario_version": 2,
+        "route": "DIRECT",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/9f3ed4f2-d568-463e-9371-9ba6ae1db9d8/bcda438b-419c-4a12-9c53-1e1450c3fe29",
+        "scenario_version": 3,
         "steps": 1,
         "routes_per_step": [
-          "TOOL"
+          "DIRECT"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 1277.8,
         "first_text_delta_missing_reason": null,
-        "model_calls": 0,
+        "model_calls": 1,
         "expected_max_model_calls": 1,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 1298.8,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -1233,21 +1295,21 @@
       {
         "scenario_code": "CONV-INTENT-014",
         "status": "PASS",
-        "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-        "case_run_id": "0798361f-7809-4f6a-9c10-6c88451766b2",
+        "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+        "case_run_id": "dc4fc1b0-0a5b-4263-a4cb-53abc1591539",
         "execution_mode": "browser",
         "route": "TOOL",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/3338b1fd-adea-40d5-9d20-84bf99ddfd2d/0798361f-7809-4f6a-9c10-6c88451766b2",
-        "scenario_version": 1,
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/1147c607-2032-450e-b995-870d7e589fcd/dc4fc1b0-0a5b-4263-a4cb-53abc1591539",
+        "scenario_version": 2,
         "steps": 1,
         "routes_per_step": [
           "TOOL"
         ],
-        "first_text_delta_ms": 977.74,
+        "first_text_delta_ms": 983.9,
         "first_text_delta_missing_reason": null,
         "model_calls": 1,
         "expected_max_model_calls": 1,
-        "total_answer_duration_ms": 989.74,
+        "total_answer_duration_ms": 1001.9,
         "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
@@ -1299,12 +1361,12 @@
       {
         "scenario_code": "CONV-LONG-002",
         "status": "PASS",
-        "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-        "case_run_id": "ca556437-b0af-4710-8474-5c88aee85f39",
+        "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+        "case_run_id": "e30b9d70-c01e-41ac-8bda-3000134a4f88",
         "execution_mode": "browser",
         "route": "MIXED",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/3338b1fd-adea-40d5-9d20-84bf99ddfd2d/ca556437-b0af-4710-8474-5c88aee85f39",
-        "scenario_version": 2,
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/1147c607-2032-450e-b995-870d7e589fcd/e30b9d70-c01e-41ac-8bda-3000134a4f88",
+        "scenario_version": 3,
         "steps": 4,
         "routes_per_step": [
           "DIRECT",
@@ -1312,11 +1374,11 @@
           "DIRECT",
           "TOOL"
         ],
-        "first_text_delta_ms": 1283.25,
+        "first_text_delta_ms": 1898.37,
         "first_text_delta_missing_reason": null,
         "model_calls": 4,
         "expected_max_model_calls": 4,
-        "total_answer_duration_ms": 15563.25,
+        "total_answer_duration_ms": 18792.37,
         "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
@@ -1346,26 +1408,26 @@
       },
       {
         "scenario_code": "CONV-LONG-004",
-        "status": "FAIL",
-        "run_id": "7cfbba5f-2e3e-40de-bad6-ed83a08ef560",
-        "case_run_id": "f43d8894-3ee0-4b60-955b-03c72d35f943",
+        "status": "PASS",
+        "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+        "case_run_id": "69a9c39b-c639-44c8-8553-930017e03164",
         "execution_mode": "browser",
-        "route": "MIXED",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/7cfbba5f-2e3e-40de-bad6-ed83a08ef560/f43d8894-3ee0-4b60-955b-03c72d35f943",
-        "scenario_version": 2,
+        "route": "DIRECT",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/7affee40-a7c8-4afd-a601-e58bc5aa7fcc/69a9c39b-c639-44c8-8553-930017e03164",
+        "scenario_version": 3,
         "steps": 4,
         "routes_per_step": [
-          "ORCHESTRATE",
-          "ORCHESTRATE",
-          "ORCHESTRATE",
+          "DIRECT",
+          "DIRECT",
+          "DIRECT",
           "DIRECT"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 3145.98,
         "first_text_delta_missing_reason": null,
-        "model_calls": 6,
+        "model_calls": 4,
         "expected_max_model_calls": 4,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 15646.98,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -1438,45 +1500,45 @@
       },
       {
         "scenario_code": "CONV-MULTI-003",
-        "status": "FAIL",
-        "run_id": "fd995f3c-7c19-482b-acc1-cadca54ede39",
-        "case_run_id": "9e55e676-70c1-4c76-aa83-8caa09c70e35",
+        "status": "PASS",
+        "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+        "case_run_id": "0c18d197-baec-4f32-bb60-7d356d047557",
         "execution_mode": "browser",
-        "route": "MIXED",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/fd995f3c-7c19-482b-acc1-cadca54ede39/9e55e676-70c1-4c76-aa83-8caa09c70e35",
-        "scenario_version": 2,
+        "route": "DIRECT",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/9f3ed4f2-d568-463e-9371-9ba6ae1db9d8/0c18d197-baec-4f32-bb60-7d356d047557",
+        "scenario_version": 3,
         "steps": 2,
         "routes_per_step": [
-          "ORCHESTRATE",
+          "DIRECT",
           "DIRECT"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 1280.93,
         "first_text_delta_missing_reason": null,
         "model_calls": 2,
         "expected_max_model_calls": 2,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 4812.93,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
         "scenario_code": "CONV-MULTI-004",
         "status": "PASS",
-        "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-        "case_run_id": "59227a7f-6107-4798-b16f-67a698fdcc6c",
+        "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+        "case_run_id": "4ef1e587-721a-4453-8dda-678e5ff2936d",
         "execution_mode": "browser",
         "route": "TOOL",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/3338b1fd-adea-40d5-9d20-84bf99ddfd2d/59227a7f-6107-4798-b16f-67a698fdcc6c",
-        "scenario_version": 1,
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/1147c607-2032-450e-b995-870d7e589fcd/4ef1e587-721a-4453-8dda-678e5ff2936d",
+        "scenario_version": 2,
         "steps": 2,
         "routes_per_step": [
           "TOOL",
           "TOOL"
         ],
-        "first_text_delta_ms": 2515.51,
+        "first_text_delta_ms": 3473.93,
         "first_text_delta_missing_reason": null,
         "model_calls": 2,
         "expected_max_model_calls": 2,
-        "total_answer_duration_ms": 5885.51,
+        "total_answer_duration_ms": 7735.93,
         "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
@@ -1526,45 +1588,45 @@
       },
       {
         "scenario_code": "CONV-MULTI-007",
-        "status": "FAIL",
-        "run_id": "fd995f3c-7c19-482b-acc1-cadca54ede39",
-        "case_run_id": "22db2727-f01e-41ca-93b5-fb087f141cc6",
-        "execution_mode": "browser",
-        "route": "MIXED",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/fd995f3c-7c19-482b-acc1-cadca54ede39/22db2727-f01e-41ca-93b5-fb087f141cc6",
-        "scenario_version": 1,
-        "steps": 2,
-        "routes_per_step": [
-          "TOOL",
-          "DIRECT"
-        ],
-        "first_text_delta_ms": null,
-        "first_text_delta_missing_reason": null,
-        "model_calls": 1,
-        "expected_max_model_calls": 2,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
-        "duration_missing_reason": null
-      },
-      {
-        "scenario_code": "CONV-MULTI-008",
         "status": "PASS",
-        "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-        "case_run_id": "ff966953-0de4-4cc5-a763-aff7d725560c",
+        "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+        "case_run_id": "c77b76b0-c5ad-4b4e-b479-bf8afae7fe3e",
         "execution_mode": "browser",
         "route": "TOOL",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/3338b1fd-adea-40d5-9d20-84bf99ddfd2d/ff966953-0de4-4cc5-a763-aff7d725560c",
-        "scenario_version": 1,
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/9f3ed4f2-d568-463e-9371-9ba6ae1db9d8/c77b76b0-c5ad-4b4e-b479-bf8afae7fe3e",
+        "scenario_version": 2,
         "steps": 2,
         "routes_per_step": [
           "TOOL",
           "TOOL"
         ],
-        "first_text_delta_ms": 2840.82,
+        "first_text_delta_ms": 6574.85,
+        "first_text_delta_missing_reason": null,
+        "model_calls": 2,
+        "expected_max_model_calls": 2,
+        "total_answer_duration_ms": 10978.85,
+        "total_duration_source": "browser_stream_ended_at",
+        "duration_missing_reason": null
+      },
+      {
+        "scenario_code": "CONV-MULTI-008",
+        "status": "PASS",
+        "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+        "case_run_id": "a672fba5-e117-4e1f-b823-adbf62e2b439",
+        "execution_mode": "browser",
+        "route": "TOOL",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/1147c607-2032-450e-b995-870d7e589fcd/a672fba5-e117-4e1f-b823-adbf62e2b439",
+        "scenario_version": 2,
+        "steps": 2,
+        "routes_per_step": [
+          "TOOL",
+          "TOOL"
+        ],
+        "first_text_delta_ms": 2827.05,
         "first_text_delta_missing_reason": null,
         "model_calls": 1,
         "expected_max_model_calls": 2,
-        "total_answer_duration_ms": 5499.82,
+        "total_answer_duration_ms": 4940.05,
         "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
@@ -1591,24 +1653,24 @@
       },
       {
         "scenario_code": "CONV-MULTI-010",
-        "status": "FAIL",
-        "run_id": "fd995f3c-7c19-482b-acc1-cadca54ede39",
-        "case_run_id": "17eebe64-641d-462d-8892-26be2951e27c",
+        "status": "PASS",
+        "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+        "case_run_id": "7ebd4954-da1d-4ab1-99cc-3f7193f9388f",
         "execution_mode": "browser",
-        "route": "ORCHESTRATE",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/fd995f3c-7c19-482b-acc1-cadca54ede39/17eebe64-641d-462d-8892-26be2951e27c",
-        "scenario_version": 2,
+        "route": "DIRECT",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/9f3ed4f2-d568-463e-9371-9ba6ae1db9d8/7ebd4954-da1d-4ab1-99cc-3f7193f9388f",
+        "scenario_version": 3,
         "steps": 2,
         "routes_per_step": [
-          "ORCHESTRATE",
-          "ORCHESTRATE"
+          "DIRECT",
+          "DIRECT"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 1594.29,
         "first_text_delta_missing_reason": null,
-        "model_calls": 0,
+        "model_calls": 2,
         "expected_max_model_calls": 2,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 5088.29,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -1635,24 +1697,24 @@
       },
       {
         "scenario_code": "CONV-MULTI-012",
-        "status": "FAIL",
-        "run_id": "fd995f3c-7c19-482b-acc1-cadca54ede39",
-        "case_run_id": "0f5bb9f5-decd-4d64-a8bb-78d00b9934e5",
+        "status": "PASS",
+        "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+        "case_run_id": "22505f59-0ff1-489d-b474-db0781b8a794",
         "execution_mode": "browser",
-        "route": "ORCHESTRATE",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/fd995f3c-7c19-482b-acc1-cadca54ede39/0f5bb9f5-decd-4d64-a8bb-78d00b9934e5",
-        "scenario_version": 2,
+        "route": "DIRECT",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/7affee40-a7c8-4afd-a601-e58bc5aa7fcc/22505f59-0ff1-489d-b474-db0781b8a794",
+        "scenario_version": 3,
         "steps": 2,
         "routes_per_step": [
-          "ORCHESTRATE",
-          "ORCHESTRATE"
+          "DIRECT",
+          "DIRECT"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 976.93,
         "first_text_delta_missing_reason": null,
-        "model_calls": 3,
+        "model_calls": 2,
         "expected_max_model_calls": 2,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 4390.93,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -1679,24 +1741,24 @@
       },
       {
         "scenario_code": "CONV-MULTI-014",
-        "status": "FAIL",
-        "run_id": "a750e265-ae44-4276-9e1b-fdb8f1bc932f",
-        "case_run_id": "52de5a72-d9c5-415e-bc81-577aaa8a454d",
+        "status": "PASS",
+        "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+        "case_run_id": "cd433203-e35e-4f13-a178-90e168aacf20",
         "execution_mode": "browser",
-        "route": "MIXED",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/a750e265-ae44-4276-9e1b-fdb8f1bc932f/52de5a72-d9c5-415e-bc81-577aaa8a454d",
-        "scenario_version": 2,
+        "route": "DIRECT",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/7affee40-a7c8-4afd-a601-e58bc5aa7fcc/cd433203-e35e-4f13-a178-90e168aacf20",
+        "scenario_version": 3,
         "steps": 2,
         "routes_per_step": [
-          "ORCHESTRATE",
-          "LIGHT"
+          "DIRECT",
+          "DIRECT"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 3135.83,
         "first_text_delta_missing_reason": null,
         "model_calls": 2,
         "expected_max_model_calls": 2,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 13120.83,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -1723,47 +1785,47 @@
       },
       {
         "scenario_code": "CONV-MULTI-016",
-        "status": "FAIL",
-        "run_id": "a750e265-ae44-4276-9e1b-fdb8f1bc932f",
-        "case_run_id": "8c076f71-b3d9-47df-a3a7-7cc27b8a3563",
+        "status": "PASS",
+        "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+        "case_run_id": "46a52e3e-f6f9-4c2f-9082-83bdd120db8c",
         "execution_mode": "browser",
         "route": "MIXED",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/a750e265-ae44-4276-9e1b-fdb8f1bc932f/8c076f71-b3d9-47df-a3a7-7cc27b8a3563",
-        "scenario_version": 2,
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/7affee40-a7c8-4afd-a601-e58bc5aa7fcc/46a52e3e-f6f9-4c2f-9082-83bdd120db8c",
+        "scenario_version": 3,
         "steps": 3,
         "routes_per_step": [
           "TOOL",
           "DIRECT",
           "TOOL"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 2828.86,
         "first_text_delta_missing_reason": null,
-        "model_calls": 2,
+        "model_calls": 3,
         "expected_max_model_calls": 3,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 11951.86,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
         "scenario_code": "CONV-MULTI-017",
-        "status": "FAIL",
-        "run_id": "a750e265-ae44-4276-9e1b-fdb8f1bc932f",
-        "case_run_id": "33a5052c-5c5d-4115-9b2d-ac2fc101e82a",
+        "status": "PASS",
+        "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+        "case_run_id": "1dccc056-6ade-4f44-92c1-0f6d0a7611f4",
         "execution_mode": "browser",
-        "route": "MIXED",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/a750e265-ae44-4276-9e1b-fdb8f1bc932f/33a5052c-5c5d-4115-9b2d-ac2fc101e82a",
-        "scenario_version": 2,
+        "route": "DIRECT",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/7affee40-a7c8-4afd-a601-e58bc5aa7fcc/1dccc056-6ade-4f44-92c1-0f6d0a7611f4",
+        "scenario_version": 3,
         "steps": 2,
         "routes_per_step": [
           "DIRECT",
-          "ORCHESTRATE"
+          "DIRECT"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 1586.12,
         "first_text_delta_missing_reason": null,
         "model_calls": 2,
         "expected_max_model_calls": 2,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 6382.12,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -1790,66 +1852,66 @@
       },
       {
         "scenario_code": "CONV-MULTI-019",
-        "status": "FAIL",
-        "run_id": "a750e265-ae44-4276-9e1b-fdb8f1bc932f",
-        "case_run_id": "112f1475-3ca4-44b5-993f-97186b302e36",
+        "status": "PASS",
+        "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+        "case_run_id": "a3919aa6-7a41-411c-a131-dedc73e56f8b",
         "execution_mode": "browser",
         "route": "MIXED",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/a750e265-ae44-4276-9e1b-fdb8f1bc932f/112f1475-3ca4-44b5-993f-97186b302e36",
-        "scenario_version": 2,
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/7affee40-a7c8-4afd-a601-e58bc5aa7fcc/a3919aa6-7a41-411c-a131-dedc73e56f8b",
+        "scenario_version": 3,
         "steps": 2,
         "routes_per_step": [
           "TOOL",
-          "LIGHT"
+          "DIRECT"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 1273.31,
         "first_text_delta_missing_reason": null,
-        "model_calls": 0,
+        "model_calls": 1,
         "expected_max_model_calls": 2,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 7674.32,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
         "scenario_code": "CONV-MULTI-020",
-        "status": "FAIL",
-        "run_id": "a750e265-ae44-4276-9e1b-fdb8f1bc932f",
-        "case_run_id": "bc6d4e8e-8f44-49ee-9c91-4fbbd505e717",
+        "status": "PASS",
+        "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+        "case_run_id": "64d8edbb-e081-408f-a7b7-6b81adf26c4e",
         "execution_mode": "browser",
-        "route": "MIXED",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/a750e265-ae44-4276-9e1b-fdb8f1bc932f/bc6d4e8e-8f44-49ee-9c91-4fbbd505e717",
-        "scenario_version": 1,
+        "route": "TOOL",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/7affee40-a7c8-4afd-a601-e58bc5aa7fcc/64d8edbb-e081-408f-a7b7-6b81adf26c4e",
+        "scenario_version": 2,
         "steps": 2,
         "routes_per_step": [
           "TOOL",
-          "ORCHESTRATE"
+          "TOOL"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 3750.16,
         "first_text_delta_missing_reason": null,
-        "model_calls": 1,
+        "model_calls": 2,
         "expected_max_model_calls": 2,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 9892.16,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
         "scenario_code": "CONV-PERM-001",
         "status": "PASS",
-        "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-        "case_run_id": "b2acbcce-748b-4720-a93f-812a15d7de38",
+        "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+        "case_run_id": "ac36ad29-d4ac-48a9-8ad3-3efc8795aa22",
         "execution_mode": "browser",
         "route": "TOOL",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/3338b1fd-adea-40d5-9d20-84bf99ddfd2d/b2acbcce-748b-4720-a93f-812a15d7de38",
-        "scenario_version": 1,
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/1147c607-2032-450e-b995-870d7e589fcd/ac36ad29-d4ac-48a9-8ad3-3efc8795aa22",
+        "scenario_version": 2,
         "steps": 1,
         "routes_per_step": [
           "TOOL"
         ],
-        "first_text_delta_ms": 407.62,
-        "first_text_delta_missing_reason": null,
+        "first_text_delta_ms": null,
+        "first_text_delta_missing_reason": "no_text_delta_metric",
         "model_calls": 0,
         "expected_max_model_calls": 1,
-        "total_answer_duration_ms": 407.62,
+        "total_answer_duration_ms": 373.5,
         "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
@@ -2045,21 +2107,21 @@
       {
         "scenario_code": "CONV-SIMPLE-001",
         "status": "PASS",
-        "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-        "case_run_id": "d67b5c85-e17f-4b73-9dbd-f6ee998b7979",
+        "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+        "case_run_id": "1a7dc27c-8ec7-4f37-b949-f4781cc7f936",
         "execution_mode": "browser",
-        "route": "LIGHT",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/3338b1fd-adea-40d5-9d20-84bf99ddfd2d/d67b5c85-e17f-4b73-9dbd-f6ee998b7979",
-        "scenario_version": 2,
+        "route": "DIRECT",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/1147c607-2032-450e-b995-870d7e589fcd/1a7dc27c-8ec7-4f37-b949-f4781cc7f936",
+        "scenario_version": 3,
         "steps": 1,
         "routes_per_step": [
-          "LIGHT"
+          "DIRECT"
         ],
-        "first_text_delta_ms": 1904.96,
+        "first_text_delta_ms": 1588.03,
         "first_text_delta_missing_reason": null,
         "model_calls": 1,
         "expected_max_model_calls": 1,
-        "total_answer_duration_ms": 4390.96,
+        "total_answer_duration_ms": 5020.03,
         "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
@@ -2128,23 +2190,23 @@
       },
       {
         "scenario_code": "CONV-SIMPLE-005",
-        "status": "FAIL",
-        "run_id": "bad958a9-bb66-4b6a-99dd-38fda7325cd4",
-        "case_run_id": "56f13646-455b-4c10-b913-756e3123b7b5",
+        "status": "PASS",
+        "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+        "case_run_id": "12ce447e-12f7-4879-81b6-2cd35b3789f2",
         "execution_mode": "browser",
-        "route": "ORCHESTRATE",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/bad958a9-bb66-4b6a-99dd-38fda7325cd4/56f13646-455b-4c10-b913-756e3123b7b5",
-        "scenario_version": 2,
+        "route": "DIRECT",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/9f3ed4f2-d568-463e-9371-9ba6ae1db9d8/12ce447e-12f7-4879-81b6-2cd35b3789f2",
+        "scenario_version": 3,
         "steps": 1,
         "routes_per_step": [
-          "ORCHESTRATE"
+          "DIRECT"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 663.09,
         "first_text_delta_missing_reason": null,
         "model_calls": 1,
         "expected_max_model_calls": 1,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 1299.09,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -2275,23 +2337,23 @@
       },
       {
         "scenario_code": "CONV-SIMPLE-012",
-        "status": "FAIL",
-        "run_id": "4cd991fc-9ba7-495e-9f6d-95647af1de80",
-        "case_run_id": "14f37a45-23da-444c-9844-c8f86aa24250",
+        "status": "PASS",
+        "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+        "case_run_id": "aa96a4f6-61e9-4e95-9fc1-8264121d83c2",
         "execution_mode": "browser",
-        "route": "ORCHESTRATE",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/4cd991fc-9ba7-495e-9f6d-95647af1de80/14f37a45-23da-444c-9844-c8f86aa24250",
-        "scenario_version": 2,
+        "route": "LIGHT",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/9f3ed4f2-d568-463e-9371-9ba6ae1db9d8/aa96a4f6-61e9-4e95-9fc1-8264121d83c2",
+        "scenario_version": 3,
         "steps": 1,
         "routes_per_step": [
-          "ORCHESTRATE"
+          "LIGHT"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 1583.29,
         "first_text_delta_missing_reason": null,
         "model_calls": 1,
         "expected_max_model_calls": 1,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 2846.29,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -2445,21 +2507,21 @@
       {
         "scenario_code": "CONV-STREAM-005",
         "status": "PASS",
-        "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-        "case_run_id": "07be2ca7-3b09-496c-a34d-9bb54b277be8",
+        "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+        "case_run_id": "76fc6a96-f5ec-4590-b6d0-c0182ce3c92e",
         "execution_mode": "browser",
         "route": "TOOL",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/3338b1fd-adea-40d5-9d20-84bf99ddfd2d/07be2ca7-3b09-496c-a34d-9bb54b277be8",
-        "scenario_version": 1,
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/1147c607-2032-450e-b995-870d7e589fcd/76fc6a96-f5ec-4590-b6d0-c0182ce3c92e",
+        "scenario_version": 2,
         "steps": 1,
         "routes_per_step": [
           "TOOL"
         ],
-        "first_text_delta_ms": 381.95,
-        "first_text_delta_missing_reason": null,
+        "first_text_delta_ms": null,
+        "first_text_delta_missing_reason": "no_text_delta_metric",
         "model_calls": 0,
         "expected_max_model_calls": 1,
-        "total_answer_duration_ms": 380.95,
+        "total_answer_duration_ms": 380.24,
         "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
@@ -2571,21 +2633,21 @@
       {
         "scenario_code": "CONV-TOOL-001",
         "status": "PASS",
-        "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-        "case_run_id": "cfff42b7-b1ed-4be9-9383-55b937f2e4c7",
+        "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+        "case_run_id": "12ba368e-8453-45b0-8ce3-66240f21dece",
         "execution_mode": "browser",
         "route": "TOOL",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/3338b1fd-adea-40d5-9d20-84bf99ddfd2d/cfff42b7-b1ed-4be9-9383-55b937f2e4c7",
-        "scenario_version": 1,
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/1147c607-2032-450e-b995-870d7e589fcd/12ba368e-8453-45b0-8ce3-66240f21dece",
+        "scenario_version": 2,
         "steps": 1,
         "routes_per_step": [
           "TOOL"
         ],
-        "first_text_delta_ms": 2524.57,
+        "first_text_delta_ms": 2512.94,
         "first_text_delta_missing_reason": null,
         "model_calls": 1,
         "expected_max_model_calls": 1,
-        "total_answer_duration_ms": 3514.57,
+        "total_answer_duration_ms": 3160.94,
         "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
@@ -2676,23 +2738,23 @@
       },
       {
         "scenario_code": "CONV-TOOL-006",
-        "status": "FAIL",
-        "run_id": "27d4d82f-ae6e-480c-88eb-5dfedd26954c",
-        "case_run_id": "e709d2a4-d71d-47f2-abcb-3cff04267492",
+        "status": "PASS",
+        "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+        "case_run_id": "3e7eb2c1-a413-4483-ae1c-fea04bfe799f",
         "execution_mode": "browser",
-        "route": "DIRECT",
-        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/27d4d82f-ae6e-480c-88eb-5dfedd26954c/e709d2a4-d71d-47f2-abcb-3cff04267492",
-        "scenario_version": 1,
+        "route": "TOOL",
+        "evidence_dir": "/Users/wangchao/nexus-qa/evidence/9f3ed4f2-d568-463e-9371-9ba6ae1db9d8/3e7eb2c1-a413-4483-ae1c-fea04bfe799f",
+        "scenario_version": 2,
         "steps": 1,
         "routes_per_step": [
-          "DIRECT"
+          "TOOL"
         ],
-        "first_text_delta_ms": null,
+        "first_text_delta_ms": 678.55,
         "first_text_delta_missing_reason": null,
         "model_calls": 1,
         "expected_max_model_calls": 1,
-        "total_answer_duration_ms": null,
-        "total_duration_source": null,
+        "total_answer_duration_ms": 1009.55,
+        "total_duration_source": "browser_stream_ended_at",
         "duration_missing_reason": null
       },
       {
@@ -2889,8 +2951,8 @@
   "cases": [
     {
       "scenario_code": "CONV-ABNORMAL-001",
-      "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-      "case_run_id": "1e6b73f3-e232-4c0f-a99a-d498bd3c6124",
+      "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+      "case_run_id": "2e5616d9-94e6-47b1-84ad-ae8d5cb5c53f",
       "old_status": "PASS",
       "recomputed_status": "PASS",
       "status_changed": false,
@@ -2933,14 +2995,14 @@
     },
     {
       "scenario_code": "CONV-ABNORMAL-005",
-      "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
-      "case_run_id": "532c1994-86aa-4d18-ae76-7369fb88a5ff",
-      "old_status": "BLOCKED",
-      "recomputed_status": "BLOCKED",
+      "run_id": "48f2ad90-f6ed-4354-9672-5a087ff31e1b",
+      "case_run_id": "59fe2247-dc7b-4490-aa90-d552878c4771",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "environment_requirement_missing",
-      "recomputed_failure_category": "environment_requirement_missing",
-      "recomputed_failure_message": "缺少环境要求: fault_injection"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-ABNORMAL-006",
@@ -2966,14 +3028,14 @@
     },
     {
       "scenario_code": "CONV-ABNORMAL-008",
-      "run_id": "eda8c19e-c991-4258-9d69-e3357236dec4",
-      "case_run_id": "fa60c567-a130-4cf2-8e81-5a99be8ba4a4",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+      "case_run_id": "5c049f64-415e-48f3-9f6c-236ff2ced1d1",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "routing_error",
-      "recomputed_failure_category": "routing_error",
-      "recomputed_failure_message": "步骤1:不创建Run: 预期 False，实际 True"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-ABNORMAL-009",
@@ -2988,14 +3050,14 @@
     },
     {
       "scenario_code": "CONV-ABNORMAL-010",
-      "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
-      "case_run_id": "86a67a04-5b14-43a7-8a78-404c721f7324",
-      "old_status": "BLOCKED",
-      "recomputed_status": "BLOCKED",
+      "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+      "case_run_id": "ac9f179a-0b68-46a7-990b-9c5645304c8a",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "environment_requirement_missing",
-      "recomputed_failure_category": "environment_requirement_missing",
-      "recomputed_failure_message": "缺少环境要求: browser_idempotency_hook"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-INTENT-001",
@@ -3010,14 +3072,14 @@
     },
     {
       "scenario_code": "CONV-INTENT-002",
-      "run_id": "4cd991fc-9ba7-495e-9f6d-95647af1de80",
-      "case_run_id": "af896932-b89f-40bc-bb58-ca7cce967917",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+      "case_run_id": "4e0babda-bb5c-4772-a482-599772ba21f0",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "routing_error",
-      "recomputed_failure_category": "routing_error",
-      "recomputed_failure_message": "步骤1:预期路由: 预期 ['DIRECT', 'LIGHT']，实际 'TOOL'"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-INTENT-003",
@@ -3032,14 +3094,14 @@
     },
     {
       "scenario_code": "CONV-INTENT-004",
-      "run_id": "4cd991fc-9ba7-495e-9f6d-95647af1de80",
-      "case_run_id": "4fc89ffa-08f1-4983-a44e-ec48048d6eb7",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+      "case_run_id": "91ed5088-9491-41d9-8f94-469610ce50de",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "routing_error",
-      "recomputed_failure_category": "routing_error",
-      "recomputed_failure_message": "步骤1:预期路由: 预期 'TOOL'，实际 'DIRECT'"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-INTENT-005",
@@ -3054,8 +3116,8 @@
     },
     {
       "scenario_code": "CONV-INTENT-006",
-      "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-      "case_run_id": "b915579e-611e-4280-901e-5d8f5c71e81a",
+      "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+      "case_run_id": "0f67604a-92e4-4956-9a2a-0cec764e1486",
       "old_status": "PASS",
       "recomputed_status": "PASS",
       "status_changed": false,
@@ -3087,14 +3149,14 @@
     },
     {
       "scenario_code": "CONV-INTENT-009",
-      "run_id": "db0ffef1-3f33-445e-bfe5-c28f07758325",
-      "case_run_id": "933380ae-1cf6-4f34-9e44-a21a672ff7b7",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "a90ddbf3-47f4-4c90-b5dc-8a504180b54a",
+      "case_run_id": "ef3cab68-4da6-4725-b206-2d6845512fc0",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "tool_error",
-      "recomputed_failure_category": "tool_error",
-      "recomputed_failure_message": "步骤1:工具调用次数上界: 预期 20，实际 68"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-INTENT-010",
@@ -3120,14 +3182,14 @@
     },
     {
       "scenario_code": "CONV-INTENT-012",
-      "run_id": "db0ffef1-3f33-445e-bfe5-c28f07758325",
-      "case_run_id": "a135affb-8f13-4bca-9acf-ef7e96687b46",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+      "case_run_id": "bcda438b-419c-4a12-9c53-1e1450c3fe29",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "routing_error",
-      "recomputed_failure_category": "routing_error",
-      "recomputed_failure_message": "步骤1:预期路由: 预期 ['DIRECT', 'LIGHT']，实际 'TOOL'"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-INTENT-013",
@@ -3142,8 +3204,8 @@
     },
     {
       "scenario_code": "CONV-INTENT-014",
-      "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-      "case_run_id": "0798361f-7809-4f6a-9c10-6c88451766b2",
+      "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+      "case_run_id": "dc4fc1b0-0a5b-4263-a4cb-53abc1591539",
       "old_status": "PASS",
       "recomputed_status": "PASS",
       "status_changed": false,
@@ -3175,8 +3237,8 @@
     },
     {
       "scenario_code": "CONV-LONG-002",
-      "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-      "case_run_id": "ca556437-b0af-4710-8474-5c88aee85f39",
+      "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+      "case_run_id": "e30b9d70-c01e-41ac-8bda-3000134a4f88",
       "old_status": "PASS",
       "recomputed_status": "PASS",
       "status_changed": false,
@@ -3197,14 +3259,14 @@
     },
     {
       "scenario_code": "CONV-LONG-004",
-      "run_id": "7cfbba5f-2e3e-40de-bad6-ed83a08ef560",
-      "case_run_id": "f43d8894-3ee0-4b60-955b-03c72d35f943",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+      "case_run_id": "69a9c39b-c639-44c8-8553-930017e03164",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "routing_error",
-      "recomputed_failure_category": "routing_error",
-      "recomputed_failure_message": "步骤1:不创建Run: 预期 False，实际 True"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-LONG-005",
@@ -3241,19 +3303,19 @@
     },
     {
       "scenario_code": "CONV-MULTI-003",
-      "run_id": "fd995f3c-7c19-482b-acc1-cadca54ede39",
-      "case_run_id": "9e55e676-70c1-4c76-aa83-8caa09c70e35",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+      "case_run_id": "0c18d197-baec-4f32-bb60-7d356d047557",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "routing_error",
-      "recomputed_failure_category": "routing_error",
-      "recomputed_failure_message": "步骤1:不创建Run: 预期 False，实际 True"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-MULTI-004",
-      "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-      "case_run_id": "59227a7f-6107-4798-b16f-67a698fdcc6c",
+      "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+      "case_run_id": "4ef1e587-721a-4453-8dda-678e5ff2936d",
       "old_status": "PASS",
       "recomputed_status": "PASS",
       "status_changed": false,
@@ -3285,19 +3347,19 @@
     },
     {
       "scenario_code": "CONV-MULTI-007",
-      "run_id": "fd995f3c-7c19-482b-acc1-cadca54ede39",
-      "case_run_id": "22db2727-f01e-41ca-93b5-fb087f141cc6",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+      "case_run_id": "c77b76b0-c5ad-4b4e-b479-bf8afae7fe3e",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "terminal_error",
-      "recomputed_failure_category": "terminal_error",
-      "recomputed_failure_message": "步骤1:预期终态: 预期 'completed'，实际 'needs_input'"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-MULTI-008",
-      "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-      "case_run_id": "ff966953-0de4-4cc5-a763-aff7d725560c",
+      "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+      "case_run_id": "a672fba5-e117-4e1f-b823-adbf62e2b439",
       "old_status": "PASS",
       "recomputed_status": "PASS",
       "status_changed": false,
@@ -3318,14 +3380,14 @@
     },
     {
       "scenario_code": "CONV-MULTI-010",
-      "run_id": "fd995f3c-7c19-482b-acc1-cadca54ede39",
-      "case_run_id": "17eebe64-641d-462d-8892-26be2951e27c",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+      "case_run_id": "7ebd4954-da1d-4ab1-99cc-3f7193f9388f",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "routing_error",
-      "recomputed_failure_category": "routing_error",
-      "recomputed_failure_message": "步骤1:不创建Run: 预期 False，实际 True"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-MULTI-011",
@@ -3340,14 +3402,14 @@
     },
     {
       "scenario_code": "CONV-MULTI-012",
-      "run_id": "fd995f3c-7c19-482b-acc1-cadca54ede39",
-      "case_run_id": "0f5bb9f5-decd-4d64-a8bb-78d00b9934e5",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+      "case_run_id": "22505f59-0ff1-489d-b474-db0781b8a794",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "routing_error",
-      "recomputed_failure_category": "routing_error",
-      "recomputed_failure_message": "步骤1:不创建Run: 预期 False，实际 True"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-MULTI-013",
@@ -3362,14 +3424,14 @@
     },
     {
       "scenario_code": "CONV-MULTI-014",
-      "run_id": "a750e265-ae44-4276-9e1b-fdb8f1bc932f",
-      "case_run_id": "52de5a72-d9c5-415e-bc81-577aaa8a454d",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+      "case_run_id": "cd433203-e35e-4f13-a178-90e168aacf20",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "routing_error",
-      "recomputed_failure_category": "routing_error",
-      "recomputed_failure_message": "步骤1:不创建Run: 预期 False，实际 True"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-MULTI-015",
@@ -3384,25 +3446,25 @@
     },
     {
       "scenario_code": "CONV-MULTI-016",
-      "run_id": "a750e265-ae44-4276-9e1b-fdb8f1bc932f",
-      "case_run_id": "8c076f71-b3d9-47df-a3a7-7cc27b8a3563",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+      "case_run_id": "46a52e3e-f6f9-4c2f-9082-83bdd120db8c",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "terminal_error",
-      "recomputed_failure_category": "terminal_error",
-      "recomputed_failure_message": "步骤3:预期终态: 预期 'completed'，实际 'needs_input'"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-MULTI-017",
-      "run_id": "a750e265-ae44-4276-9e1b-fdb8f1bc932f",
-      "case_run_id": "33a5052c-5c5d-4115-9b2d-ac2fc101e82a",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+      "case_run_id": "1dccc056-6ade-4f44-92c1-0f6d0a7611f4",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "routing_error",
-      "recomputed_failure_category": "routing_error",
-      "recomputed_failure_message": "步骤2:不创建Run: 预期 False，实际 True"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-MULTI-018",
@@ -3417,30 +3479,30 @@
     },
     {
       "scenario_code": "CONV-MULTI-019",
-      "run_id": "a750e265-ae44-4276-9e1b-fdb8f1bc932f",
-      "case_run_id": "112f1475-3ca4-44b5-993f-97186b302e36",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+      "case_run_id": "a3919aa6-7a41-411c-a131-dedc73e56f8b",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "terminal_error",
-      "recomputed_failure_category": "terminal_error",
-      "recomputed_failure_message": "步骤2:预期终态: 预期 'completed'，实际 'needs_input'"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-MULTI-020",
-      "run_id": "a750e265-ae44-4276-9e1b-fdb8f1bc932f",
-      "case_run_id": "bc6d4e8e-8f44-49ee-9c91-4fbbd505e717",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "7affee40-a7c8-4afd-a601-e58bc5aa7fcc",
+      "case_run_id": "64d8edbb-e081-408f-a7b7-6b81adf26c4e",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "terminal_error",
-      "recomputed_failure_category": "terminal_error",
-      "recomputed_failure_message": "步骤1:预期终态: 预期 'completed'，实际 'needs_input'"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-PERM-001",
-      "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-      "case_run_id": "b2acbcce-748b-4720-a93f-812a15d7de38",
+      "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+      "case_run_id": "ac36ad29-d4ac-48a9-8ad3-3efc8795aa22",
       "old_status": "PASS",
       "recomputed_status": "PASS",
       "status_changed": false,
@@ -3549,8 +3611,8 @@
     },
     {
       "scenario_code": "CONV-SIMPLE-001",
-      "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-      "case_run_id": "d67b5c85-e17f-4b73-9dbd-f6ee998b7979",
+      "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+      "case_run_id": "1a7dc27c-8ec7-4f37-b949-f4781cc7f936",
       "old_status": "PASS",
       "recomputed_status": "PASS",
       "status_changed": false,
@@ -3593,14 +3655,14 @@
     },
     {
       "scenario_code": "CONV-SIMPLE-005",
-      "run_id": "bad958a9-bb66-4b6a-99dd-38fda7325cd4",
-      "case_run_id": "56f13646-455b-4c10-b913-756e3123b7b5",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+      "case_run_id": "12ce447e-12f7-4879-81b6-2cd35b3789f2",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "routing_error",
-      "recomputed_failure_category": "routing_error",
-      "recomputed_failure_message": "步骤1:不创建Run: 预期 False，实际 True"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-SIMPLE-006",
@@ -3670,14 +3732,14 @@
     },
     {
       "scenario_code": "CONV-SIMPLE-012",
-      "run_id": "4cd991fc-9ba7-495e-9f6d-95647af1de80",
-      "case_run_id": "14f37a45-23da-444c-9844-c8f86aa24250",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+      "case_run_id": "aa96a4f6-61e9-4e95-9fc1-8264121d83c2",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "routing_error",
-      "recomputed_failure_category": "routing_error",
-      "recomputed_failure_message": "步骤1:不创建Run: 预期 False，实际 True"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-SIMPLE-013",
@@ -3758,8 +3820,8 @@
     },
     {
       "scenario_code": "CONV-STREAM-005",
-      "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-      "case_run_id": "07be2ca7-3b09-496c-a34d-9bb54b277be8",
+      "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+      "case_run_id": "76fc6a96-f5ec-4590-b6d0-c0182ce3c92e",
       "old_status": "PASS",
       "recomputed_status": "PASS",
       "status_changed": false,
@@ -3824,8 +3886,8 @@
     },
     {
       "scenario_code": "CONV-TOOL-001",
-      "run_id": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
-      "case_run_id": "cfff42b7-b1ed-4be9-9383-55b937f2e4c7",
+      "run_id": "1147c607-2032-450e-b995-870d7e589fcd",
+      "case_run_id": "12ba368e-8453-45b0-8ce3-66240f21dece",
       "old_status": "PASS",
       "recomputed_status": "PASS",
       "status_changed": false,
@@ -3879,14 +3941,14 @@
     },
     {
       "scenario_code": "CONV-TOOL-006",
-      "run_id": "27d4d82f-ae6e-480c-88eb-5dfedd26954c",
-      "case_run_id": "e709d2a4-d71d-47f2-abcb-3cff04267492",
-      "old_status": "FAIL",
-      "recomputed_status": "FAIL",
+      "run_id": "9f3ed4f2-d568-463e-9371-9ba6ae1db9d8",
+      "case_run_id": "3e7eb2c1-a413-4483-ae1c-fea04bfe799f",
+      "old_status": "PASS",
+      "recomputed_status": "PASS",
       "status_changed": false,
-      "old_failure_category": "routing_error",
-      "recomputed_failure_category": "routing_error",
-      "recomputed_failure_message": "步骤1:预期路由: 预期 'TOOL'，实际 'DIRECT'"
+      "old_failure_category": null,
+      "recomputed_failure_category": null,
+      "recomputed_failure_message": null
     },
     {
       "scenario_code": "CONV-TOOL-007",

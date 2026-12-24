@@ -1247,12 +1247,27 @@ def build_full_conversation_report(
         .scalars()
         .all()
     )
+    pilot_rows = list(
+        (
+            db.execute(
+                select(TestCaseRun)
+                .where(TestCaseRun.run_id == uuid.UUID(pilot_run_id))
+                .order_by(TestCaseRun.scenario_code)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    pilot_codes = sorted({row.scenario_code for row in pilot_rows if row.scenario_code})
     pilot_cases = [
-        item
-        for item in cases_out
-        if item.get("run_id") == pilot_run_id
+        {"scenario_code": row.scenario_code, "status": row.status} for row in pilot_rows
     ]
-    remaining_cases = [item for item in cases_out if item.get("run_id") != pilot_run_id]
+    pilot_latest_cases = [
+        item for item in cases_out if item.get("scenario_code") in set(pilot_codes)
+    ]
+    remaining_cases = [
+        item for item in cases_out if item.get("scenario_code") not in set(pilot_codes)
+    ]
     def _counts(items):
         counts = Counter(str(item.get("status") or "NOT_RUN").upper() for item in items)
         return {key: counts.get(key, 0) for key in ("PASS", "FAIL", "BLOCKED", "SKIPPED", "ERROR", "NOT_RUN") if counts.get(key, 0) or key in ("PASS", "FAIL", "BLOCKED", "SKIPPED", "ERROR")}
@@ -1283,9 +1298,10 @@ def build_full_conversation_report(
             "pilot_run_id": pilot_run_id,
             "pilot_count": len(pilot_cases),
             "pilot_status_counts": _counts(pilot_cases),
+            "pilot_latest_status_counts": _counts(pilot_latest_cases),
             "remaining_count": len(remaining_cases),
             "remaining_status_counts": _counts(remaining_cases),
-            "pilot_codes": [item["scenario_code"] for item in pilot_cases],
+            "pilot_codes": pilot_codes,
         },
         "category_coverage": category_rows,
         "metrics": metrics,

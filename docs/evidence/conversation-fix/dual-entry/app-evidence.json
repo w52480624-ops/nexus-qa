@@ -1,0 +1,413 @@
+{
+  "entry": "installed_mac_app",
+  "app": {
+    "path": "/Applications/NEXUS Agent.app",
+    "executable": "/Applications/NEXUS Agent.app/Contents/MacOS/NexusAgent",
+    "bundle_identifier": "local.nexus.agent",
+    "CFBundleShortVersionString": "0.1.0",
+    "CFBundleVersion": "351b983",
+    "executable_mtime": "2026-12-23 22:33",
+    "repo_path_resource": "/Users/wangchao/nexus-agent",
+    "running_pid": 36347,
+    "running_command": "/Applications/NEXUS Agent.app/Contents/MacOS/NexusAgent",
+    "loaded_url": "http://127.0.0.1:8000/",
+    "loaded_url_evidence": "~/Library/Logs/NexusAgent.log: 页面加载完成: http://127.0.0.1:8000/ (21:03:58)"
+  },
+  "backend": {
+    "version": "0.1.0",
+    "build": "af61433deb86",
+    "status": "ok"
+  },
+  "frontend": {
+    "entry_js": [
+      "/assets/index-B2fyndaQ.js"
+    ],
+    "asset_count": 36
+  },
+  "recorded_at": "2026-12-24T13:14:26.240229+00:00",
+  "interaction_method": "通过 macOS Accessibility 操作真实安装的 /Applications/NEXUS Agent.app（WKWebView 加载正式 8000 前端）；使用系统截图工具抓取 App 真实窗口；未使用 QA App/模拟壳替代。",
+  "conversation": {
+    "conversation_id": "339a5962-e0ce-4ef1-b861-e844f1a6ff34",
+    "title": "什么是复利？请用一句话解释。",
+    "message_count": 18,
+    "messages": [
+      {
+        "role": "user",
+        "id": "d99ee42b-b8a8-4cf9-a199-9c8143351582",
+        "content_preview": "什么是复利？请用一句话解释。"
+      },
+      {
+        "role": "assistant",
+        "id": "9cb87192-ee10-4e0b-9a38-11f8fb0e36ce",
+        "content_preview": "复利就是“利息也生利息”：本金赚到利息后，这些利息滚入本金，下一期也按这个新的本金计算利息，因此时间越长，增长越快。"
+      },
+      {
+        "role": "user",
+        "id": "fc0f79e1-431a-4ecb-bce7-83f941759418",
+        "content_preview": "那它和利润有什么区别？"
+      },
+      {
+        "role": "assistant",
+        "id": "2abac59b-85b0-43d9-9e99-3beb96d9d991",
+        "content_preview": "简单说：**复利说的是“增长的方式”，利润说的是“经营的结果”。**\n\n- **复利**是时间上的累积效应：收益再投回去，本金基数变大，下一轮赚得更多。它本身不是钱，而是一种增长机制，需要一个正收益率持续滚动。\n- **利润**是会计概念：收入减成本费用后的经营成果，属于某一段期间。它可以分红分掉，可以留在账上，也可以亏掉，不一定被再投入。\n\n两者的联系是：**利润再留下、再投入，才会产生复利效应。** 一家公司每年赚钱但全部分红，股东拿到的是现金，不是复利；一家公司把利润稳定投入到高回报的业务里，才有复利。\n\n所以我更关心两件事：一是**利润率能不能持续**，二是**留存利润的再投资回报高不"
+      },
+      {
+        "role": "user",
+        "id": "338f13f5-2b3d-4b90-b862-915e692ab95d",
+        "content_preview": "北京现在天气怎么样？"
+      },
+      {
+        "role": "assistant",
+        "id": "34c7172f-6eef-4a89-b101-11e522d0f4ad",
+        "content_preview": "**北京今天（12 月 24 日）天气：晴到多云，寒冷干燥，无降水。**\n\n- 当前气温 **-3.1℃**，体感 **-6.4℃**\n- 今天气温在 **-4.3℃ 到 1℃** 之间，相对湿度 70%，风力很小（约 2 km/h），空气也比较干\n- 降水概率为 0，没有雨雪\n\n以下是两点提醒：\n1. **明天（25 日）明显更冷**：最高只有 -1.5℃，最低 -9.5℃；后天最低气温会降到 -12.2℃。出门要注意保暖，尤其早晚。\n2. 明天风力也会增大（阵风约 21 km/h），体感温度会更低。\n\n体感 -6℃ 加上干燥，室外长时间停留不太舒服，如果外出可以考虑戴帽子和手套。"
+      },
+      {
+        "role": "user",
+        "id": "6dd4c7a0-1fa1-4908-a05b-b54555e2e10e",
+        "content_preview": "请分步完成：先查询北京当前天气，再判断气温是否低于0度并给出防寒建议，最后输出一段完整结论。"
+      },
+      {
+        "role": "assistant",
+        "id": "1d5d878e-b3ec-47b7-a145-242193124800",
+        "content_preview": "**第一步：查询北京当前天气**\n\n北京今天（12 月 24 日）21:00 实测：气温 **-3.1℃**，体感 **-6.4℃**，晴（天气码 0），相对湿度 70%，风速 2 km/h，无降水。今天全天在 **-4.3℃ 到 1.0℃** 之间，降水概率 0。\n\n**第二步：判断气温是否低于 0℃**\n\n- 当前气温 -3.1℃ → **低于 0℃**\n- 今日最高温仅 1.0℃ → **全天大部分时间都在冰点以下**\n- 体感 -6.4℃ → 实际感受更冷\n\n结论：**气温已低于 0℃，属于持续冰冻状态，需要注意防寒。**\n\n**第三步：完整结论**\n\n北京今天气温已降至 0℃ 以下："
+      },
+      {
+        "role": "user",
+        "id": "ae45fb34-711a-4e62-ba6f-4fcb72d44893",
+        "content_preview": "请读取文件 /tmp/nexus-acceptance-missing-12345.txt 并返回内容。"
+      },
+      {
+        "role": "assistant",
+        "id": "2497078f-040b-4e69-82c1-7023f8012321",
+        "content_preview": "已授权的只读工具调用失败，请检查连接状态或稍后重试。"
+      },
+      {
+        "role": "user",
+        "id": "81311163-5074-4013-a3fe-77d322435aad",
+        "content_preview": "请对比三款企业级数据库并输出选型报告。"
+      },
+      {
+        "role": "user",
+        "id": "6fd7df16-3147-4180-9a90-50cb3f25b95f",
+        "content_preview": "请对比 MySQL 8.0、PostgreSQL 16、SQL Server 2022 三款企业级数据库在事务、扩展性、成本和运维方面的差异，并输出一份简洁的选型报告。"
+      },
+      {
+        "role": "assistant",
+        "id": "b878cbf3-7f7f-4669-a64d-9b1afe49620c",
+        "content_preview": "执行失败，可调整剩余计划或取消"
+      },
+      {
+        "role": "assistant",
+        "id": "c96765fb-c7ec-4538-8c14-d276d62be212",
+        "content_preview": "验证阶段模型失败：ModelUnavailable：模型响应不完整，无法解析结构化结果"
+      },
+      {
+        "role": "user",
+        "id": "72ae0844-12cd-436a-80ce-2f3f897f973e",
+        "content_preview": "请对比 MySQL 8.0、PostgreSQL 16、SQL Server 2022 在事务、扩展性、成本和运维方面的差异，直接输出对比结论，不要写文件。"
+      },
+      {
+        "role": "assistant",
+        "id": "9818e30b-069b-4bdb-8db4-1358f2b657b5",
+        "content_preview": "**先说结论：如果没有特殊约束，优先选 PostgreSQL 16；业务与微软技术栈紧密相关、且能接受授权费，则选 SQL Server；团队已有 MySQL 经验、而且预算很紧，才保留 MySQL。**\n\n| 维度 | MySQL 8.0 | PostgreSQL 16 | SQL Server 2022 |\n|---|---|---|---|\n| **事务** | InnoDB 支持完整 ACID；默认隔离级别为可重复读（RR），并用间隙锁避免幻读，代价是并发冲突更多 | 支持完整 ACID；默认隔离级别为读已提交（RC），另提供可串行化的 SSI；DDL 也支持事务，回滚不会残留半成品结"
+      },
+      {
+        "role": "user",
+        "id": "108d301e-d19b-4b56-8dd1-2f8b9475790c",
+        "content_preview": "请分步骤分析以下销售数据：华东区12月销售额120万元，环比增长8%；异常订单3笔，金额1.2万元。请核对异常订单并生成整改建议，输出完整结论，不要写文件。"
+      },
+      {
+        "role": "assistant",
+        "id": "2d2fe0f7-f13e-4867-a9c6-00f5319d4f25",
+        "content_preview": "验证次数已用尽，不能把 Task completed 直接视为目标达成"
+      }
+    ],
+    "turns": [
+      {
+        "reply_message_id": "9cb87192-ee10-4e0b-9a38-11f8fb0e36ce",
+        "turn_id": "9cb87192-ee10-4e0b-9a38-11f8fb0e36ce",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "026aeec7a8ac48bdb1ab1bcb66ac68c9",
+        "route": "DIRECT",
+        "tool_calls": 0,
+        "error_code": null,
+        "task_refs": [],
+        "summary_preview": "复利就是“利息也生利息”：本金赚到利息后，这些利息滚入本金，下一期也按这个新的本金计算利息，因此时间越长，增长越快。"
+      },
+      {
+        "reply_message_id": "2abac59b-85b0-43d9-9e99-3beb96d9d991",
+        "turn_id": "2abac59b-85b0-43d9-9e99-3beb96d9d991",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "83fcb265606749c0908db69e789c0edd",
+        "route": "DIRECT",
+        "tool_calls": 0,
+        "error_code": null,
+        "task_refs": [],
+        "summary_preview": "简单说：**复利说的是“增长的方式”，利润说的是“经营的结果”。**\n\n- **复利**是时间上的累积效应：收益再投回去，本金基数变大，下一轮赚得更多。它本身不是钱，而是一种增长机制，需要一个正收益率持续滚动。\n- **利润**是会计概念：收入减成本费用后的经营成果，属于某一段期间。它可以分红分掉，可以留在账上，也可以亏掉，不一定被再投入。\n\n两者的联系是：**利润再留下、再投入，才会产生复利效应。** 一家公司每年赚钱但全部分红，股东拿到的是现金，不是复利；一家公司把利润稳定投入到高回报的业务里，才有复利。\n\n所以我更关心两件事：一是**利润率能不能持续**，二是**留存利润的再投资回报高不"
+      },
+      {
+        "reply_message_id": "34c7172f-6eef-4a89-b101-11e522d0f4ad",
+        "turn_id": "34c7172f-6eef-4a89-b101-11e522d0f4ad",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "47a91fa2f6894ee596f49319783139d0",
+        "route": "TOOL",
+        "tool_calls": 1,
+        "error_code": null,
+        "task_refs": [],
+        "summary_preview": "**北京今天（12 月 24 日）天气：晴到多云，寒冷干燥，无降水。**\n\n- 当前气温 **-3.1℃**，体感 **-6.4℃**\n- 今天气温在 **-4.3℃ 到 1℃** 之间，相对湿度 70%，风力很小（约 2 km/h），空气也比较干\n- 降水概率为 0，没有雨雪\n\n以下是两点提醒：\n1. **明天（25 日）明显更冷**：最高只有 -1.5℃，最低 -9.5℃；后天最低气温会降到 -12.2℃。出门要注意保暖，尤其早晚。\n2. 明天风力也会增大（阵风约 21 km/h），体感温度会更低。\n\n体感 -6℃ 加上干燥，室外长时间停留不太舒服，如果外出可以考虑戴帽子和手套。"
+      },
+      {
+        "reply_message_id": "1d5d878e-b3ec-47b7-a145-242193124800",
+        "turn_id": "1d5d878e-b3ec-47b7-a145-242193124800",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "8fe0c94d18a0456e99b2e8430d9bb397",
+        "route": "TOOL",
+        "tool_calls": 0,
+        "error_code": null,
+        "task_refs": [],
+        "summary_preview": "**第一步：查询北京当前天气**\n\n北京今天（12 月 24 日）21:00 实测：气温 **-3.1℃**，体感 **-6.4℃**，晴（天气码 0），相对湿度 70%，风速 2 km/h，无降水。今天全天在 **-4.3℃ 到 1.0℃** 之间，降水概率 0。\n\n**第二步：判断气温是否低于 0℃**\n\n- 当前气温 -3.1℃ → **低于 0℃**\n- 今日最高温仅 1.0℃ → **全天大部分时间都在冰点以下**\n- 体感 -6.4℃ → 实际感受更冷\n\n结论：**气温已低于 0℃，属于持续冰冻状态，需要注意防寒。**\n\n**第三步：完整结论**\n\n北京今天气温已降至 0℃ 以下："
+      },
+      {
+        "reply_message_id": "2497078f-040b-4e69-82c1-7023f8012321",
+        "turn_id": "2497078f-040b-4e69-82c1-7023f8012321",
+        "status": "failed",
+        "result_status": "FAILED",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "d2755552500a4033b51d305c71c8df6b",
+        "route": "LIGHT",
+        "tool_calls": 2,
+        "error_code": "tool_error",
+        "task_refs": [],
+        "summary_preview": "已授权的只读工具调用失败，请检查连接状态或稍后重试。"
+      },
+      {
+        "reply_message_id": "b878cbf3-7f7f-4669-a64d-9b1afe49620c",
+        "turn_id": "b878cbf3-7f7f-4669-a64d-9b1afe49620c",
+        "status": "needs_input",
+        "result_status": "NEEDS_USER",
+        "mode": "DEEP",
+        "intelligence_run_id": "dd731f7c-5f7e-4afd-b3a0-4040ad9be9cc",
+        "request_id": null,
+        "route": null,
+        "tool_calls": null,
+        "error_code": "needs_user",
+        "task_refs": [
+          {
+            "task_id": "8df5c53c-a06a-4694-ae0c-73a98ec29ae8",
+            "execution_id": "8d498fce-bd1e-4770-b5ff-2bb511c9ce21",
+            "execution_conversation_id": "5c680d92-f212-43d4-8fca-a54a93601886",
+            "unit_id": "unit_1",
+            "plan_version": 1,
+            "status": "succeeded"
+          },
+          {
+            "task_id": "9c5d988a-c898-48f5-a95b-2e0a8cfcbbd1",
+            "execution_id": "c7a3c762-27ad-4805-9f87-99d93c1ed6ac",
+            "execution_conversation_id": "4b7d97d0-883a-47d6-aacd-ee442bc73451",
+            "unit_id": "unit_2",
+            "plan_version": 1,
+            "status": "succeeded"
+          },
+          {
+            "task_id": "6859baa5-54e2-4b19-bab0-6e7177b75193",
+            "execution_id": "53033dad-4292-4d4c-b014-9eb68ce59b2a",
+            "execution_conversation_id": "2aa159ab-ffce-476f-b4e3-d8e8fff570ef",
+            "unit_id": "unit_3",
+            "plan_version": 1,
+            "status": "failed"
+          }
+        ],
+        "summary_preview": "执行失败，可调整剩余计划或取消"
+      },
+      {
+        "reply_message_id": "c96765fb-c7ec-4538-8c14-d276d62be212",
+        "turn_id": "c96765fb-c7ec-4538-8c14-d276d62be212",
+        "status": "needs_input",
+        "result_status": "NEEDS_USER",
+        "mode": "DEEP",
+        "intelligence_run_id": "7077e041-8b73-4ef7-a8cd-ae9466233f4e",
+        "request_id": null,
+        "route": null,
+        "tool_calls": null,
+        "error_code": "needs_user",
+        "task_refs": [
+          {
+            "task_id": "9dd467e3-72e2-40b4-9b0d-c65faad3c2cf",
+            "execution_id": "f9ece07e-be04-4899-869e-cf51a296fe3f",
+            "execution_conversation_id": "6ecb7b4b-551b-4ea9-aacf-d0ad0fa832c5",
+            "unit_id": "unit_1",
+            "plan_version": 1,
+            "status": "failed"
+          },
+          {
+            "task_id": "94136599-3819-4c66-b4ff-a0e2afafa4c2",
+            "execution_id": "7d3f5642-0289-4815-9d4b-6879237cd0b4",
+            "execution_conversation_id": "4958f32f-67b7-4470-b385-4adfc6726a47",
+            "unit_id": "unit_2",
+            "plan_version": 1,
+            "status": "failed"
+          },
+          {
+            "task_id": "afd97266-9616-40df-b5b3-851fae4ec865",
+            "execution_id": "9cf40583-faec-4a6c-b979-ec3df924d23f",
+            "execution_conversation_id": "7e2da263-ccf0-40a6-9f9d-13888318b8d4",
+            "unit_id": "unit_3",
+            "plan_version": 1,
+            "status": "failed"
+          }
+        ],
+        "summary_preview": "验证阶段模型失败：ModelUnavailable：模型响应不完整，无法解析结构化结果"
+      },
+      {
+        "reply_message_id": "9818e30b-069b-4bdb-8db4-1358f2b657b5",
+        "turn_id": "9818e30b-069b-4bdb-8db4-1358f2b657b5",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "392f6d03afd44cf6919e2cf3be63b35b",
+        "route": "LIGHT",
+        "tool_calls": 0,
+        "error_code": null,
+        "task_refs": [],
+        "summary_preview": "**先说结论：如果没有特殊约束，优先选 PostgreSQL 16；业务与微软技术栈紧密相关、且能接受授权费，则选 SQL Server；团队已有 MySQL 经验、而且预算很紧，才保留 MySQL。**\n\n| 维度 | MySQL 8.0 | PostgreSQL 16 | SQL Server 2022 |\n|---|---|---|---|\n| **事务** | InnoDB 支持完整 ACID；默认隔离级别为可重复读（RR），并用间隙锁避免幻读，代价是并发冲突更多 | 支持完整 ACID；默认隔离级别为读已提交（RC），另提供可串行化的 SSI；DDL 也支持事务，回滚不会残留半成品结"
+      },
+      {
+        "reply_message_id": "2d2fe0f7-f13e-4867-a9c6-00f5319d4f25",
+        "turn_id": "2d2fe0f7-f13e-4867-a9c6-00f5319d4f25",
+        "status": "completed",
+        "result_status": "PARTIAL",
+        "mode": "DEEP",
+        "intelligence_run_id": "3b12ab1a-0eb4-4f79-8e81-e642fc9566eb",
+        "request_id": null,
+        "route": null,
+        "tool_calls": null,
+        "error_code": null,
+        "task_refs": [
+          {
+            "task_id": "30faf279-8d4f-4419-ba73-7e333690eb27",
+            "execution_id": "497f9650-69ac-42d6-9e84-bd882846e303",
+            "execution_conversation_id": "7d77c05c-5b88-4698-8d30-149c347d2f02",
+            "unit_id": "unit_1",
+            "plan_version": 1,
+            "status": "failed"
+          },
+          {
+            "task_id": "16892bce-44c9-4f25-bcd3-e3e09c332097",
+            "execution_id": "be947482-df80-4676-bcb7-6efd2c669327",
+            "execution_conversation_id": "0edaf12f-b063-4f8c-a740-9369ec266233",
+            "unit_id": "unit_2",
+            "plan_version": 1,
+            "status": "failed"
+          },
+          {
+            "task_id": "6d502eb9-8a2a-4ea8-82e5-322c9e13cf3b",
+            "execution_id": "3c05a527-4729-4a53-b82c-c05a619d698d",
+            "execution_conversation_id": "134833a0-6ca3-4d50-9a1d-f5bbd096b8b3",
+            "unit_id": "unit_1",
+            "plan_version": 2,
+            "status": "failed"
+          },
+          {
+            "task_id": "5c405766-28fd-4e54-8a43-581f14588fd1",
+            "execution_id": "18c6ce3a-ccc0-46ba-b793-e6d0d215a614",
+            "execution_conversation_id": "1d61d48a-1a9b-4799-8a20-9027b0b8a86b",
+            "unit_id": "unit_2",
+            "plan_version": 2,
+            "status": "failed"
+          },
+          {
+            "task_id": "208fd2b4-c466-44dc-b117-01078e7476c0",
+            "execution_id": "a7f670ec-8bb0-4aba-9db1-fec8c11abfa1",
+            "execution_conversation_id": "105db541-1453-486d-9215-371745a475e0",
+            "unit_id": "unit_3",
+            "plan_version": 2,
+            "status": "failed"
+          }
+        ],
+        "summary_preview": "验证次数已用尽，不能把 Task completed 直接视为目标达成"
+      }
+    ]
+  },
+  "flows": [
+    {
+      "flow": "direct_qa",
+      "prompt": "什么是复利？请用一句话解释。",
+      "screenshots": [
+        "app-01-direct.png"
+      ],
+      "result": "PASS",
+      "turn_reply_id": "9cb87192-ee10-4e0b-9a38-11f8fb0e36ce"
+    },
+    {
+      "flow": "multi_turn_followup",
+      "prompt": "那它和利润有什么区别？",
+      "screenshots": [
+        "app-02-multiturn.png"
+      ],
+      "result": "PASS",
+      "turn_reply_id": "2abac59b-85b0-43d9-9e99-3beb96d9d991"
+    },
+    {
+      "flow": "authorized_tool_weather",
+      "prompt": "北京现在天气怎么样？",
+      "screenshots": [
+        "app-03-tool-weather.png"
+      ],
+      "result": "PASS",
+      "turn_reply_id": "34c7172f-6eef-4a89-b101-11e522d0f4ad"
+    },
+    {
+      "flow": "recovery_reload",
+      "action": "Cmd+R 重新加载，页面重新加载 8000 并从会话恢复历史",
+      "screenshots": [
+        "app-04-recovery-reload.png"
+      ],
+      "result": "PASS",
+      "detail": "重载后同一会话消息完整保留，登录态保持"
+    },
+    {
+      "flow": "orchestration_final_stream",
+      "prompt": "请分步骤分析以下销售数据：华东区12月销售额120万元，环比增长8%；异常订单3笔，金额1.2万元。请核对异常订单并生成整改建议，输出完整结论，不要写文件。",
+      "screenshots": [
+        "app-13-orchestrate-streaming.png",
+        "app-13b-orchestrate-final.png",
+        "app-13c-orchestrate-final.png"
+      ],
+      "result": "PARTIAL",
+      "detail": "DEEP 运行 3b12ab1a-0eb4-4f79-8e81-e642fc9566eb 成功建立并执行 5 个子任务，但验证阶段次数耗尽，最终写回 PARTIAL 说明；正式后端 build af61433deb86 未包含修复候选。"
+    },
+    {
+      "flow": "concise_failure_message",
+      "prompt": "请读取文件 /tmp/nexus-acceptance-missing-12345.txt 并返回内容。",
+      "screenshots": [
+        "app-06-failure-message.png"
+      ],
+      "result": "PASS",
+      "detail": "返回简明失败信息「已授权的只读工具调用失败，请检查连接状态或稍后重试。」"
+    },
+    {
+      "flow": "other_deep_attempts",
+      "detail": "另有两次 DEEP 入口尝试：请对比三款企业级数据库并输出选型报告 -> 需要澄清/授权；请对比 MySQL 8.0、PostgreSQL 16、SQL Server 2022... -> 授权 files_write 后 unit_3 ModelBadRequest: Messages with role tool must be a response to a preceding message with tool_calls，最终 needs_input。均保留为正式入口现状证据。"
+    }
+  ],
+  "dual_entry_acceptance_status": "candidate_pending_deployment_approval",
+  "notes": [
+    "当前正式入口运行的是既有正式版本（前端 entry index-B2fyndaQ.js，后端 build af61433deb86，App CFBundleVersion 351b983）；修复候选位于隔离分支与 18086/18087 目标，未替换正式 App 或正式后端。",
+    "正式入口已实测覆盖直接问答、多轮追问、授权工具、刷新恢复、简明失败信息；编排最终答案在正式旧构建为 PARTIAL/失败，不能宣称双入口验收通过。",
+    "候选部署到真实入口前需项目方批准，并保留本文件记录的版本与回滚方案。"
+  ]
+}

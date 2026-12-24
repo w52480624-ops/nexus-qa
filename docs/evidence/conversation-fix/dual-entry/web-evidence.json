@@ -1,0 +1,317 @@
+{
+  "metadata": {
+    "entry": "formal_web_8000",
+    "url": "http://127.0.0.1:8000",
+    "recorded_at": "2026-12-24T13:13:38.545984+00:00",
+    "backend": {
+      "version": "0.1.0",
+      "build": "af61433deb86",
+      "status": "ok"
+    },
+    "frontend": {
+      "entry_js": [
+        "/assets/index-B2fyndaQ.js"
+      ],
+      "asset_count": 36
+    },
+    "browser": {
+      "engine": "Google Chrome",
+      "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "mode": "headless Playwright"
+    },
+    "auth": "使用已安装 NEXUS Agent.app 的当前有效会话 cookie（仅内存中使用，未落盘打印）",
+    "conversation": {
+      "conversation_id": "83752bdc-4c1a-46e6-901f-5c32c92a8074",
+      "title": "什么是复利？请用一句话解释。",
+      "message_count": 10,
+      "messages": [
+        {
+          "role": "user",
+          "id": "5bc5a882-73a4-4674-b9bd-97195773f9be",
+          "content_preview": "什么是复利？请用一句话解释。"
+        },
+        {
+          "role": "assistant",
+          "id": "e92cd242-57d0-4889-b131-f2b0680161cc",
+          "content_preview": "复利就是\"利滚利\"——每一期赚到的利息加入本金，下一期连本带利一起生息，所以时间越长，雪球滚得越快。"
+        },
+        {
+          "role": "user",
+          "id": "ea4ce230-befd-4039-bce4-c8de08fec6e8",
+          "content_preview": "那它和利润有什么区别？"
+        },
+        {
+          "role": "assistant",
+          "id": "d49a6f78-ad90-4ade-9411-00791db6b1e9",
+          "content_preview": "两者不在一个层面上，不太能直接对比：\n\n**复利**是一种**计算和增长的方式**——利滚利，关注的是“钱怎么随时间长大”。它的对象是资金，衡量的是收益率和时间。\n\n**利润**是一种**经营结果**——收入减去成本费用后剩下多少。它针对的是一段时期（比如一个季度），衡量的是赚了多少、赚得干不干净。\n\n两者的关系是：**利润要留存再投入，才会形成复利**。赚了钱全分掉，就没有复利；留在公司扩产、做研发、投新业务，明年这部分利润再赚利润，才是经营意义上的复利。这也是为什么看利润不能只看净利润，还得看扣非净利润——靠卖资产、政府补助堆出来的利润，投入再生产的能力和持续性完全不同，那种“复利”是假的"
+        },
+        {
+          "role": "user",
+          "id": "c75daed2-fab6-4d7c-92a7-37b8bcc519e5",
+          "content_preview": "北京现在天气怎么样？"
+        },
+        {
+          "role": "assistant",
+          "id": "dde0653a-2916-4f1e-be15-e4ae51accbca",
+          "content_preview": "北京今天（12月24日）以多云到阴天为主，没有降水。\n\n- 当前（21:00）气温 **−3.1°C**，体感 −6.4°C\n- 今天最高 1.0°C，最低 −4.3°C\n- 湿度 70%，风力很小（约 2 km/h）\n\n一点提醒：**明天开始明显转冷**。今天最高 1°C，明天降到 −1.5°C，后天−2.1°C，最低气温会到 −12°C 左右；风力今天 9 km/h、明天 20.8 km/h，所以体感会比气温低不少。这两天要外出或安排户外作业的话，建议提前调整时段并注意保暖。"
+        },
+        {
+          "role": "user",
+          "id": "3e4141e3-eab6-4249-986f-efe72ff0c11d",
+          "content_preview": "请读取文件 /tmp/nexus-acceptance-missing-12345.txt 并返回内容。"
+        },
+        {
+          "role": "assistant",
+          "id": "955e31ec-2079-47f2-a600-2c5954bc6fbf",
+          "content_preview": "已授权的只读工具调用失败，请检查连接状态或稍后重试。"
+        },
+        {
+          "role": "user",
+          "id": "46e2412f-83ca-48cc-8812-b339457c9b22",
+          "content_preview": "请分步骤分析以下销售数据：华东区12月销售额120万元，环比增长8%；异常订单3笔，金额1.2万元。请核对异常订单并生成整改建议，输出完整结论，不要写文件。"
+        },
+        {
+          "role": "assistant",
+          "id": "372036a3-ec06-45c0-a5df-df473e167a90",
+          "content_preview": "模型未生成有效结构化计划：3 validation errors for PlanObject\nunits.0.parameters.type\n Input should be a valid dictionary [type=dict_type, input_value='object', input_type=str]\n For further information visit https://errors.pydantic.dev/2.14/v/dict_type\nunits.0.parameters.required\n Input should be a valid dictiona"
+        }
+      ],
+      "turns": [
+        {
+          "reply_message_id": "e92cd242-57d0-4889-b131-f2b0680161cc",
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "intelligence_run_id": null,
+          "request_id": "4fde11ef72fc413594760ccd2736fed9",
+          "route": "DIRECT",
+          "tool_calls": 0,
+          "error_code": null,
+          "task_refs": [],
+          "result_summary_preview": "复利就是\"利滚利\"——每一期赚到的利息加入本金，下一期连本带利一起生息，所以时间越长，雪球滚得越快。"
+        },
+        {
+          "reply_message_id": "d49a6f78-ad90-4ade-9411-00791db6b1e9",
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "intelligence_run_id": null,
+          "request_id": "f38bb10876ec43f9b6ae9f26f13f677a",
+          "route": "DIRECT",
+          "tool_calls": 0,
+          "error_code": null,
+          "task_refs": [],
+          "result_summary_preview": "两者不在一个层面上，不太能直接对比：\n\n**复利**是一种**计算和增长的方式**——利滚利，关注的是“钱怎么随时间长大”。它的对象是资金，衡量的是收益率和时间。\n\n**利润**是一种**经营结果**——收入减去成本费用后剩下多少。它针对的是一段时期（比如一个季度），衡量的是赚了多少、赚得干不干净。\n\n两者的关系是：**利润要留存再投入，才会形成复利**。赚了钱全分掉，就没有复利；留在公司扩产、做研发、投新业务，明年这部分利润再赚利润，才是经营意义上的复利。这也是为什么看利润不能只看净利润，还得看扣非净利润——靠卖资产、政府补助堆出来的利润，投入再生产的能力和持续性完全不同，那种“复利”是假的"
+        },
+        {
+          "reply_message_id": "dde0653a-2916-4f1e-be15-e4ae51accbca",
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "intelligence_run_id": null,
+          "request_id": "5d767f29e98c4b88b3fba104dc4a3941",
+          "route": "TOOL",
+          "tool_calls": 1,
+          "error_code": null,
+          "task_refs": [],
+          "result_summary_preview": "北京今天（12月24日）以多云到阴天为主，没有降水。\n\n- 当前（21:00）气温 **−3.1°C**，体感 −6.4°C\n- 今天最高 1.0°C，最低 −4.3°C\n- 湿度 70%，风力很小（约 2 km/h）\n\n一点提醒：**明天开始明显转冷**。今天最高 1°C，明天降到 −1.5°C，后天−2.1°C，最低气温会到 −12°C 左右；风力今天 9 km/h、明天 20.8 km/h，所以体感会比气温低不少。这两天要外出或安排户外作业的话，建议提前调整时段并注意保暖。"
+        },
+        {
+          "reply_message_id": "955e31ec-2079-47f2-a600-2c5954bc6fbf",
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "intelligence_run_id": null,
+          "request_id": "b8591483e66e48f08c2677f6e5fef8d3",
+          "route": "LIGHT",
+          "tool_calls": 2,
+          "error_code": "tool_error",
+          "task_refs": [],
+          "result_summary_preview": "已授权的只读工具调用失败，请检查连接状态或稍后重试。"
+        },
+        {
+          "reply_message_id": "372036a3-ec06-45c0-a5df-df473e167a90",
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": "DEEP",
+          "intelligence_run_id": "ba98be4c-cce2-4468-8771-9de32bb0ca52",
+          "request_id": null,
+          "route": null,
+          "tool_calls": null,
+          "error_code": "initialization_failed",
+          "task_refs": [],
+          "result_summary_preview": "模型未生成有效结构化计划：3 validation errors for PlanObject\nunits.0.parameters.type\n  Input should be a valid dictionary [type=dict_type, input_value='object', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/dict_type\nunits.0.parameters.required\n  Input should be a valid dic"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "direct_and_multiturn_screenshots": [
+      "web-01-direct.png",
+      "web-02-multiturn.png"
+    ],
+    "tool_weather": {
+      "label": "tool-weather",
+      "duration_s": 6.0,
+      "busy_seen": true,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 3077,
+          "busy": true
+        },
+        {
+          "t": 2.0,
+          "body_len": 3077,
+          "busy": true
+        },
+        {
+          "t": 3.0,
+          "body_len": 3118,
+          "busy": true
+        },
+        {
+          "t": 4.0,
+          "body_len": 3317,
+          "busy": false
+        },
+        {
+          "t": 5.0,
+          "body_len": 3317,
+          "busy": false
+        },
+        {
+          "t": 6.0,
+          "body_len": 3317,
+          "busy": false
+        }
+      ],
+      "prompt": "北京现在天气怎么样？",
+      "screenshot": "web-03-tool-weather.png"
+    },
+    "failure_message": {
+      "label": "failure-message",
+      "duration_s": 4.0,
+      "busy_seen": true,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 3373,
+          "busy": true
+        },
+        {
+          "t": 2.0,
+          "body_len": 3399,
+          "busy": false
+        },
+        {
+          "t": 3.0,
+          "body_len": 3399,
+          "busy": false
+        },
+        {
+          "t": 4.0,
+          "body_len": 3399,
+          "busy": false
+        }
+      ],
+      "prompt": "请读取文件 /tmp/nexus-acceptance-missing-12345.txt 并返回内容。",
+      "screenshot": "web-06-failure-message.png"
+    },
+    "recovery": {
+      "action": "page.reload()",
+      "conversation_still_visible": true,
+      "screenshot": "web-04-recovery-reload.png"
+    },
+    "orchestration": {
+      "label": "orchestration",
+      "duration_s": 8.0,
+      "busy_seen": true,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 3481,
+          "busy": true
+        },
+        {
+          "t": 2.0,
+          "body_len": 3481,
+          "busy": true
+        },
+        {
+          "t": 3.0,
+          "body_len": 3481,
+          "busy": true
+        },
+        {
+          "t": 4.0,
+          "body_len": 3481,
+          "busy": true
+        },
+        {
+          "t": 5.0,
+          "body_len": 3481,
+          "busy": true
+        },
+        {
+          "t": 6.0,
+          "body_len": 4120,
+          "busy": false
+        },
+        {
+          "t": 7.0,
+          "body_len": 4120,
+          "busy": false
+        },
+        {
+          "t": 8.0,
+          "body_len": 4120,
+          "busy": false
+        }
+      ],
+      "prompt": "请分步骤分析以下销售数据：华东区12月销售额120万元，环比增长8%；异常订单3笔，金额1.2万元。请核对异常订单并生成整改建议，输出完整结论，不要写文件。",
+      "screenshot": "web-05b-orchestrate-final.png",
+      "streaming_screenshot": "web-05-orchestrate-streaming.png"
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "stream_requests": [
+      {
+        "phase": "request",
+        "url": "http://127.0.0.1:8000/api/v1/chat/stream",
+        "method": "POST",
+        "t": 1798118022.13085
+      },
+      {
+        "phase": "response",
+        "url": "http://127.0.0.1:8000/api/v1/chat/stream",
+        "status": 200,
+        "t": 1798118022.1437929
+      },
+      {
+        "phase": "request",
+        "url": "http://127.0.0.1:8000/api/v1/chat/stream",
+        "method": "POST",
+        "t": 1798118030.084855
+      },
+      {
+        "phase": "response",
+        "url": "http://127.0.0.1:8000/api/v1/chat/stream",
+        "status": 200,
+        "t": 1798118030.096459
+      },
+      {
+        "phase": "request",
+        "url": "http://127.0.0.1:8000/api/v1/chat/stream",
+        "method": "POST",
+        "t": 1798118038.937342
+      },
+      {
+        "phase": "response",
+        "url": "http://127.0.0.1:8000/api/v1/chat/stream",
+        "status": 200,
+        "t": 1798118038.949444
+      }
+    ]
+  }
+}

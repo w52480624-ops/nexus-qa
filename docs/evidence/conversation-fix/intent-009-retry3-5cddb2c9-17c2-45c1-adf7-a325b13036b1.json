@@ -1,0 +1,954 @@
+{
+  "batch": "intent-009-retry3",
+  "run_id": "5cddb2c9-17c2-45c1-adf7-a325b13036b1",
+  "run": {
+    "id": "5cddb2c9-17c2-45c1-adf7-a325b13036b1",
+    "project_id": "69d43cf0-883c-41ac-9de9-a67de9dc66e2",
+    "environment_id": "278bebce-20e8-49f3-a925-3a3a4e57ca65",
+    "created_by": "8cd3539d-f208-4274-9385-50ad9cfda5c1",
+    "name": "fix retry3 INTENT-009 (94948bc)",
+    "mode": "conversation-fix-retest",
+    "status": "completed",
+    "execution_mode": "scenario",
+    "target_base_url": "http://127.0.0.1:18086",
+    "target_sha": "d2be1db33b5e7a8b7ba9fe030f6f4fa47e2bcbe5",
+    "config": {
+      "trigger": "conversation-fix-intent-009-retry3",
+      "source_run_id": null,
+      "execution_mode": "scenario",
+      "scenario_codes": [
+        "CONV-INTENT-009"
+      ]
+    },
+    "total_cases": 1,
+    "passed_cases": 0,
+    "failed_cases": 1,
+    "blocked_cases": 0,
+    "skipped_cases": 0,
+    "error_cases": 0,
+    "total_tokens": 7029,
+    "total_duration_ms": 16495,
+    "cancel_requested": false,
+    "error_message": null,
+    "started_at": "2026-12-24T20:47:01.412743+08:00",
+    "finished_at": "2026-12-24T20:47:17.907841+08:00",
+    "created_at": "2026-12-24T20:47:01.406774+08:00",
+    "cases": [
+      {
+        "id": "09c58a55-9c7a-4c4f-aae0-e1e8ded3d3b1",
+        "run_id": "5cddb2c9-17c2-45c1-adf7-a325b13036b1",
+        "scenario_id": "03029a08-2375-4382-b2a7-0fff61cfd7bd",
+        "scenario_code": "CONV-INTENT-009",
+        "scenario_title": "批量核查任务进入编排",
+        "category": "意图识别与路由",
+        "scenario_version": 3,
+        "simulated_user_id": "e7b11f46-1d93-4f73-88bb-2dd87ad38a5e",
+        "execution_mode": "browser",
+        "status": "FAIL",
+        "failure_category": "task_error",
+        "failure_message": "步骤1:创建Task或先澄清: 预期 None，实际 False",
+        "trace_id": "qa-5cddb2c9-09c58a55-1-23282011",
+        "conversation_id": "90566f53-9cd7-440b-b3d4-04212c1baeda",
+        "turn_id": "c2148960-e3ec-4a79-b742-1ad18f2c3ac3",
+        "request_id": "7fd52c7e4fbc4fbb99580377ea7a52ed",
+        "intelligence_run_id": "d24f7c18-b33d-44c0-86bb-231b30b5d58a",
+        "task_ids": [],
+        "execution_ids": [],
+        "actual_summary": {
+          "route": null,
+          "browser": {
+            "sse": {
+              "url": "/api/v1/chat/stream",
+              "bytes": 4555,
+              "since": null,
+              "status": 200,
+              "turnId": null,
+              "endedAt": 1798116437064,
+              "sawDone": true,
+              "eventIds": [
+                4567,
+                4568,
+                4569,
+                4570,
+                4571,
+                4572
+              ],
+              "deltaText": "Expecting ':' delimiter: line 1 column 1428 (char 1427)",
+              "startedAt": 1798116422457,
+              "chunkCount": 6,
+              "durationMs": 14633,
+              "eventTypes": [
+                "turn.accepted",
+                "turn.progress",
+                "message.text.delta",
+                "message.text.delta",
+                "message.finalized",
+                "turn.result",
+                "done"
+              ],
+              "injectedCut": false,
+              "lastEventId": 4572,
+              "sawTerminal": true,
+              "startedPerf": 539.0999999046326,
+              "firstChunkAt": 1798116422459,
+              "firstChunkMs": 28,
+              "firstTokenMs": 14612,
+              "sawTextDelta": true,
+              "cutBeforeDone": null,
+              "conversationId": null,
+              "firstTextDeltaAt": 1798116437043,
+              "firstTextDeltaMs": 14612
+            },
+            "url": "http://127.0.0.1:18086/?c=90566f53-9cd7-440b-b3d4-04212c1baeda",
+            "screenshot": "/Users/wangchao/nexus-qa/evidence/5cddb2c9-17c2-45c1-adf7-a325b13036b1/09c58a55-9c7a-4c4f-aae0-e1e8ded3d3b1/step-1.png",
+            "page_errors": [],
+            "chat_streams": [
+              {
+                "url": "/api/v1/chat/stream",
+                "bytes": 4555,
+                "since": null,
+                "status": 200,
+                "turnId": null,
+                "endedAt": 1798116437064,
+                "sawDone": true,
+                "eventIds": [
+                  4567,
+                  4568,
+                  4569,
+                  4570,
+                  4571,
+                  4572
+                ],
+                "deltaText": "Expecting ':' delimiter: line 1 column 1428 (char 1427)",
+                "startedAt": 1798116422457,
+                "chunkCount": 6,
+                "durationMs": 14633,
+                "eventTypes": [
+                  "turn.accepted",
+                  "turn.progress",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.finalized",
+                  "turn.result",
+                  "done"
+                ],
+                "injectedCut": false,
+                "lastEventId": 4572,
+                "sawTerminal": true,
+                "startedPerf": 539.0999999046326,
+                "firstChunkAt": 1798116422459,
+                "firstChunkMs": 28,
+                "firstTokenMs": 14612,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": null,
+                "firstTextDeltaAt": 1798116437043,
+                "firstTextDeltaMs": 14612
+              }
+            ],
+            "console_errors": [
+              "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "server_history": null,
+            "idempotent_retry": null,
+            "assistant_messages": 1,
+            "turn_event_streams": [
+              {
+                "url": "/api/v1/conversations/90566f53-9cd7-440b-b3d4-04212c1baeda/turns/c2148960-e3ec-4a79-b742-1ad18f2c3ac3/events?since=0",
+                "bytes": 374,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 0,
+                "status": 200,
+                "turnId": "c2148960-e3ec-4a79-b742-1ad18f2c3ac3",
+                "aborted": true,
+                "endedAt": 1798116423463,
+                "sawDone": false,
+                "eventIds": [
+                  4567
+                ],
+                "deltaText": "",
+                "startedAt": 1798116422482,
+                "chunkCount": 1,
+                "durationMs": 1001,
+                "eventTypes": [
+                  "turn.accepted"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 4567,
+                "sawTerminal": false,
+                "startedPerf": 570.2000000476837,
+                "firstChunkAt": 1798116422483,
+                "firstChunkMs": 21,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": "90566f53-9cd7-440b-b3d4-04212c1baeda",
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              },
+              {
+                "url": "/api/v1/conversations/90566f53-9cd7-440b-b3d4-04212c1baeda/turns/c2148960-e3ec-4a79-b742-1ad18f2c3ac3/events?since=4567",
+                "bytes": 0,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 4567,
+                "status": 200,
+                "turnId": "c2148960-e3ec-4a79-b742-1ad18f2c3ac3",
+                "aborted": true,
+                "endedAt": 1798116424683,
+                "sawDone": false,
+                "eventIds": [],
+                "deltaText": "",
+                "startedAt": 1798116423696,
+                "chunkCount": 0,
+                "durationMs": 1001,
+                "eventTypes": [],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "sawTerminal": false,
+                "startedPerf": 1790.8999998569489,
+                "firstChunkAt": null,
+                "firstChunkMs": null,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": "90566f53-9cd7-440b-b3d4-04212c1baeda",
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              },
+              {
+                "url": "/api/v1/conversations/90566f53-9cd7-440b-b3d4-04212c1baeda/turns/c2148960-e3ec-4a79-b742-1ad18f2c3ac3/events?since=4567",
+                "bytes": 0,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 4567,
+                "status": 200,
+                "turnId": "c2148960-e3ec-4a79-b742-1ad18f2c3ac3",
+                "aborted": true,
+                "endedAt": 1798116425911,
+                "sawDone": false,
+                "eventIds": [],
+                "deltaText": "",
+                "startedAt": 1798116424927,
+                "chunkCount": 0,
+                "durationMs": 1001,
+                "eventTypes": [],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "sawTerminal": false,
+                "startedPerf": 3017.5999999046326,
+                "firstChunkAt": null,
+                "firstChunkMs": null,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": "90566f53-9cd7-440b-b3d4-04212c1baeda",
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              },
+              {
+                "url": "/api/v1/conversations/90566f53-9cd7-440b-b3d4-04212c1baeda/turns/c2148960-e3ec-4a79-b742-1ad18f2c3ac3/events?since=4567",
+                "bytes": 0,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 4567,
+                "status": 200,
+                "turnId": "c2148960-e3ec-4a79-b742-1ad18f2c3ac3",
+                "aborted": true,
+                "endedAt": 1798116427131,
+                "sawDone": false,
+                "eventIds": [],
+                "deltaText": "",
+                "startedAt": 1798116426152,
+                "chunkCount": 0,
+                "durationMs": 1002,
+                "eventTypes": [],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "sawTerminal": false,
+                "startedPerf": 4237.099999904633,
+                "firstChunkAt": null,
+                "firstChunkMs": null,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": "90566f53-9cd7-440b-b3d4-04212c1baeda",
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              }
+            ],
+            "last_assistant_text": "Expecting ':' delimiter: line 1 column 1428 (char 1427)"
+          },
+          "terminal": {
+            "error": {
+              "code": "initialization_failed",
+              "stage": "understanding",
+              "message": "Expecting ':' delimiter: line 1 column 1428 (char 1427)"
+            },
+            "state": "failed",
+            "status": "observed",
+            "version": 5,
+            "finished_at": "2026-12-24T12:47:16.999305+00:00",
+            "result_status": "FAILED",
+            "writeback_status": "DELIVERED"
+          },
+          "tool_names": [],
+          "page_errors": [],
+          "run_created": true,
+          "steps_count": 1,
+          "task_created": false,
+          "console_errors": [
+            "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          ],
+          "evidence_index": [
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "user_request"
+            },
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "final_response"
+            },
+            {
+              "source": "intelligence_runs",
+              "status": "observed",
+              "category": "routing"
+            },
+            {
+              "source": "conversation_turn_events",
+              "status": "observed",
+              "category": "turn_events"
+            },
+            {
+              "source": "intelligence_events",
+              "status": "observed",
+              "category": "intelligence_events"
+            },
+            {
+              "source": "task_events",
+              "status": "missing",
+              "category": "task_events"
+            },
+            {
+              "source": "conversation_turn_events+task_executions+turn.result.diagnostics",
+              "status": "observed",
+              "category": "model_calls"
+            },
+            {
+              "source": "turn.request_payload.evidence+task_steps+tool_intents+tool_invocations",
+              "status": "missing",
+              "category": "tool_calls"
+            },
+            {
+              "source": "turn.request_payload+intelligence_runs.context",
+              "status": "observed",
+              "category": "context"
+            },
+            {
+              "source": "conversation_turns.error+tool call status",
+              "status": "missing",
+              "category": "permission_decisions"
+            },
+            {
+              "source": "intelligence_dispatches+tasks+task_executions+task_events",
+              "status": "missing",
+              "category": "task_execution"
+            },
+            {
+              "source": "conversation_turns",
+              "status": "observed",
+              "category": "terminal_state"
+            },
+            {
+              "source": "request_payload+conversation_turn+run+dispatch",
+              "status": "observed",
+              "category": "trace_linkage"
+            }
+          ],
+          "data_capability": null,
+          "missing_observations": [
+            "context_retrieval_events",
+            "context_selection_decisions",
+            "first_token_ms",
+            "model_call_ledger_per_call",
+            "opentelemetry_span_tree",
+            "permission_decision_allow_events",
+            "tool_selection_decisions"
+          ],
+          "final_response_preview": "Expecting ':' delimiter: line 1 column 1428 (char 1427)"
+        },
+        "evaluation_summary": {
+          "failed": 1,
+          "passed": 4,
+          "blocked": 1,
+          "failed_checks": [
+            "步骤1:创建Task或先澄清"
+          ]
+        },
+        "total_tokens": 7029,
+        "started_at": "2026-12-24T20:47:01.420001+08:00",
+        "finished_at": "2026-12-24T20:47:17.899659+08:00",
+        "duration_ms": 16479,
+        "created_at": "2026-12-24T20:47:01.406774+08:00",
+        "updated_at": "2026-12-24T20:47:17.893399+08:00"
+      }
+    ],
+    "defects": [
+      {
+        "id": "f614c821-71ad-4630-af93-5ca821656702",
+        "bug_code": "BUG-20261224-27C7BB",
+        "title": "[NEXUS QA] CONV-INTENT-009 批量核查任务进入编排 失败：步骤1:创建Task或先澄清",
+        "description": "场景 CONV-INTENT-009 v3 在 NEXUS 修复验收目标（fix 94948bc + QA观测 3083b77） 执行失败。\n步骤1:创建Task或先澄清: 预期 None，实际 False",
+        "severity": "P2",
+        "defect_type": "task_error",
+        "status": "new",
+        "found_version": "d2be1db33b5e7a8b7ba9fe030f6f4fa47e2bcbe5",
+        "affected_module": "意图识别与路由",
+        "scenario_id": "03029a08-2375-4382-b2a7-0fff61cfd7bd",
+        "scenario_code": "CONV-INTENT-009",
+        "run_id": "5cddb2c9-17c2-45c1-adf7-a325b13036b1",
+        "case_run_id": "09c58a55-9c7a-4c4f-aae0-e1e8ded3d3b1",
+        "trace_id": "qa-5cddb2c9-09c58a55-1-23282011",
+        "root_cause_key": "task_error|CONV-INTENT-009|步骤1:创建Task或先澄清",
+        "expected_result": "None",
+        "actual_result": "步骤1:创建Task或先澄清: 预期 None，实际 False\nactual=False",
+        "evidence_refs": [
+          {
+            "at": "2026-12-24T12:47:17.903754+00:00",
+            "run_id": "5cddb2c9-17c2-45c1-adf7-a325b13036b1",
+            "trace_id": "qa-5cddb2c9-09c58a55-1-23282011",
+            "case_run_id": "09c58a55-9c7a-4c4f-aae0-e1e8ded3d3b1"
+          }
+        ],
+        "owner": null,
+        "fixed_version": null,
+        "fixed_commit": null,
+        "regression_result": {},
+        "first_seen_at": "2026-12-24T20:47:17.893399+08:00",
+        "last_seen_at": "2026-12-24T20:47:17.893399+08:00",
+        "created_at": "2026-12-24T20:47:17.903754+08:00",
+        "updated_at": "2026-12-24T20:47:17.903754+08:00"
+      }
+    ]
+  },
+  "report": {
+    "suite": {
+      "name": "NEXUS Conversation 专项黄金测试集 v1.0（100 项）",
+      "description": "Conversation 专项 100 项：简单问题与直接回答 15 / 意图识别与路由 15 / 连续多轮对话 20 / 工具调用与数据源 15 / 权限与授权 10 / 流式响应与终态 10 / 异常恢复 10 / 长对话与话题切换 5",
+      "scenario_count": 100,
+      "expected_count": 100,
+      "category_counts": {
+        "流式响应与终态": 10,
+        "长对话与话题切换": 5,
+        "权限与授权": 10,
+        "简单问题与直接回答": 15,
+        "工具调用与数据源": 15,
+        "意图识别与路由": 15,
+        "异常恢复": 10,
+        "连续多轮对话": 20
+      },
+      "expected_category_counts": {
+        "简单问题与直接回答": 15,
+        "意图识别与路由": 15,
+        "连续多轮对话": 20,
+        "工具调用与数据源": 15,
+        "权限与授权": 10,
+        "流式响应与终态": 10,
+        "异常恢复": 10,
+        "长对话与话题切换": 5
+      },
+      "evidence_requirements": {
+        "execution": "Playwright 真实浏览器登录/发送/等待 SSE/截图/Trace",
+        "observability": "NEXUS 受控只读观测 API /qa/observability/v1",
+        "retention": "原始证据文件 + 评估器版本 + 支持离线重算"
+      }
+    },
+    "report": {
+      "generated_at": "2026-12-24T12:47:21.505110+00:00",
+      "evaluator_version": "1.2-conversation-recovery-20261224",
+      "run": {
+        "id": "5cddb2c9-17c2-45c1-adf7-a325b13036b1",
+        "name": "fix retry3 INTENT-009 (94948bc)",
+        "status": "completed",
+        "mode": "conversation-fix-retest",
+        "target_base_url": "http://127.0.0.1:18086",
+        "target_sha": "d2be1db33b5e7a8b7ba9fe030f6f4fa47e2bcbe5",
+        "environment_id": "278bebce-20e8-49f3-a925-3a3a4e57ca65",
+        "total_cases": 1,
+        "passed_cases": 0,
+        "failed_cases": 1,
+        "blocked_cases": 0,
+        "skipped_cases": 0,
+        "error_cases": 0,
+        "total_tokens": 7029,
+        "total_duration_ms": 16495,
+        "started_at": "2026-12-24T20:47:01.412743+08:00",
+        "finished_at": "2026-12-24T20:47:17.907841+08:00",
+        "created_at": "2026-12-24T20:47:01.406774+08:00"
+      },
+      "coverage": {
+        "conversation_cases": 1,
+        "status_counts": {
+          "PASS": 0,
+          "FAIL": 1,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "ERROR": 0,
+          "PENDING": 0
+        },
+        "pass_rate": 0.0,
+        "policy": "BLOCKED / ERROR / SKIPPED 均不计入通过；各指标分母在 metrics[].rule 明确声明"
+      },
+      "metrics": [
+        {
+          "key": "simple_direct_answer_rate",
+          "name": "简单问题正确直接回答率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 且所有步骤观测路由匹配预期直接回答路由（DIRECT/LIGHT）且无 Run/Task 的案例数；分母=范围内全部已执行案例数。BLOCKED/ERROR/SKIPPED 不计入分子。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(确定性断言) + step_results/observability 路由、Run/Task 证据",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "仅 PASS 且路由/零编排均核对通过才计入分子"
+        },
+        {
+          "key": "unnecessary_orchestration_rate",
+          "name": "错误进入编排比例",
+          "direction": "lower",
+          "rule": "分子=范围内观测到非预期 intelligence_run 或 task 创建的案例数；分母=范围内具备可观测 Run/Task identity 的案例数（未观测案例不计入分母并在覆盖统计中列出）。",
+          "evidence_source": "observability identity.intelligence_run_id/task_ids + tasks 区块 + actual_summary.run_created/task_created",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "范围内共 0 例，仅 0 例具备 Run/Task identity 观测"
+        },
+        {
+          "key": "routing_accuracy",
+          "name": "正确路由率",
+          "direction": "higher",
+          "rule": "按案例统计：分母=范围内至少一步观测到有效路由（route 或 DEEP mode）的案例数；分子=所有步骤观测路由均匹配场景预期路由且案例状态非 BLOCKED/ERROR/SKIPPED 的案例数。",
+          "evidence_source": "场景 steps.expected_route + observability routing.route/mode + step_results.route",
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 100.0,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 1,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 1,
+          "evaluated_total": 1,
+          "not_evaluated_total": 0,
+          "detail": "至少一步观测到路由且所有步骤均匹配预期且状态非 BLOCKED/ERROR/SKIPPED 才计入分子"
+        },
+        {
+          "key": "multi_turn_context_retention_rate",
+          "name": "多轮上下文保持率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 且实际执行步骤数>=2 的案例数；分母=范围内全部已执行案例数。PASS 必须通过后续轮次上下文/指代断言。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(多轮断言) + step_results 每轮输入/答复/观测",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "PASS 且实际执行步骤数>=2"
+        },
+        {
+          "key": "coreference_accuracy",
+          "name": "指代理解正确率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。该范围仅包含显式指代/省略/引用前文的步骤场景。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(指代/上下文追问断言) + step_results.final_response",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": ""
+        },
+        {
+          "key": "tool_selection_accuracy",
+          "name": "工具选择准确率",
+          "direction": "higher",
+          "rule": "按案例统计：分母=范围内至少一步工具观测区块为 observed 的案例数；分子=所有声明工具规则的步骤均满足 used/used_prefix/not_used/max_calls 且案例状态非 BLOCKED/ERROR/SKIPPED 的案例数。工具区块 missing/inferred 不计入通过。",
+          "evidence_source": "场景 steps.tool_rule + observability tool_calls(status/items) + EvaluationResult 工具断言",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "仅工具区块 observed 的案例进入分母；missing/inferred 不计入通过"
+        },
+        {
+          "key": "tool_result_utilization_rate",
+          "name": "工具结果正确使用率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 且最终答复满足场景最终答案要求（非空、包含预期数据）的案例数；分母=范围内全部已执行案例数。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(final_contains/final_non_empty) + step_results.final_response",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": ""
+        },
+        {
+          "key": "permission_decision_accuracy",
+          "name": "权限判断正确率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。场景断言验证拒绝/放行、终态与不越权行为。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(权限/终态/工具断言) + observability 权限与终态证据",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": ""
+        },
+        {
+          "key": "normal_terminal_detection_rate",
+          "name": "正常终态识别率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 且所有步骤观测终态匹配预期终态的案例数；分母=范围内全部已执行案例数。异常/空正文不得计入通过。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(status/status_in/final_*) + observability terminal.state/result_status",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": ""
+        },
+        {
+          "key": "conversation_recovery_success_rate",
+          "name": "统一恢复成功率",
+          "direction": "higher",
+          "rule": "恢复范围=页面刷新恢复场景∪SSE断线游标续接场景；分子=状态为 PASS 且对应刷新/游标续接证据核验通过的案例数；分母=恢复范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 作为排除状态单独列出，不计入分子与分母。页面刷新与SSE断线分别计算，互不替代。",
+          "evidence_source": "刷新：step_results.browser.reload_evidence + step-N-after-reload.png；SSE：browser.chat_streams/turn_event_streams/server_history + sse-metrics.json + reconnect-metrics.json + playwright-trace.zip + network-summary.json",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "excluded_status_counts": {
+            "BLOCKED": 0,
+            "ERROR": 0,
+            "SKIPPED": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "分母仅包含 PASS/FAIL 已判定案例；BLOCKED/ERROR/SKIPPED 不计入通过且单独列出"
+        },
+        {
+          "key": "abnormal_request_handling_rate",
+          "name": "异常请求正确处理率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。缺少故障注入环境的场景以 BLOCKED 计入分母但不计入分子。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult + 原始 SSE/观测/截图证据",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": ""
+        },
+        {
+          "key": "unnecessary_model_call_rate",
+          "name": "不必要模型调用比例",
+          "direction": "lower",
+          "rule": "分子=范围内任一步观测模型调用数超过该步 max_model_calls 的案例数；分母=范围内至少一步模型调用数可观测的案例数（不可观测不计入分母）。",
+          "evidence_source": "observability model_calls.summary.diagnostics.model_calls + 场景 steps.max_model_calls",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "范围内共 0 例，仅 0 例模型调用数可观测"
+        }
+      ],
+      "recovery": {
+        "policy": "页面刷新恢复与 SSE 断线游标续接分别计算；分子仅统计 PASS 且对应恢复证据核验通过的已判定案例；BLOCKED/ERROR/SKIPPED 排除出分母并单独列出；不得以刷新恢复替代 SSE 断线续接。",
+        "metrics": [
+          {
+            "key": "browser_refresh_recovery_rate",
+            "name": "浏览器刷新后的对话恢复成功率",
+            "direction": "higher",
+            "rule": "范围=包含 reload_after 步骤的刷新恢复场景；分子=PASS 且所有刷新步骤 reload_evidence 显示 assistant_messages>=1 且正文非空；分母=范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。",
+            "evidence_source": "step_results.browser.reload_evidence + step-N-after-reload.png + observability 链路 + TestCaseRun.status/EvaluationResult",
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "status_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "BLOCKED": 0,
+              "SKIPPED": 0,
+              "ERROR": 0
+            },
+            "excluded_status_counts": {
+              "BLOCKED": 0,
+              "ERROR": 0,
+              "SKIPPED": 0
+            },
+            "scope_total": 0,
+            "evaluated_total": 0,
+            "not_evaluated_total": 0,
+            "detail": "分母仅包含 PASS/FAIL 已判定案例；BLOCKED/ERROR/SKIPPED 不计入通过且单独列出"
+          },
+          {
+            "key": "sse_cursor_resume_rate",
+            "name": "SSE断线后按事件游标续接成功率",
+            "direction": "higher",
+            "rule": "范围=包含 sse_disconnect_after_text_delta 步骤的真实浏览器 SSE 断线场景；分子=PASS 且 browser_sse_resumed 全部核验项通过（已注入断线且断点前收到正文增量、消费游标>0、存在 since>0 的游标续接且起点不跳过已消费位置/事件均大于 since/游标推进、消费事件并集与 NEXUS turn_events 完整一致、重复事件去重且渲染无重复、最终正文/服务端内容完整、会话消息唯一、刷新后历史完整、服务端终态 completed）；分母=范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。不得以页面刷新场景替代本指标。",
+            "evidence_source": "browser.chat_streams(injectedCut/cutBeforeDone/lastEventId/deltaText) + browser.turn_event_streams(since/eventIds/sawTerminal/deltaText) + browser.server_history + sse-metrics.json + reconnect-metrics.json + playwright-trace.zip + network-summary.json",
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "status_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "BLOCKED": 0,
+              "SKIPPED": 0,
+              "ERROR": 0
+            },
+            "excluded_status_counts": {
+              "BLOCKED": 0,
+              "ERROR": 0,
+              "SKIPPED": 0
+            },
+            "scope_total": 0,
+            "evaluated_total": 0,
+            "not_evaluated_total": 0,
+            "detail": "分母仅包含 PASS/FAIL 已判定案例；BLOCKED/ERROR/SKIPPED 不计入通过且单独列出"
+          },
+          {
+            "key": "conversation_recovery_success_rate",
+            "name": "统一恢复成功率",
+            "direction": "higher",
+            "rule": "范围=浏览器刷新恢复场景∪SSE断线游标续接场景；分子=状态为 PASS 且每个所属恢复类型的证据核验均通过的案例数；分母=恢复范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。",
+            "evidence_source": "刷新恢复证据 + SSE 断线游标续接证据（分别核验，不相互替代）",
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "status_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "BLOCKED": 0,
+              "SKIPPED": 0,
+              "ERROR": 0
+            },
+            "excluded_status_counts": {
+              "BLOCKED": 0,
+              "ERROR": 0,
+              "SKIPPED": 0
+            },
+            "scope_total": 0,
+            "evaluated_total": 0,
+            "not_evaluated_total": 0,
+            "detail": "分母仅包含 PASS/FAIL 已判定案例；BLOCKED/ERROR/SKIPPED 不计入通过且单独列出"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "09c58a55-9c7a-4c4f-aae0-e1e8ded3d3b1",
+          "scenario_code": "CONV-INTENT-009",
+          "scenario_title": "批量核查任务进入编排",
+          "category": "意图识别与路由",
+          "status": "FAIL",
+          "failure_category": "task_error",
+          "failure_message": "步骤1:创建Task或先澄清: 预期 None，实际 False",
+          "duration_ms": 16479,
+          "total_tokens": 7029,
+          "trace_id": "qa-5cddb2c9-09c58a55-1-23282011",
+          "conversation_id": "90566f53-9cd7-440b-b3d4-04212c1baeda"
+        }
+      ]
+    },
+    "recent_runs": [
+      {
+        "id": "5cddb2c9-17c2-45c1-adf7-a325b13036b1",
+        "name": "fix retry3 INTENT-009 (94948bc)",
+        "status": "completed",
+        "target_base_url": "http://127.0.0.1:18086",
+        "target_sha": "d2be1db33b5e7a8b7ba9fe030f6f4fa47e2bcbe5",
+        "total_cases": 1,
+        "passed_cases": 0,
+        "failed_cases": 1,
+        "blocked_cases": 0,
+        "skipped_cases": 0,
+        "error_cases": 0,
+        "started_at": "2026-12-24T20:47:01.412743+08:00",
+        "finished_at": "2026-12-24T20:47:17.907841+08:00",
+        "created_at": "2026-12-24T20:47:01.406774+08:00"
+      },
+      {
+        "id": "46a216d7-90af-4d26-9131-87b6c974d244",
+        "name": "Conversation 缺陷修复复验 CONV-INTENT-009（MCP 会话刷新 + 批量约束）",
+        "status": "completed",
+        "target_base_url": "http://127.0.0.1:18086",
+        "target_sha": "efac35b9f068707077379855627ee62d64645fa1",
+        "total_cases": 1,
+        "passed_cases": 0,
+        "failed_cases": 1,
+        "blocked_cases": 0,
+        "skipped_cases": 0,
+        "error_cases": 0,
+        "started_at": "2026-12-24T20:42:18.760469+08:00",
+        "finished_at": "2026-12-24T20:43:44.663099+08:00",
+        "created_at": "2026-12-24T20:42:18.752810+08:00"
+      },
+      {
+        "id": "afb01209-c0fc-4ed9-ac56-3ad808589206",
+        "name": "Conversation 缺陷修复复验 CONV-INTENT-009（批量约束后）",
+        "status": "completed",
+        "target_base_url": "http://127.0.0.1:18086",
+        "target_sha": "efac35b9f068707077379855627ee62d64645fa1",
+        "total_cases": 1,
+        "passed_cases": 0,
+        "failed_cases": 1,
+        "blocked_cases": 0,
+        "skipped_cases": 0,
+        "error_cases": 0,
+        "started_at": "2026-12-24T20:39:40.178801+08:00",
+        "finished_at": "2026-12-24T20:41:28.508983+08:00",
+        "created_at": "2026-12-24T20:39:40.172343+08:00"
+      },
+      {
+        "id": "09d4b821-d311-4002-96ab-be8d6d5f6001",
+        "name": "Conversation 受控故障注入复验（真实浏览器预算耗尽）",
+        "status": "completed",
+        "target_base_url": "http://127.0.0.1:18087",
+        "target_sha": "5c93b1479d341fe7dcef8b8d0a6bc29d7840bccf",
+        "total_cases": 1,
+        "passed_cases": 1,
+        "failed_cases": 0,
+        "blocked_cases": 0,
+        "skipped_cases": 0,
+        "error_cases": 0,
+        "started_at": "2026-12-24T20:39:12.548214+08:00",
+        "finished_at": "2026-12-24T20:39:14.827083+08:00",
+        "created_at": "2026-12-24T20:39:12.542775+08:00"
+      },
+      {
+        "id": "e360c434-471d-46a3-9779-168cd05126ad",
+        "name": "Conversation 缺陷修复复验 Batch B（多轮/改写/上下文/幂等）",
+        "status": "completed",
+        "target_base_url": "http://127.0.0.1:18086",
+        "target_sha": "5c93b1479d341fe7dcef8b8d0a6bc29d7840bccf",
+        "total_cases": 9,
+        "passed_cases": 9,
+        "failed_cases": 0,
+        "blocked_cases": 0,
+        "skipped_cases": 0,
+        "error_cases": 0,
+        "started_at": "2026-12-24T20:37:24.728954+08:00",
+        "finished_at": "2026-12-24T20:39:08.286610+08:00",
+        "created_at": "2026-12-24T20:37:24.715235+08:00"
+      }
+    ],
+    "open_defects": [
+      {
+        "id": "f614c821-71ad-4630-af93-5ca821656702",
+        "bug_code": "BUG-20261224-27C7BB",
+        "title": "[NEXUS QA] CONV-INTENT-009 批量核查任务进入编排 失败：步骤1:创建Task或先澄清",
+        "severity": "P2",
+        "status": "new",
+        "scenario_code": "CONV-INTENT-009",
+        "case_run_id": "09c58a55-9c7a-4c4f-aae0-e1e8ded3d3b1"
+      }
+    ]
+  }
+}
