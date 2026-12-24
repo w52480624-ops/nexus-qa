@@ -1256,9 +1256,12 @@ def build_full_conversation_report(
     def _counts(items):
         counts = Counter(str(item.get("status") or "NOT_RUN").upper() for item in items)
         return {key: counts.get(key, 0) for key in ("PASS", "FAIL", "BLOCKED", "SKIPPED", "ERROR", "NOT_RUN") if counts.get(key, 0) or key in ("PASS", "FAIL", "BLOCKED", "SKIPPED", "ERROR")}
+    from app.conversation_efficiency import compute_efficiency_metrics
+
     return {
         "generated_at": datetime.now(UTC).isoformat(),
         "evaluator_version": EVALUATOR_VERSION,
+        "efficiency": compute_efficiency_metrics(db),
         "suite": {
             "name": SUITE_NAME,
             "description": SUITE_DESCRIPTION,

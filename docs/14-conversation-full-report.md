@@ -1,6 +1,6 @@
 # NEXUS Conversation 专项全量 100 项执行报告
 
-- 生成时间：2026-12-24T10:34:14.329008+00:00
+- 生成时间：2026-12-24T10:36:40.427773+00:00
 - 评估器版本：`1.2-conversation-recovery-20261224`
 - 目标环境：`http://127.0.0.1:18085`（隔离集成目标 `d95afcce39bba456f1938f4a61a74eda551515cf`，构建 `aa732c95f3ff`）
 - 平台验证状态：macOS 实机（Playwright/Chrome headless）已验证；Linux 实机暂缓/未验证。
@@ -40,7 +40,56 @@
 | SSE断线后按事件游标续接成功率 | 1 | 1 | 100.0% | {"BLOCKED": 0, "ERROR": 0, "SKIPPED": 0} | 范围=包含 sse_disconnect_after_text_delta 步骤的真实浏览器 SSE 断线场景；分子=PASS 且 browser_sse_resumed 全部核验项通过（已注入断线且断点前收到正文增量、消费游标>0、存在 since>0 的游标续接且起点不跳过已消费位置/事件均大于 since/游标推进、消费事件并集与 NEXUS turn_events 完整一致、重复事件去重且渲染无重复、最终正文/服务端内容完整、会话消息唯一、刷新后历史完整、服务端终态 completed）；分母=范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。不得以页面刷新场景替代本指标。 | browser.chat_streams(injectedCut/cutBeforeDone/lastEventId/deltaText) + browser.turn_event_streams(since/eventIds/sawTerminal/deltaText) + browser.server_history + sse-metrics.json + reconnect-metrics.json + playwright-trace.zip + network-summary.json |
 | 统一恢复成功率 | 3 | 3 | 100.0% | {"BLOCKED": 0, "ERROR": 0, "SKIPPED": 0} | 范围=浏览器刷新恢复场景∪SSE断线游标续接场景；分子=状态为 PASS 且每个所属恢复类型的证据核验均通过的案例数；分母=恢复范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。 | 刷新恢复证据 + SSE 断线游标续接证据（分别核验，不相互替代） |
 
-## 3. 12 项 Conversation 专项指标
+## 3. 响应效率指标（补充任务书，基于现有证据离线计算）
+
+- 统计范围：最新状态为 PASS；FAIL/BLOCKED/ERROR/SKIPPED/NOT_RUN 不进入延迟/调用/时长成功统计
+- 环境上下文：{"target_base_url": "http://127.0.0.1:18085", "target_commit": "d95afcce39bba456f1938f4a61a74eda551515cf", "runtime_build": "aa732c95f3ff", "provider_or_model_observed": {"deepseek-flash": 94, "intelligence:system": 25, "intelligence:deep": 16}, "note": "模型供应商、本机负载与网络环境影响延迟；延迟为同机浏览器执行器采集，非生产容量承诺。"}
+
+### 首个正文增量延迟（毫秒，点击发送 → 首个 message.text.delta）
+
+- 定义：从浏览器点击发送（Playwright Trace Frame.click 单调时间经 context wallTime 对齐）到首个 message.text.delta 正文增量的毫秒数；连接首块 firstChunkMs 仅作辅助，不替代本指标。
+- 证据：playwright-trace.zip（发送按钮 click startTime / POST /chat/stream startedDateTime）+ browser.chat_streams.firstTextDeltaMs；无法对齐或缺失的样本列入 missing，不以 0 替代。
+
+| 路由 | 样本数 | p50 | p95 | 最大 | 缺失样本 |
+|---|---|---|---|---|---|
+| DIRECT | 34 | 983.04 | 2216.7 | 2227.42 | 0 |
+| TOOL | 24 | 2361.17 | 2840.82 | 3140.44 | 11 |
+| LIGHT | 5 | 1900.2 | 2519.5 | 2519.5 | 3 |
+| ORCHESTRATE | 1 | 10590.62 | 10590.62 | 10590.62 | 2 |
+| MIXED | 0 | None | None | None | 0 |
+
+### 模型调用次数（按完成场景，每场景总调用数）
+
+- 定义：按 PASS 场景汇总该场景所有步骤的模型调用总次数；按场景路由类型给出每场景均值、p50、p95；模型调用数缺失记为 missing，不以 0 代替。
+- 证据：NEXUS QA 只读观测 model_calls.summary.diagnostics.model_calls（或 observed model_calls.items 数量）；未依赖 NEXUS 服务端独立 ledger。
+
+| 路由 | 样本数 | 均值 | p50 | p95 | 缺失 |
+|---|---|---|---|---|---|
+| DIRECT | 32 | 1.47 | 1.0 | 4.0 | 0 |
+| TOOL | 33 | 0.73 | 1.0 | 2.0 | 0 |
+| LIGHT | 8 | 0.75 | 1.0 | 1.0 | 0 |
+| ORCHESTRATE | 1 | 2.0 | 2.0 | 2.0 | 2 |
+| MIXED | 4 | 2.5 | 2.0 | 4.0 | 0 |
+
+### 不必要模型调用
+
+- 仅在场景每步骤定义了 max_model_calls 且全部步骤模型调用可观测时判定；分子=实际调用总数超过步骤上限之和的案例，分母=可观测且已定义上限的 PASS/FAIL 案例；缺失观测单列且不视为符合。
+- 分子 2 / 分母 96 / 比例 2.08%；超限场景：['CONV-LONG-004', 'CONV-MULTI-012']；缺失观测 2 项（不计为符合）。证据：场景 steps.max_model_calls + NEXUS QA 观测 model_calls 计数
+
+### 总回答时长（毫秒，首次提交 → 最终服务端终态）
+
+- 定义：从首次点击发送到浏览器收到最终 SSE/turn 终态事件结束（browser chat_streams/turn_event_streams 的 endedAt；缺失时以服务端观测 terminal.finished_at 兜底）的毫秒数（辅助指标）；按场景路由类型给出 p50/p95；缺少终态或点击时间的样本列入 missing。
+- 证据：Playwright Trace 点击时间 + browser.sse/turn_event_streams.endedAt（兜底 NEXUS terminal.finished_at）
+
+| 路由 | 样本数 | p50 | p95 | 最大 | 缺失 |
+|---|---|---|---|---|---|
+| DIRECT | 32 | 2922.78 | 14654.52 | 16986.42 | 0 |
+| TOOL | 33 | 2854.35 | 7877.02 | 8489.35 | 0 |
+| LIGHT | 8 | 2547.75 | 4729.48 | 4729.48 | 0 |
+| ORCHESTRATE | 3 | 4731.98 | 10617.62 | 10617.62 | 0 |
+| MIXED | 4 | 5467.68 | 15563.25 | 15563.25 | 0 |
+
+## 4. 12 项 Conversation 专项指标
 
 | 指标 | 分子 | 分母 | 比率 | 状态分布 | 计算规则 |
 |---|---|---|---|---|---|
@@ -57,7 +106,7 @@
 | 异常请求正确处理率 | 7 | 10 | 70.0% | {"PASS": 7, "FAIL": 1, "BLOCKED": 2, "SKIPPED": 0, "ERROR": 0} | 分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。缺少故障注入环境的场景以 BLOCKED 计入分母但不计入分子。 |
 | 不必要模型调用比例 | 0 | 16 | 0.0% | {"PASS": 14, "FAIL": 2, "BLOCKED": 0, "SKIPPED": 0, "ERROR": 0} | 分子=范围内任一步观测模型调用数超过该步 max_model_calls 的案例数；分母=范围内至少一步模型调用数可观测的案例数（不可观测不计入分母）。 |
 
-## 4. 各运行批次与预算
+## 5. 各运行批次与预算
 
 | Run ID | 名称 | 实际执行场景（状态 / 场景版本） | 结果 | 场景数 | Token | 耗时 ms | 目标 SHA/证据目录 |
 |---|---|---|---|---|---|---|---|
@@ -82,7 +131,7 @@
 | 90a483d6-5d39-4768-aa4e-3cdd3e506271 | Conversation 专项 Batch 06 澄清路径评估修正后重试（INTENT-007/008） | CONV-INTENT-007 (PASS v3)<br>CONV-INTENT-008 (PASS v3) | PASS 2 / FAIL 0 / BLOCKED 0 / ERROR 0 / SKIPPED 0 | 2 | 0 | 20776 | d95afcce39bba456f1938f4a61a74eda551515cf<br>/Users/wangchao/nexus-qa/evidence/90a483d6-5d39-4768-aa4e-3cdd3e506271 |
 | d51e6a0e-b371-4699-92c3-ca9cdba3062e | Conversation 专项 Batch 09 路由预期纳入LIGHT后重试（PERM-007/010） | CONV-PERM-007 (PASS v2)<br>CONV-PERM-010 (PASS v2) | PASS 2 / FAIL 0 / BLOCKED 0 / ERROR 0 / SKIPPED 0 | 2 | 0 | 4579 | d95afcce39bba456f1938f4a61a74eda551515cf<br>/Users/wangchao/nexus-qa/evidence/d51e6a0e-b371-4699-92c3-ca9cdba3062e |
 
-## 5. 缺陷关联
+## 6. 缺陷关联
 
 | 缺陷 | 场景 | 等级 | 状态 | 标题 | 关联 Run | fixed_version |
 |---|---|---|---|---|---|---|
@@ -113,7 +162,7 @@
 | BUG-20261224-DC2E25 | CONV-ABNORMAL-009 | P2 | closed | [NEXUS QA] CONV-ABNORMAL-009 SSE断线按事件游标续接恢复 失败：步骤1:SSE断线按事件游标续接恢复 | f08e8fa2-c6a4-462e-a530-f5736fef56f7 | conversation-evaluator-1.2/scenario-v4 |
 | BUG-20261224-FD1FAB | CONV-SIMPLE-001 | P1 | closed | [NEXUS QA] CONV-SIMPLE-001 概念解释：通货膨胀 失败：步骤1:预期路由 | 09241c39-d709-4722-afd7-d69ff16b594d | conversation-scenario-v2 |
 
-## 6. 100 项最新逐场景状态与证据
+## 7. 100 项最新逐场景状态与证据
 
 | 场景 ID | 分类 | 名称 | 结果 | 执行版本 | Run | Token | 耗时 ms | 失败分类/缺陷 | 证据目录 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -218,16 +267,17 @@
 | CONV-TOOL-014 | 工具调用与数据源 | 广州天气工具参数完整 | PASS | 1 | 27d4d82f | 3044 | 5984 | — | /Users/wangchao/nexus-qa/evidence/27d4d82f-ae6e-480c-88eb-5dfedd26954c/f6dd8e69-2283-4563-9b01-319bc6c94771 |
 | CONV-TOOL-015 | 工具调用与数据源 | 杭州天气工具参数完整 | PASS | 1 | fccd1a45 | 3137 | 5413 | — | /Users/wangchao/nexus-qa/evidence/fccd1a45-a4ee-4f35-bf60-9ae9809f9fce/db5bd80b-0f3e-49f3-9c19-e3c96f97a05a |
 
-## 7. 只读离线重算
+## 8. 只读离线重算
 
 - 重算评估器版本：`1.2-conversation-recovery-20261224`
 - 重算覆盖：100 项，状态 {'PASS': 80, 'FAIL': 18, 'BLOCKED': 2, 'SKIPPED': 0, 'ERROR': 0}
 - 状态变化：0 项
 - 缺失观测证据：0 项
 
-## 8. 未覆盖风险与边界
+## 9. 未覆盖风险与边界
 
 - 环境阻塞：CONV-ABNORMAL-005（fault_injection 缺失）、CONV-ABNORMAL-010（browser_idempotency_hook 缺失）如实 BLOCKED，未计入通过。
 - 目标环境预算基线：Batch 01 期间发现 18085 残留 INTELLIGENCE_MAX_TOKENS=1；已暂停并恢复同提交/同构建正常预算后重试，相关记录见 `docs/evidence/conversation-batches/baseline-and-env-note.json`。
 - 失败场景中，NEXUS 行为问题保留为未关闭缺陷；场景预期/评估器问题通过新版本修正并保留历史 Run 与证据。
+- 响应效率指标已基于现有证据离线计算（不重跑已通过场景）；模型调用数缺失按 missing 单列，未以 0 替代。
 - Linux 实机验证暂缓/未验证；未配置模型质量评分器；观测契约仍缺内部上下文检索/权限允许事件等（详见 `docs/15-conversation-recovery-risks.md`）。

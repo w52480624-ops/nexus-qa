@@ -37,7 +37,15 @@
 3. 恢复类指标：刷新恢复当前仅 2 个已判定案例（ABNORMAL-001/002），SSE 断线续接仅 1 个已判定案例（ABNORMAL-009），样本覆盖有限；统一恢复口径仅覆盖恢复类场景，不等同于全部 100 项场景的失败率。
 4. 未覆盖 Linux 实机验证（macOS 实机 Chrome headless 已验证；Linux 暂缓/未验证）；未覆盖跨浏览器、移动端、网络丢包/延迟与并发压力。
 
-## 5. 后续建议
+## 5. 响应效率指标（补充任务书）与局限
+
+1. 已从现有 Playwright Trace、浏览器 SSE 指标与 NEXUS 观测链路离线计算效率指标（不重跑已通过场景）：首正文增量延迟、模型调用次数、不必要模型调用、总回答时长；按 DIRECT/TOOL/LIGHT/ORCHESTRATE（及多步混合 MIXED）分组。
+2. **首个正文增量延迟**：16 个 PASS 场景没有 `message.text.delta` 增量事件（11 TOOL、3 LIGHT、2 ORCHESTRATE，多为缺来源/澄清/快速直答），按 missing 单列，未以 0 替代；已观测样本 DIRECT 34、TOOL 24、LIGHT 5、ORCHESTRATE 1。点击时间来自 Trace click 单调时间对齐，本指标依赖 Trace 与浏览器时钟对齐，跨机器时钟不可直接比较。
+3. **模型调用次数**：来源为 QA 只读观测 `model_calls.summary.diagnostics.model_calls`（非 NEXUS 服务端独立 ledger）；2 个 ORCHESTRATE 澄清路径缺少模型调用观测，按 missing 单列。
+4. **不必要模型调用**：2/96（`CONV-LONG-004`、`CONV-MULTI-012` 超步骤上限），另有 2 个 BLOCKED/缺失观测案例未视为符合；规则只对定义并观测到调用上限的案例判定。
+5. **总回答时长**：以浏览器收到最终 SSE/turn 终态 endedAt 为准（缺失时服务端 terminal 兜底），本批 80 个 PASS 场景均有值；作为辅助指标，不替代首个正文增量延迟。供应商/模型（观测到 deepseek-flash、intelligence:system、intelligence:deep）与本机负载会影响结果，不能外推为生产容量承诺。
+
+## 6. 后续建议
 
 1. 按缺陷清单修复 NEXUS 路由/天气参数解析/上下文能力继承/实时时间工具/写作任务分流问题后，重跑对应 FAIL 场景与统一回归。
 2. 为 `fault_injection`、`browser_idempotency_hook` 补齐受控注入环境，使两个 BLOCKED 场景进入可判定状态；修复前保持 BLOCKED，不计入 PASS。

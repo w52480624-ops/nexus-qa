@@ -26,6 +26,7 @@ from app.conversation_metrics import (  # noqa: E402
     _status_counts,
     build_full_conversation_report,
 )
+from app.conversation_efficiency import compute_efficiency_metrics  # noqa: E402
 from app.db import SessionLocal  # noqa: E402
 from app.evaluator import EVALUATOR_VERSION, evaluate_case  # noqa: E402
 from app.models import Environment, ScenarioVersion, TestCaseRun, TestRun  # noqa: E402
@@ -134,6 +135,7 @@ def _offline_recompute(db, report: dict, evidence_dir: Path) -> dict:
         "missing_evidence": missing_evidence,
         "metrics": metrics,
         "recovery": {"metrics": recovery},
+        "efficiency": compute_efficiency_metrics(db),
         "cases": rows,
     }
 
@@ -223,7 +225,51 @@ def main() -> int:
                 for item in recovery_metrics
             ],
         )
-        lines += ["", "## 3. 12 项 Conversation 专项指标", ""]
+        eff = report.get("efficiency") or {}
+        if eff:
+            lines += ["", "## 3. 响应效率指标（补充任务书，基于现有证据离线计算）", ""]
+            lines.append(f"- 统计范围：{eff.get('scope', {}).get('successful_scenario_definition')}")
+            lines.append(f"- 环境上下文：{json.dumps(eff.get('scope', {}).get('environment_context'), ensure_ascii=False)}")
+            lines.append("")
+            lines.append("### 首个正文增量延迟（毫秒，点击发送 → 首个 message.text.delta）")
+            lines.append("")
+            lines.append(f"- 定义：{eff['first_text_delta_latency_ms']['definition']}")
+            lines.append(f"- 证据：{eff['first_text_delta_latency_ms']['evidence_source']}")
+            lines.append("")
+            lines += _md_table(
+                ["路由", "样本数", "p50", "p95", "最大", "缺失样本"],
+                [
+                    [route, stats["samples"], stats.get("p50"), stats.get("p95"), stats.get("max"), stats.get("missing")]
+                    for route, stats in eff["first_text_delta_latency_ms"]["by_route"].items()
+                ],
+            )
+            lines += ["", "### 模型调用次数（按完成场景，每场景总调用数）", ""]
+            lines.append(f"- 定义：{eff['model_calls_per_scenario']['definition']}")
+            lines.append(f"- 证据：{eff['model_calls_per_scenario']['evidence_source']}")
+            lines.append("")
+            lines += _md_table(
+                ["路由", "样本数", "均值", "p50", "p95", "缺失"],
+                [
+                    [route, stats["samples"], stats.get("mean"), stats.get("p50"), stats.get("p95"), stats.get("missing")]
+                    for route, stats in eff["model_calls_per_scenario"]["by_route"].items()
+                ],
+            )
+            u = eff["unnecessary_model_calls"]
+            lines += ["", "### 不必要模型调用", ""]
+            lines.append(f"- {u['definition']}")
+            lines.append(f"- 分子 {u['numerator']} / 分母 {u['denominator']} / 比例 {_fmt_rate(u['rate'])}；超限场景：{u['scenarios']}；缺失观测 {len(u['missing_observations'])} 项（不计为符合）。证据：{u['evidence_source']}")
+            lines += ["", "### 总回答时长（毫秒，首次提交 → 最终服务端终态）", ""]
+            lines.append(f"- 定义：{eff['total_answer_duration_ms']['definition']}")
+            lines.append(f"- 证据：{eff['total_answer_duration_ms']['evidence_source']}")
+            lines.append("")
+            lines += _md_table(
+                ["路由", "样本数", "p50", "p95", "最大", "缺失"],
+                [
+                    [route, stats["samples"], stats.get("p50"), stats.get("p95"), stats.get("max"), stats.get("missing")]
+                    for route, stats in eff["total_answer_duration_ms"]["by_route"].items()
+                ],
+            )
+        lines += ["", "## 4. 12 项 Conversation 专项指标", ""]
         lines += _md_table(
             ["指标", "分子", "分母", "比率", "状态分布", "计算规则"],
             [
@@ -238,7 +284,7 @@ def main() -> int:
                 for item in report["metrics"]
             ],
         )
-        lines += ["", "## 4. 各运行批次与预算", ""]
+        lines += ["", "## 5. 各运行批次与预算", ""]
         lines += _md_table(
             ["Run ID", "名称", "实际执行场景（状态 / 场景版本）", "结果", "场景数", "Token", "耗时 ms", "目标 SHA/证据目录"],
             [
@@ -258,7 +304,7 @@ def main() -> int:
                 for run in report["runs"]
             ],
         )
-        lines += ["", "## 5. 缺陷关联", ""]
+        lines += ["", "## 6. 缺陷关联", ""]
         lines += _md_table(
             ["缺陷", "场景", "等级", "状态", "标题", "关联 Run", "fixed_version"],
             [
@@ -274,7 +320,7 @@ def main() -> int:
                 for item in report["defects"]
             ],
         )
-        lines += ["", "## 6. 100 项最新逐场景状态与证据", ""]
+        lines += ["", "## 7. 100 项最新逐场景状态与证据", ""]
         lines += _md_table(
             ["场景 ID", "分类", "名称", "结果", "执行版本", "Run", "Token", "耗时 ms", "失败分类/缺陷", "证据目录"],
             [
@@ -294,7 +340,7 @@ def main() -> int:
                 for item in report["cases"]
             ],
         )
-        lines += ["", "## 7. 只读离线重算", ""]
+        lines += ["", "## 8. 只读离线重算", ""]
         lines.append(f"- 重算评估器版本：`{offline['evaluator_version']}`")
         lines.append(f"- 重算覆盖：{offline['recomputed_coverage']['cases']} 项，状态 {offline['recomputed_coverage']['status_counts']}")
         lines.append(f"- 状态变化：{len(offline['status_changes'])} 项")
@@ -313,11 +359,12 @@ def main() -> int:
                     for item in offline["status_changes"]
                 ],
             )
-        lines += ["", "## 8. 未覆盖风险与边界", ""]
+        lines += ["", "## 9. 未覆盖风险与边界", ""]
         lines += [
             "- 环境阻塞：CONV-ABNORMAL-005（fault_injection 缺失）、CONV-ABNORMAL-010（browser_idempotency_hook 缺失）如实 BLOCKED，未计入通过。",
             "- 目标环境预算基线：Batch 01 期间发现 18085 残留 INTELLIGENCE_MAX_TOKENS=1；已暂停并恢复同提交/同构建正常预算后重试，相关记录见 `docs/evidence/conversation-batches/baseline-and-env-note.json`。",
             "- 失败场景中，NEXUS 行为问题保留为未关闭缺陷；场景预期/评估器问题通过新版本修正并保留历史 Run 与证据。",
+            "- 响应效率指标已基于现有证据离线计算（不重跑已通过场景）；模型调用数缺失按 missing 单列，未以 0 替代。",
             "- Linux 实机验证暂缓/未验证；未配置模型质量评分器；观测契约仍缺内部上下文检索/权限允许事件等（详见 `docs/15-conversation-recovery-risks.md`）。",
         ]
         out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
