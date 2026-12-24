@@ -6,7 +6,7 @@
 - 不嵌入 NEXUS 核心服务，不直接读写 NEXUS 业务数据库；运行时只通过 NEXUS 真实用户入口与受控只读观测 API 交互。
 - 真实浏览器测试使用 Playwright 驱动本机 Chrome，完成真实登录、发送消息、等待 SSE、截屏与 Trace。
 - 首批 60 个黄金测试场景 + Conversation 专项 100 个黄金场景，状态统一为 `PASS / FAIL / BLOCKED / SKIPPED / ERROR`，后三者不计为 PASS。
-- Conversation 专项：12 项专项质量指标看板（`/conversation`）、浏览器 SSE/刷新恢复证据采集、评估器版本化与只读离线重算，详见 `docs/11-conversation-suite-architecture.md`、`docs/12-conversation-pilot-report.md`、`docs/13-conversation-uncovered-risks.md`。
+- Conversation 专项：12 项专项质量指标看板（`/conversation`）、浏览器 SSE/刷新恢复证据采集、评估器版本化与只读离线重算，详见 `docs/11-conversation-suite-architecture.md`、`docs/12-conversation-pilot-report.md`、`docs/13-conversation-uncovered-risks.md`、`docs/14-conversation-full-report.md`、`docs/15-conversation-recovery-risks.md`。
 
 ## 目录
 

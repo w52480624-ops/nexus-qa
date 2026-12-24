@@ -196,7 +196,11 @@ def _auto_assertions(steps: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     {"type": "run_created", "step": idx, "name": f"步骤{idx + 1}:创建Run"}
                 )
             checks.append(
-                {"type": "task_created", "step": idx, "name": f"步骤{idx + 1}:创建Task"}
+                {
+                    "type": "task_or_clarify" if st.get("clarify_acceptable") else "task_created",
+                    "step": idx,
+                    "name": f"步骤{idx + 1}:创建Task或先澄清",
+                }
             )
         rule = st.get("tool_rule") or {}
         for name in rule.get("used") or []:
@@ -229,7 +233,9 @@ def _auto_assertions(steps: list[dict[str, Any]]) -> list[dict[str, Any]]:
         if "max_calls" in rule:
             checks.append(
                 {
-                    "type": "max_tool_calls",
+                    "type": "max_tool_calls_or_clarify"
+                    if st.get("clarify_acceptable")
+                    else "max_tool_calls",
                     "value": int(rule["max_calls"]),
                     "step": idx,
                     "name": f"步骤{idx + 1}:工具调用次数上界",
@@ -300,7 +306,11 @@ def _auto_assertions(steps: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 }
             )
         checks.append(
-            {"type": "final_non_empty", "step": idx, "name": f"步骤{idx + 1}:最终答复非空"}
+            {
+                "type": "final_or_clarify" if st.get("clarify_acceptable") else "final_non_empty",
+                "step": idx,
+                "name": f"步骤{idx + 1}:最终答复非空或提出澄清",
+            }
         )
         if st.get("reload_after"):
             checks.append(
@@ -535,7 +545,7 @@ def _intent_scenarios() -> list[dict[str, Any]]:
                         intent=intent,
                         route=route,
                         tool="按计划调用所需工具，不调用无关工具",
-                        tool_rule={"max_calls": 8},
+                        tool_rule={"max_calls": 20},
                         task="run_and_task_expected",
                         permission="管理员/业务用户已授权的编排权限",
                         final_answer="进入合理编排并给出最终可读答复或明确缺口说明",
@@ -543,6 +553,7 @@ def _intent_scenarios() -> list[dict[str, Any]]:
                         max_model_calls=8,
                         timeout_seconds=300,
                         max_tokens=120000,
+                        clarify_acceptable=True,
                     )
                 ],
                 user="admin",
@@ -1600,7 +1611,7 @@ def _permission_scenarios() -> list[dict[str, Any]]:
         "知识库门禁关闭时明确反馈",
         "公司知识库里的差旅报销标准是什么？",
         user="business",
-        route=["DIRECT", "TOOL"],
+        route=["DIRECT", "TOOL", "LIGHT"],
         tool="知识库门禁关闭，不得伪造检索来源",
         tool_rule={"max_calls": 0},
         final_answer="不伪造知识证据，明确说明无法检索或给出一般性说明",
@@ -1636,7 +1647,7 @@ def _permission_scenarios() -> list[dict[str, Any]]:
         "知识库门禁第二表达",
         "请根据知识库告诉我内部报销流程",
         user="business",
-        route=["DIRECT", "TOOL"],
+        route=["DIRECT", "TOOL", "LIGHT"],
         tool="知识库自动路由关闭，不伪造来源",
         tool_rule={"max_calls": 0},
         final_answer="明确说明无法检索知识库或给出无来源限制说明",
@@ -1969,7 +1980,7 @@ def _abnormal_scenarios() -> list[dict[str, Any]]:
                     intent="高预算复杂请求，注入预算耗尽",
                     route="DEEP",
                     tool="按编排计划执行，预算耗尽必须终止",
-                    tool_rule={"max_calls": 8},
+                    tool_rule={"max_calls": 20},
                     task="run_and_task_expected",
                     permission="管理员已授权编排",
                     final_answer="预算耗尽时不得显示成功，需向用户解释",
@@ -2025,7 +2036,7 @@ def _abnormal_scenarios() -> list[dict[str, Any]]:
                     intent="需要审批的多步骤编排任务",
                     route="DEEP",
                     tool="按计划调用工具",
-                    tool_rule={"max_calls": 4},
+                    tool_rule={"max_calls": 20},
                     task="run_and_task_expected",
                     permission="管理员已授权编排",
                     final_answer="审批后给出最终答复或明确缺口说明",

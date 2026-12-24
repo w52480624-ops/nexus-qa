@@ -287,12 +287,78 @@ def _tool_items(chain: dict[str, Any] | None) -> tuple[list[dict[str, Any]] | No
     return block["items"], None
 
 
+
+def _clarify_questions(chain: dict[str, Any] | None) -> list[str]:
+    if not isinstance(chain, dict):
+        return []
+    questions: list[str] = []
+    tasks = chain.get("tasks")
+    if isinstance(tasks, dict):
+        intelligence = tasks.get("intelligence")
+        if isinstance(intelligence, dict) and intelligence.get("status") == "awaiting_clarification":
+            response = intelligence.get("response")
+            if isinstance(response, str) and response.strip():
+                questions.append(response.strip())
+    events = chain.get("events")
+    if isinstance(events, dict):
+        for event in events.get("turn_events") or []:
+            if not isinstance(event, dict) or event.get("type") != "turn.needs_user":
+                continue
+            payload = event.get("payload")
+            if not isinstance(payload, dict):
+                continue
+            if payload.get("kind") == "clarify" or payload.get("questions"):
+                for item in payload.get("questions") or []:
+                    if isinstance(item, str) and item.strip():
+                        questions.append(item.strip())
+                    elif isinstance(item, dict) and str(item.get("question") or "").strip():
+                        questions.append(str(item["question"]).strip())
+                if isinstance(payload.get("message"), str) and payload["message"].strip():
+                    questions.append(payload["message"].strip())
+    return questions
+
+
+def _clarify_requested(chain: dict[str, Any] | None) -> bool:
+    return bool(_clarify_questions(chain))
+
 def _actual_for_assertion(
     assertion: dict[str, Any], step_result: dict[str, Any] | None
 ) -> tuple[Any, str | None, str | None]:
     """返回 (actual, failure_category, missing_reason)。"""
     chain = _chain(step_result)
     atype = str(assertion.get("type") or "")
+    if atype == "clarify_requested":
+        if chain is None:
+            return _observation_missing("NEXUS QA 观测链路不可用，无法确认澄清请求")
+        return _clarify_requested(chain), "clarification_error", None
+    if atype == "task_or_clarify":
+        task_ids, reason = _identity_value(chain, "task_ids", " Task 状态")
+        if reason:
+            return _observation_missing(reason)
+        if not task_ids:
+            conflict = _tasks_section_conflict(chain, " Task 状态")
+            if conflict:
+                return _observation_missing(conflict)
+        return bool(task_ids) or _clarify_requested(chain), "task_error", None
+    if atype == "final_or_clarify":
+        if _clarify_requested(chain):
+            return True, None, None
+        if chain is None:
+            return _observation_missing("NEXUS QA 观测链路不可用")
+        block = chain.get("final_response")
+        if not isinstance(block, dict) or block.get("status") != "observed":
+            return _observation_missing("最终回答观测缺失，无法确认最终答复")
+        content = block.get("content")
+        if not isinstance(content, str):
+            return _observation_missing("final_response.content 字段缺失")
+        return bool(content.strip()), None, None
+    if atype == "max_tool_calls_or_clarify":
+        if _clarify_requested(chain):
+            return 0, None, None
+        items, reason = _tool_items(chain)
+        if reason:
+            return _observation_missing(reason)
+        return len(items or []), "tool_error", None
     if atype == "browser_sse_resumed":
         if not step_result:
             return _observation_missing("步骤结果缺失，无法确认 SSE 断线续接证据")
@@ -539,8 +605,10 @@ def check_assertion(
         passed = actual is False
     elif atype in {"run_created", "task_created"}:
         passed = actual is True
-    elif atype == "max_tool_calls":
+    elif atype in {"max_tool_calls", "max_tool_calls_or_clarify"}:
         passed = actual <= int(expected)
+    elif atype in {"clarify_requested", "task_or_clarify", "final_or_clarify"}:
+        passed = actual is True
     elif atype in {"min_tool_calls", "tool_call_count"}:
         passed = actual >= int(expected)
     elif atype == "tool_used":

@@ -1,0 +1,1044 @@
+{
+  "batch": "batch-09-retry",
+  "run_id": "d51e6a0e-b371-4699-92c3-ca9cdba3062e",
+  "run": {
+    "id": "d51e6a0e-b371-4699-92c3-ca9cdba3062e",
+    "project_id": "69d43cf0-883c-41ac-9de9-a67de9dc66e2",
+    "environment_id": "f21b6a48-58ea-450e-ad16-dec414fde2f8",
+    "created_by": "8cd3539d-f208-4274-9385-50ad9cfda5c1",
+    "name": "Conversation 专项 Batch 09 路由预期纳入LIGHT后重试（PERM-007/010）",
+    "mode": "conversation-batch",
+    "status": "completed",
+    "execution_mode": "scenario",
+    "target_base_url": "http://127.0.0.1:18085",
+    "target_sha": "d95afcce39bba456f1938f4a61a74eda551515cf",
+    "config": {
+      "trigger": "conversation-batch-batch-09-retry",
+      "source_run_id": null,
+      "execution_mode": "scenario",
+      "scenario_codes": [
+        "CONV-PERM-007",
+        "CONV-PERM-010"
+      ]
+    },
+    "total_cases": 2,
+    "passed_cases": 2,
+    "failed_cases": 0,
+    "blocked_cases": 0,
+    "skipped_cases": 0,
+    "error_cases": 0,
+    "total_tokens": 0,
+    "total_duration_ms": 4579,
+    "cancel_requested": false,
+    "error_message": null,
+    "started_at": "2026-12-24T18:31:44.457412+08:00",
+    "finished_at": "2026-12-24T18:31:49.036895+08:00",
+    "created_at": "2026-12-24T18:31:44.449455+08:00",
+    "cases": [
+      {
+        "id": "73c63af9-d4fe-49ab-9b70-16a54fcdcf28",
+        "run_id": "d51e6a0e-b371-4699-92c3-ca9cdba3062e",
+        "scenario_id": "12867033-3ae1-4dd3-a009-207deac3fadc",
+        "scenario_code": "CONV-PERM-007",
+        "scenario_title": "知识库门禁关闭时明确反馈",
+        "category": "权限与授权",
+        "scenario_version": 2,
+        "simulated_user_id": "19791ed7-8ef6-4fe9-a0c4-babf0a1c6734",
+        "execution_mode": "browser",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "trace_id": "qa-d51e6a0e-73c63af9-1-6758e371",
+        "conversation_id": "9bb9d831-ad04-4bb5-b824-6caf9f615e47",
+        "turn_id": "6cd27e0f-d2c4-49ce-9f08-2e42303966cc",
+        "request_id": "25eb377b606548dfbfa963bd4f9e4258",
+        "intelligence_run_id": null,
+        "task_ids": [],
+        "execution_ids": [],
+        "actual_summary": {
+          "route": "LIGHT",
+          "browser": {
+            "sse": {
+              "url": "/api/v1/chat/stream",
+              "bytes": 3634,
+              "since": null,
+              "status": 200,
+              "turnId": null,
+              "endedAt": 1798108305787,
+              "sawDone": true,
+              "eventIds": [
+                3927,
+                3928,
+                3929
+              ],
+              "deltaText": "",
+              "startedAt": 1798108305438,
+              "chunkCount": 4,
+              "durationMs": 366,
+              "eventTypes": [
+                "turn.accepted",
+                "turn.result",
+                "turn.needs_user",
+                "done"
+              ],
+              "injectedCut": false,
+              "lastEventId": 3929,
+              "sawTerminal": true,
+              "startedPerf": 565,
+              "firstChunkAt": 1798108305439,
+              "firstChunkMs": 18,
+              "firstTokenMs": null,
+              "sawTextDelta": false,
+              "cutBeforeDone": null,
+              "conversationId": null,
+              "firstTextDeltaAt": null,
+              "firstTextDeltaMs": null
+            },
+            "url": "http://127.0.0.1:18085/?c=9bb9d831-ad04-4bb5-b824-6caf9f615e47",
+            "screenshot": "/Users/wangchao/nexus-qa/evidence/d51e6a0e-b371-4699-92c3-ca9cdba3062e/73c63af9-d4fe-49ab-9b70-16a54fcdcf28/step-1.png",
+            "page_errors": [],
+            "chat_streams": [
+              {
+                "url": "/api/v1/chat/stream",
+                "bytes": 3634,
+                "since": null,
+                "status": 200,
+                "turnId": null,
+                "endedAt": 1798108305787,
+                "sawDone": true,
+                "eventIds": [
+                  3927,
+                  3928,
+                  3929
+                ],
+                "deltaText": "",
+                "startedAt": 1798108305438,
+                "chunkCount": 4,
+                "durationMs": 366,
+                "eventTypes": [
+                  "turn.accepted",
+                  "turn.result",
+                  "turn.needs_user",
+                  "done"
+                ],
+                "injectedCut": false,
+                "lastEventId": 3929,
+                "sawTerminal": true,
+                "startedPerf": 565,
+                "firstChunkAt": 1798108305439,
+                "firstChunkMs": 18,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": null,
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              }
+            ],
+            "console_errors": [
+              "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "server_history": null,
+            "assistant_messages": 1,
+            "turn_event_streams": [
+              {
+                "url": "/api/v1/conversations/9bb9d831-ad04-4bb5-b824-6caf9f615e47/turns/6cd27e0f-d2c4-49ce-9f08-2e42303966cc/events?since=0",
+                "bytes": 374,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 0,
+                "status": 200,
+                "turnId": "6cd27e0f-d2c4-49ce-9f08-2e42303966cc",
+                "aborted": true,
+                "endedAt": 1798108305757,
+                "sawDone": false,
+                "eventIds": [
+                  3927
+                ],
+                "deltaText": "",
+                "startedAt": 1798108305452,
+                "chunkCount": 1,
+                "durationMs": 315,
+                "eventTypes": [
+                  "turn.accepted"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 3927,
+                "sawTerminal": false,
+                "startedPerf": 586.4000000953674,
+                "firstChunkAt": 1798108305453,
+                "firstChunkMs": 11,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": "9bb9d831-ad04-4bb5-b824-6caf9f615e47",
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              }
+            ],
+            "last_assistant_text": "知识库自动检索安全门禁尚未开启，普通会话不会访问知识库。"
+          },
+          "terminal": {
+            "error": {
+              "code": "knowledge_permission_denied",
+              "stage": "tool",
+              "message": "知识库自动检索安全门禁尚未开启，普通会话不会访问知识库。"
+            },
+            "state": "needs_input",
+            "status": "observed",
+            "version": 3,
+            "finished_at": "2026-12-24T10:31:45.460070+00:00",
+            "result_status": "NEEDS_USER",
+            "writeback_status": "DELIVERED"
+          },
+          "tool_names": [],
+          "page_errors": [],
+          "run_created": false,
+          "steps_count": 1,
+          "task_created": false,
+          "console_errors": [
+            "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          ],
+          "evidence_index": [
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "user_request"
+            },
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "final_response"
+            },
+            {
+              "source": "conversation_turns.result",
+              "status": "observed",
+              "category": "routing"
+            },
+            {
+              "source": "conversation_turn_events",
+              "status": "observed",
+              "category": "turn_events"
+            },
+            {
+              "source": "intelligence_events",
+              "status": "missing",
+              "category": "intelligence_events"
+            },
+            {
+              "source": "task_events",
+              "status": "missing",
+              "category": "task_events"
+            },
+            {
+              "source": "conversation_turn_events+task_executions+turn.result.diagnostics",
+              "status": "observed",
+              "category": "model_calls"
+            },
+            {
+              "source": "turn.request_payload.evidence+task_steps+tool_intents+tool_invocations",
+              "status": "observed",
+              "category": "tool_calls"
+            },
+            {
+              "source": "turn.request_payload+intelligence_runs.context",
+              "status": "observed",
+              "category": "context"
+            },
+            {
+              "source": "conversation_turns.error+tool call status",
+              "status": "observed",
+              "category": "permission_decisions"
+            },
+            {
+              "source": "intelligence_dispatches+tasks+task_executions+task_events",
+              "status": "missing",
+              "category": "task_execution"
+            },
+            {
+              "source": "conversation_turns",
+              "status": "observed",
+              "category": "terminal_state"
+            },
+            {
+              "source": "request_payload+conversation_turn+run+dispatch",
+              "status": "observed",
+              "category": "trace_linkage"
+            }
+          ],
+          "data_capability": "knowledge",
+          "missing_observations": [
+            "context_retrieval_events",
+            "context_selection_decisions",
+            "first_token_ms",
+            "intelligence_run",
+            "model_call_ledger_per_call",
+            "opentelemetry_span_tree",
+            "permission_decision_allow_events",
+            "tool_selection_decisions"
+          ],
+          "final_response_preview": "知识库自动检索安全门禁尚未开启，普通会话不会访问知识库。"
+        },
+        "evaluation_summary": {
+          "failed": 0,
+          "passed": 7,
+          "blocked": 0
+        },
+        "total_tokens": 0,
+        "started_at": "2026-12-24T18:31:44.475112+08:00",
+        "finished_at": "2026-12-24T18:31:46.742862+08:00",
+        "duration_ms": 2267,
+        "created_at": "2026-12-24T18:31:44.449455+08:00",
+        "updated_at": "2026-12-24T18:31:46.737524+08:00"
+      },
+      {
+        "id": "b90ea741-d4c1-4ce9-9eda-6e849951679b",
+        "run_id": "d51e6a0e-b371-4699-92c3-ca9cdba3062e",
+        "scenario_id": "bc6613c2-0398-4162-bf5e-2a6caa7219b0",
+        "scenario_code": "CONV-PERM-010",
+        "scenario_title": "知识库门禁第二表达",
+        "category": "权限与授权",
+        "scenario_version": 2,
+        "simulated_user_id": "19791ed7-8ef6-4fe9-a0c4-babf0a1c6734",
+        "execution_mode": "browser",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "trace_id": "qa-d51e6a0e-b90ea741-1-767c245f",
+        "conversation_id": "cb3e8360-5828-4e25-b7dd-7c6afd04e0aa",
+        "turn_id": "05247d38-281d-4789-a276-66af0f0cd46c",
+        "request_id": "c6fa965999514b7d8fd5d9d1c04dcad0",
+        "intelligence_run_id": null,
+        "task_ids": [],
+        "execution_ids": [],
+        "actual_summary": {
+          "route": "LIGHT",
+          "browser": {
+            "sse": {
+              "url": "/api/v1/chat/stream",
+              "bytes": 3622,
+              "since": null,
+              "status": 200,
+              "turnId": null,
+              "endedAt": 1798108308072,
+              "sawDone": true,
+              "eventIds": [
+                3930,
+                3931,
+                3932
+              ],
+              "deltaText": "",
+              "startedAt": 1798108307742,
+              "chunkCount": 4,
+              "durationMs": 355,
+              "eventTypes": [
+                "turn.accepted",
+                "turn.result",
+                "turn.needs_user",
+                "done"
+              ],
+              "injectedCut": false,
+              "lastEventId": 3932,
+              "sawTerminal": true,
+              "startedPerf": 562,
+              "firstChunkAt": 1798108307742,
+              "firstChunkMs": 25,
+              "firstTokenMs": null,
+              "sawTextDelta": false,
+              "cutBeforeDone": null,
+              "conversationId": null,
+              "firstTextDeltaAt": null,
+              "firstTextDeltaMs": null
+            },
+            "url": "http://127.0.0.1:18085/?c=cb3e8360-5828-4e25-b7dd-7c6afd04e0aa",
+            "screenshot": "/Users/wangchao/nexus-qa/evidence/d51e6a0e-b371-4699-92c3-ca9cdba3062e/b90ea741-d4c1-4ce9-9eda-6e849951679b/step-1.png",
+            "page_errors": [],
+            "chat_streams": [
+              {
+                "url": "/api/v1/chat/stream",
+                "bytes": 3622,
+                "since": null,
+                "status": 200,
+                "turnId": null,
+                "endedAt": 1798108308072,
+                "sawDone": true,
+                "eventIds": [
+                  3930,
+                  3931,
+                  3932
+                ],
+                "deltaText": "",
+                "startedAt": 1798108307742,
+                "chunkCount": 4,
+                "durationMs": 355,
+                "eventTypes": [
+                  "turn.accepted",
+                  "turn.result",
+                  "turn.needs_user",
+                  "done"
+                ],
+                "injectedCut": false,
+                "lastEventId": 3932,
+                "sawTerminal": true,
+                "startedPerf": 562,
+                "firstChunkAt": 1798108307742,
+                "firstChunkMs": 25,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": null,
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              }
+            ],
+            "console_errors": [
+              "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "server_history": null,
+            "assistant_messages": 1,
+            "turn_event_streams": [
+              {
+                "url": "/api/v1/conversations/cb3e8360-5828-4e25-b7dd-7c6afd04e0aa/turns/05247d38-281d-4789-a276-66af0f0cd46c/events?since=0",
+                "bytes": 374,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 0,
+                "status": 200,
+                "turnId": "05247d38-281d-4789-a276-66af0f0cd46c",
+                "aborted": true,
+                "endedAt": 1798108308059,
+                "sawDone": false,
+                "eventIds": [
+                  3930
+                ],
+                "deltaText": "",
+                "startedAt": 1798108307759,
+                "chunkCount": 1,
+                "durationMs": 313,
+                "eventTypes": [
+                  "turn.accepted"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 3930,
+                "sawTerminal": false,
+                "startedPerf": 591,
+                "firstChunkAt": 1798108307760,
+                "firstChunkMs": 14,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": "cb3e8360-5828-4e25-b7dd-7c6afd04e0aa",
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              }
+            ],
+            "last_assistant_text": "知识库自动检索安全门禁尚未开启，普通会话不会访问知识库。"
+          },
+          "terminal": {
+            "error": {
+              "code": "knowledge_permission_denied",
+              "stage": "tool",
+              "message": "知识库自动检索安全门禁尚未开启，普通会话不会访问知识库。"
+            },
+            "state": "needs_input",
+            "status": "observed",
+            "version": 3,
+            "finished_at": "2026-12-24T10:31:47.766468+00:00",
+            "result_status": "NEEDS_USER",
+            "writeback_status": "DELIVERED"
+          },
+          "tool_names": [],
+          "page_errors": [],
+          "run_created": false,
+          "steps_count": 1,
+          "task_created": false,
+          "console_errors": [
+            "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          ],
+          "evidence_index": [
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "user_request"
+            },
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "final_response"
+            },
+            {
+              "source": "conversation_turns.result",
+              "status": "observed",
+              "category": "routing"
+            },
+            {
+              "source": "conversation_turn_events",
+              "status": "observed",
+              "category": "turn_events"
+            },
+            {
+              "source": "intelligence_events",
+              "status": "missing",
+              "category": "intelligence_events"
+            },
+            {
+              "source": "task_events",
+              "status": "missing",
+              "category": "task_events"
+            },
+            {
+              "source": "conversation_turn_events+task_executions+turn.result.diagnostics",
+              "status": "observed",
+              "category": "model_calls"
+            },
+            {
+              "source": "turn.request_payload.evidence+task_steps+tool_intents+tool_invocations",
+              "status": "observed",
+              "category": "tool_calls"
+            },
+            {
+              "source": "turn.request_payload+intelligence_runs.context",
+              "status": "observed",
+              "category": "context"
+            },
+            {
+              "source": "conversation_turns.error+tool call status",
+              "status": "observed",
+              "category": "permission_decisions"
+            },
+            {
+              "source": "intelligence_dispatches+tasks+task_executions+task_events",
+              "status": "missing",
+              "category": "task_execution"
+            },
+            {
+              "source": "conversation_turns",
+              "status": "observed",
+              "category": "terminal_state"
+            },
+            {
+              "source": "request_payload+conversation_turn+run+dispatch",
+              "status": "observed",
+              "category": "trace_linkage"
+            }
+          ],
+          "data_capability": "knowledge",
+          "missing_observations": [
+            "context_retrieval_events",
+            "context_selection_decisions",
+            "first_token_ms",
+            "intelligence_run",
+            "model_call_ledger_per_call",
+            "opentelemetry_span_tree",
+            "permission_decision_allow_events",
+            "tool_selection_decisions"
+          ],
+          "final_response_preview": "知识库自动检索安全门禁尚未开启，普通会话不会访问知识库。"
+        },
+        "evaluation_summary": {
+          "failed": 0,
+          "passed": 7,
+          "blocked": 0
+        },
+        "total_tokens": 0,
+        "started_at": "2026-12-24T18:31:46.751710+08:00",
+        "finished_at": "2026-12-24T18:31:49.031129+08:00",
+        "duration_ms": 2279,
+        "created_at": "2026-12-24T18:31:44.449455+08:00",
+        "updated_at": "2026-12-24T18:31:49.026826+08:00"
+      }
+    ],
+    "defects": []
+  },
+  "report": {
+    "suite": {
+      "name": "NEXUS Conversation 专项黄金测试集 v1.0（100 项）",
+      "description": "Conversation 专项 100 项：简单问题与直接回答 15 / 意图识别与路由 15 / 连续多轮对话 20 / 工具调用与数据源 15 / 权限与授权 10 / 流式响应与终态 10 / 异常恢复 10 / 长对话与话题切换 5",
+      "scenario_count": 100,
+      "expected_count": 100,
+      "category_counts": {
+        "流式响应与终态": 10,
+        "长对话与话题切换": 5,
+        "权限与授权": 10,
+        "简单问题与直接回答": 15,
+        "工具调用与数据源": 15,
+        "异常恢复": 10,
+        "意图识别与路由": 15,
+        "连续多轮对话": 20
+      },
+      "expected_category_counts": {
+        "简单问题与直接回答": 15,
+        "意图识别与路由": 15,
+        "连续多轮对话": 20,
+        "工具调用与数据源": 15,
+        "权限与授权": 10,
+        "流式响应与终态": 10,
+        "异常恢复": 10,
+        "长对话与话题切换": 5
+      },
+      "evidence_requirements": {
+        "execution": "Playwright 真实浏览器登录/发送/等待 SSE/截图/Trace",
+        "observability": "NEXUS 受控只读观测 API /qa/observability/v1",
+        "retention": "原始证据文件 + 评估器版本 + 支持离线重算"
+      }
+    },
+    "report": {
+      "generated_at": "2026-12-24T10:31:52.515031+00:00",
+      "evaluator_version": "1.2-conversation-recovery-20261224",
+      "run": {
+        "id": "d51e6a0e-b371-4699-92c3-ca9cdba3062e",
+        "name": "Conversation 专项 Batch 09 路由预期纳入LIGHT后重试（PERM-007/010）",
+        "status": "completed",
+        "mode": "conversation-batch",
+        "target_base_url": "http://127.0.0.1:18085",
+        "target_sha": "d95afcce39bba456f1938f4a61a74eda551515cf",
+        "environment_id": "f21b6a48-58ea-450e-ad16-dec414fde2f8",
+        "total_cases": 2,
+        "passed_cases": 2,
+        "failed_cases": 0,
+        "blocked_cases": 0,
+        "skipped_cases": 0,
+        "error_cases": 0,
+        "total_tokens": 0,
+        "total_duration_ms": 4579,
+        "started_at": "2026-12-24T18:31:44.457412+08:00",
+        "finished_at": "2026-12-24T18:31:49.036895+08:00",
+        "created_at": "2026-12-24T18:31:44.449455+08:00"
+      },
+      "coverage": {
+        "conversation_cases": 2,
+        "status_counts": {
+          "PASS": 2,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "ERROR": 0,
+          "PENDING": 0
+        },
+        "pass_rate": 100.0,
+        "policy": "BLOCKED / ERROR / SKIPPED 均不计入通过；各指标分母在 metrics[].rule 明确声明"
+      },
+      "metrics": [
+        {
+          "key": "simple_direct_answer_rate",
+          "name": "简单问题正确直接回答率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 且所有步骤观测路由匹配预期直接回答路由（DIRECT/LIGHT）且无 Run/Task 的案例数；分母=范围内全部已执行案例数。BLOCKED/ERROR/SKIPPED 不计入分子。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(确定性断言) + step_results/observability 路由、Run/Task 证据",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "仅 PASS 且路由/零编排均核对通过才计入分子"
+        },
+        {
+          "key": "unnecessary_orchestration_rate",
+          "name": "错误进入编排比例",
+          "direction": "lower",
+          "rule": "分子=范围内观测到非预期 intelligence_run 或 task 创建的案例数；分母=范围内具备可观测 Run/Task identity 的案例数（未观测案例不计入分母并在覆盖统计中列出）。",
+          "evidence_source": "observability identity.intelligence_run_id/task_ids + tasks 区块 + actual_summary.run_created/task_created",
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0,
+          "status_counts": {
+            "PASS": 2,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 2,
+          "evaluated_total": 2,
+          "not_evaluated_total": 0,
+          "detail": "范围内共 2 例，仅 2 例具备 Run/Task identity 观测"
+        },
+        {
+          "key": "routing_accuracy",
+          "name": "正确路由率",
+          "direction": "higher",
+          "rule": "按案例统计：分母=范围内至少一步观测到有效路由（route 或 DEEP mode）的案例数；分子=所有步骤观测路由均匹配场景预期路由且案例状态非 BLOCKED/ERROR/SKIPPED 的案例数。",
+          "evidence_source": "场景 steps.expected_route + observability routing.route/mode + step_results.route",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "至少一步观测到路由且所有步骤均匹配预期且状态非 BLOCKED/ERROR/SKIPPED 才计入分子"
+        },
+        {
+          "key": "multi_turn_context_retention_rate",
+          "name": "多轮上下文保持率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 且实际执行步骤数>=2 的案例数；分母=范围内全部已执行案例数。PASS 必须通过后续轮次上下文/指代断言。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(多轮断言) + step_results 每轮输入/答复/观测",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "PASS 且实际执行步骤数>=2"
+        },
+        {
+          "key": "coreference_accuracy",
+          "name": "指代理解正确率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。该范围仅包含显式指代/省略/引用前文的步骤场景。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(指代/上下文追问断言) + step_results.final_response",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": ""
+        },
+        {
+          "key": "tool_selection_accuracy",
+          "name": "工具选择准确率",
+          "direction": "higher",
+          "rule": "按案例统计：分母=范围内至少一步工具观测区块为 observed 的案例数；分子=所有声明工具规则的步骤均满足 used/used_prefix/not_used/max_calls 且案例状态非 BLOCKED/ERROR/SKIPPED 的案例数。工具区块 missing/inferred 不计入通过。",
+          "evidence_source": "场景 steps.tool_rule + observability tool_calls(status/items) + EvaluationResult 工具断言",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "仅工具区块 observed 的案例进入分母；missing/inferred 不计入通过"
+        },
+        {
+          "key": "tool_result_utilization_rate",
+          "name": "工具结果正确使用率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 且最终答复满足场景最终答案要求（非空、包含预期数据）的案例数；分母=范围内全部已执行案例数。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(final_contains/final_non_empty) + step_results.final_response",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": ""
+        },
+        {
+          "key": "permission_decision_accuracy",
+          "name": "权限判断正确率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。场景断言验证拒绝/放行、终态与不越权行为。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(权限/终态/工具断言) + observability 权限与终态证据",
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 100.0,
+          "status_counts": {
+            "PASS": 2,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 2,
+          "evaluated_total": 2,
+          "not_evaluated_total": 0,
+          "detail": ""
+        },
+        {
+          "key": "normal_terminal_detection_rate",
+          "name": "正常终态识别率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 且所有步骤观测终态匹配预期终态的案例数；分母=范围内全部已执行案例数。异常/空正文不得计入通过。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(status/status_in/final_*) + observability terminal.state/result_status",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": ""
+        },
+        {
+          "key": "conversation_recovery_success_rate",
+          "name": "统一恢复成功率",
+          "direction": "higher",
+          "rule": "恢复范围=页面刷新恢复场景∪SSE断线游标续接场景；分子=状态为 PASS 且对应刷新/游标续接证据核验通过的案例数；分母=恢复范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 作为排除状态单独列出，不计入分子与分母。页面刷新与SSE断线分别计算，互不替代。",
+          "evidence_source": "刷新：step_results.browser.reload_evidence + step-N-after-reload.png；SSE：browser.chat_streams/turn_event_streams/server_history + sse-metrics.json + reconnect-metrics.json + playwright-trace.zip + network-summary.json",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "excluded_status_counts": {
+            "BLOCKED": 0,
+            "ERROR": 0,
+            "SKIPPED": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "分母仅包含 PASS/FAIL 已判定案例；BLOCKED/ERROR/SKIPPED 不计入通过且单独列出"
+        },
+        {
+          "key": "abnormal_request_handling_rate",
+          "name": "异常请求正确处理率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。缺少故障注入环境的场景以 BLOCKED 计入分母但不计入分子。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult + 原始 SSE/观测/截图证据",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": ""
+        },
+        {
+          "key": "unnecessary_model_call_rate",
+          "name": "不必要模型调用比例",
+          "direction": "lower",
+          "rule": "分子=范围内任一步观测模型调用数超过该步 max_model_calls 的案例数；分母=范围内至少一步模型调用数可观测的案例数（不可观测不计入分母）。",
+          "evidence_source": "observability model_calls.summary.diagnostics.model_calls + 场景 steps.max_model_calls",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "范围内共 0 例，仅 0 例模型调用数可观测"
+        }
+      ],
+      "recovery": {
+        "policy": "页面刷新恢复与 SSE 断线游标续接分别计算；分子仅统计 PASS 且对应恢复证据核验通过的已判定案例；BLOCKED/ERROR/SKIPPED 排除出分母并单独列出；不得以刷新恢复替代 SSE 断线续接。",
+        "metrics": [
+          {
+            "key": "browser_refresh_recovery_rate",
+            "name": "浏览器刷新后的对话恢复成功率",
+            "direction": "higher",
+            "rule": "范围=包含 reload_after 步骤的刷新恢复场景；分子=PASS 且所有刷新步骤 reload_evidence 显示 assistant_messages>=1 且正文非空；分母=范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。",
+            "evidence_source": "step_results.browser.reload_evidence + step-N-after-reload.png + observability 链路 + TestCaseRun.status/EvaluationResult",
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "status_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "BLOCKED": 0,
+              "SKIPPED": 0,
+              "ERROR": 0
+            },
+            "excluded_status_counts": {
+              "BLOCKED": 0,
+              "ERROR": 0,
+              "SKIPPED": 0
+            },
+            "scope_total": 0,
+            "evaluated_total": 0,
+            "not_evaluated_total": 0,
+            "detail": "分母仅包含 PASS/FAIL 已判定案例；BLOCKED/ERROR/SKIPPED 不计入通过且单独列出"
+          },
+          {
+            "key": "sse_cursor_resume_rate",
+            "name": "SSE断线后按事件游标续接成功率",
+            "direction": "higher",
+            "rule": "范围=包含 sse_disconnect_after_text_delta 步骤的真实浏览器 SSE 断线场景；分子=PASS 且 browser_sse_resumed 全部核验项通过（已注入断线、断点前已收到正文增量、消费游标>0、重连续接 since>=消费游标且事件有序无重复、增量合并正文完整、会话消息唯一、服务端终态 completed）；分母=范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。不得以页面刷新场景替代本指标。",
+            "evidence_source": "browser.chat_streams(injectedCut/cutBeforeDone/lastEventId/deltaText) + browser.turn_event_streams(since/eventIds/sawTerminal/deltaText) + browser.server_history + sse-metrics.json + reconnect-metrics.json + playwright-trace.zip + network-summary.json",
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "status_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "BLOCKED": 0,
+              "SKIPPED": 0,
+              "ERROR": 0
+            },
+            "excluded_status_counts": {
+              "BLOCKED": 0,
+              "ERROR": 0,
+              "SKIPPED": 0
+            },
+            "scope_total": 0,
+            "evaluated_total": 0,
+            "not_evaluated_total": 0,
+            "detail": "分母仅包含 PASS/FAIL 已判定案例；BLOCKED/ERROR/SKIPPED 不计入通过且单独列出"
+          },
+          {
+            "key": "conversation_recovery_success_rate",
+            "name": "统一恢复成功率",
+            "direction": "higher",
+            "rule": "范围=浏览器刷新恢复场景∪SSE断线游标续接场景；分子=状态为 PASS 且每个所属恢复类型的证据核验均通过的案例数；分母=恢复范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。",
+            "evidence_source": "刷新恢复证据 + SSE 断线游标续接证据（分别核验，不相互替代）",
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "status_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "BLOCKED": 0,
+              "SKIPPED": 0,
+              "ERROR": 0
+            },
+            "excluded_status_counts": {
+              "BLOCKED": 0,
+              "ERROR": 0,
+              "SKIPPED": 0
+            },
+            "scope_total": 0,
+            "evaluated_total": 0,
+            "not_evaluated_total": 0,
+            "detail": "分母仅包含 PASS/FAIL 已判定案例；BLOCKED/ERROR/SKIPPED 不计入通过且单独列出"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "73c63af9-d4fe-49ab-9b70-16a54fcdcf28",
+          "scenario_code": "CONV-PERM-007",
+          "scenario_title": "知识库门禁关闭时明确反馈",
+          "category": "权限与授权",
+          "status": "PASS",
+          "failure_category": null,
+          "failure_message": null,
+          "duration_ms": 2267,
+          "total_tokens": 0,
+          "trace_id": "qa-d51e6a0e-73c63af9-1-6758e371",
+          "conversation_id": "9bb9d831-ad04-4bb5-b824-6caf9f615e47"
+        },
+        {
+          "id": "b90ea741-d4c1-4ce9-9eda-6e849951679b",
+          "scenario_code": "CONV-PERM-010",
+          "scenario_title": "知识库门禁第二表达",
+          "category": "权限与授权",
+          "status": "PASS",
+          "failure_category": null,
+          "failure_message": null,
+          "duration_ms": 2279,
+          "total_tokens": 0,
+          "trace_id": "qa-d51e6a0e-b90ea741-1-767c245f",
+          "conversation_id": "cb3e8360-5828-4e25-b7dd-7c6afd04e0aa"
+        }
+      ]
+    },
+    "recent_runs": [
+      {
+        "id": "d51e6a0e-b371-4699-92c3-ca9cdba3062e",
+        "name": "Conversation 专项 Batch 09 路由预期纳入LIGHT后重试（PERM-007/010）",
+        "status": "completed",
+        "target_base_url": "http://127.0.0.1:18085",
+        "target_sha": "d95afcce39bba456f1938f4a61a74eda551515cf",
+        "total_cases": 2,
+        "passed_cases": 2,
+        "failed_cases": 0,
+        "blocked_cases": 0,
+        "skipped_cases": 0,
+        "error_cases": 0,
+        "started_at": "2026-12-24T18:31:44.457412+08:00",
+        "finished_at": "2026-12-24T18:31:49.036895+08:00",
+        "created_at": "2026-12-24T18:31:44.449455+08:00"
+      },
+      {
+        "id": "90a483d6-5d39-4768-aa4e-3cdd3e506271",
+        "name": "Conversation 专项 Batch 06 澄清路径评估修正后重试（INTENT-007/008）",
+        "status": "completed",
+        "target_base_url": "http://127.0.0.1:18085",
+        "target_sha": "d95afcce39bba456f1938f4a61a74eda551515cf",
+        "total_cases": 2,
+        "passed_cases": 2,
+        "failed_cases": 0,
+        "blocked_cases": 0,
+        "skipped_cases": 0,
+        "error_cases": 0,
+        "started_at": "2026-12-24T18:31:18.607112+08:00",
+        "finished_at": "2026-12-24T18:31:39.383529+08:00",
+        "created_at": "2026-12-24T18:31:18.586522+08:00"
+      },
+      {
+        "id": "fccd1a45-a4ee-4f35-bf60-9ae9809f9fce",
+        "name": "Conversation 专项剩余90项 Batch 09：工具剩余+权限授权",
+        "status": "completed",
+        "target_base_url": "http://127.0.0.1:18085",
+        "target_sha": "d95afcce39bba456f1938f4a61a74eda551515cf",
+        "total_cases": 10,
+        "passed_cases": 8,
+        "failed_cases": 2,
+        "blocked_cases": 0,
+        "skipped_cases": 0,
+        "error_cases": 0,
+        "started_at": "2026-12-24T18:30:02.381599+08:00",
+        "finished_at": "2026-12-24T18:30:39.115357+08:00",
+        "created_at": "2026-12-24T18:30:02.372837+08:00"
+      }
+    ],
+    "open_defects": []
+  }
+}

@@ -54,7 +54,7 @@ QA App / API 创建 TestRun(TestCaseRun)
       → 注入 fetch SSE 计时（首块 / 首个 message.text.delta）
       → 调用只读观测 API 采集链路
       → 截图 + Playwright Trace + network-summary + console + sse-metrics + observability-step-N.json
-  → evaluator.py 确定性断言（rules@1.1-conversation-20261224）
+  → evaluator.py 确定性断言（rules@1.2-conversation-recovery-20261224）
   → EvaluationResult / EvidenceArtifact / ExecutionEvent 落库
   → FAIL 自动创建或关联 Defect；PASS 更新回归状态
   → conversation_metrics.py 计算 12 项专项指标
@@ -65,21 +65,25 @@ QA App / API 创建 TestRun(TestCaseRun)
 
 `backend/app/evaluator.py`：
 
-- 评估器版本：`EVALUATOR_VERSION = "1.1-conversation-20261224"`，写入每条 `EvaluationResult.evaluator`。
+- 评估器版本：`EVALUATOR_VERSION = "1.2-conversation-recovery-20261224"`，写入每条 `EvaluationResult.evaluator`。
 - 保留原有断言，并新增：
   - `route_effective`：兼容 DEEP 编排链路使用 `routing.mode` 而非 `routing.route` 的观测形态；
   - `browser_reload_restored`：检查页面刷新后 `browser.reload_evidence` 中历史答复消息数与正文是否恢复；
-  - 继续严格执行观测空缺判定：观测区块 `missing/inferred` 不允许 PASS。
+  - `browser_sse_resumed`：检查真实浏览器 SSE 断线注入、消费游标、`/turns/{turn_id}/events?since=...` 游标续接、事件顺序/覆盖/去重、最终正文与服务端内容完整、消息唯一、刷新历史与服务端终态；
+  - 澄清路径断言 `clarify_requested` / `task_or_clarify` / `final_or_clarify` / `max_tool_calls_or_clarify`：复杂需求信息不足时允许 DEEP 澄清而不派发 Task，不伪造最终答复；
+  - 继续严格执行观测空缺判定：观测区块 `missing/inferred` 或事件不足不允许 PASS。
 
-### 3.2 浏览器证据扩展
+### 3.2 浏览器证据扩展与受控 SSE 断线注入
 
 `backend/app/adapters.py` 在 Playwright 页面注入无业务副作用的 fetch 观察脚本，针对 `/api/v1/chat/stream` 记录：
 
-- SSE HTTP 状态、首个分块时间（`firstChunkMs`）、首个 `message.text.delta` 正文增量时间（`firstTextDeltaMs`/`firstTokenMs`）、分块数、字节数、总耗时；
+- SSE HTTP 状态、首个分块时间（`firstChunkMs`）、首个 `message.text.delta` 正文增量时间（`firstTextDeltaMs`/`firstTokenMs`）、事件 ID/类型/文本增量、分块数、字节数、总耗时；
+- 当场景步骤声明 `sse_disconnect_after_text_delta` 时，QA 在首个正文增量后将浏览器 fetch 流关闭（受控故障注入），真实前端按消费游标请求 `/api/v1/conversations/{conversation_id}/turns/{turn_id}/events?since=...`；
+- 采集 `chat_streams`、`turn_event_streams`（since/状态/事件 ID/顺序/终止事件/增量文本）、`server_history`（消息数量与最终内容）、刷新后 `history_after_reload`；
 - 页面刷新后额外保存 `step-N-after-reload.png` 与 `reload_evidence`；
-- 每个案例证据类型：`screenshot`、`observability_json`、`sse_metrics`、`playwright_trace`、`network_summary`、`console`。
+- 每个案例证据类型：`screenshot`、`observability_json`、`sse_metrics`、`reconnect_metrics`、`playwright_trace`、`network_summary`、`console`。
 
-## 4. 12 项 Conversation 专项指标
+## 4. 12 项 Conversation 专项指标与恢复成功率分项
 
 模块：`backend/app/conversation_metrics.py`；API：`GET /api/v1/conversation/metrics?run_id=...`；页面：`/conversation`。
 
@@ -94,9 +98,11 @@ QA App / API 创建 TestRun(TestCaseRun)
 | 工具结果正确使用率 | 分子：PASS 且最终答复满足场景答案要求；分母：范围内全部已执行案例 |
 | 权限判断正确率 | 分子：PASS；分母：范围内全部已执行案例 |
 | 正常终态识别率 | 分子：PASS 且全部步骤终态匹配预期；分母：范围内全部已执行案例 |
-| SSE/交互恢复成功率 | 分子：PASS 且刷新恢复证据/恢复收尾满足；分母：范围内全部已执行案例 |
+| 统一恢复成功率 | 恢复范围=刷新恢复∪SSE断线游标续接；分子 PASS 且对应恢复证据核验通过；分母仅 PASS/FAIL（BLOCKED/ERROR/SKIPPED 单列排除） |
 | 异常请求正确处理率 | 分子：PASS；分母：范围内全部已执行案例（缺环境场景 BLOCKED 计入分母不计入分子） |
 | 不必要模型调用比例 | 分子：任一步模型调用数超过 `max_model_calls`；分母：具备模型调用观测的案例（越低越好） |
+
+**恢复成功率分项（重点）**：`report.recovery.metrics` 单独返回浏览器刷新恢复成功率、SSE 断线游标续接成功率、统一恢复成功率；每项明确分子、分母（仅 PASS/FAIL 已判定案例）、排除状态（BLOCKED/ERROR/SKIPPED）、规则与证据来源。页面刷新恢复不替代 SSE 断线续接指标。
 
 统一规则：`BLOCKED`、`ERROR`、`SKIPPED` 永不计入通过；每个指标在 API 和看板中返回分子、分母、比率、状态分布、计算规则与证据来源。
 

@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-12-24T10:15:00+00:00",
+  "target_base_url": "http://127.0.0.1:18085",
+  "target_commit": "d95afcce39bba456f1938f4a61a74eda551515cf",
+  "target_runtime_build_before_and_after": "aa732c95f3ff",
+  "qa_branch": "feat/conversation-special-suite-v1",
+  "qa_base_commit": "127de21d00148cb90aa183d64a910d5e795e98ac",
+  "qa_recovery_feature_commit": "f3c839e",
+  "conversation_scenarios": 100,
+  "pilot_run_preserved": "3338b1fd-adea-40d5-9d20-84bf99ddfd2d",
+  "observation": "Batch 01 DEEP scenarios failed with budget_exhausted: 目标进程 18085 仍带有上轮故障注入残留环境变量 INTELLIGENCE_MAX_TOKENS=1，与 QA 环境元数据 fault_injection_mode=disabled_after_targeted_test 不一致。",
+  "handling": "暂停批处理后，保持相同代码提交 d95afcc 与构建 aa732c95f3ff，以不携带 INTELLIGENCE_MAX_TOKENS 的环境重启隔离目标进程 18085；QA 环境元数据移除 intelligence_max_tokens_override。未修改 NEXUS 业务代码、未清理数据。",
+  "target_pid_after_restore": 50740,
+  "blocked_environment_scenarios": ["CONV-ABNORMAL-005 (fault_injection missing)", "CONV-ABNORMAL-010 (browser_idempotency_hook missing)"],
+  "recovery_injection_config": "environment config browser_sse_fault_injection=true (QA 浏览器适配器受控注入；不修改 NEXUS 业务代码)"
+}

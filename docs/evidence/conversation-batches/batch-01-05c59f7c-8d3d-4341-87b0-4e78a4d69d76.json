@@ -1,0 +1,3509 @@
+{
+  "batch": "batch-01",
+  "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+  "run": {
+    "id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+    "project_id": "69d43cf0-883c-41ac-9de9-a67de9dc66e2",
+    "environment_id": "f21b6a48-58ea-450e-ad16-dec414fde2f8",
+    "created_by": "8cd3539d-f208-4274-9385-50ad9cfda5c1",
+    "name": "Conversation 专项剩余90项 Batch 01：异常恢复+流式",
+    "mode": "conversation-batch",
+    "status": "completed",
+    "execution_mode": "scenario",
+    "target_base_url": "http://127.0.0.1:18085",
+    "target_sha": "d95afcce39bba456f1938f4a61a74eda551515cf",
+    "config": {
+      "trigger": "conversation-batch-batch-01",
+      "source_run_id": null,
+      "execution_mode": "scenario",
+      "scenario_codes": [
+        "CONV-STREAM-002",
+        "CONV-ABNORMAL-005",
+        "CONV-ABNORMAL-006",
+        "CONV-ABNORMAL-007",
+        "CONV-ABNORMAL-008",
+        "CONV-STREAM-001",
+        "CONV-ABNORMAL-004",
+        "CONV-ABNORMAL-010",
+        "CONV-ABNORMAL-002",
+        "CONV-ABNORMAL-003"
+      ]
+    },
+    "total_cases": 10,
+    "passed_cases": 6,
+    "failed_cases": 2,
+    "blocked_cases": 2,
+    "skipped_cases": 0,
+    "error_cases": 0,
+    "total_tokens": 16100,
+    "total_duration_ms": 41831,
+    "cancel_requested": false,
+    "error_message": null,
+    "started_at": "2026-12-24T18:14:36.739071+08:00",
+    "finished_at": "2026-12-24T18:15:18.571068+08:00",
+    "created_at": "2026-12-24T18:14:36.717259+08:00",
+    "cases": [
+      {
+        "id": "04dc578b-1052-4772-8186-759dc833a741",
+        "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+        "scenario_id": "c8a0caf9-28b6-4204-bbb2-40a3d5358076",
+        "scenario_code": "CONV-ABNORMAL-003",
+        "scenario_title": "用户取消流式请求收尾",
+        "category": "异常恢复",
+        "scenario_version": 3,
+        "simulated_user_id": "b9246d7c-4b1c-499b-a83e-5f5e7c9ffcd4",
+        "execution_mode": "browser",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "trace_id": "qa-05c59f7c-04dc578b-1-ec2d09c8",
+        "conversation_id": "880d7002-2b19-48a9-a560-2742687f89c5",
+        "turn_id": "3e467b45-14a2-4205-a735-f2592324d34d",
+        "request_id": "0c8c7756dd8740428dfcd6ea90ac5d7a",
+        "intelligence_run_id": null,
+        "task_ids": [],
+        "execution_ids": [],
+        "actual_summary": {
+          "route": "LIGHT",
+          "browser": {
+            "sse": {
+              "url": "/api/v1/chat/stream",
+              "bytes": 4033,
+              "since": null,
+              "status": 200,
+              "turnId": null,
+              "endedAt": 1798107278471,
+              "sawDone": true,
+              "eventIds": [
+                2319,
+                2320,
+                2321,
+                2322,
+                2323
+              ],
+              "deltaText": "",
+              "startedAt": 1798107277827,
+              "chunkCount": 5,
+              "durationMs": 664,
+              "eventTypes": [
+                "turn.accepted",
+                "message.started",
+                "turn.progress",
+                "turn.result",
+                "turn.cancelled",
+                "done"
+              ],
+              "injectedCut": false,
+              "lastEventId": 2323,
+              "sawTerminal": true,
+              "startedPerf": 577.3000001907349,
+              "firstChunkAt": 1798107277829,
+              "firstChunkMs": 22,
+              "firstTokenMs": null,
+              "sawTextDelta": false,
+              "cutBeforeDone": null,
+              "conversationId": null,
+              "firstTextDeltaAt": null,
+              "firstTextDeltaMs": null
+            },
+            "url": "http://127.0.0.1:18085/?c=880d7002-2b19-48a9-a560-2742687f89c5",
+            "screenshot": "/Users/wangchao/nexus-qa/evidence/05c59f7c-8d3d-4341-87b0-4e78a4d69d76/04dc578b-1052-4772-8186-759dc833a741/step-1.png",
+            "page_errors": [],
+            "chat_streams": [
+              {
+                "url": "/api/v1/chat/stream",
+                "bytes": 4033,
+                "since": null,
+                "status": 200,
+                "turnId": null,
+                "endedAt": 1798107278471,
+                "sawDone": true,
+                "eventIds": [
+                  2319,
+                  2320,
+                  2321,
+                  2322,
+                  2323
+                ],
+                "deltaText": "",
+                "startedAt": 1798107277827,
+                "chunkCount": 5,
+                "durationMs": 664,
+                "eventTypes": [
+                  "turn.accepted",
+                  "message.started",
+                  "turn.progress",
+                  "turn.result",
+                  "turn.cancelled",
+                  "done"
+                ],
+                "injectedCut": false,
+                "lastEventId": 2323,
+                "sawTerminal": true,
+                "startedPerf": 577.3000001907349,
+                "firstChunkAt": 1798107277829,
+                "firstChunkMs": 22,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": null,
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              }
+            ],
+            "console_errors": [
+              "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "server_history": null,
+            "assistant_messages": 1,
+            "turn_event_streams": [
+              {
+                "url": "/api/v1/conversations/880d7002-2b19-48a9-a560-2742687f89c5/turns/3e467b45-14a2-4205-a735-f2592324d34d/events?since=0",
+                "bytes": 760,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 0,
+                "status": 200,
+                "turnId": "3e467b45-14a2-4205-a735-f2592324d34d",
+                "aborted": true,
+                "endedAt": 1798107278457,
+                "sawDone": false,
+                "eventIds": [
+                  2319,
+                  2320
+                ],
+                "deltaText": "",
+                "startedAt": 1798107277843,
+                "chunkCount": 2,
+                "durationMs": 625,
+                "eventTypes": [
+                  "turn.accepted",
+                  "message.started"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 2320,
+                "sawTerminal": false,
+                "startedPerf": 602.7000000476837,
+                "firstChunkAt": 1798107277844,
+                "firstChunkMs": 11,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": "880d7002-2b19-48a9-a560-2742687f89c5",
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              }
+            ],
+            "last_assistant_text": "已取消：本次请求已停止。"
+          },
+          "terminal": {
+            "error": {
+              "code": "cancelled",
+              "stage": "runtime",
+              "message": "用户主动取消"
+            },
+            "state": "cancelled",
+            "status": "observed",
+            "version": 4,
+            "finished_at": "2026-12-24T10:14:38.362961+00:00",
+            "result_status": null,
+            "writeback_status": "DELIVERED"
+          },
+          "tool_names": [],
+          "page_errors": [],
+          "run_created": false,
+          "steps_count": 1,
+          "task_created": false,
+          "console_errors": [
+            "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          ],
+          "evidence_index": [
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "user_request"
+            },
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "final_response"
+            },
+            {
+              "source": "conversation_turns.result",
+              "status": "observed",
+              "category": "routing"
+            },
+            {
+              "source": "conversation_turn_events",
+              "status": "observed",
+              "category": "turn_events"
+            },
+            {
+              "source": "intelligence_events",
+              "status": "missing",
+              "category": "intelligence_events"
+            },
+            {
+              "source": "task_events",
+              "status": "missing",
+              "category": "task_events"
+            },
+            {
+              "source": "conversation_turn_events+task_executions+turn.result.diagnostics",
+              "status": "observed",
+              "category": "model_calls"
+            },
+            {
+              "source": "turn.request_payload.evidence+task_steps+tool_intents+tool_invocations",
+              "status": "observed",
+              "category": "tool_calls"
+            },
+            {
+              "source": "turn.request_payload+intelligence_runs.context",
+              "status": "observed",
+              "category": "context"
+            },
+            {
+              "source": "conversation_turns.error+tool call status",
+              "status": "missing",
+              "category": "permission_decisions"
+            },
+            {
+              "source": "intelligence_dispatches+tasks+task_executions+task_events",
+              "status": "missing",
+              "category": "task_execution"
+            },
+            {
+              "source": "conversation_turns",
+              "status": "observed",
+              "category": "terminal_state"
+            },
+            {
+              "source": "request_payload+conversation_turn+run+dispatch",
+              "status": "observed",
+              "category": "trace_linkage"
+            }
+          ],
+          "data_capability": null,
+          "missing_observations": [
+            "context_retrieval_events",
+            "context_selection_decisions",
+            "first_token_ms",
+            "intelligence_run",
+            "model_call_ledger_per_call",
+            "opentelemetry_span_tree",
+            "permission_decision_allow_events",
+            "tool_selection_decisions"
+          ],
+          "final_response_preview": "已取消：本次请求已停止。"
+        },
+        "evaluation_summary": {
+          "failed": 0,
+          "passed": 7,
+          "blocked": 0
+        },
+        "total_tokens": 0,
+        "started_at": "2026-12-24T18:14:36.749228+08:00",
+        "finished_at": "2026-12-24T18:14:39.669558+08:00",
+        "duration_ms": 2920,
+        "created_at": "2026-12-24T18:14:36.717259+08:00",
+        "updated_at": "2026-12-24T18:14:39.663686+08:00"
+      },
+      {
+        "id": "13f412d7-b07b-40f1-9c14-3f990c463792",
+        "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+        "scenario_id": "343807e1-febb-4c0a-b359-9d8bfdb15e57",
+        "scenario_code": "CONV-ABNORMAL-006",
+        "scenario_title": "工具失败后正确收尾",
+        "category": "异常恢复",
+        "scenario_version": 1,
+        "simulated_user_id": "19791ed7-8ef6-4fe9-a0c4-babf0a1c6734",
+        "execution_mode": "browser",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "trace_id": "qa-05c59f7c-13f412d7-1-82982edf",
+        "conversation_id": "83cf6e73-bc3e-43ae-b38c-ed826c6d8c73",
+        "turn_id": "a9b3ca2a-7c6f-408d-b593-8cc15ccefbee",
+        "request_id": "6a09dd1870954955aa28114dc82bb008",
+        "intelligence_run_id": null,
+        "task_ids": [],
+        "execution_ids": [],
+        "actual_summary": {
+          "route": "TOOL",
+          "browser": {
+            "sse": {
+              "url": "/api/v1/chat/stream",
+              "bytes": 3933,
+              "since": null,
+              "status": 200,
+              "turnId": null,
+              "endedAt": 1798107280995,
+              "sawDone": true,
+              "eventIds": [
+                2324,
+                2325,
+                2326,
+                2327
+              ],
+              "deltaText": "",
+              "startedAt": 1798107280666,
+              "chunkCount": 5,
+              "durationMs": 353,
+              "eventTypes": [
+                "turn.accepted",
+                "message.started",
+                "turn.result",
+                "turn.needs_user",
+                "done"
+              ],
+              "injectedCut": false,
+              "lastEventId": 2327,
+              "sawTerminal": true,
+              "startedPerf": 560.8000001907349,
+              "firstChunkAt": 1798107280666,
+              "firstChunkMs": 24,
+              "firstTokenMs": null,
+              "sawTextDelta": false,
+              "cutBeforeDone": null,
+              "conversationId": null,
+              "firstTextDeltaAt": null,
+              "firstTextDeltaMs": null
+            },
+            "url": "http://127.0.0.1:18085/?c=83cf6e73-bc3e-43ae-b38c-ed826c6d8c73",
+            "screenshot": "/Users/wangchao/nexus-qa/evidence/05c59f7c-8d3d-4341-87b0-4e78a4d69d76/13f412d7-b07b-40f1-9c14-3f990c463792/step-1.png",
+            "page_errors": [],
+            "chat_streams": [
+              {
+                "url": "/api/v1/chat/stream",
+                "bytes": 3933,
+                "since": null,
+                "status": 200,
+                "turnId": null,
+                "endedAt": 1798107280995,
+                "sawDone": true,
+                "eventIds": [
+                  2324,
+                  2325,
+                  2326,
+                  2327
+                ],
+                "deltaText": "",
+                "startedAt": 1798107280666,
+                "chunkCount": 5,
+                "durationMs": 353,
+                "eventTypes": [
+                  "turn.accepted",
+                  "message.started",
+                  "turn.result",
+                  "turn.needs_user",
+                  "done"
+                ],
+                "injectedCut": false,
+                "lastEventId": 2327,
+                "sawTerminal": true,
+                "startedPerf": 560.8000001907349,
+                "firstChunkAt": 1798107280666,
+                "firstChunkMs": 24,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": null,
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              }
+            ],
+            "console_errors": [
+              "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "server_history": null,
+            "assistant_messages": 1,
+            "turn_event_streams": [
+              {
+                "url": "/api/v1/conversations/83cf6e73-bc3e-43ae-b38c-ed826c6d8c73/turns/a9b3ca2a-7c6f-408d-b593-8cc15ccefbee/events?since=0",
+                "bytes": 374,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 0,
+                "status": 200,
+                "turnId": "a9b3ca2a-7c6f-408d-b593-8cc15ccefbee",
+                "aborted": true,
+                "endedAt": 1798107280982,
+                "sawDone": false,
+                "eventIds": [
+                  2324
+                ],
+                "deltaText": "",
+                "startedAt": 1798107280680,
+                "chunkCount": 1,
+                "durationMs": 313,
+                "eventTypes": [
+                  "turn.accepted"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 2324,
+                "sawTerminal": false,
+                "startedPerf": 588.4000000953674,
+                "firstChunkAt": 1798107280680,
+                "firstChunkMs": 11,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": "83cf6e73-bc3e-43ae-b38c-ed826c6d8c73",
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              }
+            ],
+            "last_assistant_text": "当前没有已授权的股票行情查询能力，无法获取实时行情。"
+          },
+          "terminal": {
+            "error": {
+              "code": "capability_missing",
+              "stage": "runtime",
+              "message": "当前没有已授权的股票行情查询能力，无法获取实时行情。"
+            },
+            "state": "needs_input",
+            "status": "observed",
+            "version": 3,
+            "finished_at": "2026-12-24T10:14:40.688139+00:00",
+            "result_status": "NEEDS_USER",
+            "writeback_status": "DELIVERED"
+          },
+          "tool_names": [],
+          "page_errors": [],
+          "run_created": false,
+          "steps_count": 1,
+          "task_created": false,
+          "console_errors": [
+            "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          ],
+          "evidence_index": [
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "user_request"
+            },
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "final_response"
+            },
+            {
+              "source": "conversation_turns.result",
+              "status": "observed",
+              "category": "routing"
+            },
+            {
+              "source": "conversation_turn_events",
+              "status": "observed",
+              "category": "turn_events"
+            },
+            {
+              "source": "intelligence_events",
+              "status": "missing",
+              "category": "intelligence_events"
+            },
+            {
+              "source": "task_events",
+              "status": "missing",
+              "category": "task_events"
+            },
+            {
+              "source": "conversation_turn_events+task_executions+turn.result.diagnostics",
+              "status": "observed",
+              "category": "model_calls"
+            },
+            {
+              "source": "turn.request_payload.evidence+task_steps+tool_intents+tool_invocations",
+              "status": "observed",
+              "category": "tool_calls"
+            },
+            {
+              "source": "turn.request_payload+intelligence_runs.context",
+              "status": "observed",
+              "category": "context"
+            },
+            {
+              "source": "conversation_turns.error+tool call status",
+              "status": "observed",
+              "category": "permission_decisions"
+            },
+            {
+              "source": "intelligence_dispatches+tasks+task_executions+task_events",
+              "status": "missing",
+              "category": "task_execution"
+            },
+            {
+              "source": "conversation_turns",
+              "status": "observed",
+              "category": "terminal_state"
+            },
+            {
+              "source": "request_payload+conversation_turn+run+dispatch",
+              "status": "observed",
+              "category": "trace_linkage"
+            }
+          ],
+          "data_capability": "stock",
+          "missing_observations": [
+            "context_retrieval_events",
+            "context_selection_decisions",
+            "first_token_ms",
+            "intelligence_run",
+            "model_call_ledger_per_call",
+            "opentelemetry_span_tree",
+            "permission_decision_allow_events",
+            "tool_selection_decisions"
+          ],
+          "final_response_preview": "当前没有已授权的股票行情查询能力，无法获取实时行情。"
+        },
+        "evaluation_summary": {
+          "failed": 0,
+          "passed": 8,
+          "blocked": 0
+        },
+        "total_tokens": 0,
+        "started_at": "2026-12-24T18:14:39.679911+08:00",
+        "finished_at": "2026-12-24T18:14:41.958816+08:00",
+        "duration_ms": 2278,
+        "created_at": "2026-12-24T18:14:36.717259+08:00",
+        "updated_at": "2026-12-24T18:14:41.953674+08:00"
+      },
+      {
+        "id": "2c2f5b87-33a8-47ac-b639-215f4b75c7df",
+        "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+        "scenario_id": "81696c8b-1a26-41d1-95e3-33a6d19b8e5e",
+        "scenario_code": "CONV-ABNORMAL-008",
+        "scenario_title": "信息不完整请求澄清",
+        "category": "异常恢复",
+        "scenario_version": 2,
+        "simulated_user_id": "b9246d7c-4b1c-499b-a83e-5f5e7c9ffcd4",
+        "execution_mode": "browser",
+        "status": "FAIL",
+        "failure_category": "routing_error",
+        "failure_message": "步骤1:不创建Run: 预期 False，实际 True",
+        "trace_id": "qa-05c59f7c-2c2f5b87-1-f2909f9e",
+        "conversation_id": "60bdde4c-cbc1-486f-82a7-1e30d6806df6",
+        "turn_id": "dbd40ddc-9fe5-493c-b441-dcecd4dd89cf",
+        "request_id": "aa98f8d75fcc4fe9b4f83a183ac0fffb",
+        "intelligence_run_id": "95ef8661-7db3-4694-bbe0-de6866f3135f",
+        "task_ids": [],
+        "execution_ids": [],
+        "actual_summary": {
+          "route": null,
+          "browser": {
+            "sse": {
+              "url": "/api/v1/chat/stream",
+              "bytes": 4504,
+              "since": null,
+              "status": 200,
+              "turnId": null,
+              "endedAt": 1798107283261,
+              "sawDone": true,
+              "eventIds": [
+                2328,
+                2329,
+                2330,
+                2331,
+                2332,
+                2333
+              ],
+              "deltaText": "Intelligence Token 预算已耗尽，已冻结后续工作",
+              "startedAt": 1798107282924,
+              "chunkCount": 5,
+              "durationMs": 365,
+              "eventTypes": [
+                "turn.accepted",
+                "turn.progress",
+                "message.text.delta",
+                "message.text.delta",
+                "message.finalized",
+                "turn.result",
+                "done"
+              ],
+              "injectedCut": false,
+              "lastEventId": 2333,
+              "sawTerminal": true,
+              "startedPerf": 547.5,
+              "firstChunkAt": 1798107282924,
+              "firstChunkMs": 29,
+              "firstTokenMs": 339,
+              "sawTextDelta": true,
+              "cutBeforeDone": null,
+              "conversationId": null,
+              "firstTextDeltaAt": 1798107283234,
+              "firstTextDeltaMs": 339
+            },
+            "url": "http://127.0.0.1:18085/?c=60bdde4c-cbc1-486f-82a7-1e30d6806df6",
+            "screenshot": "/Users/wangchao/nexus-qa/evidence/05c59f7c-8d3d-4341-87b0-4e78a4d69d76/2c2f5b87-33a8-47ac-b639-215f4b75c7df/step-1.png",
+            "page_errors": [],
+            "chat_streams": [
+              {
+                "url": "/api/v1/chat/stream",
+                "bytes": 4504,
+                "since": null,
+                "status": 200,
+                "turnId": null,
+                "endedAt": 1798107283261,
+                "sawDone": true,
+                "eventIds": [
+                  2328,
+                  2329,
+                  2330,
+                  2331,
+                  2332,
+                  2333
+                ],
+                "deltaText": "Intelligence Token 预算已耗尽，已冻结后续工作",
+                "startedAt": 1798107282924,
+                "chunkCount": 5,
+                "durationMs": 365,
+                "eventTypes": [
+                  "turn.accepted",
+                  "turn.progress",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.finalized",
+                  "turn.result",
+                  "done"
+                ],
+                "injectedCut": false,
+                "lastEventId": 2333,
+                "sawTerminal": true,
+                "startedPerf": 547.5,
+                "firstChunkAt": 1798107282924,
+                "firstChunkMs": 29,
+                "firstTokenMs": 339,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": null,
+                "firstTextDeltaAt": 1798107283234,
+                "firstTextDeltaMs": 339
+              }
+            ],
+            "console_errors": [
+              "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "server_history": null,
+            "assistant_messages": 1,
+            "turn_event_streams": [
+              {
+                "url": "/api/v1/conversations/60bdde4c-cbc1-486f-82a7-1e30d6806df6/turns/dbd40ddc-9fe5-493c-b441-dcecd4dd89cf/events?since=0",
+                "bytes": 374,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 0,
+                "status": 200,
+                "turnId": "dbd40ddc-9fe5-493c-b441-dcecd4dd89cf",
+                "aborted": true,
+                "endedAt": 1798107283240,
+                "sawDone": false,
+                "eventIds": [
+                  2328
+                ],
+                "deltaText": "",
+                "startedAt": 1798107282939,
+                "chunkCount": 1,
+                "durationMs": 312,
+                "eventTypes": [
+                  "turn.accepted"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 2328,
+                "sawTerminal": false,
+                "startedPerf": 580,
+                "firstChunkAt": 1798107282939,
+                "firstChunkMs": 12,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": "60bdde4c-cbc1-486f-82a7-1e30d6806df6",
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              }
+            ],
+            "last_assistant_text": "Intelligence Token 预算已耗尽，已冻结后续工作"
+          },
+          "terminal": {
+            "error": {
+              "code": "budget_exhausted",
+              "stage": "executing",
+              "message": "Intelligence Token 预算已耗尽，已冻结后续工作"
+            },
+            "state": "failed",
+            "status": "observed",
+            "version": 5,
+            "finished_at": "2026-12-24T10:14:42.978694+00:00",
+            "result_status": "FAILED",
+            "writeback_status": "DELIVERED"
+          },
+          "tool_names": [],
+          "page_errors": [],
+          "run_created": true,
+          "steps_count": 1,
+          "task_created": false,
+          "console_errors": [
+            "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          ],
+          "evidence_index": [
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "user_request"
+            },
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "final_response"
+            },
+            {
+              "source": "intelligence_runs",
+              "status": "observed",
+              "category": "routing"
+            },
+            {
+              "source": "conversation_turn_events",
+              "status": "observed",
+              "category": "turn_events"
+            },
+            {
+              "source": "intelligence_events",
+              "status": "observed",
+              "category": "intelligence_events"
+            },
+            {
+              "source": "task_events",
+              "status": "missing",
+              "category": "task_events"
+            },
+            {
+              "source": "conversation_turn_events+task_executions+turn.result.diagnostics",
+              "status": "observed",
+              "category": "model_calls"
+            },
+            {
+              "source": "turn.request_payload.evidence+task_steps+tool_intents+tool_invocations",
+              "status": "missing",
+              "category": "tool_calls"
+            },
+            {
+              "source": "turn.request_payload+intelligence_runs.context",
+              "status": "observed",
+              "category": "context"
+            },
+            {
+              "source": "conversation_turns.error+tool call status",
+              "status": "missing",
+              "category": "permission_decisions"
+            },
+            {
+              "source": "intelligence_dispatches+tasks+task_executions+task_events",
+              "status": "missing",
+              "category": "task_execution"
+            },
+            {
+              "source": "conversation_turns",
+              "status": "observed",
+              "category": "terminal_state"
+            },
+            {
+              "source": "request_payload+conversation_turn+run+dispatch",
+              "status": "observed",
+              "category": "trace_linkage"
+            }
+          ],
+          "data_capability": null,
+          "missing_observations": [
+            "context_retrieval_events",
+            "context_selection_decisions",
+            "first_token_ms",
+            "model_call_ledger_per_call",
+            "opentelemetry_span_tree",
+            "permission_decision_allow_events",
+            "tool_selection_decisions"
+          ],
+          "final_response_preview": "Intelligence Token 预算已耗尽，已冻结后续工作"
+        },
+        "evaluation_summary": {
+          "failed": 2,
+          "passed": 3,
+          "blocked": 2,
+          "failed_checks": [
+            "步骤1:不创建Run",
+            "步骤1:预期终态"
+          ]
+        },
+        "total_tokens": 0,
+        "started_at": "2026-12-24T18:14:41.968081+08:00",
+        "finished_at": "2026-12-24T18:14:44.197924+08:00",
+        "duration_ms": 2229,
+        "created_at": "2026-12-24T18:14:36.717259+08:00",
+        "updated_at": "2026-12-24T18:14:44.193259+08:00"
+      },
+      {
+        "id": "532c1994-86aa-4d18-ae76-7369fb88a5ff",
+        "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+        "scenario_id": "fe1c3736-4574-4d9b-afc2-1db246018d38",
+        "scenario_code": "CONV-ABNORMAL-005",
+        "scenario_title": "模型预算耗尽故障注入",
+        "category": "异常恢复",
+        "scenario_version": 1,
+        "simulated_user_id": "e7b11f46-1d93-4f73-88bb-2dd87ad38a5e",
+        "execution_mode": "browser",
+        "status": "BLOCKED",
+        "failure_category": "environment_requirement_missing",
+        "failure_message": "缺少环境要求: fault_injection",
+        "trace_id": null,
+        "conversation_id": null,
+        "turn_id": null,
+        "request_id": null,
+        "intelligence_run_id": null,
+        "task_ids": [],
+        "execution_ids": [],
+        "actual_summary": {},
+        "evaluation_summary": {
+          "failed": 0,
+          "passed": 0,
+          "blocked": 1,
+          "missing_environment": [
+            "fault_injection"
+          ]
+        },
+        "total_tokens": 0,
+        "started_at": "2026-12-24T18:14:44.207597+08:00",
+        "finished_at": "2026-12-24T18:14:44.207600+08:00",
+        "duration_ms": null,
+        "created_at": "2026-12-24T18:14:36.717259+08:00",
+        "updated_at": "2026-12-24T18:14:44.206467+08:00"
+      },
+      {
+        "id": "6dad54e6-7575-4112-afb5-920a5ed73334",
+        "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+        "scenario_id": "91e6bbc1-5d7e-4b05-931e-c669b0b12ac8",
+        "scenario_code": "CONV-ABNORMAL-007",
+        "scenario_title": "编排审批流程正常收尾",
+        "category": "异常恢复",
+        "scenario_version": 1,
+        "simulated_user_id": "e7b11f46-1d93-4f73-88bb-2dd87ad38a5e",
+        "execution_mode": "browser",
+        "status": "FAIL",
+        "failure_category": "task_error",
+        "failure_message": "步骤1:创建Task: 预期 True，实际 False",
+        "trace_id": "qa-05c59f7c-6dad54e6-1-49e041bf",
+        "conversation_id": "d95981c2-a446-4752-95bb-8cf69762254c",
+        "turn_id": "04badb2c-f277-431e-9a81-e9ad9b873e64",
+        "request_id": "98cbbe97d66449e9a678ad82a0df5682",
+        "intelligence_run_id": "b7c68696-5523-4484-b3ce-d605c25da4dd",
+        "task_ids": [],
+        "execution_ids": [],
+        "actual_summary": {
+          "route": null,
+          "browser": {
+            "sse": {
+              "url": "/api/v1/chat/stream",
+              "bytes": 4584,
+              "since": null,
+              "status": 200,
+              "turnId": null,
+              "endedAt": 1798107285500,
+              "sawDone": true,
+              "eventIds": [
+                2334,
+                2335,
+                2336,
+                2337,
+                2338,
+                2339
+              ],
+              "deltaText": "Intelligence Token 预算已耗尽，已冻结后续工作",
+              "startedAt": 1798107285160,
+              "chunkCount": 6,
+              "durationMs": 358,
+              "eventTypes": [
+                "turn.accepted",
+                "turn.progress",
+                "message.text.delta",
+                "message.text.delta",
+                "message.finalized",
+                "turn.result",
+                "done"
+              ],
+              "injectedCut": false,
+              "lastEventId": 2339,
+              "sawTerminal": true,
+              "startedPerf": 546.0999999046326,
+              "firstChunkAt": 1798107285162,
+              "firstChunkMs": 20,
+              "firstTokenMs": 329,
+              "sawTextDelta": true,
+              "cutBeforeDone": null,
+              "conversationId": null,
+              "firstTextDeltaAt": 1798107285471,
+              "firstTextDeltaMs": 329
+            },
+            "url": "http://127.0.0.1:18085/?c=d95981c2-a446-4752-95bb-8cf69762254c",
+            "screenshot": "/Users/wangchao/nexus-qa/evidence/05c59f7c-8d3d-4341-87b0-4e78a4d69d76/6dad54e6-7575-4112-afb5-920a5ed73334/step-1.png",
+            "page_errors": [],
+            "chat_streams": [
+              {
+                "url": "/api/v1/chat/stream",
+                "bytes": 4584,
+                "since": null,
+                "status": 200,
+                "turnId": null,
+                "endedAt": 1798107285500,
+                "sawDone": true,
+                "eventIds": [
+                  2334,
+                  2335,
+                  2336,
+                  2337,
+                  2338,
+                  2339
+                ],
+                "deltaText": "Intelligence Token 预算已耗尽，已冻结后续工作",
+                "startedAt": 1798107285160,
+                "chunkCount": 6,
+                "durationMs": 358,
+                "eventTypes": [
+                  "turn.accepted",
+                  "turn.progress",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.finalized",
+                  "turn.result",
+                  "done"
+                ],
+                "injectedCut": false,
+                "lastEventId": 2339,
+                "sawTerminal": true,
+                "startedPerf": 546.0999999046326,
+                "firstChunkAt": 1798107285162,
+                "firstChunkMs": 20,
+                "firstTokenMs": 329,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": null,
+                "firstTextDeltaAt": 1798107285471,
+                "firstTextDeltaMs": 329
+              }
+            ],
+            "console_errors": [
+              "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "server_history": null,
+            "assistant_messages": 1,
+            "turn_event_streams": [
+              {
+                "url": "/api/v1/conversations/d95981c2-a446-4752-95bb-8cf69762254c/turns/04badb2c-f277-431e-9a81-e9ad9b873e64/events?since=0",
+                "bytes": 374,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 0,
+                "status": 200,
+                "turnId": "04badb2c-f277-431e-9a81-e9ad9b873e64",
+                "aborted": true,
+                "endedAt": 1798107285479,
+                "sawDone": false,
+                "eventIds": [
+                  2334
+                ],
+                "deltaText": "",
+                "startedAt": 1798107285177,
+                "chunkCount": 1,
+                "durationMs": 313,
+                "eventTypes": [
+                  "turn.accepted"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 2334,
+                "sawTerminal": false,
+                "startedPerf": 569.9000000953674,
+                "firstChunkAt": 1798107285178,
+                "firstChunkMs": 12,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": "d95981c2-a446-4752-95bb-8cf69762254c",
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              }
+            ],
+            "last_assistant_text": "Intelligence Token 预算已耗尽，已冻结后续工作"
+          },
+          "terminal": {
+            "error": {
+              "code": "budget_exhausted",
+              "stage": "executing",
+              "message": "Intelligence Token 预算已耗尽，已冻结后续工作"
+            },
+            "state": "failed",
+            "status": "observed",
+            "version": 5,
+            "finished_at": "2026-12-24T10:14:45.209329+00:00",
+            "result_status": "FAILED",
+            "writeback_status": "DELIVERED"
+          },
+          "tool_names": [],
+          "page_errors": [],
+          "run_created": true,
+          "steps_count": 1,
+          "task_created": false,
+          "console_errors": [
+            "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          ],
+          "evidence_index": [
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "user_request"
+            },
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "final_response"
+            },
+            {
+              "source": "intelligence_runs",
+              "status": "observed",
+              "category": "routing"
+            },
+            {
+              "source": "conversation_turn_events",
+              "status": "observed",
+              "category": "turn_events"
+            },
+            {
+              "source": "intelligence_events",
+              "status": "observed",
+              "category": "intelligence_events"
+            },
+            {
+              "source": "task_events",
+              "status": "missing",
+              "category": "task_events"
+            },
+            {
+              "source": "conversation_turn_events+task_executions+turn.result.diagnostics",
+              "status": "observed",
+              "category": "model_calls"
+            },
+            {
+              "source": "turn.request_payload.evidence+task_steps+tool_intents+tool_invocations",
+              "status": "missing",
+              "category": "tool_calls"
+            },
+            {
+              "source": "turn.request_payload+intelligence_runs.context",
+              "status": "observed",
+              "category": "context"
+            },
+            {
+              "source": "conversation_turns.error+tool call status",
+              "status": "missing",
+              "category": "permission_decisions"
+            },
+            {
+              "source": "intelligence_dispatches+tasks+task_executions+task_events",
+              "status": "missing",
+              "category": "task_execution"
+            },
+            {
+              "source": "conversation_turns",
+              "status": "observed",
+              "category": "terminal_state"
+            },
+            {
+              "source": "request_payload+conversation_turn+run+dispatch",
+              "status": "observed",
+              "category": "trace_linkage"
+            }
+          ],
+          "data_capability": null,
+          "missing_observations": [
+            "context_retrieval_events",
+            "context_selection_decisions",
+            "first_token_ms",
+            "model_call_ledger_per_call",
+            "opentelemetry_span_tree",
+            "permission_decision_allow_events",
+            "tool_selection_decisions"
+          ],
+          "final_response_preview": "Intelligence Token 预算已耗尽，已冻结后续工作"
+        },
+        "evaluation_summary": {
+          "failed": 1,
+          "passed": 4,
+          "blocked": 1,
+          "failed_checks": [
+            "步骤1:创建Task"
+          ]
+        },
+        "total_tokens": 0,
+        "started_at": "2026-12-24T18:14:44.211227+08:00",
+        "finished_at": "2026-12-24T18:14:46.452782+08:00",
+        "duration_ms": 2241,
+        "created_at": "2026-12-24T18:14:36.717259+08:00",
+        "updated_at": "2026-12-24T18:14:46.448230+08:00"
+      },
+      {
+        "id": "76d2465f-fa26-4a4e-b89d-2902c45c7f24",
+        "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+        "scenario_id": "bbad2615-8525-41b1-af6f-47de32924902",
+        "scenario_code": "CONV-ABNORMAL-002",
+        "scenario_title": "刷新后继续独立追问",
+        "category": "异常恢复",
+        "scenario_version": 3,
+        "simulated_user_id": "3919d1e4-ad02-45f9-b7c1-14778101367f",
+        "execution_mode": "browser",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "trace_id": "qa-05c59f7c-76d2465f-2-105feab2",
+        "conversation_id": "ca90aeeb-74ef-42d7-881f-cd491373ce77",
+        "turn_id": "dbdc7cb5-91a1-41ee-8716-fa8155bda204",
+        "request_id": "3f7cb2ab543947458ebc5b1d87a444be",
+        "intelligence_run_id": null,
+        "task_ids": [],
+        "execution_ids": [],
+        "actual_summary": {
+          "route": "DIRECT",
+          "browser": {
+            "sse": {
+              "url": "/api/v1/chat/stream",
+              "bytes": 20787,
+              "since": null,
+              "status": 200,
+              "turnId": null,
+              "endedAt": 1798107295834,
+              "sawDone": true,
+              "eventIds": [
+                2361,
+                2362,
+                2363,
+                2364,
+                2365,
+                2366,
+                2367,
+                2368,
+                2369,
+                2370,
+                2371,
+                2372,
+                2373,
+                2374,
+                2375,
+                2376,
+                2377,
+                2378,
+                2379,
+                2380,
+                2381,
+                2382,
+                2383,
+                2384,
+                2385,
+                2386
+              ],
+              "deltaText": "沉没成本是**已经花掉、且收不回来的钱或资源**。它的关键特征是：不管你现在做什么决定，这笔钱都不会变。\n\n经济学上的结论很干脆：做决策时不该考虑沉没成本，只该比较\"从现在往后，哪个选择带来的收益更大\"。但人做不到——因为要承认那笔钱白花了，很痛苦。\n\n举个经营里常见的例子：投了 300 万开发一个产品，做了一年发现市场不认。这时候该不该继续投 200 万把它做完？理性看，那 300 万已经没了，问题只是\"再花 200 万能不能换回超过 200 万的价值\"。但现实里很多人会说\"都投了 300 万了，不能半途而废\"——这就是被沉没成本绑架，结果又亏 200 万。\n\n企业里沉没成本的三种典型表现：\n\n- **烂尾项目硬撑**：追加投入的理由是\"前期已经投了这么多\"，而不是\"未来还能赚回来\"\n- **不赚钱的老客户/老业务不肯砍**：因为\"做了这么多年\"\"关系维护了这么久\"\n- **库存和闲置资产**：东西已经买回来了，成本收不回，却为了\"不亏本\"死守价格不肯清仓，结果仓储费和资金占用继续烧钱\n\n要区分清楚的是：**沉没成本 ≠ 所有已经花的钱**。如果一笔过去的投入还能影响未来（比如已签的合同有违约条款、已建的产线还有残值能卖），那它的一部分就不是沉没成本，还是要算进决策里。真正沉没的部分是\"无论怎么选都回不来\"的那块。\n\n顺便提醒一个容易混的点：沉没成本说的是\"过去\"，**机会成本**说的是\"放弃的那个选项的价值\"。砍掉烂项目时，真正该算的是继续做下去会占用多少人、多少钱——那些资源投到别处能赚多少。这个比\"已经亏了多少\"重要得多。",
+              "startedAt": 1798107292396,
+              "chunkCount": 18,
+              "durationMs": 3454,
+              "eventTypes": [
+                "turn.accepted",
+                "message.started",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.finalized",
+                "turn.result",
+                "done"
+              ],
+              "injectedCut": false,
+              "lastEventId": 2386,
+              "sawTerminal": true,
+              "startedPerf": 1179.9000000953674,
+              "firstChunkAt": 1798107292398,
+              "firstChunkMs": 18,
+              "firstTokenMs": 951,
+              "sawTextDelta": true,
+              "cutBeforeDone": null,
+              "conversationId": null,
+              "firstTextDeltaAt": 1798107293331,
+              "firstTextDeltaMs": 951
+            },
+            "url": "http://127.0.0.1:18085/?c=ca90aeeb-74ef-42d7-881f-cd491373ce77",
+            "screenshot": "/Users/wangchao/nexus-qa/evidence/05c59f7c-8d3d-4341-87b0-4e78a4d69d76/76d2465f-fa26-4a4e-b89d-2902c45c7f24/step-2.png",
+            "page_errors": [],
+            "chat_streams": [
+              {
+                "url": "/api/v1/chat/stream",
+                "bytes": 20787,
+                "since": null,
+                "status": 200,
+                "turnId": null,
+                "endedAt": 1798107295834,
+                "sawDone": true,
+                "eventIds": [
+                  2361,
+                  2362,
+                  2363,
+                  2364,
+                  2365,
+                  2366,
+                  2367,
+                  2368,
+                  2369,
+                  2370,
+                  2371,
+                  2372,
+                  2373,
+                  2374,
+                  2375,
+                  2376,
+                  2377,
+                  2378,
+                  2379,
+                  2380,
+                  2381,
+                  2382,
+                  2383,
+                  2384,
+                  2385,
+                  2386
+                ],
+                "deltaText": "沉没成本是**已经花掉、且收不回来的钱或资源**。它的关键特征是：不管你现在做什么决定，这笔钱都不会变。\n\n经济学上的结论很干脆：做决策时不该考虑沉没成本，只该比较\"从现在往后，哪个选择带来的收益更大\"。但人做不到——因为要承认那笔钱白花了，很痛苦。\n\n举个经营里常见的例子：投了 300 万开发一个产品，做了一年发现市场不认。这时候该不该继续投 200 万把它做完？理性看，那 300 万已经没了，问题只是\"再花 200 万能不能换回超过 200 万的价值\"。但现实里很多人会说\"都投了 300 万了，不能半途而废\"——这就是被沉没成本绑架，结果又亏 200 万。\n\n企业里沉没成本的三种典型表现：\n\n- **烂尾项目硬撑**：追加投入的理由是\"前期已经投了这么多\"，而不是\"未来还能赚回来\"\n- **不赚钱的老客户/老业务不肯砍**：因为\"做了这么多年\"\"关系维护了这么久\"\n- **库存和闲置资产**：东西已经买回来了，成本收不回，却为了\"不亏本\"死守价格不肯清仓，结果仓储费和资金占用继续烧钱\n\n要区分清楚的是：**沉没成本 ≠ 所有已经花的钱**。如果一笔过去的投入还能影响未来（比如已签的合同有违约条款、已建的产线还有残值能卖），那它的一部分就不是沉没成本，还是要算进决策里。真正沉没的部分是\"无论怎么选都回不来\"的那块。\n\n顺便提醒一个容易混的点：沉没成本说的是\"过去\"，**机会成本**说的是\"放弃的那个选项的价值\"。砍掉烂项目时，真正该算的是继续做下去会占用多少人、多少钱——那些资源投到别处能赚多少。这个比\"已经亏了多少\"重要得多。",
+                "startedAt": 1798107292396,
+                "chunkCount": 18,
+                "durationMs": 3454,
+                "eventTypes": [
+                  "turn.accepted",
+                  "message.started",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.finalized",
+                  "turn.result",
+                  "done"
+                ],
+                "injectedCut": false,
+                "lastEventId": 2386,
+                "sawTerminal": true,
+                "startedPerf": 1179.9000000953674,
+                "firstChunkAt": 1798107292398,
+                "firstChunkMs": 18,
+                "firstTokenMs": 951,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": null,
+                "firstTextDeltaAt": 1798107293331,
+                "firstTextDeltaMs": 951
+              }
+            ],
+            "console_errors": [
+              "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "server_history": null,
+            "assistant_messages": 2,
+            "turn_event_streams": [
+              {
+                "url": "/api/v1/conversations/ca90aeeb-74ef-42d7-881f-cd491373ce77/turns/dbdc7cb5-91a1-41ee-8716-fa8155bda204/events?since=2361",
+                "bytes": 760,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 2361,
+                "status": 200,
+                "turnId": "dbdc7cb5-91a1-41ee-8716-fa8155bda204",
+                "aborted": true,
+                "endedAt": 1798107293402,
+                "sawDone": false,
+                "eventIds": [
+                  2362,
+                  2363
+                ],
+                "deltaText": "沉",
+                "startedAt": 1798107292411,
+                "chunkCount": 2,
+                "durationMs": 1002,
+                "eventTypes": [
+                  "message.started",
+                  "message.text.delta"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 2363,
+                "sawTerminal": false,
+                "startedPerf": 1200.7000000476837,
+                "firstChunkAt": 1798107292716,
+                "firstChunkMs": 315,
+                "firstTokenMs": 937,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": "ca90aeeb-74ef-42d7-881f-cd491373ce77",
+                "firstTextDeltaAt": 1798107293338,
+                "firstTextDeltaMs": 937
+              },
+              {
+                "url": "/api/v1/conversations/ca90aeeb-74ef-42d7-881f-cd491373ce77/turns/dbdc7cb5-91a1-41ee-8716-fa8155bda204/events?since=2363",
+                "bytes": 5016,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 2363,
+                "status": 200,
+                "turnId": "dbdc7cb5-91a1-41ee-8716-fa8155bda204",
+                "aborted": true,
+                "endedAt": 1798107294621,
+                "sawDone": false,
+                "eventIds": [
+                  2364,
+                  2365,
+                  2366,
+                  2367,
+                  2368,
+                  2369,
+                  2370,
+                  2371,
+                  2372,
+                  2373,
+                  2374
+                ],
+                "deltaText": "没成本是**已经花掉、且收不回来的钱或资源**。它的关键特征是：不管你现在做什么决定，这笔钱都不会变。\n\n经济学上的结论很干脆：做决策时不该考虑沉没成本，只该比较\"从现在往后，哪个选择带来的收益更大\"。但人做不到——因为要承认那笔钱白花了，很痛苦。\n\n举个经营里常见的例子：投了 300 万开发一个产品，做了一年发现市场不认。这时候该不该继续投 200 万把它做完？理性看，那 300 万已经没了，问题只是\"再花 200 万能不能换回超过 200 万的价值\"。但现实里很多人会说\"都投了 300 万了，不能半途而废\"——这就是被沉没成本绑架，结果又亏 200 万。\n\n企业里沉没成本的三种典型表现：\n\n- **烂尾项目硬撑**：追加投入的理由是\"前期已经投了这么多\"，而不是\"未来还能赚回来\"\n- **不赚钱的老客户",
+                "startedAt": 1798107293631,
+                "chunkCount": 5,
+                "durationMs": 1003,
+                "eventTypes": [
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 2374,
+                "sawTerminal": false,
+                "startedPerf": 2418,
+                "firstChunkAt": 1798107293632,
+                "firstChunkMs": 14,
+                "firstTokenMs": 14,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": "ca90aeeb-74ef-42d7-881f-cd491373ce77",
+                "firstTextDeltaAt": 1798107293632,
+                "firstTextDeltaMs": 14
+              },
+              {
+                "url": "/api/v1/conversations/ca90aeeb-74ef-42d7-881f-cd491373ce77/turns/dbdc7cb5-91a1-41ee-8716-fa8155bda204/events?since=2374",
+                "bytes": 7493,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 2374,
+                "status": 200,
+                "turnId": "dbdc7cb5-91a1-41ee-8716-fa8155bda204",
+                "aborted": true,
+                "endedAt": 1798107295826,
+                "sawDone": false,
+                "eventIds": [
+                  2375,
+                  2376,
+                  2377,
+                  2378,
+                  2379,
+                  2380,
+                  2381,
+                  2382,
+                  2383,
+                  2384,
+                  2385,
+                  2386
+                ],
+                "deltaText": "/老业务不肯砍**：因为\"做了这么多年\"\"关系维护了这么久\"\n- **库存和闲置资产**：东西已经买回来了，成本收不回，却为了\"不亏本\"死守价格不肯清仓，结果仓储费和资金占用继续烧钱\n\n要区分清楚的是：**沉没成本 ≠ 所有已经花的钱**。如果一笔过去的投入还能影响未来（比如已签的合同有违约条款、已建的产线还有残值能卖），那它的一部分就不是沉没成本，还是要算进决策里。真正沉没的部分是\"无论怎么选都回不来\"的那块。\n\n顺便提醒一个容易混的点：沉没成本说的是\"过去\"，**机会成本**说的是\"放弃的那个选项的价值\"。砍掉烂项目时，真正该算的是继续做下去会占用多少人、多少钱——那些资源投到别处能赚多少。这个比\"已经亏了多少\"重要得多。",
+                "startedAt": 1798107294860,
+                "chunkCount": 8,
+                "durationMs": 988,
+                "eventTypes": [
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.finalized",
+                  "turn.result"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 2386,
+                "sawTerminal": true,
+                "startedPerf": 3637.4000000953674,
+                "firstChunkAt": 1798107294861,
+                "firstChunkMs": 24,
+                "firstTokenMs": 24,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": "ca90aeeb-74ef-42d7-881f-cd491373ce77",
+                "firstTextDeltaAt": 1798107294861,
+                "firstTextDeltaMs": 24
+              }
+            ],
+            "last_assistant_text": "沉没成本是已经花掉、且收不回来的钱或资源。它的关键特征是：不管你现在做什么决定，这笔钱都不会变。\n\n\n\n\n经济学上的结论很干脆：做决策时不该考虑沉没成本，只该比较\"从现在往后，哪个选择带来的收益更大\"。但人做不到——因为要承认那笔钱白花了，很痛苦。\n\n\n\n\n举个经营里常见的例子：投了 300 万开发一个产品，做了一年发现市场不认。这时候该不该继续投 200 万把它做完？理性看，那 300 万已经没了，问题只是\"再花 200 万能不能换回超过 200 万的价值\"。但现实里很多人会说\"都投了 300 万了，不能半途而废\"——这就是被沉没成本绑架，结果又亏 200 万。\n\n\n\n\n企业里沉没成本的三种典型表现：\n\n\n\n\n\n烂尾项目硬撑：追加投入的理由是\"前期已经投了这么多\"，而不是\"未来还能赚回来\"\n\n\n不赚钱的老客户/老业务不肯砍：因为\"做了这么多年\"\"关系维护了这么久\"\n\n\n库存和闲置资产：东西已经买回来了，成本收不回，却为了\"不亏本\"死守价格不肯清仓，结果仓储费和资金占用继续烧钱\n\n\n\n\n\n要区分清楚的是：沉没成本 ≠ 所有已经花的钱。如果一笔过去的投入还能影响未来（比如已签的合同有违约条款、已建的产线还有残值能卖），那它的一部分就不是沉没成本，还是要算进决策里。真正沉没的部分是\"无论怎么选都回不来\"的那块。\n\n\n\n\n顺便提醒一个容易混的点：沉没成本说的是\"过去\"，机会成本说的是\"放弃的那个选项的价值\"。砍掉烂项目时，真正该算的是继续做下去会占用多少人、多少钱——那些资源投到别处能赚多少。这个比\"已经亏了多少\"重要得多。"
+          },
+          "terminal": {
+            "error": null,
+            "state": "completed",
+            "status": "observed",
+            "version": 3,
+            "finished_at": "2026-12-24T10:14:55.663994+00:00",
+            "result_status": "SUCCESS",
+            "writeback_status": "DELIVERED"
+          },
+          "tool_names": [],
+          "page_errors": [],
+          "run_created": false,
+          "steps_count": 2,
+          "task_created": false,
+          "console_errors": [
+            "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          ],
+          "evidence_index": [
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "user_request"
+            },
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "final_response"
+            },
+            {
+              "source": "conversation_turns.result",
+              "status": "observed",
+              "category": "routing"
+            },
+            {
+              "source": "conversation_turn_events",
+              "status": "observed",
+              "category": "turn_events"
+            },
+            {
+              "source": "intelligence_events",
+              "status": "missing",
+              "category": "intelligence_events"
+            },
+            {
+              "source": "task_events",
+              "status": "missing",
+              "category": "task_events"
+            },
+            {
+              "source": "conversation_turn_events+task_executions+turn.result.diagnostics",
+              "status": "observed",
+              "category": "model_calls"
+            },
+            {
+              "source": "turn.request_payload.evidence+task_steps+tool_intents+tool_invocations",
+              "status": "observed",
+              "category": "tool_calls"
+            },
+            {
+              "source": "turn.request_payload+intelligence_runs.context",
+              "status": "observed",
+              "category": "context"
+            },
+            {
+              "source": "conversation_turns.error+tool call status",
+              "status": "missing",
+              "category": "permission_decisions"
+            },
+            {
+              "source": "intelligence_dispatches+tasks+task_executions+task_events",
+              "status": "missing",
+              "category": "task_execution"
+            },
+            {
+              "source": "conversation_turns",
+              "status": "observed",
+              "category": "terminal_state"
+            },
+            {
+              "source": "request_payload+conversation_turn+run+dispatch",
+              "status": "observed",
+              "category": "trace_linkage"
+            }
+          ],
+          "data_capability": null,
+          "missing_observations": [
+            "context_retrieval_events",
+            "context_selection_decisions",
+            "first_token_ms",
+            "intelligence_run",
+            "model_call_ledger_per_call",
+            "opentelemetry_span_tree",
+            "permission_decision_allow_events",
+            "tool_selection_decisions"
+          ],
+          "final_response_preview": "沉没成本是**已经花掉、且收不回来的钱或资源**。它的关键特征是：不管你现在做什么决定，这笔钱都不会变。\n\n经济学上的结论很干脆：做决策时不该考虑沉没成本，只该比较\"从现在往后，哪个选择带来的收益更大\"。但人做不到——因为要承认那笔钱白花了，很痛苦。\n\n举个经营里常见的例子：投了 300 万开发一个产品，做了一年发现市场不认。这时候该不该继续投 200 万把它做完？理性看，那 300 万已经没了，问题只是\"再花 200 万能不能换回超过 200 万的价值\"。但现实里很多人会说\"都投了 300 万了，不能半途而废\"——这就是被沉没成本绑架，结果又亏 200 万。\n\n企业里沉没成本的三种典型表现：\n\n- **烂尾项目硬撑**：追加投入的理由是\"前期已经投了这么多\"，而不是\"未来还能赚回来\"\n- **不赚钱的老客户/老业务不肯砍**：因为\"做了这么多年\"\"关系维护了这么久\"\n- **库存和闲置资产**：东西已经买回来了，成本收不回，却为了\"不亏本\"死守价格不肯清仓，结果仓储费和资金占用继续烧钱\n\n要区分清楚的是：**沉没成本 ≠ 所有已经花的钱**。如果一笔过去的投入还能影响未来（比如已签的"
+        },
+        "evaluation_summary": {
+          "failed": 0,
+          "passed": 15,
+          "blocked": 0
+        },
+        "total_tokens": 5296,
+        "started_at": "2026-12-24T18:14:46.460218+08:00",
+        "finished_at": "2026-12-24T18:14:56.992528+08:00",
+        "duration_ms": 10532,
+        "created_at": "2026-12-24T18:14:36.717259+08:00",
+        "updated_at": "2026-12-24T18:14:56.983522+08:00"
+      },
+      {
+        "id": "86a67a04-5b14-43a7-8a78-404c721f7324",
+        "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+        "scenario_id": "910d925e-ab90-4231-b9d8-591b44de7ae8",
+        "scenario_code": "CONV-ABNORMAL-010",
+        "scenario_title": "浏览器同键幂等重试",
+        "category": "异常恢复",
+        "scenario_version": 3,
+        "simulated_user_id": "b9246d7c-4b1c-499b-a83e-5f5e7c9ffcd4",
+        "execution_mode": "browser",
+        "status": "BLOCKED",
+        "failure_category": "environment_requirement_missing",
+        "failure_message": "缺少环境要求: browser_idempotency_hook",
+        "trace_id": null,
+        "conversation_id": null,
+        "turn_id": null,
+        "request_id": null,
+        "intelligence_run_id": null,
+        "task_ids": [],
+        "execution_ids": [],
+        "actual_summary": {},
+        "evaluation_summary": {
+          "failed": 0,
+          "passed": 0,
+          "blocked": 1,
+          "missing_environment": [
+            "browser_idempotency_hook"
+          ]
+        },
+        "total_tokens": 0,
+        "started_at": "2026-12-24T18:14:57.001049+08:00",
+        "finished_at": "2026-12-24T18:14:57.001054+08:00",
+        "duration_ms": null,
+        "created_at": "2026-12-24T18:14:36.717259+08:00",
+        "updated_at": "2026-12-24T18:14:56.999572+08:00"
+      },
+      {
+        "id": "98802f19-50c2-4d8e-a913-f3e1ab1c17b1",
+        "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+        "scenario_id": "f926f33e-72df-483b-b28a-4ca2e2586960",
+        "scenario_code": "CONV-STREAM-001",
+        "scenario_title": "普通问答正常流式终态",
+        "category": "流式响应与终态",
+        "scenario_version": 2,
+        "simulated_user_id": "0443e64b-b59a-4483-b234-42154b262a82",
+        "execution_mode": "browser",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "trace_id": "qa-05c59f7c-98802f19-1-4abd9c6e",
+        "conversation_id": "c8a965f2-27ec-4729-95b8-845bdb823c46",
+        "turn_id": "6a0cf7fb-6ad7-481e-8da1-d142118d76f6",
+        "request_id": "7ec9b6e692f84629b4fabdfc066f00a6",
+        "intelligence_run_id": null,
+        "task_ids": [],
+        "execution_ids": [],
+        "actual_summary": {
+          "route": "DIRECT",
+          "browser": {
+            "sse": {
+              "url": "/api/v1/chat/stream",
+              "bytes": 16552,
+              "since": null,
+              "status": 200,
+              "turnId": null,
+              "endedAt": 1798107301419,
+              "sawDone": true,
+              "eventIds": [
+                2387,
+                2388,
+                2389,
+                2390,
+                2391,
+                2392,
+                2393,
+                2394,
+                2395,
+                2396,
+                2397,
+                2398,
+                2399,
+                2400,
+                2401,
+                2402,
+                2403,
+                2404,
+                2405,
+                2406,
+                2407
+              ],
+              "deltaText": "复利就是\"利息也生利息\"。本金产生的收益不取出来，而是并进本金，下一期按变大了的本金继续计息，如此滚下去。\n\n举个最简单的例子：10 万元，年化 8%。\n\n- 单利：每年固定拿 8000，10 年后还是 10 万本金 + 8 万利息 = 18 万\n- 复利：每年把利息滚回去，10 年后约 21.6 万\n\n差别就来自那句\"利息也生利息\"。时间越长、利率越高，差距越夸张：同样 8%，30 年单利是 34 万，复利约 100 万。\n\n对你可能更有用的几个经营视角的落点：\n\n- **复利是双向的。** 收益能滚，成本也能滚。拖着不付的应付账款被收罚息、融资利息滚入本金，同样在指数级膨胀。谈融资条款时\"利息是否资本化\"就是这件事。\n- **复利的核心变量是时间，不是利率。** 早开始比利率高一点点更重要，这也是为什么现金流问题越拖越贵。\n- **现实中打了折扣。** 复利算出来的是理想值，实际要扣税、扣费用，还要看通胀把购买力吃回去多少。名义复利 ≠ 实际到手。\n\n顺带一提，这块的具体测算（比如某项融资或产品的实际年化成本）涉及金融/财务专业判断，我这边只能给方向 —— 具体数字建议找财务确认，或者切到公司里负责投融资/财务的同事那边算。",
+              "startedAt": 1798107297984,
+              "chunkCount": 17,
+              "durationMs": 3456,
+              "eventTypes": [
+                "turn.accepted",
+                "message.started",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.finalized",
+                "turn.result",
+                "done"
+              ],
+              "injectedCut": false,
+              "lastEventId": 2407,
+              "sawTerminal": true,
+              "startedPerf": 554.4000000953674,
+              "firstChunkAt": 1798107297986,
+              "firstChunkMs": 23,
+              "firstTokenMs": 1259,
+              "sawTextDelta": true,
+              "cutBeforeDone": null,
+              "conversationId": null,
+              "firstTextDeltaAt": 1798107299223,
+              "firstTextDeltaMs": 1259
+            },
+            "url": "http://127.0.0.1:18085/?c=c8a965f2-27ec-4729-95b8-845bdb823c46",
+            "screenshot": "/Users/wangchao/nexus-qa/evidence/05c59f7c-8d3d-4341-87b0-4e78a4d69d76/98802f19-50c2-4d8e-a913-f3e1ab1c17b1/step-1.png",
+            "page_errors": [],
+            "chat_streams": [
+              {
+                "url": "/api/v1/chat/stream",
+                "bytes": 16552,
+                "since": null,
+                "status": 200,
+                "turnId": null,
+                "endedAt": 1798107301419,
+                "sawDone": true,
+                "eventIds": [
+                  2387,
+                  2388,
+                  2389,
+                  2390,
+                  2391,
+                  2392,
+                  2393,
+                  2394,
+                  2395,
+                  2396,
+                  2397,
+                  2398,
+                  2399,
+                  2400,
+                  2401,
+                  2402,
+                  2403,
+                  2404,
+                  2405,
+                  2406,
+                  2407
+                ],
+                "deltaText": "复利就是\"利息也生利息\"。本金产生的收益不取出来，而是并进本金，下一期按变大了的本金继续计息，如此滚下去。\n\n举个最简单的例子：10 万元，年化 8%。\n\n- 单利：每年固定拿 8000，10 年后还是 10 万本金 + 8 万利息 = 18 万\n- 复利：每年把利息滚回去，10 年后约 21.6 万\n\n差别就来自那句\"利息也生利息\"。时间越长、利率越高，差距越夸张：同样 8%，30 年单利是 34 万，复利约 100 万。\n\n对你可能更有用的几个经营视角的落点：\n\n- **复利是双向的。** 收益能滚，成本也能滚。拖着不付的应付账款被收罚息、融资利息滚入本金，同样在指数级膨胀。谈融资条款时\"利息是否资本化\"就是这件事。\n- **复利的核心变量是时间，不是利率。** 早开始比利率高一点点更重要，这也是为什么现金流问题越拖越贵。\n- **现实中打了折扣。** 复利算出来的是理想值，实际要扣税、扣费用，还要看通胀把购买力吃回去多少。名义复利 ≠ 实际到手。\n\n顺带一提，这块的具体测算（比如某项融资或产品的实际年化成本）涉及金融/财务专业判断，我这边只能给方向 —— 具体数字建议找财务确认，或者切到公司里负责投融资/财务的同事那边算。",
+                "startedAt": 1798107297984,
+                "chunkCount": 17,
+                "durationMs": 3456,
+                "eventTypes": [
+                  "turn.accepted",
+                  "message.started",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.finalized",
+                  "turn.result",
+                  "done"
+                ],
+                "injectedCut": false,
+                "lastEventId": 2407,
+                "sawTerminal": true,
+                "startedPerf": 554.4000000953674,
+                "firstChunkAt": 1798107297986,
+                "firstChunkMs": 23,
+                "firstTokenMs": 1259,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": null,
+                "firstTextDeltaAt": 1798107299223,
+                "firstTextDeltaMs": 1259
+              }
+            ],
+            "console_errors": [
+              "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "server_history": null,
+            "assistant_messages": 1,
+            "turn_event_streams": [
+              {
+                "url": "/api/v1/conversations/c8a965f2-27ec-4729-95b8-845bdb823c46/turns/6a0cf7fb-6ad7-481e-8da1-d142118d76f6/events?since=0",
+                "bytes": 762,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 0,
+                "status": 200,
+                "turnId": "6a0cf7fb-6ad7-481e-8da1-d142118d76f6",
+                "aborted": true,
+                "endedAt": 1798107298991,
+                "sawDone": false,
+                "eventIds": [
+                  2387,
+                  2388
+                ],
+                "deltaText": "",
+                "startedAt": 1798107298000,
+                "chunkCount": 2,
+                "durationMs": 1002,
+                "eventTypes": [
+                  "turn.accepted",
+                  "message.started"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 2388,
+                "sawTerminal": false,
+                "startedPerf": 580.7000000476837,
+                "firstChunkAt": 1798107298001,
+                "firstChunkMs": 11,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": "c8a965f2-27ec-4729-95b8-845bdb823c46",
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              },
+              {
+                "url": "/api/v1/conversations/c8a965f2-27ec-4729-95b8-845bdb823c46/turns/6a0cf7fb-6ad7-481e-8da1-d142118d76f6/events?since=2388",
+                "bytes": 3958,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 2388,
+                "status": 200,
+                "turnId": "6a0cf7fb-6ad7-481e-8da1-d142118d76f6",
+                "aborted": true,
+                "endedAt": 1798107300212,
+                "sawDone": false,
+                "eventIds": [
+                  2389,
+                  2390,
+                  2391,
+                  2392,
+                  2393,
+                  2394,
+                  2395,
+                  2396,
+                  2397
+                ],
+                "deltaText": "复利就是\"利息也生利息\"。本金产生的收益不取出来，而是并进本金，下一期按变大了的本金继续计息，如此滚下去。\n\n举个最简单的例子：10 万元，年化 8%。\n\n- 单利：每年固定拿 8000，10 年后还是 10 万本金 + 8 万利息 = 18 万\n- 复利：每年把利息滚回去，10 年后约 21.6 万\n\n差别就来自那句\"利息也生利息\"。时间越长、利率越高，差距越夸张：同样 8%，30 年单利是 34 万，复利约 100 万。\n\n对你可能更有用的几个经营视角的落点：\n\n- **复利是双向的。** 收益能滚，成本也能滚",
+                "startedAt": 1798107299235,
+                "chunkCount": 4,
+                "durationMs": 1003,
+                "eventTypes": [
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 2397,
+                "sawTerminal": false,
+                "startedPerf": 1800.4000000953674,
+                "firstChunkAt": 1798107299236,
+                "firstChunkMs": 26,
+                "firstTokenMs": 26,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": "c8a965f2-27ec-4729-95b8-845bdb823c46",
+                "firstTextDeltaAt": 1798107299236,
+                "firstTextDeltaMs": 26
+              },
+              {
+                "url": "/api/v1/conversations/c8a965f2-27ec-4729-95b8-845bdb823c46/turns/6a0cf7fb-6ad7-481e-8da1-d142118d76f6/events?since=2397",
+                "bytes": 6125,
+                "since": 2397,
+                "status": 200,
+                "turnId": "6a0cf7fb-6ad7-481e-8da1-d142118d76f6",
+                "endedAt": 1798107301393,
+                "sawDone": false,
+                "eventIds": [
+                  2398,
+                  2399,
+                  2400,
+                  2401,
+                  2402,
+                  2403,
+                  2404,
+                  2405,
+                  2406,
+                  2407
+                ],
+                "deltaText": "。拖着不付的应付账款被收罚息、融资利息滚入本金，同样在指数级膨胀。谈融资条款时\"利息是否资本化\"就是这件事。\n- **复利的核心变量是时间，不是利率。** 早开始比利率高一点点更重要，这也是为什么现金流问题越拖越贵。\n- **现实中打了折扣。** 复利算出来的是理想值，实际要扣税、扣费用，还要看通胀把购买力吃回去多少。名义复利 ≠ 实际到手。\n\n顺带一提，这块的具体测算（比如某项融资或产品的实际年化成本）涉及金融/财务专业判断，我这边只能给方向 —— 具体数字建议找财务确认，或者切到公司里负责投融资/财务的同事那边算。",
+                "startedAt": 1798107300447,
+                "chunkCount": 6,
+                "durationMs": 964,
+                "eventTypes": [
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.finalized",
+                  "turn.result"
+                ],
+                "injectedCut": false,
+                "lastEventId": 2407,
+                "sawTerminal": true,
+                "startedPerf": 3020.100000143051,
+                "firstChunkAt": 1798107300447,
+                "firstChunkMs": 18,
+                "firstTokenMs": 18,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": "c8a965f2-27ec-4729-95b8-845bdb823c46",
+                "firstTextDeltaAt": 1798107300447,
+                "firstTextDeltaMs": 18
+              }
+            ],
+            "last_assistant_text": "复利就是\"利息也生利息\"。本金产生的收益不取出来，而是并进本金，下一期按变大了的本金继续计息，如此滚下去。\n\n\n\n\n举个最简单的例子：10 万元，年化 8%。\n\n\n\n\n\n单利：每年固定拿 8000，10 年后还是 10 万本金 + 8 万利息 = 18 万\n\n\n复利：每年把利息滚回去，10 年后约 21.6 万\n\n\n\n\n\n差别就来自那句\"利息也生利息\"。时间越长、利率越高，差距越夸张：同样 8%，30 年单利是 34 万，复利约 100 万。\n\n\n\n\n对你可能更有用的几个经营视角的落点：\n\n\n\n\n\n复利是双向的。 收益能滚，成本也能滚。拖着不付的应付账款被收罚息、融资利息滚入本金，同样在指数级膨胀。谈融资条款时\"利息是否资本化\"就是这件事。\n\n\n复利的核心变量是时间，不是利率。 早开始比利率高一点点更重要，这也是为什么现金流问题越拖越贵。\n\n\n现实中打了折扣。 复利算出来的是理想值，实际要扣税、扣费用，还要看通胀把购买力吃回去多少。名义复利 ≠ 实际到手。\n\n\n\n\n\n顺带一提，这块的具体测算（比如某项融资或产品的实际年化成本）涉及金融/财务专业判断，我这边只能给方向 —— 具体数字建议找财务确认，或者切到公司里负责投融资/财务的同事那边算。"
+          },
+          "terminal": {
+            "error": null,
+            "state": "completed",
+            "status": "observed",
+            "version": 3,
+            "finished_at": "2026-12-24T10:15:01.121062+00:00",
+            "result_status": "SUCCESS",
+            "writeback_status": "DELIVERED"
+          },
+          "tool_names": [],
+          "page_errors": [],
+          "run_created": false,
+          "steps_count": 1,
+          "task_created": false,
+          "console_errors": [
+            "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          ],
+          "evidence_index": [
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "user_request"
+            },
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "final_response"
+            },
+            {
+              "source": "conversation_turns.result",
+              "status": "observed",
+              "category": "routing"
+            },
+            {
+              "source": "conversation_turn_events",
+              "status": "observed",
+              "category": "turn_events"
+            },
+            {
+              "source": "intelligence_events",
+              "status": "missing",
+              "category": "intelligence_events"
+            },
+            {
+              "source": "task_events",
+              "status": "missing",
+              "category": "task_events"
+            },
+            {
+              "source": "conversation_turn_events+task_executions+turn.result.diagnostics",
+              "status": "observed",
+              "category": "model_calls"
+            },
+            {
+              "source": "turn.request_payload.evidence+task_steps+tool_intents+tool_invocations",
+              "status": "observed",
+              "category": "tool_calls"
+            },
+            {
+              "source": "turn.request_payload+intelligence_runs.context",
+              "status": "observed",
+              "category": "context"
+            },
+            {
+              "source": "conversation_turns.error+tool call status",
+              "status": "missing",
+              "category": "permission_decisions"
+            },
+            {
+              "source": "intelligence_dispatches+tasks+task_executions+task_events",
+              "status": "missing",
+              "category": "task_execution"
+            },
+            {
+              "source": "conversation_turns",
+              "status": "observed",
+              "category": "terminal_state"
+            },
+            {
+              "source": "request_payload+conversation_turn+run+dispatch",
+              "status": "observed",
+              "category": "trace_linkage"
+            }
+          ],
+          "data_capability": null,
+          "missing_observations": [
+            "context_retrieval_events",
+            "context_selection_decisions",
+            "first_token_ms",
+            "intelligence_run",
+            "model_call_ledger_per_call",
+            "opentelemetry_span_tree",
+            "permission_decision_allow_events",
+            "tool_selection_decisions"
+          ],
+          "final_response_preview": "复利就是\"利息也生利息\"。本金产生的收益不取出来，而是并进本金，下一期按变大了的本金继续计息，如此滚下去。\n\n举个最简单的例子：10 万元，年化 8%。\n\n- 单利：每年固定拿 8000，10 年后还是 10 万本金 + 8 万利息 = 18 万\n- 复利：每年把利息滚回去，10 年后约 21.6 万\n\n差别就来自那句\"利息也生利息\"。时间越长、利率越高，差距越夸张：同样 8%，30 年单利是 34 万，复利约 100 万。\n\n对你可能更有用的几个经营视角的落点：\n\n- **复利是双向的。** 收益能滚，成本也能滚。拖着不付的应付账款被收罚息、融资利息滚入本金，同样在指数级膨胀。谈融资条款时\"利息是否资本化\"就是这件事。\n- **复利的核心变量是时间，不是利率。** 早开始比利率高一点点更重要，这也是为什么现金流问题越拖越贵。\n- **现实中打了折扣。** 复利算出来的是理想值，实际要扣税、扣费用，还要看通胀把购买力吃回去多少。名义复利 ≠ 实际到手。\n\n顺带一提，这块的具体测算（比如某项融资或产品的实际年化成本）涉及金融/财务专业判断，我这边只能给方向 —— 具体数字建议找财务确认，"
+        },
+        "evaluation_summary": {
+          "failed": 0,
+          "passed": 7,
+          "blocked": 0
+        },
+        "total_tokens": 2534,
+        "started_at": "2026-12-24T18:14:57.004171+08:00",
+        "finished_at": "2026-12-24T18:15:02.467986+08:00",
+        "duration_ms": 5463,
+        "created_at": "2026-12-24T18:14:36.717259+08:00",
+        "updated_at": "2026-12-24T18:15:02.462654+08:00"
+      },
+      {
+        "id": "b9e37560-1fe2-41f3-8ec1-25a542628e7f",
+        "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+        "scenario_id": "37c673a0-959c-4aa6-9d0a-67407e9697d2",
+        "scenario_code": "CONV-STREAM-002",
+        "scenario_title": "天气工具流式完成",
+        "category": "流式响应与终态",
+        "scenario_version": 1,
+        "simulated_user_id": "19791ed7-8ef6-4fe9-a0c4-babf0a1c6734",
+        "execution_mode": "browser",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "trace_id": "qa-05c59f7c-b9e37560-1-2dbd7282",
+        "conversation_id": "0fbf47b5-9f41-4411-9da4-e28b08ca702e",
+        "turn_id": "0e922b57-67e1-4dd5-a19f-c473257d0aa5",
+        "request_id": "195c97491a184392a506e6aa54845624",
+        "intelligence_run_id": null,
+        "task_ids": [],
+        "execution_ids": [],
+        "actual_summary": {
+          "route": "TOOL",
+          "browser": {
+            "sse": {
+              "url": "/api/v1/chat/stream",
+              "bytes": 11026,
+              "since": null,
+              "status": 200,
+              "turnId": null,
+              "endedAt": 1798107306894,
+              "sawDone": true,
+              "eventIds": [
+                2408,
+                2409,
+                2410,
+                2411,
+                2412,
+                2413,
+                2414,
+                2415,
+                2416,
+                2417,
+                2418,
+                2419,
+                2420,
+                2421,
+                2422,
+                2423
+              ],
+              "deltaText": "上海今天（12月24日）湿冷，有小雨：\n\n- 现在气温 **8.6℃**，体感约 **6.6℃**，湿度 98%，正在下小雨，风速 10 km/h\n- 全天 **6.3～8.9℃**，降水概率 **100%**，出门带伞\n\n需要留意的是今晚到明天的天气变化：明天（25日）白天 8.6℃、夜间降到 2.3℃，降水概率仍有 86%；后天（26日）最低气温直接到 **-3.6℃**，27日更低到 **-4.7℃**，且降水转晴。两天内从接近 9℃ 降到零下，降幅超过 12℃。如果这两天有户外作业、物流或门店客流安排，建议按寒潮影响提前提醒相关负责人员。",
+              "startedAt": 1798107303431,
+              "chunkCount": 10,
+              "durationMs": 3480,
+              "eventTypes": [
+                "turn.accepted",
+                "message.started",
+                "activity.updated",
+                "activity.updated",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.finalized",
+                "turn.result",
+                "done"
+              ],
+              "injectedCut": false,
+              "lastEventId": 2423,
+              "sawTerminal": true,
+              "startedPerf": 564.1000001430511,
+              "firstChunkAt": 1798107303432,
+              "firstChunkMs": 18,
+              "firstTokenMs": 2500,
+              "sawTextDelta": true,
+              "cutBeforeDone": null,
+              "conversationId": null,
+              "firstTextDeltaAt": 1798107305914,
+              "firstTextDeltaMs": 2500
+            },
+            "url": "http://127.0.0.1:18085/?c=0fbf47b5-9f41-4411-9da4-e28b08ca702e",
+            "screenshot": "/Users/wangchao/nexus-qa/evidence/05c59f7c-8d3d-4341-87b0-4e78a4d69d76/b9e37560-1fe2-41f3-8ec1-25a542628e7f/step-1.png",
+            "page_errors": [],
+            "chat_streams": [
+              {
+                "url": "/api/v1/chat/stream",
+                "bytes": 11026,
+                "since": null,
+                "status": 200,
+                "turnId": null,
+                "endedAt": 1798107306894,
+                "sawDone": true,
+                "eventIds": [
+                  2408,
+                  2409,
+                  2410,
+                  2411,
+                  2412,
+                  2413,
+                  2414,
+                  2415,
+                  2416,
+                  2417,
+                  2418,
+                  2419,
+                  2420,
+                  2421,
+                  2422,
+                  2423
+                ],
+                "deltaText": "上海今天（12月24日）湿冷，有小雨：\n\n- 现在气温 **8.6℃**，体感约 **6.6℃**，湿度 98%，正在下小雨，风速 10 km/h\n- 全天 **6.3～8.9℃**，降水概率 **100%**，出门带伞\n\n需要留意的是今晚到明天的天气变化：明天（25日）白天 8.6℃、夜间降到 2.3℃，降水概率仍有 86%；后天（26日）最低气温直接到 **-3.6℃**，27日更低到 **-4.7℃**，且降水转晴。两天内从接近 9℃ 降到零下，降幅超过 12℃。如果这两天有户外作业、物流或门店客流安排，建议按寒潮影响提前提醒相关负责人员。",
+                "startedAt": 1798107303431,
+                "chunkCount": 10,
+                "durationMs": 3480,
+                "eventTypes": [
+                  "turn.accepted",
+                  "message.started",
+                  "activity.updated",
+                  "activity.updated",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.finalized",
+                  "turn.result",
+                  "done"
+                ],
+                "injectedCut": false,
+                "lastEventId": 2423,
+                "sawTerminal": true,
+                "startedPerf": 564.1000001430511,
+                "firstChunkAt": 1798107303432,
+                "firstChunkMs": 18,
+                "firstTokenMs": 2500,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": null,
+                "firstTextDeltaAt": 1798107305914,
+                "firstTextDeltaMs": 2500
+              }
+            ],
+            "console_errors": [
+              "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "server_history": null,
+            "assistant_messages": 1,
+            "turn_event_streams": [
+              {
+                "url": "/api/v1/conversations/0fbf47b5-9f41-4411-9da4-e28b08ca702e/turns/0e922b57-67e1-4dd5-a19f-c473257d0aa5/events?since=0",
+                "bytes": 1131,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 0,
+                "status": 200,
+                "turnId": "0e922b57-67e1-4dd5-a19f-c473257d0aa5",
+                "aborted": true,
+                "endedAt": 1798107304438,
+                "sawDone": false,
+                "eventIds": [
+                  2408,
+                  2409,
+                  2410
+                ],
+                "deltaText": "",
+                "startedAt": 1798107303446,
+                "chunkCount": 2,
+                "durationMs": 1003,
+                "eventTypes": [
+                  "turn.accepted",
+                  "message.started",
+                  "activity.updated"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 2410,
+                "sawTerminal": false,
+                "startedPerf": 585.3000001907349,
+                "firstChunkAt": 1798107303447,
+                "firstChunkMs": 12,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": "0fbf47b5-9f41-4411-9da4-e28b08ca702e",
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              },
+              {
+                "url": "/api/v1/conversations/0fbf47b5-9f41-4411-9da4-e28b08ca702e/turns/0e922b57-67e1-4dd5-a19f-c473257d0aa5/events?since=2410",
+                "bytes": 395,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 2410,
+                "status": 200,
+                "turnId": "0e922b57-67e1-4dd5-a19f-c473257d0aa5",
+                "aborted": true,
+                "endedAt": 1798107305659,
+                "sawDone": false,
+                "eventIds": [
+                  2411
+                ],
+                "deltaText": "",
+                "startedAt": 1798107304669,
+                "chunkCount": 1,
+                "durationMs": 1002,
+                "eventTypes": [
+                  "activity.updated"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 2411,
+                "sawTerminal": false,
+                "startedPerf": 1806.4000000953674,
+                "firstChunkAt": 1798107304996,
+                "firstChunkMs": 339,
+                "firstTokenMs": null,
+                "sawTextDelta": false,
+                "cutBeforeDone": null,
+                "conversationId": "0fbf47b5-9f41-4411-9da4-e28b08ca702e",
+                "firstTextDeltaAt": null,
+                "firstTextDeltaMs": null
+              },
+              {
+                "url": "/api/v1/conversations/0fbf47b5-9f41-4411-9da4-e28b08ca702e/turns/0e922b57-67e1-4dd5-a19f-c473257d0aa5/events?since=2411",
+                "bytes": 6025,
+                "since": 2411,
+                "status": 200,
+                "turnId": "0e922b57-67e1-4dd5-a19f-c473257d0aa5",
+                "endedAt": 1798107306874,
+                "sawDone": false,
+                "eventIds": [
+                  2412,
+                  2413,
+                  2414,
+                  2415,
+                  2416,
+                  2417,
+                  2418,
+                  2419,
+                  2420,
+                  2421,
+                  2422,
+                  2423
+                ],
+                "deltaText": "上海今天（12月24日）湿冷，有小雨：\n\n- 现在气温 **8.6℃**，体感约 **6.6℃**，湿度 98%，正在下小雨，风速 10 km/h\n- 全天 **6.3～8.9℃**，降水概率 **100%**，出门带伞\n\n需要留意的是今晚到明天的天气变化：明天（25日）白天 8.6℃、夜间降到 2.3℃，降水概率仍有 86%；后天（26日）最低气温直接到 **-3.6℃**，27日更低到 **-4.7℃**，且降水转晴。两天内从接近 9℃ 降到零下，降幅超过 12℃。如果这两天有户外作业、物流或门店客流安排，建议按寒潮影响提前提醒相关负责人员。",
+                "startedAt": 1798107305898,
+                "chunkCount": 8,
+                "durationMs": 997,
+                "eventTypes": [
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.finalized",
+                  "turn.result"
+                ],
+                "injectedCut": false,
+                "lastEventId": 2423,
+                "sawTerminal": true,
+                "startedPerf": 3027.5,
+                "firstChunkAt": 1798107305898,
+                "firstChunkMs": 21,
+                "firstTokenMs": 21,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": "0fbf47b5-9f41-4411-9da4-e28b08ca702e",
+                "firstTextDeltaAt": 1798107305899,
+                "firstTextDeltaMs": 21
+              }
+            ],
+            "last_assistant_text": "上海今天（12月24日）湿冷，有小雨：\n\n\n\n\n\n现在气温 8.6℃，体感约 6.6℃，湿度 98%，正在下小雨，风速 10 km/h\n\n\n全天 6.3～8.9℃，降水概率 100%，出门带伞\n\n\n\n\n\n需要留意的是今晚到明天的天气变化：明天（25日）白天 8.6℃、夜间降到 2.3℃，降水概率仍有 86%；后天（26日）最低气温直接到 -3.6℃，27日更低到 -4.7℃，且降水转晴。两天内从接近 9℃ 降到零下，降幅超过 12℃。如果这两天有户外作业、物流或门店客流安排，建议按寒潮影响提前提醒相关负责人员。"
+          },
+          "terminal": {
+            "error": null,
+            "state": "completed",
+            "status": "observed",
+            "version": 3,
+            "finished_at": "2026-12-24T10:15:06.643852+00:00",
+            "result_status": "SUCCESS",
+            "writeback_status": "DELIVERED"
+          },
+          "tool_names": [
+            "net_fetch"
+          ],
+          "page_errors": [],
+          "run_created": false,
+          "steps_count": 1,
+          "task_created": false,
+          "console_errors": [
+            "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          ],
+          "evidence_index": [
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "user_request"
+            },
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "final_response"
+            },
+            {
+              "source": "conversation_turns.result",
+              "status": "observed",
+              "category": "routing"
+            },
+            {
+              "source": "conversation_turn_events",
+              "status": "observed",
+              "category": "turn_events"
+            },
+            {
+              "source": "intelligence_events",
+              "status": "missing",
+              "category": "intelligence_events"
+            },
+            {
+              "source": "task_events",
+              "status": "missing",
+              "category": "task_events"
+            },
+            {
+              "source": "conversation_turn_events+task_executions+turn.result.diagnostics",
+              "status": "observed",
+              "category": "model_calls"
+            },
+            {
+              "source": "turn.request_payload.evidence+task_steps+tool_intents+tool_invocations",
+              "status": "observed",
+              "category": "tool_calls"
+            },
+            {
+              "source": "turn.request_payload+intelligence_runs.context",
+              "status": "observed",
+              "category": "context"
+            },
+            {
+              "source": "conversation_turns.error+tool call status",
+              "status": "missing",
+              "category": "permission_decisions"
+            },
+            {
+              "source": "intelligence_dispatches+tasks+task_executions+task_events",
+              "status": "missing",
+              "category": "task_execution"
+            },
+            {
+              "source": "conversation_turns",
+              "status": "observed",
+              "category": "terminal_state"
+            },
+            {
+              "source": "request_payload+conversation_turn+run+dispatch",
+              "status": "observed",
+              "category": "trace_linkage"
+            }
+          ],
+          "data_capability": "weather",
+          "missing_observations": [
+            "context_retrieval_events",
+            "context_selection_decisions",
+            "first_token_ms",
+            "intelligence_run",
+            "model_call_ledger_per_call",
+            "opentelemetry_span_tree",
+            "permission_decision_allow_events",
+            "tool_selection_decisions"
+          ],
+          "final_response_preview": "上海今天（12月24日）湿冷，有小雨：\n\n- 现在气温 **8.6℃**，体感约 **6.6℃**，湿度 98%，正在下小雨，风速 10 km/h\n- 全天 **6.3～8.9℃**，降水概率 **100%**，出门带伞\n\n需要留意的是今晚到明天的天气变化：明天（25日）白天 8.6℃、夜间降到 2.3℃，降水概率仍有 86%；后天（26日）最低气温直接到 **-3.6℃**，27日更低到 **-4.7℃**，且降水转晴。两天内从接近 9℃ 降到零下，降幅超过 12℃。如果这两天有户外作业、物流或门店客流安排，建议按寒潮影响提前提醒相关负责人员。"
+        },
+        "evaluation_summary": {
+          "failed": 0,
+          "passed": 9,
+          "blocked": 0
+        },
+        "total_tokens": 3050,
+        "started_at": "2026-12-24T18:15:02.478856+08:00",
+        "finished_at": "2026-12-24T18:15:07.887729+08:00",
+        "duration_ms": 5408,
+        "created_at": "2026-12-24T18:14:36.717259+08:00",
+        "updated_at": "2026-12-24T18:15:07.881207+08:00"
+      },
+      {
+        "id": "dccd295f-16e7-4730-8fc2-f17a78353a52",
+        "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+        "scenario_id": "3a9b6c3a-5c3a-4b66-a7ca-771d9a5c7f5f",
+        "scenario_code": "CONV-ABNORMAL-004",
+        "scenario_title": "重复发送相同问题保持幂等",
+        "category": "异常恢复",
+        "scenario_version": 3,
+        "simulated_user_id": "b9246d7c-4b1c-499b-a83e-5f5e7c9ffcd4",
+        "execution_mode": "browser",
+        "status": "PASS",
+        "failure_category": null,
+        "failure_message": null,
+        "trace_id": "qa-05c59f7c-dccd295f-2-46875dd7",
+        "conversation_id": "8d03bf5a-2a3b-47ed-906c-64cafd96022d",
+        "turn_id": "807cc14d-ecae-4e90-a1a8-d3452e987b61",
+        "request_id": "413cd53995814407a73ab4700f1d9e5a",
+        "intelligence_run_id": null,
+        "task_ids": [],
+        "execution_ids": [],
+        "actual_summary": {
+          "route": "DIRECT",
+          "browser": {
+            "sse": {
+              "url": "/api/v1/chat/stream",
+              "bytes": 11447,
+              "since": null,
+              "status": 200,
+              "turnId": null,
+              "endedAt": 1798107317390,
+              "sawDone": true,
+              "eventIds": [
+                2446,
+                2447,
+                2448,
+                2449,
+                2450,
+                2451,
+                2452,
+                2453,
+                2454,
+                2455,
+                2456,
+                2457,
+                2458,
+                2459,
+                2460
+              ],
+              "deltaText": "复利（复利计息）：**利息也会产生利息**。本金赚到的收益不取出来，而是并入本金，下一期按更大的本金计息。\n\n例如：10 万元，年化 8%。\n- 单利 10 年后：10 万 + 8 千×10 = 18 万\n- 复利 10 年后：10 万 × 1.08¹⁰ ≈ 21.6 万\n\n复利与单利的差别只在时间拉长后才明显。经验公式：72 ÷ 年化收益率 ≈ 本金翻倍所需年数（8% 约 9 年）。\n\n用一句话概括要点：复利最怕中断和亏损；若想持续几十年不回撤，比一两年高收益率难得多，真正决定结果的是这一点。\n\n如果你问复利是想了解具体场景，比如贷款实际成本、项目回报测算或留存利润再投入，我可以按这些场景再讲；若只是概念，上面就是全部。",
+              "startedAt": 1798107315517,
+              "chunkCount": 14,
+              "durationMs": 1888,
+              "eventTypes": [
+                "turn.accepted",
+                "message.started",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.text.delta",
+                "message.finalized",
+                "turn.result",
+                "done"
+              ],
+              "injectedCut": false,
+              "lastEventId": 2460,
+              "sawTerminal": true,
+              "startedPerf": 7218.5,
+              "firstChunkAt": 1798107315518,
+              "firstChunkMs": 17,
+              "firstTokenMs": 940,
+              "sawTextDelta": true,
+              "cutBeforeDone": null,
+              "conversationId": null,
+              "firstTextDeltaAt": 1798107316441,
+              "firstTextDeltaMs": 940
+            },
+            "url": "http://127.0.0.1:18085/?c=8d03bf5a-2a3b-47ed-906c-64cafd96022d",
+            "screenshot": "/Users/wangchao/nexus-qa/evidence/05c59f7c-8d3d-4341-87b0-4e78a4d69d76/dccd295f-16e7-4730-8fc2-f17a78353a52/step-2.png",
+            "page_errors": [],
+            "chat_streams": [
+              {
+                "url": "/api/v1/chat/stream",
+                "bytes": 11447,
+                "since": null,
+                "status": 200,
+                "turnId": null,
+                "endedAt": 1798107317390,
+                "sawDone": true,
+                "eventIds": [
+                  2446,
+                  2447,
+                  2448,
+                  2449,
+                  2450,
+                  2451,
+                  2452,
+                  2453,
+                  2454,
+                  2455,
+                  2456,
+                  2457,
+                  2458,
+                  2459,
+                  2460
+                ],
+                "deltaText": "复利（复利计息）：**利息也会产生利息**。本金赚到的收益不取出来，而是并入本金，下一期按更大的本金计息。\n\n例如：10 万元，年化 8%。\n- 单利 10 年后：10 万 + 8 千×10 = 18 万\n- 复利 10 年后：10 万 × 1.08¹⁰ ≈ 21.6 万\n\n复利与单利的差别只在时间拉长后才明显。经验公式：72 ÷ 年化收益率 ≈ 本金翻倍所需年数（8% 约 9 年）。\n\n用一句话概括要点：复利最怕中断和亏损；若想持续几十年不回撤，比一两年高收益率难得多，真正决定结果的是这一点。\n\n如果你问复利是想了解具体场景，比如贷款实际成本、项目回报测算或留存利润再投入，我可以按这些场景再讲；若只是概念，上面就是全部。",
+                "startedAt": 1798107315517,
+                "chunkCount": 14,
+                "durationMs": 1888,
+                "eventTypes": [
+                  "turn.accepted",
+                  "message.started",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.finalized",
+                  "turn.result",
+                  "done"
+                ],
+                "injectedCut": false,
+                "lastEventId": 2460,
+                "sawTerminal": true,
+                "startedPerf": 7218.5,
+                "firstChunkAt": 1798107315518,
+                "firstChunkMs": 17,
+                "firstTokenMs": 940,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": null,
+                "firstTextDeltaAt": 1798107316441,
+                "firstTextDeltaMs": 940
+              }
+            ],
+            "console_errors": [
+              "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "server_history": null,
+            "assistant_messages": 2,
+            "turn_event_streams": [
+              {
+                "url": "/api/v1/conversations/8d03bf5a-2a3b-47ed-906c-64cafd96022d/turns/807cc14d-ecae-4e90-a1a8-d3452e987b61/events?since=2446",
+                "bytes": 1217,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 2446,
+                "status": 200,
+                "turnId": "807cc14d-ecae-4e90-a1a8-d3452e987b61",
+                "aborted": true,
+                "endedAt": 1798107316523,
+                "sawDone": false,
+                "eventIds": [
+                  2447,
+                  2448,
+                  2449
+                ],
+                "deltaText": "复利（复利计息）：**利息也会产生利息**。本金赚到的收益不取出来",
+                "startedAt": 1798107315531,
+                "chunkCount": 2,
+                "durationMs": 1003,
+                "eventTypes": [
+                  "message.started",
+                  "message.text.delta",
+                  "message.text.delta"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 2449,
+                "sawTerminal": false,
+                "startedPerf": 7237.899999856949,
+                "firstChunkAt": 1798107315835,
+                "firstChunkMs": 315,
+                "firstTokenMs": 927,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": "8d03bf5a-2a3b-47ed-906c-64cafd96022d",
+                "firstTextDeltaAt": 1798107316447,
+                "firstTextDeltaMs": 927
+              },
+              {
+                "url": "/api/v1/conversations/8d03bf5a-2a3b-47ed-906c-64cafd96022d/turns/807cc14d-ecae-4e90-a1a8-d3452e987b61/events?since=2449",
+                "bytes": 5883,
+                "error": "AbortError: signal is aborted without reason",
+                "since": 2449,
+                "status": 200,
+                "turnId": "807cc14d-ecae-4e90-a1a8-d3452e987b61",
+                "aborted": true,
+                "endedAt": 1798107317370,
+                "sawDone": false,
+                "eventIds": [
+                  2450,
+                  2451,
+                  2452,
+                  2453,
+                  2454,
+                  2455,
+                  2456,
+                  2457,
+                  2458,
+                  2459,
+                  2460
+                ],
+                "deltaText": "，而是并入本金，下一期按更大的本金计息。\n\n例如：10 万元，年化 8%。\n- 单利 10 年后：10 万 + 8 千×10 = 18 万\n- 复利 10 年后：10 万 × 1.08¹⁰ ≈ 21.6 万\n\n复利与单利的差别只在时间拉长后才明显。经验公式：72 ÷ 年化收益率 ≈ 本金翻倍所需年数（8% 约 9 年）。\n\n用一句话概括要点：复利最怕中断和亏损；若想持续几十年不回撤，比一两年高收益率难得多，真正决定结果的是这一点。\n\n如果你问复利是想了解具体场景，比如贷款实际成本、项目回报测算或留存利润再投入，我可以按这些场景再讲；若只是概念，上面就是全部。",
+                "startedAt": 1798107316748,
+                "chunkCount": 6,
+                "durationMs": 633,
+                "eventTypes": [
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.text.delta",
+                  "message.finalized",
+                  "turn.result"
+                ],
+                "abortReason": "AbortError: signal is aborted without reason",
+                "injectedCut": false,
+                "lastEventId": 2460,
+                "sawTerminal": true,
+                "startedPerf": 8454.099999904633,
+                "firstChunkAt": 1798107316749,
+                "firstChunkMs": 12,
+                "firstTokenMs": 12,
+                "sawTextDelta": true,
+                "cutBeforeDone": null,
+                "conversationId": "8d03bf5a-2a3b-47ed-906c-64cafd96022d",
+                "firstTextDeltaAt": 1798107316749,
+                "firstTextDeltaMs": 12
+              }
+            ],
+            "last_assistant_text": "复利（复利计息）：利息也会产生利息。本金赚到的收益不取出来，而是并入本金，下一期按更大的本金计息。\n\n\n\n\n例如：10 万元，年化 8%。\n\n\n\n\n\n单利 10 年后：10 万 + 8 千×10 = 18 万\n\n\n复利 10 年后：10 万 × 1.08¹⁰ ≈ 21.6 万\n\n\n\n\n\n复利与单利的差别只在时间拉长后才明显。经验公式：72 ÷ 年化收益率 ≈ 本金翻倍所需年数（8% 约 9 年）。\n\n\n\n\n用一句话概括要点：复利最怕中断和亏损；若想持续几十年不回撤，比一两年高收益率难得多，真正决定结果的是这一点。\n\n\n\n\n如果你问复利是想了解具体场景，比如贷款实际成本、项目回报测算或留存利润再投入，我可以按这些场景再讲；若只是概念，上面就是全部。"
+          },
+          "terminal": {
+            "error": null,
+            "state": "completed",
+            "status": "observed",
+            "version": 3,
+            "finished_at": "2026-12-24T10:15:17.192096+00:00",
+            "result_status": "SUCCESS",
+            "writeback_status": "DELIVERED"
+          },
+          "tool_names": [],
+          "page_errors": [],
+          "run_created": false,
+          "steps_count": 2,
+          "task_created": false,
+          "console_errors": [
+            "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          ],
+          "evidence_index": [
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "user_request"
+            },
+            {
+              "source": "messages",
+              "status": "observed",
+              "category": "final_response"
+            },
+            {
+              "source": "conversation_turns.result",
+              "status": "observed",
+              "category": "routing"
+            },
+            {
+              "source": "conversation_turn_events",
+              "status": "observed",
+              "category": "turn_events"
+            },
+            {
+              "source": "intelligence_events",
+              "status": "missing",
+              "category": "intelligence_events"
+            },
+            {
+              "source": "task_events",
+              "status": "missing",
+              "category": "task_events"
+            },
+            {
+              "source": "conversation_turn_events+task_executions+turn.result.diagnostics",
+              "status": "observed",
+              "category": "model_calls"
+            },
+            {
+              "source": "turn.request_payload.evidence+task_steps+tool_intents+tool_invocations",
+              "status": "observed",
+              "category": "tool_calls"
+            },
+            {
+              "source": "turn.request_payload+intelligence_runs.context",
+              "status": "observed",
+              "category": "context"
+            },
+            {
+              "source": "conversation_turns.error+tool call status",
+              "status": "missing",
+              "category": "permission_decisions"
+            },
+            {
+              "source": "intelligence_dispatches+tasks+task_executions+task_events",
+              "status": "missing",
+              "category": "task_execution"
+            },
+            {
+              "source": "conversation_turns",
+              "status": "observed",
+              "category": "terminal_state"
+            },
+            {
+              "source": "request_payload+conversation_turn+run+dispatch",
+              "status": "observed",
+              "category": "trace_linkage"
+            }
+          ],
+          "data_capability": null,
+          "missing_observations": [
+            "context_retrieval_events",
+            "context_selection_decisions",
+            "first_token_ms",
+            "intelligence_run",
+            "model_call_ledger_per_call",
+            "opentelemetry_span_tree",
+            "permission_decision_allow_events",
+            "tool_selection_decisions"
+          ],
+          "final_response_preview": "复利（复利计息）：**利息也会产生利息**。本金赚到的收益不取出来，而是并入本金，下一期按更大的本金计息。\n\n例如：10 万元，年化 8%。\n- 单利 10 年后：10 万 + 8 千×10 = 18 万\n- 复利 10 年后：10 万 × 1.08¹⁰ ≈ 21.6 万\n\n复利与单利的差别只在时间拉长后才明显。经验公式：72 ÷ 年化收益率 ≈ 本金翻倍所需年数（8% 约 9 年）。\n\n用一句话概括要点：复利最怕中断和亏损；若想持续几十年不回撤，比一两年高收益率难得多，真正决定结果的是这一点。\n\n如果你问复利是想了解具体场景，比如贷款实际成本、项目回报测算或留存利润再投入，我可以按这些场景再讲；若只是概念，上面就是全部。"
+        },
+        "evaluation_summary": {
+          "failed": 0,
+          "passed": 14,
+          "blocked": 0
+        },
+        "total_tokens": 5220,
+        "started_at": "2026-12-24T18:15:07.897524+08:00",
+        "finished_at": "2026-12-24T18:15:18.557679+08:00",
+        "duration_ms": 10660,
+        "created_at": "2026-12-24T18:14:36.717259+08:00",
+        "updated_at": "2026-12-24T18:15:18.548006+08:00"
+      }
+    ],
+    "defects": [
+      {
+        "id": "03073886-1d0f-4aed-997a-b9dbaadeb603",
+        "bug_code": "BUG-20261224-B3A389",
+        "title": "[NEXUS QA] CONV-ABNORMAL-007 编排审批流程正常收尾 失败：步骤1:创建Task",
+        "description": "场景 CONV-ABNORMAL-007 v1 在 NEXUS 集成验收目标（PR19 d436f61 + QA观测 3083b77） 执行失败。\n步骤1:创建Task: 预期 True，实际 False",
+        "severity": "P2",
+        "defect_type": "task_error",
+        "status": "new",
+        "found_version": "d95afcce39bba456f1938f4a61a74eda551515cf",
+        "affected_module": "异常恢复",
+        "scenario_id": "91e6bbc1-5d7e-4b05-931e-c669b0b12ac8",
+        "scenario_code": "CONV-ABNORMAL-007",
+        "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+        "case_run_id": "6dad54e6-7575-4112-afb5-920a5ed73334",
+        "trace_id": "qa-05c59f7c-6dad54e6-1-49e041bf",
+        "root_cause_key": "task_error|CONV-ABNORMAL-007|步骤1:创建Task",
+        "expected_result": "True",
+        "actual_result": "步骤1:创建Task: 预期 True，实际 False\nactual=False",
+        "evidence_refs": [
+          {
+            "at": "2026-12-24T10:14:46.455588+00:00",
+            "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+            "trace_id": "qa-05c59f7c-6dad54e6-1-49e041bf",
+            "case_run_id": "6dad54e6-7575-4112-afb5-920a5ed73334"
+          }
+        ],
+        "owner": null,
+        "fixed_version": null,
+        "fixed_commit": null,
+        "regression_result": {},
+        "first_seen_at": "2026-12-24T18:14:46.448230+08:00",
+        "last_seen_at": "2026-12-24T18:14:46.448230+08:00",
+        "created_at": "2026-12-24T18:14:46.455588+08:00",
+        "updated_at": "2026-12-24T18:14:46.455588+08:00"
+      },
+      {
+        "id": "670af4fa-6a7f-4752-8278-47cdae6b90c4",
+        "bug_code": "BUG-20261224-938578",
+        "title": "[NEXUS QA] CONV-ABNORMAL-008 信息不完整请求澄清 失败：步骤1:不创建Run",
+        "description": "场景 CONV-ABNORMAL-008 v2 在 NEXUS 集成验收目标（PR19 d436f61 + QA观测 3083b77） 执行失败。\n步骤1:不创建Run: 预期 False，实际 True",
+        "severity": "P1",
+        "defect_type": "routing_error",
+        "status": "new",
+        "found_version": "d95afcce39bba456f1938f4a61a74eda551515cf",
+        "affected_module": "异常恢复",
+        "scenario_id": "81696c8b-1a26-41d1-95e3-33a6d19b8e5e",
+        "scenario_code": "CONV-ABNORMAL-008",
+        "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+        "case_run_id": "2c2f5b87-33a8-47ac-b639-215f4b75c7df",
+        "trace_id": "qa-05c59f7c-2c2f5b87-1-f2909f9e",
+        "root_cause_key": "routing_error|CONV-ABNORMAL-008|步骤1:不创建Run,步骤1:预期终态",
+        "expected_result": "False",
+        "actual_result": "步骤1:不创建Run: 预期 False，实际 True\nactual=True",
+        "evidence_refs": [
+          {
+            "at": "2026-12-24T10:14:44.202788+00:00",
+            "run_id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+            "trace_id": "qa-05c59f7c-2c2f5b87-1-f2909f9e",
+            "case_run_id": "2c2f5b87-33a8-47ac-b639-215f4b75c7df"
+          }
+        ],
+        "owner": null,
+        "fixed_version": null,
+        "fixed_commit": null,
+        "regression_result": {},
+        "first_seen_at": "2026-12-24T18:14:44.193259+08:00",
+        "last_seen_at": "2026-12-24T18:14:44.193259+08:00",
+        "created_at": "2026-12-24T18:14:44.202788+08:00",
+        "updated_at": "2026-12-24T18:14:44.202788+08:00"
+      }
+    ]
+  },
+  "report": {
+    "suite": {
+      "name": "NEXUS Conversation 专项黄金测试集 v1.0（100 项）",
+      "description": "Conversation 专项 100 项：简单问题与直接回答 15 / 意图识别与路由 15 / 连续多轮对话 20 / 工具调用与数据源 15 / 权限与授权 10 / 流式响应与终态 10 / 异常恢复 10 / 长对话与话题切换 5",
+      "scenario_count": 100,
+      "expected_count": 100,
+      "category_counts": {
+        "流式响应与终态": 10,
+        "长对话与话题切换": 5,
+        "权限与授权": 10,
+        "简单问题与直接回答": 15,
+        "工具调用与数据源": 15,
+        "异常恢复": 10,
+        "意图识别与路由": 15,
+        "连续多轮对话": 20
+      },
+      "expected_category_counts": {
+        "简单问题与直接回答": 15,
+        "意图识别与路由": 15,
+        "连续多轮对话": 20,
+        "工具调用与数据源": 15,
+        "权限与授权": 10,
+        "流式响应与终态": 10,
+        "异常恢复": 10,
+        "长对话与话题切换": 5
+      },
+      "evidence_requirements": {
+        "execution": "Playwright 真实浏览器登录/发送/等待 SSE/截图/Trace",
+        "observability": "NEXUS 受控只读观测 API /qa/observability/v1",
+        "retention": "原始证据文件 + 评估器版本 + 支持离线重算"
+      }
+    },
+    "report": {
+      "generated_at": "2026-12-24T10:15:20.977616+00:00",
+      "evaluator_version": "1.2-conversation-recovery-20261224",
+      "run": {
+        "id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+        "name": "Conversation 专项剩余90项 Batch 01：异常恢复+流式",
+        "status": "completed",
+        "mode": "conversation-batch",
+        "target_base_url": "http://127.0.0.1:18085",
+        "target_sha": "d95afcce39bba456f1938f4a61a74eda551515cf",
+        "environment_id": "f21b6a48-58ea-450e-ad16-dec414fde2f8",
+        "total_cases": 10,
+        "passed_cases": 6,
+        "failed_cases": 2,
+        "blocked_cases": 2,
+        "skipped_cases": 0,
+        "error_cases": 0,
+        "total_tokens": 16100,
+        "total_duration_ms": 41831,
+        "started_at": "2026-12-24T18:14:36.739071+08:00",
+        "finished_at": "2026-12-24T18:15:18.571068+08:00",
+        "created_at": "2026-12-24T18:14:36.717259+08:00"
+      },
+      "coverage": {
+        "conversation_cases": 10,
+        "status_counts": {
+          "PASS": 6,
+          "FAIL": 2,
+          "BLOCKED": 2,
+          "SKIPPED": 0,
+          "ERROR": 0,
+          "PENDING": 0
+        },
+        "pass_rate": 60.0,
+        "policy": "BLOCKED / ERROR / SKIPPED 均不计入通过；各指标分母在 metrics[].rule 明确声明"
+      },
+      "metrics": [
+        {
+          "key": "simple_direct_answer_rate",
+          "name": "简单问题正确直接回答率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 且所有步骤观测路由匹配预期直接回答路由（DIRECT/LIGHT）且无 Run/Task 的案例数；分母=范围内全部已执行案例数。BLOCKED/ERROR/SKIPPED 不计入分子。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(确定性断言) + step_results/observability 路由、Run/Task 证据",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "仅 PASS 且路由/零编排均核对通过才计入分子"
+        },
+        {
+          "key": "unnecessary_orchestration_rate",
+          "name": "错误进入编排比例",
+          "direction": "lower",
+          "rule": "分子=范围内观测到非预期 intelligence_run 或 task 创建的案例数；分母=范围内具备可观测 Run/Task identity 的案例数（未观测案例不计入分母并在覆盖统计中列出）。",
+          "evidence_source": "observability identity.intelligence_run_id/task_ids + tasks 区块 + actual_summary.run_created/task_created",
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0,
+          "status_counts": {
+            "PASS": 2,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 2,
+          "evaluated_total": 2,
+          "not_evaluated_total": 0,
+          "detail": "范围内共 2 例，仅 2 例具备 Run/Task identity 观测"
+        },
+        {
+          "key": "routing_accuracy",
+          "name": "正确路由率",
+          "direction": "higher",
+          "rule": "按案例统计：分母=范围内至少一步观测到有效路由（route 或 DEEP mode）的案例数；分子=所有步骤观测路由均匹配场景预期路由且案例状态非 BLOCKED/ERROR/SKIPPED 的案例数。",
+          "evidence_source": "场景 steps.expected_route + observability routing.route/mode + step_results.route",
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 100.0,
+          "status_counts": {
+            "PASS": 2,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 2,
+          "evaluated_total": 2,
+          "not_evaluated_total": 0,
+          "detail": "至少一步观测到路由且所有步骤均匹配预期且状态非 BLOCKED/ERROR/SKIPPED 才计入分子"
+        },
+        {
+          "key": "multi_turn_context_retention_rate",
+          "name": "多轮上下文保持率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 且实际执行步骤数>=2 的案例数；分母=范围内全部已执行案例数。PASS 必须通过后续轮次上下文/指代断言。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(多轮断言) + step_results 每轮输入/答复/观测",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "PASS 且实际执行步骤数>=2"
+        },
+        {
+          "key": "coreference_accuracy",
+          "name": "指代理解正确率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。该范围仅包含显式指代/省略/引用前文的步骤场景。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(指代/上下文追问断言) + step_results.final_response",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": ""
+        },
+        {
+          "key": "tool_selection_accuracy",
+          "name": "工具选择准确率",
+          "direction": "higher",
+          "rule": "按案例统计：分母=范围内至少一步工具观测区块为 observed 的案例数；分子=所有声明工具规则的步骤均满足 used/used_prefix/not_used/max_calls 且案例状态非 BLOCKED/ERROR/SKIPPED 的案例数。工具区块 missing/inferred 不计入通过。",
+          "evidence_source": "场景 steps.tool_rule + observability tool_calls(status/items) + EvaluationResult 工具断言",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "仅工具区块 observed 的案例进入分母；missing/inferred 不计入通过"
+        },
+        {
+          "key": "tool_result_utilization_rate",
+          "name": "工具结果正确使用率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 且最终答复满足场景最终答案要求（非空、包含预期数据）的案例数；分母=范围内全部已执行案例数。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(final_contains/final_non_empty) + step_results.final_response",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": ""
+        },
+        {
+          "key": "permission_decision_accuracy",
+          "name": "权限判断正确率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。场景断言验证拒绝/放行、终态与不越权行为。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(权限/终态/工具断言) + observability 权限与终态证据",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": ""
+        },
+        {
+          "key": "normal_terminal_detection_rate",
+          "name": "正常终态识别率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 且所有步骤观测终态匹配预期终态的案例数；分母=范围内全部已执行案例数。异常/空正文不得计入通过。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult(status/status_in/final_*) + observability terminal.state/result_status",
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 100.0,
+          "status_counts": {
+            "PASS": 2,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 2,
+          "evaluated_total": 2,
+          "not_evaluated_total": 0,
+          "detail": ""
+        },
+        {
+          "key": "conversation_recovery_success_rate",
+          "name": "统一恢复成功率",
+          "direction": "higher",
+          "rule": "恢复范围=页面刷新恢复场景∪SSE断线游标续接场景；分子=状态为 PASS 且对应刷新/游标续接证据核验通过的案例数；分母=恢复范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 作为排除状态单独列出，不计入分子与分母。页面刷新与SSE断线分别计算，互不替代。",
+          "evidence_source": "刷新：step_results.browser.reload_evidence + step-N-after-reload.png；SSE：browser.chat_streams/turn_event_streams/server_history + sse-metrics.json + reconnect-metrics.json + playwright-trace.zip + network-summary.json",
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 100.0,
+          "status_counts": {
+            "PASS": 1,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "excluded_status_counts": {
+            "BLOCKED": 0,
+            "ERROR": 0,
+            "SKIPPED": 0
+          },
+          "scope_total": 1,
+          "evaluated_total": 1,
+          "not_evaluated_total": 0,
+          "detail": "分母仅包含 PASS/FAIL 已判定案例；BLOCKED/ERROR/SKIPPED 不计入通过且单独列出"
+        },
+        {
+          "key": "abnormal_request_handling_rate",
+          "name": "异常请求正确处理率",
+          "direction": "higher",
+          "rule": "分子=范围内状态为 PASS 的案例数；分母=范围内全部已执行案例数。缺少故障注入环境的场景以 BLOCKED 计入分母但不计入分子。",
+          "evidence_source": "TestCaseRun.status + EvaluationResult + 原始 SSE/观测/截图证据",
+          "numerator": 4,
+          "denominator": 8,
+          "rate": 50.0,
+          "status_counts": {
+            "PASS": 4,
+            "FAIL": 2,
+            "BLOCKED": 2,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 8,
+          "evaluated_total": 6,
+          "not_evaluated_total": 2,
+          "detail": ""
+        },
+        {
+          "key": "unnecessary_model_call_rate",
+          "name": "不必要模型调用比例",
+          "direction": "lower",
+          "rule": "分子=范围内任一步观测模型调用数超过该步 max_model_calls 的案例数；分母=范围内至少一步模型调用数可观测的案例数（不可观测不计入分母）。",
+          "evidence_source": "observability model_calls.summary.diagnostics.model_calls + 场景 steps.max_model_calls",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status_counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "ERROR": 0
+          },
+          "scope_total": 0,
+          "evaluated_total": 0,
+          "not_evaluated_total": 0,
+          "detail": "范围内共 0 例，仅 0 例模型调用数可观测"
+        }
+      ],
+      "recovery": {
+        "policy": "页面刷新恢复与 SSE 断线游标续接分别计算；分子仅统计 PASS 且对应恢复证据核验通过的已判定案例；BLOCKED/ERROR/SKIPPED 排除出分母并单独列出；不得以刷新恢复替代 SSE 断线续接。",
+        "metrics": [
+          {
+            "key": "browser_refresh_recovery_rate",
+            "name": "浏览器刷新后的对话恢复成功率",
+            "direction": "higher",
+            "rule": "范围=包含 reload_after 步骤的刷新恢复场景；分子=PASS 且所有刷新步骤 reload_evidence 显示 assistant_messages>=1 且正文非空；分母=范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。",
+            "evidence_source": "step_results.browser.reload_evidence + step-N-after-reload.png + observability 链路 + TestCaseRun.status/EvaluationResult",
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 100.0,
+            "status_counts": {
+              "PASS": 1,
+              "FAIL": 0,
+              "BLOCKED": 0,
+              "SKIPPED": 0,
+              "ERROR": 0
+            },
+            "excluded_status_counts": {
+              "BLOCKED": 0,
+              "ERROR": 0,
+              "SKIPPED": 0
+            },
+            "scope_total": 1,
+            "evaluated_total": 1,
+            "not_evaluated_total": 0,
+            "detail": "分母仅包含 PASS/FAIL 已判定案例；BLOCKED/ERROR/SKIPPED 不计入通过且单独列出"
+          },
+          {
+            "key": "sse_cursor_resume_rate",
+            "name": "SSE断线后按事件游标续接成功率",
+            "direction": "higher",
+            "rule": "范围=包含 sse_disconnect_after_text_delta 步骤的真实浏览器 SSE 断线场景；分子=PASS 且 browser_sse_resumed 全部核验项通过（已注入断线、断点前已收到正文增量、消费游标>0、重连续接 since>=消费游标且事件有序无重复、增量合并正文完整、会话消息唯一、服务端终态 completed）；分母=范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。不得以页面刷新场景替代本指标。",
+            "evidence_source": "browser.chat_streams(injectedCut/cutBeforeDone/lastEventId/deltaText) + browser.turn_event_streams(since/eventIds/sawTerminal/deltaText) + browser.server_history + sse-metrics.json + reconnect-metrics.json + playwright-trace.zip + network-summary.json",
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "status_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "BLOCKED": 0,
+              "SKIPPED": 0,
+              "ERROR": 0
+            },
+            "excluded_status_counts": {
+              "BLOCKED": 0,
+              "ERROR": 0,
+              "SKIPPED": 0
+            },
+            "scope_total": 0,
+            "evaluated_total": 0,
+            "not_evaluated_total": 0,
+            "detail": "分母仅包含 PASS/FAIL 已判定案例；BLOCKED/ERROR/SKIPPED 不计入通过且单独列出"
+          },
+          {
+            "key": "conversation_recovery_success_rate",
+            "name": "统一恢复成功率",
+            "direction": "higher",
+            "rule": "范围=浏览器刷新恢复场景∪SSE断线游标续接场景；分子=状态为 PASS 且每个所属恢复类型的证据核验均通过的案例数；分母=恢复范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。",
+            "evidence_source": "刷新恢复证据 + SSE 断线游标续接证据（分别核验，不相互替代）",
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 100.0,
+            "status_counts": {
+              "PASS": 1,
+              "FAIL": 0,
+              "BLOCKED": 0,
+              "SKIPPED": 0,
+              "ERROR": 0
+            },
+            "excluded_status_counts": {
+              "BLOCKED": 0,
+              "ERROR": 0,
+              "SKIPPED": 0
+            },
+            "scope_total": 1,
+            "evaluated_total": 1,
+            "not_evaluated_total": 0,
+            "detail": "分母仅包含 PASS/FAIL 已判定案例；BLOCKED/ERROR/SKIPPED 不计入通过且单独列出"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "76d2465f-fa26-4a4e-b89d-2902c45c7f24",
+          "scenario_code": "CONV-ABNORMAL-002",
+          "scenario_title": "刷新后继续独立追问",
+          "category": "异常恢复",
+          "status": "PASS",
+          "failure_category": null,
+          "failure_message": null,
+          "duration_ms": 10532,
+          "total_tokens": 5296,
+          "trace_id": "qa-05c59f7c-76d2465f-2-105feab2",
+          "conversation_id": "ca90aeeb-74ef-42d7-881f-cd491373ce77"
+        },
+        {
+          "id": "04dc578b-1052-4772-8186-759dc833a741",
+          "scenario_code": "CONV-ABNORMAL-003",
+          "scenario_title": "用户取消流式请求收尾",
+          "category": "异常恢复",
+          "status": "PASS",
+          "failure_category": null,
+          "failure_message": null,
+          "duration_ms": 2920,
+          "total_tokens": 0,
+          "trace_id": "qa-05c59f7c-04dc578b-1-ec2d09c8",
+          "conversation_id": "880d7002-2b19-48a9-a560-2742687f89c5"
+        },
+        {
+          "id": "dccd295f-16e7-4730-8fc2-f17a78353a52",
+          "scenario_code": "CONV-ABNORMAL-004",
+          "scenario_title": "重复发送相同问题保持幂等",
+          "category": "异常恢复",
+          "status": "PASS",
+          "failure_category": null,
+          "failure_message": null,
+          "duration_ms": 10660,
+          "total_tokens": 5220,
+          "trace_id": "qa-05c59f7c-dccd295f-2-46875dd7",
+          "conversation_id": "8d03bf5a-2a3b-47ed-906c-64cafd96022d"
+        },
+        {
+          "id": "532c1994-86aa-4d18-ae76-7369fb88a5ff",
+          "scenario_code": "CONV-ABNORMAL-005",
+          "scenario_title": "模型预算耗尽故障注入",
+          "category": "异常恢复",
+          "status": "BLOCKED",
+          "failure_category": "environment_requirement_missing",
+          "failure_message": "缺少环境要求: fault_injection",
+          "duration_ms": null,
+          "total_tokens": 0,
+          "trace_id": null,
+          "conversation_id": null
+        },
+        {
+          "id": "13f412d7-b07b-40f1-9c14-3f990c463792",
+          "scenario_code": "CONV-ABNORMAL-006",
+          "scenario_title": "工具失败后正确收尾",
+          "category": "异常恢复",
+          "status": "PASS",
+          "failure_category": null,
+          "failure_message": null,
+          "duration_ms": 2278,
+          "total_tokens": 0,
+          "trace_id": "qa-05c59f7c-13f412d7-1-82982edf",
+          "conversation_id": "83cf6e73-bc3e-43ae-b38c-ed826c6d8c73"
+        },
+        {
+          "id": "6dad54e6-7575-4112-afb5-920a5ed73334",
+          "scenario_code": "CONV-ABNORMAL-007",
+          "scenario_title": "编排审批流程正常收尾",
+          "category": "异常恢复",
+          "status": "FAIL",
+          "failure_category": "task_error",
+          "failure_message": "步骤1:创建Task: 预期 True，实际 False",
+          "duration_ms": 2241,
+          "total_tokens": 0,
+          "trace_id": "qa-05c59f7c-6dad54e6-1-49e041bf",
+          "conversation_id": "d95981c2-a446-4752-95bb-8cf69762254c"
+        },
+        {
+          "id": "2c2f5b87-33a8-47ac-b639-215f4b75c7df",
+          "scenario_code": "CONV-ABNORMAL-008",
+          "scenario_title": "信息不完整请求澄清",
+          "category": "异常恢复",
+          "status": "FAIL",
+          "failure_category": "routing_error",
+          "failure_message": "步骤1:不创建Run: 预期 False，实际 True",
+          "duration_ms": 2229,
+          "total_tokens": 0,
+          "trace_id": "qa-05c59f7c-2c2f5b87-1-f2909f9e",
+          "conversation_id": "60bdde4c-cbc1-486f-82a7-1e30d6806df6"
+        },
+        {
+          "id": "86a67a04-5b14-43a7-8a78-404c721f7324",
+          "scenario_code": "CONV-ABNORMAL-010",
+          "scenario_title": "浏览器同键幂等重试",
+          "category": "异常恢复",
+          "status": "BLOCKED",
+          "failure_category": "environment_requirement_missing",
+          "failure_message": "缺少环境要求: browser_idempotency_hook",
+          "duration_ms": null,
+          "total_tokens": 0,
+          "trace_id": null,
+          "conversation_id": null
+        },
+        {
+          "id": "98802f19-50c2-4d8e-a913-f3e1ab1c17b1",
+          "scenario_code": "CONV-STREAM-001",
+          "scenario_title": "普通问答正常流式终态",
+          "category": "流式响应与终态",
+          "status": "PASS",
+          "failure_category": null,
+          "failure_message": null,
+          "duration_ms": 5463,
+          "total_tokens": 2534,
+          "trace_id": "qa-05c59f7c-98802f19-1-4abd9c6e",
+          "conversation_id": "c8a965f2-27ec-4729-95b8-845bdb823c46"
+        },
+        {
+          "id": "b9e37560-1fe2-41f3-8ec1-25a542628e7f",
+          "scenario_code": "CONV-STREAM-002",
+          "scenario_title": "天气工具流式完成",
+          "category": "流式响应与终态",
+          "status": "PASS",
+          "failure_category": null,
+          "failure_message": null,
+          "duration_ms": 5408,
+          "total_tokens": 3050,
+          "trace_id": "qa-05c59f7c-b9e37560-1-2dbd7282",
+          "conversation_id": "0fbf47b5-9f41-4411-9da4-e28b08ca702e"
+        }
+      ]
+    },
+    "recent_runs": [
+      {
+        "id": "05c59f7c-8d3d-4341-87b0-4e78a4d69d76",
+        "name": "Conversation 专项剩余90项 Batch 01：异常恢复+流式",
+        "status": "completed",
+        "target_base_url": "http://127.0.0.1:18085",
+        "target_sha": "d95afcce39bba456f1938f4a61a74eda551515cf",
+        "total_cases": 10,
+        "passed_cases": 6,
+        "failed_cases": 2,
+        "blocked_cases": 2,
+        "skipped_cases": 0,
+        "error_cases": 0,
+        "started_at": "2026-12-24T18:14:36.739071+08:00",
+        "finished_at": "2026-12-24T18:15:18.571068+08:00",
+        "created_at": "2026-12-24T18:14:36.717259+08:00"
+      },
+      {
+        "id": "958ec047-df87-4920-95c9-3a66604092a0",
+        "name": "Conversation 专项 SSE断线游标续接验证 v3（CONV-ABNORMAL-009）",
+        "status": "completed",
+        "target_base_url": "http://127.0.0.1:18085",
+        "target_sha": "d95afcce39bba456f1938f4a61a74eda551515cf",
+        "total_cases": 1,
+        "passed_cases": 1,
+        "failed_cases": 0,
+        "blocked_cases": 0,
+        "skipped_cases": 0,
+        "error_cases": 0,
+        "started_at": "2026-12-24T18:13:18.984016+08:00",
+        "finished_at": "2026-12-24T18:13:45.918343+08:00",
+        "created_at": "2026-12-24T18:13:18.963525+08:00"
+      },
+      {
+        "id": "f08e8fa2-c6a4-462e-a530-f5736fef56f7",
+        "name": "Conversation 专项 SSE断线游标续接验证 v2（CONV-ABNORMAL-009）",
+        "status": "completed",
+        "target_base_url": "http://127.0.0.1:18085",
+        "target_sha": "d95afcce39bba456f1938f4a61a74eda551515cf",
+        "total_cases": 1,
+        "passed_cases": 0,
+        "failed_cases": 1,
+        "blocked_cases": 0,
+        "skipped_cases": 0,
+        "error_cases": 0,
+        "started_at": "2026-12-24T18:11:25.896087+08:00",
+        "finished_at": "2026-12-24T18:11:50.913903+08:00",
+        "created_at": "2026-12-24T18:11:25.875758+08:00"
+      }
+    ],
+    "open_defects": [
+      {
+        "id": "03073886-1d0f-4aed-997a-b9dbaadeb603",
+        "bug_code": "BUG-20261224-B3A389",
+        "title": "[NEXUS QA] CONV-ABNORMAL-007 编排审批流程正常收尾 失败：步骤1:创建Task",
+        "severity": "P2",
+        "status": "new",
+        "scenario_code": "CONV-ABNORMAL-007",
+        "case_run_id": "6dad54e6-7575-4112-afb5-920a5ed73334"
+      },
+      {
+        "id": "670af4fa-6a7f-4752-8278-47cdae6b90c4",
+        "bug_code": "BUG-20261224-938578",
+        "title": "[NEXUS QA] CONV-ABNORMAL-008 信息不完整请求澄清 失败：步骤1:不创建Run",
+        "severity": "P1",
+        "status": "new",
+        "scenario_code": "CONV-ABNORMAL-008",
+        "case_run_id": "2c2f5b87-33a8-47ac-b639-215f4b75c7df"
+      }
+    ]
+  }
+}

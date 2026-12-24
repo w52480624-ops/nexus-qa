@@ -1,5 +1,7 @@
 # NEXUS Conversation 专项 · 首轮 10 项代表场景真实浏览器测试报告
 
+> 说明：本文件保留试点 10 项历史报告；全部 100 项及恢复成功率分项口径见 `docs/14-conversation-full-report.md` 与 `docs/15-conversation-recovery-risks.md`。
+
 - 报告时间：2026-12-24（Asia/Shanghai）
 - QA 仓库：`/Users/wangchao/nexus-qa`
 - 目标环境：`http://127.0.0.1:18085`（隔离集成目标，组合 `d95afcce39bba456f1938f4a61a74eda551515cf` = PR #19 候选 `2f30333` + QA 观测 `3083b77`，运行时构建 `aa732c95f3ff`）

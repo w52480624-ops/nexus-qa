@@ -152,7 +152,7 @@ RECOVERY_METRIC_DEFINITIONS: list[dict[str, Any]] = [
         "scope_key": "sse_cursor_resume",
         "name": "SSE断线后按事件游标续接成功率",
         "direction": "higher",
-        "rule": "范围=包含 sse_disconnect_after_text_delta 步骤的真实浏览器 SSE 断线场景；分子=PASS 且 browser_sse_resumed 全部核验项通过（已注入断线、断点前已收到正文增量、消费游标>0、重连续接 since>=消费游标且事件有序无重复、增量合并正文完整、会话消息唯一、服务端终态 completed）；分母=范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。不得以页面刷新场景替代本指标。",
+        "rule": "范围=包含 sse_disconnect_after_text_delta 步骤的真实浏览器 SSE 断线场景；分子=PASS 且 browser_sse_resumed 全部核验项通过（已注入断线且断点前收到正文增量、消费游标>0、存在 since>0 的游标续接且起点不跳过已消费位置/事件均大于 since/游标推进、消费事件并集与 NEXUS turn_events 完整一致、重复事件去重且渲染无重复、最终正文/服务端内容完整、会话消息唯一、刷新后历史完整、服务端终态 completed）；分母=范围内状态为 PASS/FAIL 的已判定案例数；BLOCKED/ERROR/SKIPPED 排除出分子分母并单独列出。不得以页面刷新场景替代本指标。",
         "evidence_source": "browser.chat_streams(injectedCut/cutBeforeDone/lastEventId/deltaText) + browser.turn_event_streams(since/eventIds/sawTerminal/deltaText) + browser.server_history + sse-metrics.json + reconnect-metrics.json + playwright-trace.zip + network-summary.json",
     },
     {
@@ -413,7 +413,12 @@ def _sse_resume_ok(ctx: dict[str, Any]) -> bool:
     for idx in indices:
         if idx >= len(results):
             return False
-        check = browser_sse_resumed_checks(results[idx])
+        step_result = dict(results[idx]) if isinstance(results[idx], dict) else {}
+        if not isinstance(step_result.get("chain"), dict):
+            chain = _chain_for(ctx, idx)
+            if chain is not None:
+                step_result["chain"] = chain
+        check = browser_sse_resumed_checks(step_result)
         if not check.get("ok"):
             return False
     return True
@@ -1054,3 +1059,250 @@ def build_conversation_report(
             for case in cases
         ]
     return report
+
+
+def build_full_conversation_report(
+    db: Session, *, pilot_run_id: str = "3338b1fd-adea-40d5-9d20-84bf99ddfd2d"
+) -> dict[str, Any]:
+    """汇总全部 100 个 Conversation 场景的最新执行状态、指标、恢复率、缺陷与预算。"""
+    scenarios = list(
+        (
+            db.execute(
+                select(Scenario)
+                .where(Scenario.scenario_code.like(f"{CONVERSATION_CODE_PREFIX}%"))
+                .order_by(Scenario.scenario_code)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    scenario_codes = [item.scenario_code for item in scenarios]
+    # 取每个场景最新一次执行记录（按所属 Run 创建时间倒序）
+    candidates = list(
+        (
+            db.execute(
+                select(TestCaseRun, TestRun)
+                .join(TestRun, TestRun.id == TestCaseRun.run_id)
+                .where(TestCaseRun.scenario_code.in_(scenario_codes))
+                .order_by(TestRun.created_at.desc(), TestCaseRun.created_at.desc())
+            )
+        ).all()
+    )
+    latest_by_code: dict[str, tuple[TestCaseRun, TestRun]] = {}
+    for case, run in candidates:
+        if case.scenario_code not in latest_by_code:
+            latest_by_code[case.scenario_code] = (case, run)
+    contexts = [_case_context(db, case) for case, _run in latest_by_code.values()]
+    metrics = _compute_metrics(contexts) if contexts else _empty_metrics()
+    recovery_metrics = _compute_recovery_metrics(contexts) if contexts else _empty_recovery_metrics()
+    # 分类覆盖
+    category_rows = []
+    for category in sorted({item.category for item in scenarios}):
+        codes = [item.scenario_code for item in scenarios if item.category == category]
+        counts = Counter(
+            str(latest_by_code[code][0].status or "未执行").upper()
+            if code in latest_by_code
+            else "NOT_RUN"
+            for code in codes
+        )
+        category_rows.append(
+            {
+                "category": category,
+                "total": len(codes),
+                "PASS": counts.get("PASS", 0),
+                "FAIL": counts.get("FAIL", 0),
+                "BLOCKED": counts.get("BLOCKED", 0),
+                "ERROR": counts.get("ERROR", 0),
+                "SKIPPED": counts.get("SKIPPED", 0),
+                "NOT_RUN": counts.get("NOT_RUN", 0),
+                "pass_rate": round(counts.get("PASS", 0) / len(codes) * 100, 2)
+                if codes
+                else None,
+            }
+        )
+    # 最新用例明细
+    cases_out = []
+    for scenario in scenarios:
+        if scenario.scenario_code not in latest_by_code:
+            cases_out.append(
+                {
+                    "scenario_code": scenario.scenario_code,
+                    "scenario_title": scenario.title,
+                    "category": scenario.category,
+                    "current_scenario_version": scenario.current_version,
+                    "status": "NOT_RUN",
+                }
+            )
+            continue
+        case, run = latest_by_code[scenario.scenario_code]
+        artifacts = list(
+            (
+                db.execute(
+                    select(EvidenceArtifact).where(EvidenceArtifact.case_run_id == case.id)
+                )
+            )
+            .scalars()
+            .all()
+        )
+        defect = db.scalar(
+            select(Defect).where(Defect.case_run_id == case.id).order_by(Defect.created_at.desc())
+        )
+        cases_out.append(
+            {
+                "scenario_code": scenario.scenario_code,
+                "scenario_title": scenario.title,
+                "category": scenario.category,
+                "case_run_id": str(case.id),
+                "current_scenario_version": scenario.current_version,
+                "executed_scenario_version": case.scenario_version,
+                "status": case.status,
+                "run_id": str(run.id),
+                "run_name": run.name,
+                "failure_category": case.failure_category,
+                "failure_message": case.failure_message,
+                "duration_ms": case.duration_ms,
+                "total_tokens": case.total_tokens,
+                "trace_id": case.trace_id,
+                "conversation_id": case.conversation_id,
+                "evidence_dir": str(
+                    Path(settings_evidence_dir()) / str(run.id) / str(case.id)
+                ),
+                "artifact_counts": dict(Counter(item.kind for item in artifacts)),
+                "defect_code": defect.bug_code if defect else None,
+                "defect_status": defect.status if defect else None,
+            }
+        )
+    # 批次与运行记录（含试点、重试和诊断运行）
+    conv_runs = list(
+        (
+            db.execute(
+                select(TestRun)
+                .join(TestCaseRun, TestCaseRun.run_id == TestRun.id)
+                .where(TestCaseRun.scenario_code.like(f"{CONVERSATION_CODE_PREFIX}%"))
+                .order_by(TestRun.created_at.asc())
+            )
+        )
+        .scalars()
+        .all()
+    )
+    seen_runs: set[str] = set()
+    runs_out = []
+    for run in conv_runs:
+        if str(run.id) in seen_runs:
+            continue
+        seen_runs.add(str(run.id))
+        run_cases = list(
+            (
+                db.execute(
+                    select(TestCaseRun)
+                    .where(
+                        TestCaseRun.run_id == run.id,
+                        TestCaseRun.scenario_code.like(f"{CONVERSATION_CODE_PREFIX}%"),
+                    )
+                    .order_by(TestCaseRun.scenario_code)
+                )
+            )
+            .scalars()
+            .all()
+        )
+        runs_out.append(
+            {
+                "run_id": str(run.id),
+                "name": run.name,
+                "status": run.status,
+                "target_base_url": run.target_base_url,
+                "target_sha": run.target_sha,
+                "created_at": run.created_at.isoformat() if run.created_at else None,
+                "started_at": run.started_at.isoformat() if run.started_at else None,
+                "finished_at": run.finished_at.isoformat() if run.finished_at else None,
+                "total_cases": run.total_cases,
+                "passed_cases": run.passed_cases,
+                "failed_cases": run.failed_cases,
+                "blocked_cases": run.blocked_cases,
+                "skipped_cases": run.skipped_cases,
+                "error_cases": run.error_cases,
+                "total_tokens": run.total_tokens,
+                "total_duration_ms": run.total_duration_ms,
+                "scenario_codes": [item.scenario_code for item in run_cases],
+                "evidence_dir": str(Path(settings_evidence_dir()) / str(run.id)),
+            }
+        )
+    defects = list(
+        (
+            db.execute(
+                select(Defect)
+                .where(Defect.scenario_code.like(f"{CONVERSATION_CODE_PREFIX}%"))
+                .order_by(Defect.created_at.desc())
+            )
+        )
+        .scalars()
+        .all()
+    )
+    pilot_cases = [
+        item
+        for item in cases_out
+        if item.get("run_id") == pilot_run_id
+    ]
+    remaining_cases = [item for item in cases_out if item.get("run_id") != pilot_run_id]
+    def _counts(items):
+        counts = Counter(str(item.get("status") or "NOT_RUN").upper() for item in items)
+        return {key: counts.get(key, 0) for key in ("PASS", "FAIL", "BLOCKED", "SKIPPED", "ERROR", "NOT_RUN") if counts.get(key, 0) or key in ("PASS", "FAIL", "BLOCKED", "SKIPPED", "ERROR")}
+    return {
+        "generated_at": datetime.now(UTC).isoformat(),
+        "evaluator_version": EVALUATOR_VERSION,
+        "suite": {
+            "name": SUITE_NAME,
+            "description": SUITE_DESCRIPTION,
+            "expected_count": 100,
+            "scenario_count": len(scenarios),
+        },
+        "coverage": {
+            "total_scenarios": len(scenarios),
+            "status_counts": _counts(cases_out),
+            "pass_rate": round(
+                sum(1 for item in cases_out if str(item.get("status")).upper() == "PASS")
+                / max(1, len(scenarios))
+                * 100,
+                2,
+            ),
+            "policy": "PASS 仅统计真实浏览器执行且有证据的 PASS；BLOCKED/ERROR/SKIPPED/NOT_RUN 不计入通过",
+        },
+        "pilot_vs_remaining": {
+            "pilot_run_id": pilot_run_id,
+            "pilot_count": len(pilot_cases),
+            "pilot_status_counts": _counts(pilot_cases),
+            "remaining_count": len(remaining_cases),
+            "remaining_status_counts": _counts(remaining_cases),
+            "pilot_codes": [item["scenario_code"] for item in pilot_cases],
+        },
+        "category_coverage": category_rows,
+        "metrics": metrics,
+        "recovery": {
+            "policy": "页面刷新恢复与 SSE 断线游标续接分别计算；分子仅统计 PASS 且对应恢复证据核验通过的已判定案例；BLOCKED/ERROR/SKIPPED 排除出分母并单独列出；不得以刷新恢复替代 SSE 断线续接。",
+            "metrics": recovery_metrics,
+        },
+        "runs": runs_out,
+        "cases": cases_out,
+        "defects": [
+            {
+                "bug_code": item.bug_code,
+                "scenario_code": item.scenario_code,
+                "severity": item.severity,
+                "status": item.status,
+                "title": item.title,
+                "run_id": str(item.run_id) if item.run_id else None,
+                "case_run_id": str(item.case_run_id) if item.case_run_id else None,
+                "fixed_version": item.fixed_version,
+                "regression_result": item.regression_result or {},
+                "created_at": item.created_at.isoformat() if item.created_at else None,
+            }
+            for item in defects
+        ],
+    }
+
+
+def settings_evidence_dir() -> str:
+    from app.config import settings
+
+    return str(settings.qa_evidence_dir)
+
