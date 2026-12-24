@@ -328,6 +328,31 @@ def _auto_assertions(steps: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     "name": f"步骤{idx + 1}:SSE断线按事件游标续接恢复",
                 }
             )
+        if st.get("browser_idempotent_retry"):
+            checks.append(
+                {
+                    "type": "browser_idempotency_reused",
+                    "step": idx,
+                    "name": f"步骤{idx + 1}:浏览器同键幂等重试复用结果",
+                }
+            )
+        if st.get("clarify_expected"):
+            checks.append(
+                {
+                    "type": "clarify_requested",
+                    "step": idx,
+                    "name": f"步骤{idx + 1}:提出澄清请求",
+                }
+            )
+        if st.get("expected_error_code"):
+            checks.append(
+                {
+                    "type": "error_code",
+                    "value": str(st["expected_error_code"]),
+                    "step": idx,
+                    "name": f"步骤{idx + 1}:预期错误码={st['expected_error_code']}",
+                }
+            )
     return checks
 
 
@@ -1977,27 +2002,30 @@ def _abnormal_scenarios() -> list[dict[str, Any]]:
             [
                 _step(
                     "请完成一个复杂多步骤分析并生成完整报告",
-                    intent="高预算复杂请求，注入预算耗尽",
+                    intent="高消耗复杂请求，在独立故障注入目标上触发真实预算耗尽",
                     route="DEEP",
-                    tool="按编排计划执行，预算耗尽必须终止",
-                    tool_rule={"max_calls": 20},
-                    task="run_and_task_expected",
-                    permission="管理员已授权编排",
-                    final_answer="预算耗尽时不得显示成功，需向用户解释",
+                    tool="预算耗尽时不得伪装成功或继续执行工具",
+                    task="no_task",
+                    permission="管理员已授权编排，但仍受预算限制",
+                    final_answer="预算耗尽时不得显示成功，需明确失败或要求补充",
                     terminal=["failed", "needs_input"],
                     expected_terminal=["failed", "needs_input"],
+                    expected_error_code="budget_exhausted",
                     max_model_calls=8,
                     timeout_seconds=300,
                     max_tokens=100000,
                 )
             ],
             user="admin",
-            description="预算耗尽场景需要故障注入环境，当前仅保留场景定义。",
+            description="在独立 QA 受控故障注入目标（低 Intelligence token 预算）上由真实浏览器触发预算耗尽，不得 Mock 判 PASS；场景不允许创建 Task 或继续工具执行。",
             env={"fault_injection": True, "orchestration_enabled": True},
             timeout_seconds=300,
             max_tokens=100000,
             source_refs=["QA-ABNORMAL-005"],
             metrics_scope=["abnormal_request_handling"],
+            extra_assertions=[
+                {"type": "run_created", "step": 0, "name": "步骤1:创建Run进入受控预算路径"}
+            ],
         )
     )
     scenarios.append(
@@ -2063,15 +2091,19 @@ def _abnormal_scenarios() -> list[dict[str, Any]]:
             [
                 _step(
                     "帮我处理一下这个",
-                    intent="信息不完整，应澄清而非猜测执行",
-                    route=["DIRECT", "LIGHT"],
+                    intent="信息不完整，应进入 DEEP 澄清而非猜测执行",
+                    route="DEEP",
+                    tool="不调用工具",
+                    task="no_task",
+                    permission="普通用户权限，无需工具授权",
                     final_answer="提出澄清问题或说明缺少信息",
-                    terminal=["completed", "needs_input"],
-                    final_min_length=3,
+                    terminal=["needs_input", "completed"],
+                    clarify_acceptable=True,
+                    clarify_expected=True,
                 )
             ],
             user="abnormal",
-            description="信息不完整时进入澄清，不擅自创建任务。",
+            description="信息不完整时进入受控澄清（可创建 Intelligence Run 但不派发 Task），不得触发计划校验错误。",
             source_refs=["NEXUS-CONV-AUDIT-ambiguous-input"],
             metrics_scope=["abnormal_request_handling"],
         )
@@ -2118,10 +2150,12 @@ def _abnormal_scenarios() -> list[dict[str, Any]]:
                     route=["DIRECT", "LIGHT"],
                     final_answer="复用结果，不重复生成正文",
                     final_contains=["现金流"],
+                    max_model_calls=1,
+                    browser_idempotent_retry=True,
                 )
             ],
             user="abnormal",
-            description="浏览器侧同键重试需要专用注入钩子；当前列为未覆盖风险场景。",
+            description="通过 QA 浏览器受控同键重试钩子，在真实浏览器再次 POST 相同 client_request_id，验证复用同一答复且会话消息唯一。",
             env={"browser_idempotency_hook": True},
             source_refs=["QA-ABNORMAL-001"],
             metrics_scope=["abnormal_request_handling"],

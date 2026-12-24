@@ -7,7 +7,7 @@ from typing import Any
 
 import httpx
 
-EVALUATOR_VERSION = "1.2-conversation-recovery-20261224"
+EVALUATOR_VERSION = "1.3-tool-dedupe-20261224"
 EVALUATOR = f"rules@{EVALUATOR_VERSION}"
 
 def _normalize_conversation_text(text: str) -> str:
@@ -277,6 +277,46 @@ def _tasks_section_conflict(chain: dict[str, Any] | None, label: str) -> str | N
     return None
 
 
+def _tool_item_keys(item: dict[str, Any]) -> set[tuple[Any, ...]]:
+    """跨来源（task_steps/tool_intents/tool_invocations）识别同一次工具调用的键。"""
+    tool = str(item.get("tool_name") or "")
+    if not tool:
+        return set()
+    keys: set[tuple[Any, ...]] = set()
+    call_id = item.get("call_id")
+    if call_id:
+        keys.add(("call", str(call_id), tool))
+    seq = item.get("step_seq")
+    if seq is None:
+        seq = item.get("seq")
+    if seq is not None:
+        try:
+            seq_value: Any = int(seq)
+        except (TypeError, ValueError):
+            seq_value = str(seq)
+        execution_id = item.get("execution_id")
+        if execution_id:
+            keys.add(("exec", str(execution_id), seq_value, tool))
+        task_id = item.get("task_id")
+        if task_id:
+            keys.add(("task", str(task_id), seq_value, tool))
+    return keys
+
+
+def _dedupe_tool_items(items: list[Any]) -> list[dict[str, Any]]:
+    seen: set[tuple[Any, ...]] = set()
+    result: list[dict[str, Any]] = []
+    for raw in items:
+        if not isinstance(raw, dict):
+            continue
+        keys = _tool_item_keys(raw)
+        if keys and keys & seen:
+            continue
+        seen.update(keys)
+        result.append(raw)
+    return result
+
+
 def _tool_items(chain: dict[str, Any] | None) -> tuple[list[dict[str, Any]] | None, str | None]:
     block, reason = _section_observed(chain, "tool_calls", "工具调用")
     if reason:
@@ -284,7 +324,7 @@ def _tool_items(chain: dict[str, Any] | None) -> tuple[list[dict[str, Any]] | No
     assert block is not None
     if "items" not in block or not isinstance(block["items"], list):
         return None, "tool_calls.items 字段缺失或不是列表，无法确认工具调用结果"
-    return block["items"], None
+    return _dedupe_tool_items(block["items"]), None
 
 
 
@@ -359,6 +399,36 @@ def _actual_for_assertion(
         if reason:
             return _observation_missing(reason)
         return len(items or []), "tool_error", None
+    if atype == "browser_idempotency_reused":
+        if not step_result:
+            return _observation_missing("步骤结果缺失，无法确认浏览器同键幂等重试")
+        mode = str(step_result.get("execution_mode") or "")
+        if mode == "api":
+            return _observation_missing("API 模式未采集浏览器同键幂等重试证据")
+        browser = step_result.get("browser")
+        if not isinstance(browser, dict):
+            return _observation_missing("浏览器证据区块缺失，无法确认同键幂等重试")
+        retry = browser.get("idempotent_retry")
+        history = browser.get("server_history")
+        if not isinstance(retry, dict):
+            return _observation_missing("browser.idempotent_retry 证据缺失")
+        history = history if isinstance(history, dict) else {}
+        chain = step_result.get("chain") if isinstance(step_result.get("chain"), dict) else {}
+        final_text = str(_dig(chain, "final_response", "content", default="") or "")
+        checks = {
+            "browser_retry_executed": bool(retry.get("same_client_request_id")),
+            "retry_http_200": retry.get("status") == 200,
+            "retry_done_present": retry.get("done_present") is True,
+            "same_reply_reused": bool(retry.get("same_as_primary"))
+            and bool(retry.get("reply_content"))
+            and (not final_text or retry.get("reply_content") == final_text),
+            "message_unique": bool(
+                history.get("user_messages") == 1
+                and history.get("assistant_messages") == 1
+                and str(history.get("latest_assistant_content") or "").strip()
+            ),
+        }
+        return {"ok": all(checks.values()), "checks": checks, "summary": {"retry": retry, "server_history": {"user_messages": history.get("user_messages"), "assistant_messages": history.get("assistant_messages")}}}, "recovery_error", None
     if atype == "browser_sse_resumed":
         if not step_result:
             return _observation_missing("步骤结果缺失，无法确认 SSE 断线续接证据")
@@ -646,7 +716,7 @@ def check_assertion(
             and int(actual.get("assistant_messages") or 0) >= 1
             and bool(str(actual.get("last_assistant_text") or "").strip())
         )
-    elif atype == "browser_sse_resumed":
+    elif atype in {"browser_sse_resumed", "browser_idempotency_reused"}:
         passed = isinstance(actual, dict) and actual.get("ok") is True
     elif atype == "max_steps":
         passed = actual <= int(expected)

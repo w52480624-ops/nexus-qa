@@ -137,3 +137,47 @@ def test_numeric_final_contains_ignores_thousands_separator():
         steps=[_step(chain)],
     )
     assert result["status"] == "PASS"
+
+
+def test_tool_call_count_dedupes_steps_and_invocation_ledger():
+    items = [
+        {
+            "source": "task_steps",
+            "execution_id": "exec-1",
+            "task_id": "task-1",
+            "seq": 1,
+            "tool_name": "system_now",
+        },
+        {
+            "source": "tool_invocations",
+            "execution_id": "exec-1",
+            "step_seq": 1,
+            "tool_name": "system_now",
+        },
+        {
+            "source": "task_steps",
+            "execution_id": "exec-1",
+            "task_id": "task-1",
+            "seq": 2,
+            "tool_name": "system_calc",
+        },
+        {
+            "source": "tool_invocations",
+            "execution_id": "exec-1",
+            "step_seq": 2,
+            "tool_name": "system_calc",
+        },
+        {
+            "source": "tool_invocations",
+            "execution_id": None,
+            "step_seq": None,
+            "tool_name": "system_calc",
+        },
+    ]
+    chain = {**CHAIN, "tool_calls": {"status": "observed", "items": items}}
+    result = _run(
+        [{"type": "max_tool_calls", "value": 3, "name": "工具次数上限"}],
+        steps=[_step(chain)],
+    )
+    assert result["status"] == "PASS"
+    assert result["evaluations"][0]["actual"] == 3

@@ -806,11 +806,93 @@ def run_browser_case(
                     else []
                 )
                 sse_metrics = new_chat_streams[-1] if new_chat_streams else None
+                idempotent_retry = None
+                if step.get("browser_idempotent_retry"):
+                    retry_body = dict(post_body) if isinstance(post_body, dict) else {}
+                    if not retry_body:
+                        retry_body = {
+                            "content": content,
+                            "client_request_id": client_request_id,
+                            "stream_schema_version": 2,
+                        }
+                        if conversation_id:
+                            retry_body["conversation_id"] = conversation_id
+                    retry_body.setdefault("client_request_id", client_request_id)
+                    retry_body.setdefault("stream_schema_version", 2)
+                    primary_final = str(
+                        ((chain or {}).get("final_response") or {}).get("content") or ""
+                    )
+                    try:
+                        retry_result = page.evaluate(
+                            """async (body) => {
+                              const resp = await fetch('/api/v1/chat/stream', {
+                                method: 'POST',
+                                credentials: 'include',
+                                headers: {
+                                  'Content-Type': 'application/json',
+                                  'Accept': 'text/event-stream',
+                                },
+                                body: JSON.stringify(body),
+                              });
+                              const text = await resp.text();
+                              return { status: resp.status, text };
+                            }""",
+                            retry_body,
+                        )
+                        retry_events: list[dict[str, Any]] = []
+                        for frame in str(retry_result.get("text") or "").split("\n\n"):
+                            for line in frame.splitlines():
+                                if not line.startswith("data:"):
+                                    continue
+                                raw = line[5:].strip()
+                                if not raw:
+                                    continue
+                                try:
+                                    parsed = json.loads(raw)
+                                except ValueError:
+                                    continue
+                                if isinstance(parsed, dict):
+                                    retry_events.append(parsed)
+                        done_event = next(
+                            (
+                                item
+                                for item in reversed(retry_events)
+                                if item.get("type") == "done"
+                            ),
+                            None,
+                        )
+                        retry_reply = str(
+                            ((done_event or {}).get("reply") or {}).get("content") or ""
+                        )
+                        idempotent_retry = {
+                            "same_client_request_id": True,
+                            "request_client_request_id": retry_body.get("client_request_id"),
+                            "status": retry_result.get("status"),
+                            "events_count": len(retry_events),
+                            "done_present": done_event is not None,
+                            "reply_content": retry_reply,
+                            "primary_reply_content": primary_final,
+                            "same_as_primary": bool(retry_reply)
+                            and retry_reply == primary_final,
+                            "event_types": [
+                                str(item.get("type") or "") for item in retry_events[-20:]
+                            ],
+                        }
+                    except Exception as exc:  # noqa: BLE001
+                        idempotent_retry = {
+                            "same_client_request_id": True,
+                            "request_client_request_id": retry_body.get("client_request_id"),
+                            "error": f"{type(exc).__name__}: {exc}",
+                        }
                 server_history = None
                 if (
                     observer_api is not None
                     and conversation_id
-                    and (step.get("sse_disconnect_after_text_delta") or step.get("reload_after"))
+                    and (
+                        step.get("sse_disconnect_after_text_delta")
+                        or step.get("reload_after")
+                        or step.get("browser_idempotent_retry")
+                    )
                 ):
                     try:
                         hist_resp = observer_api.get(
@@ -867,6 +949,7 @@ def run_browser_case(
                         "sse": sse_metrics,
                         "chat_streams": new_chat_streams,
                         "turn_event_streams": new_turn_streams,
+                        "idempotent_retry": idempotent_retry,
                         "server_history": server_history,
                     },
                 }
