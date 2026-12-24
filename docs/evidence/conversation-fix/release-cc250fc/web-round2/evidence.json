@@ -1,0 +1,402 @@
+{
+  "metadata": {
+    "entry": "formal_web_8000",
+    "round": 2,
+    "url": "http://127.0.0.1:8000",
+    "recorded_at": "2026-12-24T14:56:07.193908+00:00",
+    "backend": {
+      "version": "0.1.0",
+      "build": "db3d75e0822f",
+      "status": "ok"
+    },
+    "frontend": {
+      "entry_js": [
+        "/assets/index-B2fyndaQ.js"
+      ],
+      "asset_count": 36
+    },
+    "browser": {
+      "engine": "Google Chrome",
+      "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "mode": "headless Playwright"
+    },
+    "interaction_method": "真实 Chrome/Playwright 操作正式网页 8000 前端；未使用 QA 页面替代。",
+    "conversation": {
+      "conversation_id": "bf73ce5f-f841-4bcf-9185-2274808616bc",
+      "title": "17 乘以 23 等于多少？请直接给结果。",
+      "message_count": 14,
+      "messages": [
+        {
+          "role": "user",
+          "id": "6c6f0b2d-c0ec-4288-a9dd-a321a2a82c80",
+          "content_preview": "17 乘以 23 等于多少？请直接给结果。"
+        },
+        {
+          "role": "assistant",
+          "id": "b7608c2c-b333-454f-8cce-61e4a764277a",
+          "content_preview": "391"
+        },
+        {
+          "role": "user",
+          "id": "ea31e7ab-dfaf-480f-adb5-d755ea466f17",
+          "content_preview": "再加 100 是多少？"
+        },
+        {
+          "role": "assistant",
+          "id": "17380cdc-166d-4f6f-b0da-7c0db7b6ae49",
+          "content_preview": "491"
+        },
+        {
+          "role": "user",
+          "id": "28d76b1d-9e3b-487c-b9d3-3f2c0b114893",
+          "content_preview": "上海现在天气怎么样？"
+        },
+        {
+          "role": "assistant",
+          "id": "1523778b-345d-4d61-8cba-5d03c3400db6",
+          "content_preview": "上海今天（12 月 24 日）是阴雨天，气温不高：\n\n- 当前约 **7.8°C**，体感只有 **5.3°C**，湿度 97%，几乎湿透了\n- 气温全天在 **6.3～8.9°C** 之间，没有起伏\n- 降水概率 **100%**，是毛毛雨级别的持续小雨，风约 12 km/h\n\n提醒一点：**明天气温会明显下降**。上海明天最低只有 1.9°C，后天（26 日）则降到 -3.4°C、最高才 1.9°C，雨停转晴。也就是说这两天是湿冷，接下来两天转为干冷，降温幅度在 5～8°C。如果今天有户外安排或需要外出，建议今晚准备好防滑和保暖，尤其是明天早上路面湿滑、容易结冰。"
+        },
+        {
+          "role": "user",
+          "id": "00c112fa-ee40-4a16-9c5d-90bc8b7150cc",
+          "content_preview": "那后天呢？"
+        },
+        {
+          "role": "assistant",
+          "id": "577b2e12-73cc-4f35-b1fb-f22bd09c5d41",
+          "content_preview": "上海后天（12 月 26 日）：**雨停了，但大幅降温，全天都在冰点附近**。\n\n- 天气：阴天，降水概率 **0%**（前两天的连续降雨结束）\n- 气温：最低 **-3.4°C**，最高仅 **1.9°C**，比今天（6.3～8.9°C）低了约 8°C\n- 风：最大 16 km/h，不算大，但配合低温，体感会更冷\n\n需要注意的地方：低温、阴天，前两天的雨水会让路面和人行道残留水渍结冰，早上出门要防滑。这两天是典型的“雨转干冷”，体感比数字更难受，室外的水管、绿植和玻璃幕墙的低温影响也值得提前检查一下。"
+        },
+        {
+          "role": "user",
+          "id": "3fa5cc7a-3327-4c8b-bfa2-18c69eb44258",
+          "content_preview": "请从知识库「精度测试v2」检索一条文档内容并引用来源。"
+        },
+        {
+          "role": "assistant",
+          "id": "f3677857-e922-4a8b-941a-612001ed8f8d",
+          "content_preview": "知识库自动检索安全门禁尚未开启，普通会话不会访问知识库。"
+        },
+        {
+          "role": "user",
+          "id": "204b5a33-c8f3-4777-b231-bb78a82e3752",
+          "content_preview": "请读取文件 /tmp/nexus-web-round2-missing.txt 并返回内容。"
+        },
+        {
+          "role": "assistant",
+          "id": "c7176fda-3a49-47ad-9df8-2638cf545130",
+          "content_preview": "已授权的只读工具调用失败，请检查连接状态或稍后重试。"
+        },
+        {
+          "role": "user",
+          "id": "b83c0d8b-02e1-4495-8023-219f34a71761",
+          "content_preview": "请分步骤计算并核对：A产品11月销售额80万元、12月100万元；B产品11月50万元、12月45万元。请计算两款产品各自环比增速、合计环比增速，并给出简短经营建议，输出完整结论，不要写文件。"
+        },
+        {
+          "role": "assistant",
+          "id": "2ef7a576-9eb1-451d-a926-cd6f9bbcdf82",
+          "content_preview": "**计算过程（分步核对）**\n\n**1. A 产品环比**\n- 增量：100 − 80 = **+20 万元**\n- 增速：20 ÷ 80 = **+25.0%**\n\n**2. B 产品环比**\n- 增量：45 − 50 = **−5 万元**\n- 增速：−5 ÷ 50 = **−10.0%**\n\n**3. 合计环比，先加总再算增速，不能简单把两个增速相加**\n- 合计：11 月 80 + 50 = **130 万元**；12 月 100 + 45 = **145 万元**\n- 增量：+15 万元\n- 增速：15 ÷ 130 = **+11.54%**\n\n**交叉验证**：按各产品增量的加权贡献核对，A 产品贡献 120 ÷ 130 ≈ **+15.38 个百分点**，B 产品贡献 −5 ÷ 130 ≈ **−3.85 个百分点**；两者相加为 +11.53 个百分点，与 +11.54% 一致，已保留小数；算术无误。\n\n| 项目 | 11月 | 12月 | 增量 | 环比 |\n|---|---|---|---|---|\n| A 产品 | 80 | 100 | +20 | +25.0% "
+        }
+      ]
+    },
+    "turns": [
+      {
+        "reply_message_id": "b7608c2c-b333-454f-8cce-61e4a764277a",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "8e6e20f4e88e46efb73569d0d9c5347c",
+        "route": "DIRECT",
+        "tool_calls": 0,
+        "error_code": null,
+        "task_refs": [],
+        "summary_preview": "391"
+      },
+      {
+        "reply_message_id": "17380cdc-166d-4f6f-b0da-7c0db7b6ae49",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "4699e7d90af645adb18383619cc437e3",
+        "route": "DIRECT",
+        "tool_calls": 0,
+        "error_code": null,
+        "task_refs": [],
+        "summary_preview": "491"
+      },
+      {
+        "reply_message_id": "1523778b-345d-4d61-8cba-5d03c3400db6",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "c4715fddfffd443d9fdbb8f59df5ade9",
+        "route": "TOOL",
+        "tool_calls": 1,
+        "error_code": null,
+        "task_refs": [],
+        "summary_preview": "上海今天（12 月 24 日）是阴雨天，气温不高：\n\n- 当前约 **7.8°C**，体感只有 **5.3°C**，湿度 97%，几乎湿透了\n- 气温全天在 **6.3～8.9°C** 之间，没有起伏\n- 降水概率 **100%**，是毛毛雨级别的持续小雨，风约 12 km/h\n\n提醒一点：**明天气温会明显下降**。上海明天最低只有 1.9°C，后天（26 日）则降到 -3.4°C、最高才 1.9°C，雨停转晴。也就是说这两天是湿冷，接下来两天转为干冷，降温幅度在 5～8°C。如果今天有户外安排或需要外出，建议今晚准备好防滑和保暖，尤其是明天早上路面湿滑、容易结冰。"
+      },
+      {
+        "reply_message_id": "577b2e12-73cc-4f35-b1fb-f22bd09c5d41",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "641f353757ef4b849605c304b4273363",
+        "route": "TOOL",
+        "tool_calls": 0,
+        "error_code": null,
+        "task_refs": [],
+        "summary_preview": "上海后天（12 月 26 日）：**雨停了，但大幅降温，全天都在冰点附近**。\n\n- 天气：阴天，降水概率 **0%**（前两天的连续降雨结束）\n- 气温：最低 **-3.4°C**，最高仅 **1.9°C**，比今天（6.3～8.9°C）低了约 8°C\n- 风：最大 16 km/h，不算大，但配合低温，体感会更冷\n\n需要注意的地方：低温、阴天，前两天的雨水会让路面和人行道残留水渍结冰，早上出门要防滑。这两天是典型的“雨转干冷”，体感比数字更难受，室外的水管、绿植和玻璃幕墙的低温影响也值得提前检查一下。"
+      },
+      {
+        "reply_message_id": "f3677857-e922-4a8b-941a-612001ed8f8d",
+        "status": "needs_input",
+        "result_status": "NEEDS_USER",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "ac44d1dc5fb842b38bc2e81c34240efd",
+        "route": "LIGHT",
+        "tool_calls": 0,
+        "error_code": "knowledge_permission_denied",
+        "task_refs": [],
+        "summary_preview": "知识库自动检索安全门禁尚未开启，普通会话不会访问知识库。"
+      },
+      {
+        "reply_message_id": "c7176fda-3a49-47ad-9df8-2638cf545130",
+        "status": "failed",
+        "result_status": "FAILED",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "cb3d6c64bca04224afc5cfc307b7155e",
+        "route": "LIGHT",
+        "tool_calls": 1,
+        "error_code": "tool_error",
+        "task_refs": [],
+        "summary_preview": "已授权的只读工具调用失败，请检查连接状态或稍后重试。"
+      },
+      {
+        "reply_message_id": "2ef7a576-9eb1-451d-a926-cd6f9bbcdf82",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "f7abbf36ff9b4a78887cde5ce08d91f2",
+        "route": "LIGHT",
+        "tool_calls": 3,
+        "error_code": null,
+        "task_refs": [],
+        "summary_preview": "**计算过程（分步核对）**\n\n**1. A 产品环比**\n- 增量：100 − 80 = **+20 万元**\n- 增速：20 ÷ 80 = **+25.0%**\n\n**2. B 产品环比**\n- 增量：45 − 50 = **−5 万元**\n- 增速：−5 ÷ 50 = **−10.0%**\n\n**3. 合计环比，先加总再算增速，不能简单把两个增速相加**\n- 合计：11 月 80 + 50 = **130 万元**；12 月 100 + 45 = **145 万元**\n- 增量：+15 万元\n- 增速：15 ÷ 130 = **+11.54%**\n\n**交叉验证**：按各产品增量的加权贡献核对，A 产品贡献 120 ÷ 130 ≈ **+15.38 个百分点**，B 产品贡献 −5 ÷ 130 ≈ **−3.85 个百分点**；两者相加为 +11.53 个百分点，与 +11.54% 一致，已保留小数；算术无误。\n\n| 项目 | 11月 | 12月 | 增量 | 环比 |\n|---|---|---|---|---|\n| A 产品 | 80 | 100 | +20 | +25.0% "
+      }
+    ],
+    "deep_run_budget": null,
+    "console_errors": [],
+    "page_errors": [],
+    "stream_events": 14
+  },
+  "steps": [
+    {
+      "label": "direct",
+      "duration_s": 3.0,
+      "busy_seen": false,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 2452,
+          "busy": false
+        },
+        {
+          "t": 2.0,
+          "body_len": 2452,
+          "busy": false
+        },
+        {
+          "t": 3.0,
+          "body_len": 2452,
+          "busy": false
+        }
+      ],
+      "prompt": "17 乘以 23 等于多少？请直接给结果。",
+      "screenshot": "direct.png"
+    },
+    {
+      "label": "multiturn",
+      "duration_s": 3.0,
+      "busy_seen": false,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 2470,
+          "busy": false
+        },
+        {
+          "t": 2.0,
+          "body_len": 2470,
+          "busy": false
+        },
+        {
+          "t": 3.0,
+          "body_len": 2470,
+          "busy": false
+        }
+      ],
+      "prompt": "再加 100 是多少？",
+      "screenshot": "multiturn.png"
+    },
+    {
+      "label": "weather",
+      "duration_s": 6.0,
+      "busy_seen": true,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 2484,
+          "busy": true
+        },
+        {
+          "t": 2.0,
+          "body_len": 2484,
+          "busy": true
+        },
+        {
+          "t": 3.0,
+          "body_len": 2484,
+          "busy": true
+        },
+        {
+          "t": 4.0,
+          "body_len": 2757,
+          "busy": false
+        },
+        {
+          "t": 5.0,
+          "body_len": 2757,
+          "busy": false
+        },
+        {
+          "t": 6.0,
+          "body_len": 2757,
+          "busy": false
+        }
+      ],
+      "prompt": "上海现在天气怎么样？",
+      "screenshot": "weather.png"
+    },
+    {
+      "label": "weather_followup",
+      "duration_s": 4.0,
+      "busy_seen": true,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 2766,
+          "busy": true
+        },
+        {
+          "t": 2.0,
+          "body_len": 3010,
+          "busy": false
+        },
+        {
+          "t": 3.0,
+          "body_len": 3010,
+          "busy": false
+        },
+        {
+          "t": 4.0,
+          "body_len": 3010,
+          "busy": false
+        }
+      ],
+      "prompt": "那后天呢？",
+      "screenshot": "weather_followup.png"
+    },
+    {
+      "label": "recovery",
+      "action": "page.reload()",
+      "conversation_still_visible": true,
+      "duration_s": 0,
+      "screenshot": "recovery-reload.png"
+    },
+    {
+      "label": "kb",
+      "duration_s": 3.0,
+      "busy_seen": false,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 3069,
+          "busy": false
+        },
+        {
+          "t": 2.0,
+          "body_len": 3069,
+          "busy": false
+        },
+        {
+          "t": 3.0,
+          "body_len": 3069,
+          "busy": false
+        }
+      ],
+      "prompt": "请从知识库「精度测试v2」检索一条文档内容并引用来源。",
+      "screenshot": "kb.png"
+    },
+    {
+      "label": "error",
+      "duration_s": 4.0,
+      "busy_seen": false,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 3143,
+          "busy": false
+        },
+        {
+          "t": 2.0,
+          "body_len": 3145,
+          "busy": false
+        },
+        {
+          "t": 3.0,
+          "body_len": 3145,
+          "busy": false
+        },
+        {
+          "t": 4.0,
+          "body_len": 3145,
+          "busy": false
+        }
+      ],
+      "prompt": "请读取文件 /tmp/nexus-web-round2-missing.txt 并返回内容。",
+      "screenshot": "error.png"
+    },
+    {
+      "label": "orchestrate",
+      "duration_s": 3.0,
+      "busy_seen": false,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 4149,
+          "busy": false
+        },
+        {
+          "t": 2.0,
+          "body_len": 4149,
+          "busy": false
+        },
+        {
+          "t": 3.0,
+          "body_len": 4149,
+          "busy": false
+        }
+      ],
+      "prompt": "请分步骤计算并核对：A产品11月销售额80万元、12月100万元；B产品11月50万元、12月45万元。请计算两款产品各自环比增速、合计环比增速，并给出简短经营建议，输出完整结论，不要写文件。",
+      "screenshot": "orchestrate.png",
+      "streaming_screenshot": "orchestrate-streaming.png"
+    }
+  ]
+}

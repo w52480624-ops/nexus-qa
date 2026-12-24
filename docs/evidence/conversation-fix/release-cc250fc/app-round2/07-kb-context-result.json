@@ -1,0 +1,20 @@
+{
+  "label": "07-kb-context",
+  "prompt": "请从知识库「精度测试v2」检索一条文档内容并引用来源。",
+  "pid": 93735,
+  "window": "9061",
+  "elapsed_s": 3.2,
+  "before_count": 12,
+  "after_count": 12,
+  "latest_status": "needs_input",
+  "latest_result": "NEEDS_USER",
+  "latest_mode": null,
+  "latest_error": {
+    "stage": "tool",
+    "code": "knowledge_permission_denied",
+    "message": "知识库自动检索安全门禁尚未开启，普通会话不会访问知识库。",
+    "retryable": false
+  },
+  "intelligence_run_id": null,
+  "summary": "知识库自动检索安全门禁尚未开启，普通会话不会访问知识库。"
+}

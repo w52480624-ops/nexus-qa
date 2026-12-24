@@ -1,0 +1,931 @@
+{
+  "metadata": {
+    "entry": "formal_web_8000",
+    "round": 1,
+    "url": "http://127.0.0.1:8000",
+    "recorded_at": "2026-12-24T14:53:40.037696+00:00",
+    "backend": {
+      "version": "0.1.0",
+      "build": "db3d75e0822f",
+      "status": "ok"
+    },
+    "frontend": {
+      "entry_js": [
+        "/assets/index-B2fyndaQ.js"
+      ],
+      "asset_count": 36
+    },
+    "browser": {
+      "engine": "Google Chrome",
+      "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "mode": "headless Playwright"
+    },
+    "interaction_method": "真实 Chrome/Playwright 操作正式网页 8000 前端；未使用 QA 页面替代。",
+    "conversation": {
+      "conversation_id": "cd6bdfa2-c661-44e3-ae51-da53986aeffe",
+      "title": "什么是复利？请用一句话解释。",
+      "message_count": 14,
+      "messages": [
+        {
+          "role": "user",
+          "id": "481e8022-324e-4f2e-891e-4bf373a90e7c",
+          "content_preview": "什么是复利？请用一句话解释。"
+        },
+        {
+          "role": "assistant",
+          "id": "3153f26a-6389-482f-9829-7612f812770c",
+          "content_preview": "复利是指利息也参与生息——每一期的利息并入本金后再计息，使本金像滚雪球一样越滚越大（例如 100 元按年利率 10% 计息，第二年按 110 元起算，而不是仍按 100 元）。"
+        },
+        {
+          "role": "user",
+          "id": "167e7865-ab55-4afe-958b-72371b945ce3",
+          "content_preview": "那它和利润有什么区别？"
+        },
+        {
+          "role": "assistant",
+          "id": "0bc53461-c51f-4687-a36d-dd132b06a2dc",
+          "content_preview": "两者属于不同层面的概念，不能直接类比：\n\n- **复利是一种计算或增长机制**，回答的是“收益怎么滚动”，例如利息并入本金后再计息。\n- **利润是一个经营结果**，回答的是“赚了多少”，等于收入减去成本、费用和税金后的余额。\n\n两者的联系在于：只有把利润留在公司继续投入（买设备、扩产、投研发），利润才会变成复利式增长的本金；如果利润全部分红，就不会形成复利效果。\n\n顺带提一个容易混淆的地方：判断“能不能滚起来”时，要看可持续的利润，所以通常要把净利润和扣非净利润一起看；政府补助、出售资产这类一次性收益算进了净利润，但明年不会有，按它推算的“复利增长”会高估。"
+        },
+        {
+          "role": "user",
+          "id": "f047851e-144e-4170-9724-8d5eb97e042b",
+          "content_preview": "北京现在天气怎么样？"
+        },
+        {
+          "role": "assistant",
+          "id": "2c74cda9-bb57-4d78-a9fe-17b9e8097771",
+          "content_preview": "**北京 · 今天（12月24日）**\n\n现在是夜间 22:45 前后，天气多云转阴，气温 **-3.5℃**，体感温度约 **-7℃**，湿度 66%，微风（约 4 km/h），无降水。\n\n今天的整体情况：最高气温 **1.0℃**、最低气温 **-4.3℃**，全天没有雨雪，风力不大。\n\n提醒：明天（25日）明显转冷，最低气温降到 **-9.5℃**，风力加大到 20 km/h 左右；后天可能进一步降到 **-12℃**。这两天外出要注意防风保暖。"
+        },
+        {
+          "role": "user",
+          "id": "db48efba-d03a-4300-942b-e4d47c1e441e",
+          "content_preview": "那明天呢？"
+        },
+        {
+          "role": "assistant",
+          "id": "3f79b98a-74f2-4c8c-9e7f-986332ba1d0a",
+          "content_preview": "**北京 · 明天（12月25日）**\n\n明天北京阴天为主，无明显降水（降水概率 0%），气温比今天明显下降：最高 **-1.5℃**，最低 **-9.5℃**，最大风速约 **20.8 km/h**，是这几天风最大的一天。\n\n具体来看：全天都在冰点以下，白天最高也低于 0℃；最低气温出现在清晨，加上风大、体感更冷，外出建议穿厚羽绒服，戴好帽子、围巾和手套。\n\n提前说明后天（26日）会更冷，最低约 **-12℃**，不过这天的风会小一些。"
+        },
+        {
+          "role": "user",
+          "id": "830f2c0e-3120-4146-b72c-55ae92ad1df9",
+          "content_preview": "请从知识库「agent开发与问题集锦」检索一条文档内容并引用来源。"
+        },
+        {
+          "role": "assistant",
+          "id": "914bd66b-b65c-4052-b354-81980a547fe3",
+          "content_preview": "知识库自动检索安全门禁尚未开启，普通会话不会访问知识库。"
+        },
+        {
+          "role": "user",
+          "id": "aaea127e-c22e-451b-be4f-14b2efd323ec",
+          "content_preview": "请读取文件 /tmp/nexus-web-round1-missing.txt 并返回内容。"
+        },
+        {
+          "role": "assistant",
+          "id": "1423dc91-2769-49ac-901f-9d3727914c07",
+          "content_preview": "已授权的只读工具调用失败，请检查连接状态或稍后重试。"
+        },
+        {
+          "role": "user",
+          "id": "c3cc28d4-946e-4905-8201-8a7acc822d16",
+          "content_preview": "请分步骤分析以下销售数据：华东区12月销售额120万元，环比增长8%；异常订单3笔，金额1.2万元。请核对异常订单并生成整改建议，输出完整结论，不要写文件。"
+        },
+        {
+          "role": "assistant",
+          "id": "f0b2c9f8-8a34-4fb5-8d18-5578b206ad75",
+          "content_preview": "验证次数已用尽，不能把 Task completed 直接视为目标达成"
+        }
+      ]
+    },
+    "turns": [
+      {
+        "reply_message_id": "3153f26a-6389-482f-9829-7612f812770c",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "1f7355ad677b4b16acde7ea357e8e8d0",
+        "route": "DIRECT",
+        "tool_calls": 0,
+        "error_code": null,
+        "task_refs": [],
+        "summary_preview": "复利是指利息也参与生息——每一期的利息并入本金后再计息，使本金像滚雪球一样越滚越大（例如 100 元按年利率 10% 计息，第二年按 110 元起算，而不是仍按 100 元）。"
+      },
+      {
+        "reply_message_id": "0bc53461-c51f-4687-a36d-dd132b06a2dc",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "03ff016f0aa24a16996c74f32a0dafbc",
+        "route": "DIRECT",
+        "tool_calls": 0,
+        "error_code": null,
+        "task_refs": [],
+        "summary_preview": "两者属于不同层面的概念，不能直接类比：\n\n- **复利是一种计算或增长机制**，回答的是“收益怎么滚动”，例如利息并入本金后再计息。\n- **利润是一个经营结果**，回答的是“赚了多少”，等于收入减去成本、费用和税金后的余额。\n\n两者的联系在于：只有把利润留在公司继续投入（买设备、扩产、投研发），利润才会变成复利式增长的本金；如果利润全部分红，就不会形成复利效果。\n\n顺带提一个容易混淆的地方：判断“能不能滚起来”时，要看可持续的利润，所以通常要把净利润和扣非净利润一起看；政府补助、出售资产这类一次性收益算进了净利润，但明年不会有，按它推算的“复利增长”会高估。"
+      },
+      {
+        "reply_message_id": "2c74cda9-bb57-4d78-a9fe-17b9e8097771",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "825349d1f42344f684eb25a22b205e3d",
+        "route": "TOOL",
+        "tool_calls": 1,
+        "error_code": null,
+        "task_refs": [],
+        "summary_preview": "**北京 · 今天（12月24日）**\n\n现在是夜间 22:45 前后，天气多云转阴，气温 **-3.5℃**，体感温度约 **-7℃**，湿度 66%，微风（约 4 km/h），无降水。\n\n今天的整体情况：最高气温 **1.0℃**、最低气温 **-4.3℃**，全天没有雨雪，风力不大。\n\n提醒：明天（25日）明显转冷，最低气温降到 **-9.5℃**，风力加大到 20 km/h 左右；后天可能进一步降到 **-12℃**。这两天外出要注意防风保暖。"
+      },
+      {
+        "reply_message_id": "3f79b98a-74f2-4c8c-9e7f-986332ba1d0a",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "1e295830c4f14dfebc062134717a7b6b",
+        "route": "TOOL",
+        "tool_calls": 0,
+        "error_code": null,
+        "task_refs": [],
+        "summary_preview": "**北京 · 明天（12月25日）**\n\n明天北京阴天为主，无明显降水（降水概率 0%），气温比今天明显下降：最高 **-1.5℃**，最低 **-9.5℃**，最大风速约 **20.8 km/h**，是这几天风最大的一天。\n\n具体来看：全天都在冰点以下，白天最高也低于 0℃；最低气温出现在清晨，加上风大、体感更冷，外出建议穿厚羽绒服，戴好帽子、围巾和手套。\n\n提前说明后天（26日）会更冷，最低约 **-12℃**，不过这天的风会小一些。"
+      },
+      {
+        "reply_message_id": "914bd66b-b65c-4052-b354-81980a547fe3",
+        "status": "needs_input",
+        "result_status": "NEEDS_USER",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "a1cae27f02a5471986ae804a0ab25763",
+        "route": "LIGHT",
+        "tool_calls": 0,
+        "error_code": "knowledge_permission_denied",
+        "task_refs": [],
+        "summary_preview": "知识库自动检索安全门禁尚未开启，普通会话不会访问知识库。"
+      },
+      {
+        "reply_message_id": "1423dc91-2769-49ac-901f-9d3727914c07",
+        "status": "failed",
+        "result_status": "FAILED",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "b9955dea445241779e64ff0769d74a62",
+        "route": "LIGHT",
+        "tool_calls": 1,
+        "error_code": "tool_error",
+        "task_refs": [],
+        "summary_preview": "已授权的只读工具调用失败，请检查连接状态或稍后重试。"
+      },
+      {
+        "reply_message_id": "f0b2c9f8-8a34-4fb5-8d18-5578b206ad75",
+        "status": "completed",
+        "result_status": "PARTIAL",
+        "mode": "DEEP",
+        "intelligence_run_id": "1ff1d453-e647-4182-bc9c-63d01450f92a",
+        "request_id": null,
+        "route": null,
+        "tool_calls": null,
+        "error_code": null,
+        "task_refs": [
+          {
+            "task_id": "2b5374f0-f0e1-4056-b1a1-ede2ac6fd477",
+            "execution_id": "a0f5d89e-4121-4286-b476-c436ec2f9848",
+            "execution_conversation_id": "3a286571-9622-4928-a8bb-5ec5e9bb7ee8",
+            "unit_id": "unit_1",
+            "plan_version": 1,
+            "status": "failed"
+          },
+          {
+            "task_id": "28b2bbcf-e002-41b4-883b-f3cd29de7874",
+            "execution_id": "83d08289-921e-4148-9744-b3e6f019888c",
+            "execution_conversation_id": "a2dd2734-134a-4131-a05d-8c7e653d9cea",
+            "unit_id": "unit_2",
+            "plan_version": 1,
+            "status": "failed"
+          },
+          {
+            "task_id": "4e8e5d05-8880-43e9-a455-edb52312733d",
+            "execution_id": "11d37707-d2bf-4a4d-915b-d0c1b0757bde",
+            "execution_conversation_id": "234226e2-a362-4485-b797-c53b9b19d08c",
+            "unit_id": "unit_3",
+            "plan_version": 1,
+            "status": "failed"
+          },
+          {
+            "task_id": "58a1d0a3-093d-4c89-9ce5-02de8ea504ca",
+            "execution_id": "8852e23d-7db4-471d-98fb-7113ae2f1ff4",
+            "execution_conversation_id": "f674e9f5-ad4d-4b65-9880-120748a04366",
+            "unit_id": "unit_1",
+            "plan_version": 2,
+            "status": "failed"
+          },
+          {
+            "task_id": "70a023ae-acfc-4cb3-8808-84872a1b30ef",
+            "execution_id": "95436b75-849f-49dd-a396-6baad15ba070",
+            "execution_conversation_id": "9fa36873-6abe-4493-ae6e-4587a61702da",
+            "unit_id": "unit_2",
+            "plan_version": 2,
+            "status": "failed"
+          },
+          {
+            "task_id": "e7b5e450-6b86-4e84-8e3c-7289d8903e23",
+            "execution_id": "5c6322e8-49ea-46cc-9c9e-5e88d6a95ad0",
+            "execution_conversation_id": "475085b6-2e53-428e-b923-eb2562def45a",
+            "unit_id": "unit_3",
+            "plan_version": 2,
+            "status": "failed"
+          }
+        ],
+        "summary_preview": "验证次数已用尽，不能把 Task completed 直接视为目标达成"
+      }
+    ],
+    "deep_run_budget": {
+      "status": "partial",
+      "termination_reason": "validation_budget_exhausted",
+      "validation_count": 2,
+      "replan_count": 1,
+      "budget": {
+        "max_tokens": 300000,
+        "max_model_calls": 20,
+        "max_tool_calls": 40,
+        "max_seconds": 1800,
+        "max_replans": 1,
+        "max_validations": 2,
+        "reserved_tokens": 0,
+        "reserved_model_calls": 0,
+        "reserved_tool_calls": 0,
+        "used_tokens": 99594,
+        "used_model_calls": 16,
+        "used_tool_calls": 19
+      },
+      "response": "验证次数已用尽，不能把 Task completed 直接视为目标达成"
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "stream_events": 14
+  },
+  "steps": [
+    {
+      "label": "direct",
+      "duration_s": 4.0,
+      "busy_seen": true,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 2577,
+          "busy": true
+        },
+        {
+          "t": 2.0,
+          "body_len": 2583,
+          "busy": false
+        },
+        {
+          "t": 3.0,
+          "body_len": 2583,
+          "busy": false
+        },
+        {
+          "t": 4.0,
+          "body_len": 2583,
+          "busy": false
+        }
+      ],
+      "prompt": "什么是复利？请用一句话解释。",
+      "screenshot": "direct.png"
+    },
+    {
+      "label": "multiturn",
+      "duration_s": 5.0,
+      "busy_seen": true,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 2598,
+          "busy": true
+        },
+        {
+          "t": 2.0,
+          "body_len": 2831,
+          "busy": true
+        },
+        {
+          "t": 3.0,
+          "body_len": 2882,
+          "busy": false
+        },
+        {
+          "t": 4.0,
+          "body_len": 2882,
+          "busy": false
+        },
+        {
+          "t": 5.0,
+          "body_len": 2882,
+          "busy": false
+        }
+      ],
+      "prompt": "那它和利润有什么区别？",
+      "screenshot": "multiturn.png"
+    },
+    {
+      "label": "weather",
+      "duration_s": 6.0,
+      "busy_seen": true,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 2896,
+          "busy": true
+        },
+        {
+          "t": 2.0,
+          "body_len": 2896,
+          "busy": true
+        },
+        {
+          "t": 3.0,
+          "body_len": 2896,
+          "busy": true
+        },
+        {
+          "t": 4.0,
+          "body_len": 3105,
+          "busy": false
+        },
+        {
+          "t": 5.0,
+          "body_len": 3105,
+          "busy": false
+        },
+        {
+          "t": 6.0,
+          "body_len": 3105,
+          "busy": false
+        }
+      ],
+      "prompt": "北京现在天气怎么样？",
+      "screenshot": "weather.png"
+    },
+    {
+      "label": "weather_followup",
+      "duration_s": 4.0,
+      "busy_seen": true,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 3239,
+          "busy": true
+        },
+        {
+          "t": 2.0,
+          "body_len": 3324,
+          "busy": false
+        },
+        {
+          "t": 3.0,
+          "body_len": 3324,
+          "busy": false
+        },
+        {
+          "t": 4.0,
+          "body_len": 3324,
+          "busy": false
+        }
+      ],
+      "prompt": "那明天呢？",
+      "screenshot": "weather_followup.png"
+    },
+    {
+      "label": "recovery",
+      "action": "page.reload()",
+      "conversation_still_visible": true,
+      "duration_s": 0,
+      "screenshot": "recovery-reload.png"
+    },
+    {
+      "label": "kb",
+      "duration_s": 3.0,
+      "busy_seen": false,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 3389,
+          "busy": false
+        },
+        {
+          "t": 2.0,
+          "body_len": 3389,
+          "busy": false
+        },
+        {
+          "t": 3.0,
+          "body_len": 3389,
+          "busy": false
+        }
+      ],
+      "prompt": "请从知识库「agent开发与问题集锦」检索一条文档内容并引用来源。",
+      "screenshot": "kb.png"
+    },
+    {
+      "label": "error",
+      "duration_s": 3.0,
+      "busy_seen": false,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 3465,
+          "busy": false
+        },
+        {
+          "t": 2.0,
+          "body_len": 3465,
+          "busy": false
+        },
+        {
+          "t": 3.0,
+          "body_len": 3465,
+          "busy": false
+        }
+      ],
+      "prompt": "请读取文件 /tmp/nexus-web-round1-missing.txt 并返回内容。",
+      "screenshot": "error.png"
+    },
+    {
+      "label": "orchestrate",
+      "duration_s": 93.4,
+      "busy_seen": true,
+      "samples": [
+        {
+          "t": 1.0,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 2.0,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 3.0,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 4.0,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 5.0,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 6.0,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 7.0,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 8.0,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 9.0,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 10.0,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 11.0,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 12.0,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 13.0,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 14.0,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 15.0,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 16.0,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 17.0,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 18.0,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 19.0,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 20.0,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 21.1,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 22.1,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 23.1,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 24.1,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 25.1,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 26.1,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 27.1,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 28.1,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 29.1,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 30.1,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 31.1,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 32.1,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 33.1,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 34.1,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 35.1,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 36.1,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 37.1,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 38.1,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 39.1,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 40.1,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 41.1,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 42.1,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 43.1,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 44.1,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 45.2,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 46.2,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 47.2,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 48.2,
+          "body_len": 3547,
+          "busy": true
+        },
+        {
+          "t": 49.2,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 50.2,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 51.2,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 52.2,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 53.2,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 54.2,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 55.2,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 56.2,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 57.2,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 58.2,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 59.2,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 60.2,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 61.2,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 62.2,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 63.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 64.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 65.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 66.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 67.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 68.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 69.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 70.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 71.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 72.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 73.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 74.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 75.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 76.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 77.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 78.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 79.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 80.3,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 81.4,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 82.4,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 83.4,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 84.4,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 85.4,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 86.4,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 87.4,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 88.4,
+          "body_len": 3553,
+          "busy": true
+        },
+        {
+          "t": 89.4,
+          "body_len": 3573,
+          "busy": true
+        },
+        {
+          "t": 90.4,
+          "body_len": 3573,
+          "busy": true
+        },
+        {
+          "t": 91.4,
+          "body_len": 3567,
+          "busy": false
+        },
+        {
+          "t": 92.4,
+          "body_len": 3567,
+          "busy": false
+        },
+        {
+          "t": 93.4,
+          "body_len": 3567,
+          "busy": false
+        }
+      ],
+      "prompt": "请分步骤分析以下销售数据：华东区12月销售额120万元，环比增长8%；异常订单3笔，金额1.2万元。请核对异常订单并生成整改建议，输出完整结论，不要写文件。",
+      "screenshot": "orchestrate.png",
+      "streaming_screenshot": "orchestrate-streaming.png"
+    }
+  ]
+}

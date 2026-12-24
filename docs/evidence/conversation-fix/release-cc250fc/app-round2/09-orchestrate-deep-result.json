@@ -1,0 +1,15 @@
+{
+  "label": "09-orchestrate-deep",
+  "prompt": "请分步骤核查并分析以下两区销售与异常订单数据：华东区12月销售额120万元、环比增长8%、异常订单3笔、金额1.2万元；华南区12月销售额95万元、环比下降4%、异常订单2笔、金额0.8万元。请核对异常订单、比较两区表现、分析可能原因并生成整改建议，输出完整结论，不要写文件。",
+  "pid": 93906,
+  "window": "9069",
+  "elapsed_s": 45.7,
+  "before_count": 15,
+  "after_count": 16,
+  "latest_status": "completed",
+  "latest_result": "SUCCESS",
+  "latest_mode": "DEEP",
+  "latest_error": null,
+  "intelligence_run_id": "3c3dc25f-59b5-4dc7-a07d-c79bac15a3aa",
+  "summary": "两个单元均达成目标：unit_1 全部数字经计算器复核并附算式，unit_2 输出完整结论与可执行建议；遗留问题集中在环比口径与占比分母确认、责任人指派及缺失维度数据，均已由产出明示。"
+}

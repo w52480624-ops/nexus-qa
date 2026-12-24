@@ -1,0 +1,83 @@
+{
+  "prompt": "请分步骤核查并分析以下两区销售与异常订单数据：华东区12月销售额120万元、环比增长8%、异常订单3笔、金额1.2万元；华南区12月销售额95万元、环比下降4%、异常订单2笔、金额0.8万元。请核对异常订单、比较两区表现、分析可能原因并生成整改建议，输出完整结论，不要写文件。",
+  "conversation_id": "bf73ce5f-f841-4bcf-9185-2274808616bc",
+  "url": "http://127.0.0.1:8000/?c=bf73ce5f-f841-4bcf-9185-2274808616bc",
+  "latest_status": "completed",
+  "latest_result": "PARTIAL",
+  "mode": "DEEP",
+  "intelligence_run_id": "40d557f9-02fc-4287-8a82-b5e1e2c65975",
+  "error": null,
+  "task_refs": [
+    {
+      "task_id": "0e837445-2edb-4a02-9ba1-04017c6e6517",
+      "execution_id": "6c5a6bd5-b014-435a-84d5-7f77311f3ab6",
+      "execution_conversation_id": "76f639e0-3c94-4852-9f52-4b59be689190",
+      "unit_id": "unit_1",
+      "plan_version": 1,
+      "status": "failed"
+    },
+    {
+      "task_id": "638143d0-1f68-4cbc-b1c6-a17d64ff4e6e",
+      "execution_id": "c752bab0-c5d3-47dc-8595-b903ad2519aa",
+      "execution_conversation_id": "9260a065-889c-4920-a33f-f845d4afb8d6",
+      "unit_id": "unit_2",
+      "plan_version": 1,
+      "status": "failed"
+    },
+    {
+      "task_id": "3138ee46-0db7-4e93-bac7-bc56e68d6e63",
+      "execution_id": "e46461f9-761b-4bc3-93ee-510b22f5e11b",
+      "execution_conversation_id": "3d7cef98-9e84-461e-9bc1-8bab1f482a16",
+      "unit_id": "unit_3",
+      "plan_version": 1,
+      "status": "failed"
+    },
+    {
+      "task_id": "d84a45d1-7897-4e54-9d6a-dbdfd2bce3fc",
+      "execution_id": "4c077070-d059-4036-9a83-d334eac5e29b",
+      "execution_conversation_id": "a25e28ee-49b1-41db-8461-acb91597b203",
+      "unit_id": "unit_1",
+      "plan_version": 2,
+      "status": "failed"
+    },
+    {
+      "task_id": "0fce28fe-b547-45c1-9e62-20ee64339d82",
+      "execution_id": "c66fb5d2-da7b-4599-b378-b0602bf58a28",
+      "execution_conversation_id": "c77be335-7f44-4f17-99f2-f266ce73689f",
+      "unit_id": "unit_2",
+      "plan_version": 2,
+      "status": "failed"
+    },
+    {
+      "task_id": "3cb2f207-3aa3-4ca4-a701-022a718d2102",
+      "execution_id": "b201ebb0-f95e-4e2c-ac77-eac5397f53cb",
+      "execution_conversation_id": "f00077a1-07fe-4258-bbaa-e8a002e270bd",
+      "unit_id": "unit_3",
+      "plan_version": 2,
+      "status": "failed"
+    }
+  ],
+  "budget": {
+    "status": "partial",
+    "termination_reason": "validation_budget_exhausted",
+    "validation_count": 2,
+    "replan_count": 1,
+    "budget": {
+      "max_tokens": 300000,
+      "max_model_calls": 20,
+      "max_tool_calls": 40,
+      "max_seconds": 1800,
+      "max_replans": 1,
+      "max_validations": 2,
+      "reserved_tokens": 0,
+      "reserved_model_calls": 0,
+      "reserved_tool_calls": 0,
+      "used_tokens": 104713,
+      "used_model_calls": 15,
+      "used_tool_calls": 28
+    },
+    "response": "验证次数已用尽，不能把 Task completed 直接视为目标达成"
+  },
+  "final_content_preview": "验证次数已用尽，不能把 Task completed 直接视为目标达成",
+  "elapsed_s": 110.7
+}
