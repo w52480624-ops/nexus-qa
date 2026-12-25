@@ -1,0 +1,64 @@
+{
+  "recorded_at": "2026-12-25T03:04:41.906288+00:00",
+  "app": {
+    "path": "/Applications/NEXUS Agent.app",
+    "CFBundleVersion": "cc250fc",
+    "repo_path": "/Users/wangchao/nexus-agent",
+    "loaded_url": "http://127.0.0.1:8000/"
+  },
+  "backend": {
+    "build": "db3d75e0822f",
+    "db": "nexus_dev"
+  },
+  "interaction_method": "真实安装的 /Applications/NEXUS Agent.app（macOS Accessibility 操作 WKWebView + 窗口截图 + 服务端 Turn/API 核对）；使用无敏感信息 QA 标记与临时会话。",
+  "cases": [
+    {
+      "name": "cold_start_restore_old_then_new_send",
+      "attempt": 1,
+      "old_conversation": "67ad9190-79fd-4290-8efb-65b5b26dad63",
+      "new_conversation": "0826d9d1-1d93-48d9-a2e2-30a7333ab189",
+      "result": "未复现串入旧会话（对照/冷启动空闲旧会话）",
+      "detail": "App 冷启动恢复旧会话后点击新对话发送新标记；新标记写入新会话，旧会话保持 2 条消息；UI 新会话新增，旧会话无污染。",
+      "screenshots": [
+        "app-cold-restored-before-new.png",
+        "app-cold-after-new-send.png",
+        "app-cold-final.png"
+      ]
+    },
+    {
+      "name": "old_stream_active_click_new_send_new_before_old_done",
+      "attempt": 2,
+      "old_conversation": "67ad9190-79fd-4290-8efb-65b5b26dad63",
+      "new_conversation": "69c1a159-a6e4-4266-a7c5-dabfbbcd0915",
+      "result": "复现 UI 混入旧会话迟到回答（服务端新会话归属正确）",
+      "detail": "旧会话慢响应尚未完成时点击新对话并发送新标记；服务端新标记写入新会话，但旧流 done 到达后 UI 把旧会话慢问题/回答混入新会话视图；刷新后恢复为仅新会话消息。",
+      "screenshots": [
+        "app-stream-old-active.png",
+        "app-stream-after-new-send.png",
+        "app-stream-final.png",
+        "app-stream-after-refresh.png"
+      ]
+    },
+    {
+      "name": "old_stream_active_click_new_wait_old_done_then_send",
+      "attempt": 3,
+      "old_conversation": "67ad9190-79fd-4290-8efb-65b5b26dad63",
+      "new_conversation": "db6c9eff-f713-4d21-bb70-e61b758d5bbd",
+      "result": "复现旧流迟到 done 重绑旧会话；新标记被写入旧会话（UI 混入旧回答）",
+      "detail": "旧会话慢响应期间点击新对话，等待旧流 done 到达后再发送新消息；旧会话被重新绑定为活动会话，新标记 QA-REPRO-BIND-NEW 与旧标记 QA-REPRO-BIND-OLD 都写入旧会话 67ad9190；截图保留。",
+      "screenshots": [
+        "app-race-old-open.png",
+        "app-race-after-new.png",
+        "app-race-after-send.png",
+        "app-race-final.png"
+      ]
+    },
+    {
+      "name": "cold_start_restore_idle_control",
+      "attempt": 1,
+      "result": "通过/未复现（空闲旧会话对照）",
+      "detail": "旧会话空闲时冷启动恢复后立即新对话发送，新标记进入新会话。"
+    }
+  ],
+  "conclusion": "真实 App 复现了旧流迟到导致的新草稿污染与旧会话重绑路径；空闲旧会话冷启动对照未复现。候选修复用同一场景在隔离候选 Web 与单测验证，真实 App 候选连接条件记录于回执。"
+}

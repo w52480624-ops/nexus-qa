@@ -1,0 +1,130 @@
+{
+  "recorded_at": "2026-12-25T03:13:18.921580+00:00",
+  "candidate": {
+    "branch": "fix/conversation-postrelease-defects-20261225",
+    "head": "8e177fe518fc58a43c494fc669217e70a3062e65",
+    "backend_build": "797d1d6ee231",
+    "frontend_entry": "/assets/index-DC8wxKm0.js",
+    "db": "nexus_candidate_20261225（隔离库，来自 nexus_qa_target_pr19 克隆）",
+    "port": 18088
+  },
+  "issue1": {
+    "old_conversation_id": "8c3369ce-8544-477d-a219-667e992fd1e0",
+    "new_conversation_id": "e49f823c-c8db-4b34-8e32-b2b523ae98a5",
+    "old_has_new_marker": false,
+    "new_has_new_marker": true,
+    "new_has_old_prompt": false,
+    "ui_has_new_marker": true,
+    "ui_has_old_prompt": false
+  },
+  "issue1_old_stream_active": {},
+  "issue2_issue3": {
+    "latest_partial_run": {
+      "conversation_id": "371e2408-3fa8-4488-b585-26a04c99a5f0",
+      "status": "completed",
+      "result_status": "PARTIAL",
+      "mode": "DEEP",
+      "intelligence_run_id": "95ee190f-6a4c-4bb6-b3aa-8d500c0b4ce0",
+      "validation_count": 2,
+      "replan_count": 1,
+      "termination_reason": null,
+      "budget": {
+        "max_tokens": 300000,
+        "max_model_calls": 20,
+        "max_tool_calls": 40,
+        "max_seconds": 1800,
+        "max_replans": 1,
+        "max_validations": 2,
+        "reserved_tokens": 0,
+        "reserved_model_calls": 0,
+        "reserved_tool_calls": 0,
+        "used_tokens": 50868,
+        "used_model_calls": 9,
+        "used_tool_calls": 4
+      },
+      "final_len": 2571,
+      "final_preview": "## 风险报告：华东、华南 12 月销售额与异常订单（文本交付，未写入文件）\n\n### 一、数据概览\n\n| 指标 | 华东 | 华南 | 合计/整体 |\n|---|---|---|---|\n| 12 月销售额（万元） | 120.0 | 95.0 | 215.0（均值 107.5） |\n| 环比增速 | +8% | −4% | +2.3%（推算） |\n| 11 月基数（万元，估算） | 111.1 | 99.0 | 210.1 |\n| 异常订单笔数 | 未拆分 | 未拆分 | 5 笔 |\n| 异常订单金额（万元） | 1.2（推算） | 0.8（推算） | 2.0 |\n| 异常金额占比 | 1.00% | 0.84% | 0.93% |\n\n```chart\n{\"type\":\"bar\",\"title\":\"华东/华南 11月(估算) 与 12月销售额\",\"unit\":\"万元\",\"categories\":[\"华东\",\"华南\"],\n \"series\":[{\"name\":\"11月(估算)\",\"data\":[111.1,99.0]},{\"name\":\"12月\",\"data\":[120,95]}]}\n```\n\n### 二、异常订单分析\n\n- 12 月共识别 **5 笔异常订单，金额合计 2.0 万元**，笔均 0.4 万元，占整体销售额 **0.93%**（2.0/215）。\n- 分区域看，**华东异常金额占比 1.00%，华南 0.84%**，华东高出约 0.16 个百分点；但两区占比都不到 1.1%，差异很小，而且受样本量影响，这个差异**不足以支撑“华东风险更高”的结论**。\n- **核心问题在统计标准不在金额**：本次“异常”的判定标准目前不明确（是按金额阈值、折扣率偏离、单笔异常增长，还是拆单识别？），不同标准会得到完全不同的清单。0.93% 这一数字，**在标准未固定之前不能作为“风险可控”的依据**；如果标准偏松，真实异常可能被系统性低估。\n- 另需注意，5 笔异常如何分属两个区域尚无原始明细，表中的 1.2 万元和 0.8 万元，是我根据 1.00% 和 0.84% 两个占比反向推算出来的，笔数分布未知。\n\n### 三、区域差异分析\n\n- **规模差距**：华东 120 万元，华南 95 万元，相差 **25 万元**，华东约为华南的 1.26 倍；两区占整体比重分别为 55.8% 和 44.2%。\n- **增速分化**：华东 **+8%**、华南 **−4%**，相差 12 个百分点。整体 +2.3% 的增速实际上由华东一区支撑：华东的绝对增量约为 +8.9 万元，华南的绝对减量约为 −4.0 万元（以上均基于估算基数）。\n- **换算成经营规模**：如果华南与华东同为 +8%，12 月华南应为约 106.9 万元，而实际只有 95 万元，**相当于少约"
+    },
+    "success_run": {
+      "conversation_id": "7207b0c3-323e-4c11-b176-4bf01831251c",
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "mode": "DEEP",
+      "intelligence_run_id": "0a5f1c1f-80fb-42ba-881a-9ae8cabcb2f9",
+      "validation_count": 1,
+      "replan_count": 0,
+      "termination_reason": null,
+      "budget": {
+        "max_tokens": 300000,
+        "max_model_calls": 20,
+        "max_tool_calls": 40,
+        "max_seconds": 1800,
+        "max_replans": 1,
+        "max_validations": 2,
+        "reserved_tokens": 0,
+        "reserved_model_calls": 0,
+        "reserved_tool_calls": 0,
+        "used_tokens": 32013,
+        "used_model_calls": 8,
+        "used_tool_calls": 8
+      },
+      "final_len": 2388,
+      "final_preview": "## 12月区域差异与风险报告（华东/华南）\n\n### 一、两区经营数据总览\n\n| 指标 | 华东区 | 华南区 | 两区合计 |\n|---|---|---|---|\n| 12月销售额 | 120.0 万元 | 95.0 万元 | 215.0 万元 |\n| 环比 | +8% | −4% | — |\n| 异常订单笔数 | 3 笔 | 2 笔 | 5 笔 |\n| 异常订单金额 | 1.2 万元 | 0.8 万元 | 2.0 万元 |\n| 异常金额占本区销售额 | 1.00% | 0.84% | **0.93%**（计算值） |\n\n```presentation\n{\"type\":\"chart\",\"block_id\":\"sales_compare\",\"payload\":{\"type\":\"bar\",\"title\":\"12月两区销售额对比\",\"unit\":\"万元\",\"categories\":[\"华东区\",\"华南区\"],\"series\":[{\"name\":\"12月销售额\",\"data\":[120,95]}]}}\n```\n\n### 二、量化差异结论\n\n1. **销售额差 25.0 万元**（华东 120 万元 − 华南 95 万元）。华南仅为华东的 79.2%，两区规模相差约四分之一。\n2. **环比差 12 个百分点**（华东 +8% − 华南 −4%）。方向相反是本次最值得注意的信号：华东仍在增长，华南已经转负。\n3. **异常订单差 1 笔、金额差 0.4 万元**（华东 3 笔/1.2 万元，华南 2 笔/0.8 万元）。\n4. **异常金额占销售额比例约 0.93%**。计算依据为异常金额合计 2.0 万元除以销售额合计 215.0 万元，等于 0.9302%。由此看，异常损失绝对规模不大，约占千分之九，属于可控但需治理的量级。\n\n### 三、异常订单说明\n\n两区12月共发生异常订单 5 笔、2.0 万元。其中华东 3 笔、1.2 万元，占异常总金额的 60%；华南 2 笔、0.8 万元，占 40%。单笔平均金额约 0.4 万元，两区基本一致（华东 0.4 万元/笔，华南 0.4 万元/笔），**没有证据显示某一区存在大额单笔异常**，问题形态更接近零星、小额的分散性异常。\n\n⚠️ 需要说明的数据缺口：本次仅有笔数与金额两项，**未取得异常类型（取消、退货、折扣差错）、涉及客户、发生时间以及是否已冲回**。因此，对成因（操作失误、客户临时变更还是口径归集问题）无法给出结论，需向业务口补充明细后才能定性。\n\n### 四、区域差异分析（经营视角判断）\n\n- **主因在华南下滑，不在异常金额。** 华南环比 −4%，按 95 万元推算，相当于比上月少约 4 万元量级；而全区异常金额合计仅 2.0 万元。也就是说，华南的收入缺口无法用\"异常订单变多\"来解释，更可能是正常订"
+    },
+    "needs_input_run": {
+      "conversation_id": "f0210593-46bf-486d-8e7d-bf24bfc3beb2",
+      "status": "needs_input",
+      "result_status": "NEEDS_USER",
+      "mode": "DEEP",
+      "intelligence_run_id": "5e556844-8cab-4483-adc0-1c11c08751f1",
+      "validation_count": 1,
+      "replan_count": 0,
+      "termination_reason": null,
+      "budget": {
+        "max_tokens": 300000,
+        "max_model_calls": 20,
+        "max_tool_calls": 40,
+        "max_seconds": 1800,
+        "max_replans": 1,
+        "max_validations": 2,
+        "reserved_tokens": 0,
+        "reserved_model_calls": 0,
+        "reserved_tool_calls": 0,
+        "used_tokens": 53698,
+        "used_model_calls": 7,
+        "used_tool_calls": 5
+      },
+      "final_len": 4675,
+      "final_preview": "# 客户账期风险评估报告（30 天 → 60 天评估）\n\n## 一、结论先行\n\n**不建议现阶段将账期由 30 天延长至 60 天。建议改用分层账期，但分层账期只能在数据条件具备后执行；在此之前，维持 30 天不变。**\n\n- 支持判断的最关键依据之一（来自单元1 的事实）：**决策所依赖的四项输入全部缺失**。三张报表接口以 `organization=本公司` 调用 2026-11，统一返回“无权访问或不存在该组织”；知识库账期、信用、催收、授信制度检索被安全校验拦截；正在运行的 `core-metrics-5m` 只是指标采集（每 5 分钟运行一次，最近 10 次全部成功，每次提交 25 个请求、失败 0 个），**不产出应收账款余额、营业收入、账龄、逾期金额**中的任何一项。\n- 支持判断的最关键依据之二（来自单元2 的计算）：**覆盖倍数无法算出数值，因此“新增占用能否由经营现金流补足”这一问题处于未知状态**。单元2 给出的判定公式是 `覆盖倍数 = 经营活动现金流净额 ÷（营业收入 ÷ 365 × 30）`；该式代入后，分子和分母都没有数据。而按恒等式，`1/365 × 30 ≈ 8.2%`，也就是说，在营收区间不变的前提下，延长期限就意味着新增一笔**恒等于区间营收约 8.2%** 的营运资金占用。单元2 已明确：**覆盖倍数 < 1 时，该占用无法由当期经营现金流补足，差额必须依靠外部融资、消耗存款或压缩其他支出**。也就是说，延长账期会增加资金占用，而目前无法确认公司是否有能力承担这部分占用。\n\n一句话：**问题在于没有可用于判断的基础数据，而不是“延长 30 天好不好”本身。** 在覆盖倍数未知、制度基线空白的情况下全量延长账期，风险敞口大于可预期收益。\n\n---\n\n## 二、主要风险及触发机制\n\n| # | 风险 | 诱发机制 | 向现金流 / 坏账的传导路径 | 影响依据 |\n|---|---|---|---|---|\n| R1 | **增量资金占用无法被经营现金流覆盖** | 账期 30→60 天，到期天数差 30 天，资金占用按期释放 | 增量占用 = 营收 ÷ 365 × 30 → 若覆盖倍数 < 1，缺口只能靠外部融资或消耗存量现金补足；同时占用净营运资金 | 【量化·条件式】恒等式 30/365 ≈ 8.2%，即区间营收的 8.2% 转为新增占用；实际覆盖倍数**未知**（单元2 没有可用输入） |\n| R2 | **逾期敞口放大** | 账期从 30 天变为 60 天，回款窗口翻倍，客户的支付困难和资金周转压力更容易转化为逾期 | 敞口↑ → 账龄结构右移 → 坏账计提与催收成本↑ | 【情景·未验证】单元2 给定的中性 ×2.0、保守 ×1.5 是写死在参数里的情景系数，**不是从数据算出来的**；基期逾期余额本身也缺"
+    },
+    "notes": [
+      "latest build run 371e2408: DEEP PARTIAL（validation_count=2, replan_count=1, termination null，非 validation_budget_exhausted），最终消息 2571 字含实际报告正文，无 unit_id/内部状态/验证诊断残留，尾部通用“部分完成”说明。",
+      "success run 0a5f1c1f: DEEP SUCCESS（validation_count=1, replan_count=0），最终消息 2388 字为实际报告正文。"
+    ]
+  },
+  "candidate_selftest": "scripts/selftest.py --chat 19 项通过（隔离候选 18088）",
+  "app_candidate_blocker": {
+    "status": "待条件",
+    "reason": "已安装 /Applications/NEXUS Agent.app 硬编码加载 http://127.0.0.1:8000 且 repo-path 指向 /Users/wangchao/nexus-agent；候选运行在隔离工作树与 18088，不能在不动正式 8000/未获生产发布授权前让真实 App 安全连接候选。",
+    "evidence": "真实 App 已用于基线复现（app-repro.json 与截图）；候选修复由前端单测 + 候选网页（同前端构建）验证；正式 App 候选复测待部署批准。"
+  },
+  "screenshots": [
+    "deep-db-final.png",
+    "deep-final.png",
+    "deep-original-final.png",
+    "deep-original-final2.png",
+    "deep-report-final.png",
+    "deep-sales-final.png",
+    "deep-sales-final2.png",
+    "deep-sales-final3.png",
+    "deep-simple-final.png",
+    "deep-streaming.png",
+    "issue1-after-new-send.png",
+    "issue1-after-new.png",
+    "issue1-after-refresh.png",
+    "issue1-final.png",
+    "issue1-old-streaming.png",
+    "issue1-race2-after-old-done.png",
+    "issue1-race2-final.png"
+  ]
+}

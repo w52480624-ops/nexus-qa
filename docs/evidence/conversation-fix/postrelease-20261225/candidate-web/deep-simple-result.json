@@ -1,0 +1,26 @@
+{
+  "conversation_id": "1bf5ed00-6492-44ff-8360-7ba98fbed158",
+  "status": "needs_input",
+  "result_status": null,
+  "mode": "DEEP",
+  "intelligence_run_id": "932e5e44-f38f-4397-b053-f892e0cd7897",
+  "validation_count": 0,
+  "replan_count": 0,
+  "termination_reason": null,
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 0,
+    "used_model_calls": 0,
+    "used_tool_calls": 0
+  },
+  "final_len": 99,
+  "final_preview": "请分步骤核查以下服务器健康数据并输出简洁风险报告：服务器清单共18台，当前告警2条（磁盘90%以上1台），CPU最高63%，内存最高79%。请分析风险、给出不超过3条建议，输出完整结论，不要写文件。"
+}

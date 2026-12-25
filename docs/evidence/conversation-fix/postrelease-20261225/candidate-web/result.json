@@ -1,0 +1,70 @@
+{
+  "base": "http://127.0.0.1:18088",
+  "health": {
+    "status": "ok",
+    "service": "nexus-agent-api",
+    "version": "0.1.0",
+    "environment": "development",
+    "timestamp": "2026-12-25T02:54:56.692160Z",
+    "build": "f8dd4de54029"
+  },
+  "frontend_entry": [
+    "/assets/index-DC8wxKm0.js",
+    "/assets/index-gR_syAAU.css"
+  ],
+  "started_at": "20261225105456",
+  "scenarios": {
+    "issue1_new_draft_isolation": {
+      "old_conversation_id": "fbde3b5c-90c3-4bd7-902c-4d64656e7b90",
+      "new_conversation_id": "ed7a8b6b-0e4a-4308-8e47-7d5f9cdd63c5",
+      "old_has_old_prompt": true,
+      "old_has_new_marker": false,
+      "new_has_new_marker": true,
+      "new_has_old_prompt": false,
+      "ui_final_has_new_marker": true,
+      "ui_final_has_old_prompt": false,
+      "ui_refresh_has_new_marker": true,
+      "ui_refresh_has_old_prompt": false,
+      "screenshots": [
+        "issue1-old-streaming.png",
+        "issue1-after-new.png",
+        "issue1-after-new-send.png",
+        "issue1-final.png",
+        "issue1-after-refresh.png"
+      ]
+    },
+    "issue2_issue3_deep": {
+      "conversation_id": "61e7bf3a-f89d-4005-a6af-2620bb7c8b7d",
+      "turn_id": "b1a95186-5538-4fbb-a402-d8ff1c3aaa8c",
+      "status": "failed",
+      "result_status": "FAILED",
+      "mode": "DEEP",
+      "intelligence_run_id": "7a20dc89-3b6a-4f7d-b115-1a90c9560dbd",
+      "validation_count": 1,
+      "replan_count": 1,
+      "termination_reason": "budget_exhausted",
+      "budget": {
+        "max_tokens": 300000,
+        "max_model_calls": 20,
+        "max_tool_calls": 40,
+        "max_seconds": 1800,
+        "max_replans": 1,
+        "max_validations": 2,
+        "reserved_tokens": 0,
+        "reserved_model_calls": 0,
+        "reserved_tool_calls": 0,
+        "used_tokens": 75979,
+        "used_model_calls": 10,
+        "used_tool_calls": 40
+      },
+      "final_message_len": 2510,
+      "final_message_preview": "## 结论速览\n\n两区当期合计 **217 万元**（UNIT-1 已确认值）。华东约 **121 万元**，华南约 **96 万元**，华东约为华南的 **1.26 倍**（我用 217 ÷ 2.26 拆分推算，待原表确认）。华东环比增长，华南环比减少约 0.4 万元量级，**华南是当期唯一的负向拖累项**。异常订单只有 5 笔、2.0 万元，**解释不了两区 25 万元的规模差**。\n\n```presentation\n{\"type\":\"bar\",\"block_id\":\"region_sales\",\"payload\":{\"title\":\"两区当期销售额（推算，合计 217 万元）\",\"unit\":\"万元\",\"categories\":[\"华东\",\"华南\"],\"series\":[{\"name\":\"销售额\",\"data\":[121,96]}]}}\n```\n\n## 一、两区表现对比\n\n| 维度 | 华东 | 华南 | 说明 |\n|---|---|---|---|\n| 当期规模 | ≈121 万元 | ≈96 万元 | 华东为华南 **1.26 倍**，绝对差 25 万元 |\n| 环比趋势 | 增长 | **减少约 0.4 万元** | 华南拖累整体，降幅约 0.4%（按 96 万元基数计） |\n| 异常订单 | 单笔均额 0.4 万元 | 单笔均额 0.4 万元 | 两区异常强度同构 |\n\n**判断**：规模差是结构性的（25 万元），环比差是边际性的（0.4 万元）。华南环比减少 0.4 万元，相当于 1 笔多订单的量级，**更可能是少数客户掉单或单笔体量波动，而不是华南需求全面转弱**——这个判断需回原始台账核对。\n\n## 二、异常订单核对结论\n\n- **5 笔 / 2.0 万元**，占当期合计的 **0.93%**（按 217 万元基数为 0.92%，差异 0.01pp 来自基数口径，见待验证项）。\n- **单笔均额 0.4 万元（4,000 元），两区一致**，即两区异常订单的金额结构无明显差别，异常订单不是区分两区高下的变量。\n- **无法逐笔核销**：UNIT-1 只返回汇总级指标（笔数、金额、均额、占比），**没有订单号、客户名、发生日期**。5 笔异常目前只能作为整体对冲项挂账，不能确认每笔是否已核销、是否已冲红、是否归属到人。这是本次最大的信息缺口。\n\n## 三、归因分析（四维）\n\n**1. 销售规模**：华东 121 万元 vs 华南 96 万元，差值 25 万元。华南规模仅为华东的 79%，规模本身不是当期问题，而是长期存在的结构差距。\n\n**2. 环比趋势**：华东环比正向，华南环比 −0.4 万元量级。因为是绝对额而非比例，需回原表确认它的基数区间是月、季度还是其他。\n\n**3. 异常订单强度**：异常 5 笔、2.0 万元、占比 0.9",
+      "final_contains_report_points": false,
+      "final_is_only_verification_summary": false,
+      "screenshots": [
+        "deep-streaming.png",
+        "deep-final.png"
+      ]
+    }
+  }
+}

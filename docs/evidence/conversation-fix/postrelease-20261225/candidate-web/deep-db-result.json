@@ -1,0 +1,26 @@
+{
+  "conversation_id": "fc5053bb-d439-44da-b79e-9707e06d82fa",
+  "status": "failed",
+  "result_status": "FAILED",
+  "mode": "DEEP",
+  "intelligence_run_id": "7a2fe2d0-bc78-4653-b9ec-99d7b4104c17",
+  "validation_count": 0,
+  "replan_count": 0,
+  "termination_reason": "initialization_failed",
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 8723,
+    "used_model_calls": 2,
+    "used_tool_calls": 0
+  },
+  "final_len": 243,
+  "final_preview": "模型未生成有效结构化计划：1 validation error for PlanObject\nunits.2.parameters.no_file_write\n Input should be a valid dictionary [type=dict_type, input_value=True, input_type=bool]\n For further information visit https://errors.pydantic.dev/2.14/v/dict_type"
+}
