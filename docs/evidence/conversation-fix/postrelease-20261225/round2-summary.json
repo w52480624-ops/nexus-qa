@@ -1,0 +1,180 @@
+{
+  "recorded_at": "2026-12-25T12:31:07+08:00",
+  "task_book": "Codex-to-Kimi-NEXUS-Conversation-PR20集中终审与阻断整改-v1.0-20261225T122005+0800-8e177fe.md",
+  "candidate": {
+    "branch": "fix/conversation-postrelease-defects-20261225",
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "port": 18088,
+    "db": "nexus_candidate_20261225（隔离库，来自 nexus_qa_target_pr19 克隆）",
+    "base_url": "http://localhost:18088"
+  },
+  "regression": {
+    "frontend": "tsc --noEmit 通过；vitest run 25 files / 185 tests 全部通过（含 ChatPageTurn.test.tsx 旧流断线与请求锁新增用例）",
+    "backend_ruff": "ruff check app tests/test_conversation_postrelease_fixes.py 通过",
+    "backend_targeted": "test_conversation_postrelease_fixes + intelligence_phase1 + b2_worker + full_qa_fixes + v1_2_usability + v1_2_closure: 97 passed",
+    "backend_broad": "14 个相关测试文件（conversation v1.1/v1.2/v2/intelligence）: 184 passed"
+  },
+  "issue1_stale_stream": {
+    "result_file": "candidate-web/issue1-race3-result.json",
+    "screenshots": [
+      "candidate-web/issue1-race3-after-old-done.png",
+      "candidate-web/issue1-race3-final.png"
+    ],
+    "result": {
+      "old_conversation_id": "03d76ecc-3873-4802-8845-7b1034dd79f1",
+      "new_conversation_id": "712d4eda-45b1-45d9-b98f-5d0747e2b008",
+      "old_has_new_marker": false,
+      "new_has_new_marker": true,
+      "new_has_old_prompt": false,
+      "ui_has_new_marker": true,
+      "ui_has_old_prompt": false
+    },
+    "note": "当前候选构建真实浏览器：旧会话流结束前后切新对话并发送新标记，旧会话无新标记、新会话无旧问题、UI 无旧问题；旧流/迟到事件不锁死新草稿。前端受控 controller.error 路径由 ChatPageTurn.test.tsx 两个新增回归覆盖。"
+  },
+  "issue2_long_body_status": {
+    "result_file": "candidate-web/deep-sales-result4.json",
+    "final_file": "candidate-web/deep-sales4-final.md",
+    "screenshot": "candidate-web/deep-sales-final4.png",
+    "run": {
+      "conversation_id": "31494c86-4f2d-48d1-88c9-b66b5c40bfee",
+      "status": "completed",
+      "result_status": "PARTIAL",
+      "mode": "DEEP",
+      "intelligence_run_id": "834df97e-5587-44b7-a320-0e30886dbdfc",
+      "validation_count": 1,
+      "replan_count": 0,
+      "termination_reason": null,
+      "budget": {
+        "max_tokens": 300000,
+        "max_model_calls": 20,
+        "max_tool_calls": 40,
+        "max_seconds": 1800,
+        "max_replans": 1,
+        "max_validations": 2,
+        "reserved_tokens": 0,
+        "reserved_model_calls": 0,
+        "reserved_tool_calls": 0,
+        "used_tokens": 35158,
+        "used_model_calls": 8,
+        "used_tool_calls": 4
+      },
+      "final_len": 2529,
+      "status_note_present": true,
+      "forbidden_token_scan": {
+        "unit_1": false,
+        "unit_2": false,
+        "unit_3": false,
+        "unit_4": false,
+        "单元1": false,
+        "单元2": false,
+        "单元3": false,
+        "单元4": false,
+        "本单元": false,
+        "NEEDS_USER": false,
+        "SUCCESS": false,
+        "FAILED": false,
+        "PARTIAL": false,
+        "计划逐项验收": false,
+        "Task completed": false,
+        "```json": false,
+        "{\"report_path\"": false,
+        "tool_use": false,
+        "function_call": false,
+        "已核实结果": false
+      }
+    },
+    "note": "当前候选构建真实浏览器长报告：2529 字实际报告正文，末尾保留“当前为部分完成…”状态说明，无内部单元/状态/tool JSON/验收过程 token。另长正文三状态预留与持久化/流式下游边界由 test_conversation_postrelease_fixes.py 覆盖。",
+    "original_round1_evidence_kept": [
+      "candidate-web/candidate-summary.json",
+      "candidate-web/validation-trace.json",
+      "candidate-web/deep-sales-result3.json"
+    ]
+  },
+  "issue3_business_entity_sanitize": {
+    "tests": "test_conversation_postrelease_fixes.py 覆盖：public_final_text 保留“第1章覆盖生产单元1、实验单元2和教学单元3。”；投递边界清理单元标签；短交付（<80 字）不再被误丢；工具 JSON/内部状态仍清理。",
+    "candidate_runs": "issue1/issue2 当前构建真实浏览器输出中未出现 unit_N/单元N/本单元/NEEDS_USER/SUCCESS/FAILED/PARTIAL/计划逐项验收/Task completed/工具 JSON/已核实结果。"
+  },
+  "mac_app_real": {
+    "evidence_file": "candidate-app/app-evidence.json",
+    "installed_app": "/Applications/NEXUS Agent.app",
+    "instance": "独立实例 PID 59474，--eval 导航至 http://localhost:18088/，QA 账号经 UI 登录；未修改生产 8000、主实例 PID 5611 或 127.0.0.1 正式登录 cookie",
+    "candidate": {
+      "base_url": "http://localhost:18088",
+      "backend_build": "073e4aa49b7e",
+      "frontend_entry": "assets/index-C8jcn_H6.js",
+      "db": "nexus_candidate_20261225"
+    },
+    "conversation_id": "21f45790-ddd9-4ed1-abad-2c79ce15da92",
+    "turns": [
+      {
+        "reply_message_id": "b121e893-2c32-4205-835d-34e4c3b4f253",
+        "turn_id": "b121e893-2c32-4205-835d-34e4c3b4f253",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": null,
+        "intelligence_run_id": null,
+        "request_id": "15b4e40ae7c543b38e30fd4971b4e82f",
+        "route": "DIRECT",
+        "tool_calls": 0,
+        "content_len": 27
+      },
+      {
+        "reply_message_id": "bbfba8ee-3ff6-4987-a224-69b6214153df",
+        "turn_id": "bbfba8ee-3ff6-4987-a224-69b6214153df",
+        "status": "completed",
+        "result_status": "SUCCESS",
+        "mode": "DEEP",
+        "intelligence_run_id": "5121a0d4-2627-4049-98b4-7152c5ca202d",
+        "request_id": null,
+        "route": null,
+        "tool_calls": null,
+        "content_len": 2568
+      }
+    ],
+    "assistant_full_len": 2568,
+    "assistant_forbidden_token_scan": {
+      "unit_1": false,
+      "unit_2": false,
+      "单元1": false,
+      "单元2": false,
+      "单元3": false,
+      "本单元": false,
+      "NEEDS_USER": false,
+      "SUCCESS": false,
+      "FAILED": false,
+      "PARTIAL": false,
+      "计划逐项验收": false,
+      "Task completed": false,
+      "```json": false,
+      "{\"report_path\"": false,
+      "tool_use": false,
+      "function_call": false
+    },
+    "production_login_preserved": {
+      "prod_auth_me_status": 200,
+      "prod_user": "王超"
+    },
+    "screenshots": [
+      "app-candidate-loggedin.png",
+      "app-candidate-new-reply.png",
+      "app-candidate-long-streaming.png",
+      "app-candidate-long-final.png"
+    ]
+  },
+  "production_state": {
+    "repo": "/Users/wangchao/nexus-agent",
+    "branch": "develop",
+    "head": "8736f0dadbca3ff057962394dcae8d9f90babd25",
+    "working_tree": "clean",
+    "web_health_build": "db3d75e0822f",
+    "deployed_candidate": false,
+    "note": "生产仍为发布基线；候选合并/正式发布待 Codex 终审与项目方授权。"
+  },
+  "deferred": [
+    "Linux 实机复验按任务书暂缓",
+    "生产正式环境切换与 Mac App 正式更新未执行，需项目方授权"
+  ]
+}
