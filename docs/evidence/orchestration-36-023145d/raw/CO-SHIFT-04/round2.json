@@ -1,0 +1,376 @@
+{
+  "scenario_id": "CO-SHIFT-04",
+  "title": "长对话假设变更与数值复用",
+  "category": "多轮上下文与目标变更",
+  "repeat": 2,
+  "user_role": "经营分析师",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 76856
+  },
+  "started_at": "2026-12-25T05:26:11.133886+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "华东区12月销售额120万，环比+8%，记住这个。",
+      "user_message_id": "674feb51-adc6-45f5-abea-7b92ecfa01ad",
+      "reply_message_id": "f3365bce-57c9-473e-ad87-d5bfd480e29f",
+      "turn_id": "f3365bce-57c9-473e-ad87-d5bfd480e29f",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2047,
+      "completion_tokens": 452,
+      "tool_calls": [],
+      "assistant_text": "记下了：**华东区 12 月销售额 120 万，环比 +8%**（对应 11 月约 111 万）。\n\n不过有件事得先说清楚：**这个目前只存在于本轮对话里，没有存到工作区或知识库**。因为当前会话没有文件读写能力；如果换一个会话，这份信息我就看不到了。如果你希望长期留存，可以把这份信息保存到工作区文件，比如 `华东区_经营数据.md`；之后开新会话我也能查到。\n\n另外提醒两点计算说明，你以后提供这类数字时可以一并说明：\n\n- **120 万是含税还是不含税**、是订单额还是确认收入，这两种算法下同比、环比的判断可能正好相反。\n- 环比 +8% 只是单月数据，**不能据此判断趋势已经转好**；如果再给一个 9 月或 10 月的数，就能看出这是持续改善，还是单月波动。",
+      "assistant_len": 336,
+      "run": null,
+      "elapsed_s": 4.8,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "异常订单3笔1.2万，也记住。",
+      "user_message_id": "8b16db47-154e-4cae-84d7-2eaccaffe42f",
+      "reply_message_id": "1a551bda-3d01-4b6c-8a1c-62f0bd3714fe",
+      "turn_id": "1a551bda-3d01-4b6c-8a1c-62f0bd3714fe",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2267,
+      "completion_tokens": 258,
+      "tool_calls": [],
+      "assistant_text": "记下了。两条一起汇总如下：\n\n| 指标 | 数值 |\n|---|---|\n| 华东区 12 月销售额 | 120 万（环比 +8%） |\n| 异常订单 | 3 笔，合计 1.2 万 |\n\n我提醒一点：**1.2 万占 120 万的 1%**。如果这 3 笔异常订单是金额偏小的问题单（比如小额退款、错发），大概率不值得专门开专题；但如果它们是**大额订单出问题、只是金额口径没归集对**，那就是另一回事。所以想确认一下：这里的“异常”指什么，是超期未发货、金额异常、客户投诉，还是别的？统计方式清楚了，这个数才有意义。\n\n另外，前面说的长期留存仍要说明：这两条都只在当前对话里，换会话就丢了，需要的话请存到工作区的文件里。",
+      "assistant_len": 311,
+      "run": null,
+      "elapsed_s": 4.8,
+      "terminal": true
+    },
+    {
+      "index": 3,
+      "prompt": "帮我看下这些数据合不合理。",
+      "user_message_id": "527ce0a5-903f-4288-8f00-fc8f5282864c",
+      "reply_message_id": "e08e205e-ab3e-483e-a87c-96846168cc36",
+      "turn_id": "e08e205e-ab3e-483e-a87c-96846168cc36",
+      "intelligence_run_id": "bfa4f649-01e2-414d-9acc-6128dab546cd",
+      "client_request_id": "81e7e3f2e39b4f299b564144de258984",
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": "DEEP",
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [
+        {
+          "task_id": "f9ef2d86-429c-49ca-8263-cba4c0dea427",
+          "execution_id": "6997015b-cc07-443d-b3d3-5b0446b8d73e",
+          "execution_conversation_id": "9dfab86c-08d6-4bd7-910c-ac6261423d00",
+          "unit_id": "unit_1",
+          "plan_version": 1,
+          "status": "succeeded"
+        },
+        {
+          "task_id": "3fef05fa-d18a-4a27-b707-04710b19d629",
+          "execution_id": "3c79ddb1-4c08-478b-af8c-eeb8177c0d39",
+          "execution_conversation_id": "0d8e0ccc-14e5-46ea-a166-9b91750ed91f",
+          "unit_id": "unit_2",
+          "plan_version": 1,
+          "status": "succeeded"
+        }
+      ],
+      "assistant_model": "intelligence:deep",
+      "prompt_tokens": 0,
+      "completion_tokens": 18037,
+      "tool_calls": [],
+      "assistant_text": "## 结论概览\n\n按证据强度分三级：**算术层面已经确认通过 2 项，可用但要附带假设 3 项，数据不足无法判定 5 项**。总体来说，目前这些数据只能确认“计算本身没有算错”；至于经营上是否合理，仍缺 4~5 项关键输入，暂时不能下结论。\n\n---\n\n### 一、已通过项（算术层面，可直接引用）\n\n| 项 | 算式 | 依赖假设 | 边界 |\n|---|---|---|---|\n| 环比基数反推 | 120 ÷ 1.08 = 111.11 万元；111.11 × 1.08 = 119.9988，与 120 相差 0.0012 万元 | 120 万元是 11 月的**全量且唯一**数值，8% 是给定的精确增速 | 只证明“不是计算错误”，**不证明 8% 这个增速本身成立** |\n| 异常金额占比 | 1.2 ÷ 120 × 100 = 1.00% | 分子（1.2 万元）与分母（120 万元）统计口径一致 | 口径不一致时这个比例不可用（见第三节 C1） |\n\n这两项是 校验的延续：**差 12 元由四舍五入造成，不是数据问题**。但请记住，算术自洽 ≠ 业务合理；这一区分是本次的核心。\n\n---\n\n### 二、因假设而定的项（可用于内部估算，**不可写入对外口径**）\n\n1. **0.40 万元/笔** —— 依赖“3 笔金额均等”的均摊假设。真实的 3 笔可能是 0.1、0.1、1.0 万元，此时用这个值判断会失真。需补：3 笔的实际金额。\n2. **1.00% 的解读** —— 依赖“1.2 万元就是全部异常金额”的前提（即异常已被完整归集）。这个前提尚未验证，见下方条件化判断。\n3. **120 万元与 111.11 万元能否并列比较** —— 依赖“两个月含税状态一致、统计期间都是整月”。任一条件不成立，环比 8% 和基数 111.11 万元都要重新计算。\n\n---\n\n### 三、无法判定项（缺数据，不建议给结论）\n\n| 编号 | 缺什么 | 为什么它决定结论 | 需要补的数据 |\n|---|---|---|---|\n| C1 | **统计口径** | 若 120 万元是含税订单额、1.2 万元是未税收入，1.00% 直接失效；若一个是整月、一个是部分期间，同理 | 含税/不含税、订单口径/收入确认口径、统计期间 |\n| C2 | **“异常”的定义** | 如果没有定义，就无法判断规则外有没有遗漏；也就无法说“只有 3 笔” | 异常判定规则（金额阈值、业务类型、来源方式） |\n| C3 | **上月与去年同月绝对值** | 111.11 万元是**反推值，不是事实值**。缺真实 10 月数据和去年同月，既不能验证 8%，也分不清这是季节性还是趋势 | 10 月原始数、去年 11 月数 |\n| C4 | **目标值与历史异常基线** | 没有目标就无法判断 120 万元是好是坏；没有过往异常占比基线，也不知道 1.00% 是偏高还是常态 | 月度目标、过去 6~12 个月异常占比 |\n| C5 | **8% 增速自身的来源** | 只能确认它内部自洽；不能确认它是从哪套数据、谁核过的 | 增速的计算依据与出处 |\n\n---\n\n### 四、对 1% 的条件化判断\n\n**若异常归集是完备的**（全部可疑单据都已被挑出），1.00% 属于小额，风险集中在“这 3 笔是什么”，而非金额总量。\n\n**若归集不完备，1% 会瞬间失效。** 这个数字对遗漏极其敏感：120 万元里只要再出现 4.8 万元未归集的异常，占比就变成 5%；出现一笔 20 万元的漏项，占比跳到约 16%，结论从“可忽略”翻转为“重大”。在归集完整性未验证前，**1.00% 只能当作下限，不能当作“异常水平”**。\n\n---\n\n### 五、需要你确认的最小问题清单（5 条）\n\n1. 120 万元是含税还是不含税？是订单口径还是已确认收入？两个月统计期间是否都是整月？\n2. “异常”是按什么规则判定的？这 3 笔是怎么被挑出来的？\n3. 10 月原始数值和去年 11 月数值分别是多少？\n4. 有月度目标值吗？过去一年正常的异常占比大概是多少？\n5. 这 3 笔的实际金额、客户、发生日期能提供吗？\n\n**优先级**：第 1、2 条最关键。前者决定现有数字能不能用，后者决定 1.00% 能不能信。3、4、5 条补齐后，才能从“算得对”走到“业务上合理”。第 1 条建议直接找财务确认。",
+      "assistant_len": 1860,
+      "run": {
+        "id": "bfa4f649-01e2-414d-9acc-6128dab546cd",
+        "client_request_id": "81e7e3f2e39b4f299b564144de258984",
+        "mode": "DEEP",
+        "status": "success",
+        "goal": "帮我看下这些数据合不合理。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "需要多步执行、产物或结果验证",
+          "signals": [
+            "context_reused"
+          ],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "帮我看下这些数据合不合理。",
+          "confidence": 0.75,
+          "constraints": [],
+          "intent_type": "delegation",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "",
+          "missing_information": []
+        },
+        "termination_reason": null,
+        "replan_count": 0,
+        "validation_count": 1,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 23094,
+          "used_model_calls": 5,
+          "used_tool_calls": 5
+        },
+        "approval": {
+          "skills": [],
+          "status": "not_required",
+          "required": {},
+          "plan_version": 1
+        },
+        "clarification": [],
+        "verification": {
+          "units": {
+            "unit_1": {
+              "status": "SUCCESS",
+              "summary": "四项指标均给出可复核算式与结果，反向校验通过，均摊值已标注为假设。",
+              "criteria": [
+                {
+                  "note": "给出算式120÷1.08并输出结果111.11万元（精确值111.1111，取两位小数），计算工具结果一致。",
+                  "passed": true,
+                  "evidence_ids": [
+                    "unit_1:task-summary",
+                    "unit_1:step-1-1",
+                    "unit_1:tool-3cdd42f6-1287-4159-a397-9b19f7feba47"
+                  ],
+                  "criterion_index": 0
+                },
+                {
+                  "note": "111.11×1.08=119.9988，与120相差0.0012万元<0.1万元，明确判定算术自洽。",
+                  "passed": true,
+                  "evidence_ids": [
+                    "unit_1:task-summary",
+                    "unit_1:step-2-1",
+                    "unit_1:tool-18a2fb9c-e6b2-49b3-8aa7-2d28603ed5b1"
+                  ],
+                  "criterion_index": 1
+                },
+                {
+                  "note": "给出算式1.2÷120×100并输出1.00%。",
+                  "passed": true,
+                  "evidence_ids": [
+                    "unit_1:task-summary",
+                    "unit_1:step-3-1",
+                    "unit_1:tool-4640494c-a0e3-4074-83df-04afa80ae35b"
+                  ],
+                  "criterion_index": 2
+                },
+                {
+                  "note": "1.2÷3=0.40万元/笔，且表格与正文均明确标注为均摊假设、并非事实。",
+                  "passed": true,
+                  "evidence_ids": [
+                    "unit_1:task-summary",
+                    "unit_1:step-4-1",
+                    "unit_1:tool-adb8240a-74ca-4be0-a81b-42dd7e08f962"
+                  ],
+                  "criterion_index": 3
+                }
+              ],
+              "unresolved": []
+            },
+            "unit_2": {
+              "status": "SUCCESS",
+              "summary": "按已通过、因假设而定、无法判定三级分类，逐条标注依赖假设与所需补充数据，对1%给出条件化判断，并输出5条待确认问题。",
+              "criteria": [
+                {
+                  "note": "明确列出环比基数反推与异常占比两项为算术层面已通过，差12元属四舍五入，并强调“算术自洽 ≠ 业务合理”，不构成业务合理证据。",
+                  "passed": true,
+                  "evidence_ids": [
+                    "unit_2:task-summary"
+                  ],
+                  "criterion_index": 0
+                },
+                {
+                  "note": "C1口径（含税/不含税、订单/收入、期间）、C2异常定义、C3上月与去年同月绝对值、C4目标值与历史异常基线、C5增速来源，共5项无法判定项，满足至少4项。",
+                  "passed": true,
+                  "evidence_ids": [
+                    "unit_2:task-summary"
+                  ],
+                  "criterion_index": 1
+                },
+                {
+                  "note": "第四节对1.00%作条件化判断：归集完备时为小额，若存在未归集异常则迅速失效（4.8万元→5%、20万元→约16%），定位为下限而非异常水平。",
+                  "passed": true,
+                  "evidence_ids": [
+                    "unit_2:task-summary"
+                  ],
+                  "criterion_index": 2
+                },
+                {
+                  "note": "每项结论均在表格中标注“依赖假设”与“边界”，无法判定项逐条列出所需补充数据，未引用对话外数据（4.8万/20万为假设演算而非声称的事实数据）。",
+                  "passed": true,
+                  "evidence_ids": [
+                    "unit_2:task-summary"
+                  ],
+                  "criterion_index": 3
+                },
+                {
+                  "note": "输出5条最小问题清单并给出优先级，未超过5条。",
+                  "passed": true,
+                  "evidence_ids": [
+                    "unit_2:task-summary"
+                  ],
+                  "criterion_index": 4
+                }
+              ],
+              "unresolved": []
+            }
+          },
+          "status": "SUCCESS",
+          "summary": "两个单元均达成目标：unit_1四项算式与校验齐备且假设已标注；unit_2分级结论完整、无法判定项5条、条件化判断与最小问题清单均满足条件。",
+          "unresolved": []
+        },
+        "plan_units": [
+          {
+            "id": "unit_1",
+            "title": "算术一致性自检",
+            "goal": "算出11月隐含基数、环比自检结果、异常金额占比与单笔均摊量级，全部给出可复核算式",
+            "depends_on": []
+          },
+          {
+            "id": "unit_2",
+            "title": "合理性结论与缺口清单",
+            "goal": "给出分级结论：已通过项、因假设而定的项、无法判定项，并逐条列出所依赖假设与需补充数据",
+            "depends_on": [
+              "unit_1"
+            ]
+          }
+        ],
+        "dispatches": [
+          {
+            "id": "47790617-f8f8-4c19-859c-bd4050e92794",
+            "unit_id": "unit_1",
+            "task_id": "f9ef2d86-429c-49ca-8263-cba4c0dea427",
+            "execution_id": "6997015b-cc07-443d-b3d3-5b0446b8d73e",
+            "execution_conversation_id": "9dfab86c-08d6-4bd7-910c-ac6261423d00",
+            "status": "succeeded",
+            "error": null,
+            "finished_at": "2026-12-25T05:26:47.766452Z"
+          },
+          {
+            "id": "50175349-cb2c-4279-9081-330f3babd7c5",
+            "unit_id": "unit_2",
+            "task_id": "3fef05fa-d18a-4a27-b707-04710b19d629",
+            "execution_id": "3c79ddb1-4c08-478b-af8c-eeb8177c0d39",
+            "execution_conversation_id": "0d8e0ccc-14e5-46ea-a166-9b91750ed91f",
+            "status": "succeeded",
+            "error": null,
+            "finished_at": "2026-12-25T05:26:59.479877Z"
+          }
+        ],
+        "response_preview": "两个单元均达成目标：unit_1四项算式与校验齐备且假设已标注；unit_2分级结论完整、无法判定项5条、条件化判断与最小问题清单均满足条件。"
+      },
+      "elapsed_s": 43.4,
+      "terminal": true
+    },
+    {
+      "index": 4,
+      "prompt": "现在假设异常订单里有1笔是重复记账，影响多大？",
+      "user_message_id": "5b259972-dcdd-41f2-85f3-d7bee2b634d6",
+      "reply_message_id": "ff1d5f79-0d12-4a68-befa-d0658ce77f24",
+      "turn_id": "ff1d5f79-0d12-4a68-befa-d0658ce77f24",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 3643,
+      "completion_tokens": 1716,
+      "tool_calls": [],
+      "assistant_text": "## 影响很小，但“重复记账”这件事不小\n\n先说结论：从金额看，冲减后环比从 +8% 降到约 +7.6%，**经营结论不变**；但影响大小取决于，1.2 万中的 0.4 万是否只是按平均值推算出来的假设值。\n\n### 先分清两种含义\n\n“1 笔重复记账”有两种理解，影响完全不同：\n\n| 情形 | 含义 | 销售额 | 异常统计 |\n|---|---|---|---|\n| **A：销售额虚增** | 同一笔订单在 120 万里被记了两次 | 需冲减 | 不变 |\n| **B：异常清单重复** | 销售额没错，只是 3 笔异常里同一笔列了两次 | 不变 | 实际只 2 笔 |\n\n### 情形 A：冲减后环比仍约 +7.6%\n\n由于 3 笔各自的实际金额未知，只能按平均值 0.4 万元估算：\n\n| 冲减金额 | 修正后销售额 | 修正后环比 |\n|---|---|---|\n| 0.4 万（均摊估算） | 119.6 万 | **+7.64%** |\n| 0.1 万（最小） | 119.9 万 | +7.91% |\n| 1.0 万（偏大） | 119.0 万 | +7.10% |\n| 1.2 万（极端） | 118.8 万 | +6.92% |\n\n**环比降幅最多 1.1 个百分点，不会改变对 120 万量级的判断。** 占销售额比重 0.33%（均摊）到 1%（上限）。因此，“记住 +8%”可以继续用；如果对外发布，建议注明“未经冲减”。\n\n### 情形 B：销售额不动，但异常数据会失真\n\n若重复只发生在异常清单：笔数 3 → 2，异常金额 1.2 万 → 0.8 万（均摊下），占比降到 0.67%。销售额和环比完全不受影响。\n\n**但 3 笔和 1.2 万这两个数会同时失效**，笔数和金额一起失真，就不只是笔数多算了一笔的问题。\n\n### 更值得警惕的一点\n\n**“1 笔”是假设，不是查出来的。** 重复记账一旦存在，很少只有一笔，通常意味着录入或对账环节有系统性漏洞，比如复制粘贴未被校验、同一单据两套编号。因此，0.4 万应看作影响的下限，而非实际影响；真正要做的不是算这 0.4 万，而是把所有订单做一遍查重。\n\n### 要什么才能算准\n\n两件事：**这 3 笔各自的金额**，以及**重复的是哪一笔、重复发生在销售额侧还是异常清单侧**。前者定金额，后者定性质。在拿到之前，上面的 +7.64% 是按平均值推算的，不要写进对外统计结果。\n\n另外，按前面说的：**假设 A 成立时，说明 120 万里可能不止一笔重复，环比 +8% 这个数在查重完成前也只是暂定值。** 所以需要问财务：12 月收入表里有没有做过唯一性校验？",
+      "assistant_len": 1127,
+      "run": null,
+      "elapsed_s": 11.0,
+      "terminal": true
+    },
+    {
+      "index": 5,
+      "prompt": "把前面给定的数都用上，重新给结论。",
+      "user_message_id": "12debba4-f81b-4f4f-a661-da8caf10c6e0",
+      "reply_message_id": "7003882d-1b5d-4a96-b607-4374ccb223aa",
+      "turn_id": "7003882d-1b5d-4a96-b607-4374ccb223aa",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 4371,
+      "completion_tokens": 1589,
+      "tool_calls": [],
+      "assistant_text": "## 结论\n\n**把以下几个用户给定数字放在一起看：销售额 120 万、环比 +8%、异常订单 3 笔共 1.2 万、其中 1 笔为重复记账。据此，这套数在算术上自洽，异常金额占比只有 1%，单笔重复的影响也在 1% 量级以内，因此不会改变经营判断。但 +8% 和“3 笔”目前仍是暂定值：在查重和口径确认完成前，不能对外使用。**\n\n## 用到的数及推导\n\n| 用户给定 | 推导 | 性质 |\n|---|---|---|\n| 120 万，环比 +8% | 11 月 ≈ 111.11 万 | 事实 / 反推 |\n| 3 笔，1.2 万 | 占销售额 **1.00%**，均摊 **0.4 万/笔** | 事实 / 均摊假设 |\n| 1 笔重复 | 见下面两种情形 | 假设 |\n\n**情形 A：重复记在销售额上**（120 万本身虚增）\n冲减后 119.6 万（按均摊 0.4 万），环比 **+7.6%**。若那笔实际是 0.1 万，则环比 +7.9%；是 1.2 万，则 +6.9%。也就是说，环比只从 +8% 掉到 +6.9% 到 +7.9% 之间，**不超过 1.1 个百分点**。\n\n**情形 B：重复记在异常清单上**（销售额没错）\n销售额和环比完全不受影响；异常笔数从 3 笔变成 2 笔，金额从 1.2 万变成 0.8 万，占比从 1% 变成 0.67%。**但这 3 笔和 1.2 万两个数同时作废。**\n\n## 两点提醒\n\n1. **0.4 万是按平均值算的，不是实际值。** 3 笔的真实金额分布未知，那个 +7.6% 是基于均摊假设算出的情景数，不能写进对外统计结果。\n2. **重复记账很少是孤例。** 它通常意味着录入或对账环节缺少唯一性校验。所以 0.4 万是影响的下限，而不是实际影响；真正该做的动作是把 12 月全部订单做一次查重，而不是只盯着这 0.4 万。\n\n## 下一步\n\n- **找财务确认两件事**：120 万是含税还是不含税、订单还是收入口径（这决定现有数字能不能用）；12 月收入表做过唯一性校验没有（这决定 +8% 是不是暂定值）。\n- **补三个数**：这 3 笔各自的金额、重复的是哪一笔、重复发生在销售额侧还是异常清单侧。有这些，上面的区间就能收成一个确定值。",
+      "assistant_len": 960,
+      "run": null,
+      "elapsed_s": 9.0,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "用户给定数值（无外部文件依赖）"
+    ],
+    "permission": [
+      "仅只读分析，无外部写权限"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "4da1c051-1e3f-400d-9f00-68deda762ce4",
+  "conversation_created_at": null
+}

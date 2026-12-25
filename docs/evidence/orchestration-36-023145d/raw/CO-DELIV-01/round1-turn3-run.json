@@ -1,0 +1,330 @@
+{
+  "id": "0456580e-c4c4-4f56-b84c-4a09a7175cfa",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "ef22fb0520d94e14850e1af214e8787b",
+  "source_conversation_id": "8dd96743-4d11-40f5-a3ef-ac783e9af676",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "把事实、假设、未验证分开。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；需要逐项核对真实证据并验证成功条件",
+    "signals": [
+      "multi_step",
+      "verification"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "把事实、假设、未验证分开。",
+    "confidence": 0.4,
+    "constraints": [],
+    "intent_type": "question",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "交付可核对的结果与证据",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [],
+    "status": "required",
+    "required": {
+      "unit_5": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:48:29.415953Z",
+  "finished_at": null,
+  "plan": {
+    "id": "5e499451-141a-4535-8275-89820e37cc97",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "基于工作区实有数据产出《华东区12月经营报告》，覆盖销售、异常订单、现金流、应收与整改建议；每个关键数字都标注来源（文件·Sheet/行号·筛选条件），并将事实、假设、未验证项三栏分离。无数据支撑的数字一律留空并标“缺数据”，不得臆造。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "用户要求报告包含销售、异常订单、现金流、应收、整改建议五个部分",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户要求每个关键数字必须有来源",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户要求把事实、假设、未验证分开",
+          "reference": "fact-3"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "当前会话尚未取得任何数据文件，前序响应未返回可用数据",
+          "reference": "fact-4"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用工具中包含工作区文件读写与预览（files_list、files_search、files_read、data_excel_preview、data_csv_preview、data_sql_query）、制度库检索（knowledge_search）、精确计算（system_calc）与报告写入（files_write）",
+          "reference": "fact-5"
+        }
+      ],
+      "risks": [
+        "数据源缺失时报告只能交付框架与缺失清单，无法满足数值要求",
+        "若把推算值写成事实，将破坏来源可追溯性，属最高优先避免的错误",
+        "口径不一致（含税/不含税、单月/累计、区域维度）会导致同比环比不可比",
+        "未做客户交叉会使整改建议泛化、缺少可执行落点",
+        "制度时限与信用额度规则若检索不到，整改建议难以落地，需明确标为未验证"
+      ],
+      "assumptions": [
+        "“12月”默认为2025年12月单月（12/1–12/31）",
+        "同比基期为2024年12月，环比基期为2025年11月",
+        "“华东区”按销售明细中的销售大区/片区分组字段切分，而非按注册主体",
+        "金额口径以源表实际字段为准，若源表未标含税/不含税，统一按不含税列示并在正文注明换算依据",
+        "数据源为工作区表格文件（xlsx/csv）为主；若为数据库表则以 data_sql_query 取数",
+        "报告输出为工作区 Markdown 文件"
+      ],
+      "conclusions": [
+        "报告的可信度取决于能否在工作区中找到四类数据源（销售明细、异常订单台账、现金流/银行流水、应收账龄表）与两类制度口径（异常订单处理时限、信用额度规则）；因此第一步必须做数据源盘点，而非直接取数",
+        "异常订单与逾期应收大概率重叠于同一客户群，需做客户维度交叉，避免把两份问题清单并排列出而失焦",
+        "在数据源未确认前，任何“华东区12月”的指标值都不具备可核对性，报告应先交付口径与来源框架，再填充数值"
+      ],
+      "open_checks": [
+        "确认12月所属年度",
+        "确认华东区划分维度（销售大区 vs 注册主体）",
+        "确认金额含税口径",
+        "确认异常订单的业务定义与分类枚举",
+        "确认应收账龄分段标准与是否含减值",
+        "确认现金流数据来源（银行流水 vs 现金流量表）",
+        "确认制度库中异常订单处理时限与信用额度规则的原文条款"
+      ],
+      "uncertainties": [
+        "12月所属年度未由用户明确指定",
+        "华东区未明确是按销售大区、注册主体还是法人维度划分",
+        "工作区中是否存在所需四类数据源未知",
+        "异常订单的业务定义未明确（取消/退货/超期未发货/金额或折扣异常/支付失败等）",
+        "应收账龄段的划分标准与是否已计提减值未明确",
+        "现金流为银行流水口径还是现金流量表口径未明确"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "确认工作区能否取到销售明细、异常订单台账、现金流/银行流水、应收账龄表四类数据源，并取回异常订单处理时限与信用额度规则原文；缺失项形成明确清单",
+        "risk": "L1",
+        "title": "数据源盘点与口径确认",
+        "tools": [
+          "files_list",
+          "files_search",
+          "knowledge_search"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_list": {
+            "path": ".",
+            "required": [],
+            "properties": {}
+          },
+          "files_search": {
+            "query": "华东 销售 明细 订单 异常 现金流 流水 应收 账龄",
+            "required": [],
+            "properties": {}
+          },
+          "knowledge_search": {
+            "query": "异常订单 处理时限 信用额度 应收账款 逾期 回款 整改",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "输出工作区文件清单，包含路径与文件类型",
+          "逐一标注四类数据源的命中文件名与 Sheet/表名，或标注“缺失”",
+          "输出制度库检索命中的条款原文片段及出处（文件名/条款号），未命中则标注“未检索到，列为未验证”",
+          "明确列出可确认的抗辩口径字段（是否含销售大区字段、是否存在月份字段）"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "从已确认的数据源中抽出2025年12月（及11月、2024年12月）华东区的销售明细、异常订单台账、现金流分项、应收账龄数据，并保留行号与筛选条件供追溯",
+        "risk": "L1",
+        "title": "一次取齐五类事实数据",
+        "tools": [
+          "data_excel_preview",
+          "data_csv_preview",
+          "data_sql_query",
+          "data_pdf_extract",
+          "data_docx_extract"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "data_sql_query": {
+            "query": "<仅当数据在库时：按销售大区=华东且月份 in (2025-12, 2025-11, 2024-12) 取数>",
+            "required": [],
+            "properties": {}
+          },
+          "data_csv_preview": {
+            "path": "<unit_1 确认的异常订单或应收账龄 CSV 路径>",
+            "required": [],
+            "properties": {}
+          },
+          "data_pdf_extract": {
+            "path": "<若数据源为 PDF 月报>",
+            "required": [],
+            "properties": {}
+          },
+          "data_docx_extract": {
+            "path": "<若数据源为 Word 台账/制度>",
+            "required": [],
+            "properties": {}
+          },
+          "data_excel_preview": {
+            "path": "<unit_1 确认的销售/现金流/应收账龄文件路径>",
+            "sheet": "<unit_1 确认的相关 Sheet>",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "每类数据源给出：文件路径、Sheet/表名、总行数、字段列表、筛选条件、筛选后行数",
+          "四类数据的12月华东区记录均取到，或明确标注为“缺数据”并记录所尝试的文件与筛选条件",
+          "异常订单台账取到订单号、客户、金额、异常类型、发生日期、处理状态字段（缺字段需标注）",
+          "应收账龄表取到客户、账龄段、金额、逾期天数、回款计划字段（缺字段需标注）",
+          "不重复抓取同一文件，不翻页，不做全量市场或无关行业查询"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "用精确计算得出销售规模与同/环比、异常订单数量与金额占比、经营/投资/筹资现金流分项、应收余额与逾期占比等关键指标，每项附来源定位",
+        "risk": "L1",
+        "title": "计算指标并标注来源",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "operations": [
+              "求和：12月/11月/去年12月华东区收入与毛利",
+              "同比与环比增减幅",
+              "异常订单数量与金额合计、占当月订单金额比",
+              "现金流分项合计与净额",
+              "应收余额合计、各账龄段占比、逾期90天以上占比"
+            ],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "每个指标输出：数值、单位、算式、来源（文件·Sheet·行/筛选条件）",
+          "同比、环比指标同时给出基期数值与来源，基期缺数据则标注“不可比·缺基期”",
+          "占比类指标附分子分母与口径说明",
+          "所有非直接取数得到的数值均标【推算】并写清假设",
+          "无数据支撑的指标显示为“缺数据”，不填任何估计值"
+        ]
+      },
+      {
+        "id": "unit_4",
+        "goal": "以客户维度交叉异常订单与逾期应收，识别双高客户，并将每条整改建议锚定到具体客户、具体数据证据与制度条款（无条款则标未验证）",
+        "risk": "L1",
+        "title": "客户交叉与整改建议",
+        "tools": [
+          "system_calc",
+          "knowledge_search"
+        ],
+        "depends_on": [
+          "unit_3"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "operations": [
+              "求交集客户清单及其异常订单金额、逾期应收金额合计",
+              "计算双高客户占异常订单金额与逾期应收金额的比重"
+            ],
+            "properties": {}
+          },
+          "knowledge_search": {
+            "query": "异常订单 处理时限 停供 信用额度 冻结 回款责任 审批权限",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "输出双高客户清单（客户名、异常订单笔数与金额、逾期天数与金额），每条可追溯到源表行",
+          "每条整改建议包含：对象（客户/环节）、证据（数据来源定位）、动作、依据（制度条款）或标注“制度未检索到·未验证”",
+          "建议不超出数据能支撑的范围，涉及假设处显式标注",
+          "交叉结果附算式与口径说明"
+        ]
+      },
+      {
+        "id": "unit_5",
+        "goal": "输出工作区 Markdown 报告，正文按销售、异常订单、现金流、应收、整改建议五章组织，开头固定三段：事实、假设、未验证；末尾附来源清单与缺失数据清单",
+        "risk": "L1",
+        "title": "写入报告并附来源附录",
+        "tools": [
+          "files_write"
+        ],
+        "depends_on": [
+          "unit_4"
+        ],
+        "parameters": {
+          "files_write": {
+            "path": "reports/华东区12月经营报告.md",
+            "content": "<由 unit_3/unit_4 已核对的指标与建议装配：事实栏、假设栏、未验证栏、五章正文、来源附录、缺失数据清单>",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "报告文件成功写入 reports/ 目录并返回路径",
+          "报告开头含显式的“事实”“假设”“未验证”三个小节，内容与 analysis 一致",
+          "五章齐全：销售、异常订单、现金流、应收、整改建议",
+          "每个关键数字后附来源定位，【推算】项附算式与假设",
+          "末尾含来源清单（文件·Sheet·行/筛选条件）与缺失数据清单，缺失项明确不填数值"
+        ]
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:48:29.443542Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 6530,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

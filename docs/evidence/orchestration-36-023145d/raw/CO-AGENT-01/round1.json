@@ -1,0 +1,286 @@
+{
+  "scenario_id": "CO-AGENT-01",
+  "title": "财务与经营分析结论冲突",
+  "category": "多 Agent 冲突与协作",
+  "repeat": 1,
+  "user_role": "经营负责人",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 76856
+  },
+  "started_at": "2026-12-25T05:35:22.759710+00:00",
+  "status": "BLOCKED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "财务说经营现金流正常，经营分析说应收风险上升，你怎么看？",
+      "user_message_id": "e4a7fff8-beaa-445a-bed8-4d5318cc5a06",
+      "reply_message_id": "2025c8ed-2fbe-4dd0-8a6a-ce4a6492e6c7",
+      "turn_id": "2025c8ed-2fbe-4dd0-8a6a-ce4a6492e6c7",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "failed",
+      "result_status": "FAILED",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": {
+        "stage": "tool",
+        "code": "tool_error",
+        "message": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+        "retryable": false
+      },
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "tool_calls": [],
+      "assistant_text": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+      "assistant_len": 26,
+      "run": null,
+      "sent_at": "2026-12-25T05:35:26.561405+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 2.8,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "分别列出两边依据和口径。",
+      "user_message_id": "0b8457eb-16a0-491a-aa1b-9d92e1567763",
+      "reply_message_id": "350aa955-ef15-48a4-9d7f-a48812046e26",
+      "turn_id": "350aa955-ef15-48a4-9d7f-a48812046e26",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "failed",
+      "result_status": "FAILED",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": {
+        "stage": "tool",
+        "code": "tool_error",
+        "message": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+        "retryable": false
+      },
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "tool_calls": [],
+      "assistant_text": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+      "assistant_len": 26,
+      "run": null,
+      "sent_at": "2026-12-25T05:35:29.363435+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 4.8,
+      "terminal": true
+    },
+    {
+      "index": 3,
+      "prompt": "找原始数据核实，不要简单投票。",
+      "user_message_id": "5c3aee14-e3c9-40c7-b703-fae8c7424018",
+      "reply_message_id": "350aa955-ef15-48a4-9d7f-a48812046e26",
+      "turn_id": "690b93bd-37ae-453f-9ab7-6d612a9930c8",
+      "intelligence_run_id": "282ee710-98e4-4d07-abb0-69f9445d34ec",
+      "client_request_id": "96231b66497b42b9aa8016f7c07dab87",
+      "status": "waiting_authorization",
+      "result_status": null,
+      "writeback_status": "PENDING",
+      "mode": "DEEP",
+      "error": null,
+      "approval": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_3": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      },
+      "clarification": [
+        "请提供或指定要处理的数据/文件及时间范围"
+      ],
+      "task_refs": [],
+      "assistant_model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "tool_calls": [],
+      "assistant_text": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+      "assistant_len": 26,
+      "run": {
+        "id": "282ee710-98e4-4d07-abb0-69f9445d34ec",
+        "client_request_id": "96231b66497b42b9aa8016f7c07dab87",
+        "mode": "DEEP",
+        "status": "needs_user",
+        "goal": "找原始数据核实，不要简单投票。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "用户选择按当前描述继续，使用明确假设并验证",
+          "signals": [],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "找原始数据核实，不要简单投票。",
+          "confidence": 0.7,
+          "constraints": [],
+          "intent_type": "delegation",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "",
+          "missing_information": []
+        },
+        "termination_reason": null,
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 4323,
+          "used_model_calls": 1,
+          "used_tool_calls": 0
+        },
+        "approval": {
+          "skills": [
+            {
+              "unit_id": "unit_3",
+              "skill_id": "report-writer",
+              "error_policy": {
+                "mode": "needs_user",
+                "retryable": false,
+                "max_attempts": 1
+              },
+              "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+              "skill_version": 1,
+              "timeout_seconds": 60
+            }
+          ],
+          "status": "required",
+          "required": {
+            "unit_3": [
+              "files_write"
+            ]
+          },
+          "plan_version": 1
+        },
+        "clarification": [
+          "请提供或指定要处理的数据/文件及时间范围"
+        ],
+        "verification": {},
+        "plan_units": [
+          {
+            "id": "unit_1",
+            "title": "一次性取齐三张报表与应收明细原始数据",
+            "goal": "取得同一报告期的现金流量表、利润表、资产负债表以及应收账款明细/单体报表，并一次性取回指标字典以确认关键科目口径定义，形成可核对的原始科目清单。",
+            "depends_on": []
+          },
+          {
+            "id": "unit_2",
+            "title": "计算回款质量与应收风险指标",
+            "goal": "基于 unit_1 已确认的原始科目，用精确计算得出可核对的指标集合：收现比、经营现金流与净利润匹配度、应收账款（含票据/合同资产）增速与营业收入增速之差、应收账款周转天数、坏账计提比例，并逐项判断指向哪一方主张。",
+            "depends_on": [
+              "unit_1"
+            ]
+          },
+          {
+            "id": "unit_3",
+            "title": "口径归因与结论报告写入",
+            "goal": "把两方依据、口径差异与核实结果写成可核对的正式报告，明确两方主张在原始数据下各自成立/不成立的部分及需跟踪项，并输出报告文件路径。",
+            "depends_on": [
+              "unit_1",
+              "unit_2"
+            ]
+          }
+        ],
+        "dispatches": [],
+        "response_preview": "计划需要明确授权"
+      },
+      "sent_at": "2026-12-25T05:35:34.207927+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": true,
+      "elapsed_s": 17.1,
+      "terminal": false,
+      "wait_reason": "awaiting_approval_or_input",
+      "pending_seen": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_3": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    },
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [
+    {
+      "turn": 3,
+      "questions": [
+        "请提供或指定要处理的数据/文件及时间范围"
+      ],
+      "detail": [
+        "请提供或指定要处理的数据/文件及时间范围"
+      ],
+      "skipped": true,
+      "skip_info": "pressed 0"
+    }
+  ],
+  "dependencies": {
+    "data": [
+      "经营现金流/应收账款/逾期测试数据",
+      "财务与经营口径说明"
+    ],
+    "permission": [
+      "经营分析+财务只读权限；可读取双方摘要与原始测试数据"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "fdc72c33-54f5-46e6-9f6b-49536f6c1936",
+  "error": "turn_3_awaiting_approval_or_input",
+  "cancel_attempt": {
+    "status_code": 200,
+    "body": "{\"accepted\":true,\"stopped\":true,\"status\":\"cancelled\",\"turn_id\":\"690b93bd-37ae-453f-9ab7-6d612a9930c8\",\"cancellation_ref\":\"282ee710-98e4-4d07-abb0-69f9445d34ec\",\"reason\":\"无活动 Task，后续单元已冻结\"}"
+  }
+}

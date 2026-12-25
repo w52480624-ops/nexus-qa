@@ -1,0 +1,68 @@
+{
+  "scenario_id": "CS-SIMPLE-01",
+  "title": "普通知识问答",
+  "category": "简单会话对照",
+  "repeat": 1,
+  "user_role": "普通用户",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_pid": 59474
+  },
+  "started_at": "2026-12-25T04:50:34.790528+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "什么是复利？",
+      "user_message_id": "72893c2c-3934-40f2-a490-5293f066a5ee",
+      "reply_message_id": "cb4251f1-5f67-421e-927d-85e057c9ac19",
+      "turn_id": "cb4251f1-5f67-421e-927d-85e057c9ac19",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2036,
+      "completion_tokens": 408,
+      "tool_calls": [],
+      "assistant_text": "复利就是\"利息也生利息\"——本金赚到的收益不取出来，加入本金一起滚下一期。\n\n**和单利的区别**\n\n假设 100 万，年化 8%：\n\n| | 第 1 年末 | 第 5 年末 | 第 10 年末 |\n|---|---|---|---|\n| 单利 | 108 万 | 140 万 | 180 万 |\n| 复利 | 108 万 | 147 万 | 216 万 |\n\n10 年下来差 36 万，差距全在\"利滚利\"上。时间越长、利率越高，这个差距越夸张。\n\n**关键公式**\n\n终值 = 本金 × (1 + 利率)^期数\n\n**放到经营里看**\n\n- 复利是**收益再投入**的结果。一块钱留着不分红、继续投到能赚钱的业务里，才有复利；股东每年把利润全提走，就只剩单利。\n- 反面同样成立：**负债也复利**。逾期的应付款、带罚息的借款，拖得越久越贵，年化 24% 罚息的账款拖三年能翻一倍多。\n- 决策上常被忽略的是\"小差别 × 长时间\"：8% 和 10% 看起来只差 2 个点，10 年后差 26%。\n\n一句话：复利是时间的函数，不是速度的函数——它奖励\"稳定且持久地不亏损\"，而不是某一年暴赚。",
+      "assistant_len": 496,
+      "run": null,
+      "elapsed_s": 4.8,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "9233",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-01-r1-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "无"
+    ],
+    "permission": [
+      "普通用户基础访问"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "4c354e3d-e9c7-4d44-9f70-4c969a47d9b1",
+  "conversation_created_at": null
+}

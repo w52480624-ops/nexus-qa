@@ -1,0 +1,50 @@
+{
+  "6d3e8f96-19a7-46c3-b9c2-2ee3f3a4c6e2": {
+    "before": {
+      "name": "自动检查服务器健康并生成风险摘要",
+      "status": "active",
+      "schedule": {
+        "time": "09:00",
+        "type": "weekly",
+        "days_of_week": [
+          0
+        ]
+      },
+      "timezone": "Asia/Shanghai",
+      "created_at": "2026-12-25T05:49:13.923896Z"
+    },
+    "terminate": {
+      "status_code": 200,
+      "body": "{\"automation\":{\"id\":\"6d3e8f96-19a7-46c3-b9c2-2ee3f3a4c6e2\",\"owner_id\":\"e2c10d93-d054-44bb-9a5c-7d3c156c0f5b\",\"client_request_id\":\"74306742f353498da8a59e263ea70eb2\",\"name\":\"自动检查服务器健康并生成风险摘要\",\"goal\":\"自动检查服务器健康并生成风险摘要\",\"status\":\"terminated\",\"display_status\":\"terminated\",\"current_version\":1,\"version\":2,"
+    },
+    "archive": {
+      "status_code": 200,
+      "body": "{\"id\":\"6d3e8f96-19a7-46c3-b9c2-2ee3f3a4c6e2\",\"owner_id\":\"e2c10d93-d054-44bb-9a5c-7d3c156c0f5b\",\"client_request_id\":\"74306742f353498da8a59e263ea70eb2\",\"name\":\"自动检查服务器健康并生成风险摘要\",\"goal\":\"自动检查服务器健康并生成风险摘要\",\"status\":\"archived\",\"display_status\":\"archived\",\"current_version\":1,\"version\":3,\"next_due_at\":null"
+    },
+    "after_status": "archived"
+  },
+  "b95cf741-f043-467e-96b1-9afb4482afc5": {
+    "before": {
+      "name": "自动检查服务器健康并生成风险摘要",
+      "status": "active",
+      "schedule": {
+        "time": "09:00",
+        "type": "weekly",
+        "days_of_week": [
+          0
+        ]
+      },
+      "timezone": "Asia/Shanghai",
+      "created_at": "2026-12-25T05:50:18.125592Z"
+    },
+    "terminate": {
+      "status_code": 200,
+      "body": "{\"automation\":{\"id\":\"b95cf741-f043-467e-96b1-9afb4482afc5\",\"owner_id\":\"e2c10d93-d054-44bb-9a5c-7d3c156c0f5b\",\"client_request_id\":\"6061e5e7c7594dc28c654a6e20da8a7f\",\"name\":\"自动检查服务器健康并生成风险摘要\",\"goal\":\"自动检查服务器健康并生成风险摘要\",\"status\":\"terminated\",\"display_status\":\"terminated\",\"current_version\":1,\"version\":2,"
+    },
+    "archive": {
+      "status_code": 200,
+      "body": "{\"id\":\"b95cf741-f043-467e-96b1-9afb4482afc5\",\"owner_id\":\"e2c10d93-d054-44bb-9a5c-7d3c156c0f5b\",\"client_request_id\":\"6061e5e7c7594dc28c654a6e20da8a7f\",\"name\":\"自动检查服务器健康并生成风险摘要\",\"goal\":\"自动检查服务器健康并生成风险摘要\",\"status\":\"archived\",\"display_status\":\"archived\",\"current_version\":1,\"version\":3,\"next_due_at\":null"
+    },
+    "after_status": "archived"
+  }
+}

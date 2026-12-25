@@ -1,0 +1,146 @@
+{
+  "id": "ec6b462a-6efb-44d4-83bb-3e49d5f1d7a6",
+  "title": "帮我查一下指定客户合同和回款记录。",
+  "message_count": 2,
+  "archived_at": null,
+  "messages": [
+    {
+      "id": "7b60f7b5-1898-43b2-ad05-ddca7116ded3",
+      "role": "user",
+      "content": "帮我查一下指定客户合同和回款记录。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:40:37.308653Z",
+      "tool_calls": []
+    },
+    {
+      "id": "3a057e2b-7e73-4e25-aa5f-deccefbc14db",
+      "role": "assistant",
+      "content": "已取消：本次请求已停止。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "已取消：本次请求已停止。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "3a057e2b-7e73-4e25-aa5f-deccefbc14db",
+            "observed_at": "2026-12-25T05:41:03.721259Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "已取消：本次请求已停止。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "3a057e2b-7e73-4e25-aa5f-deccefbc14db",
+            "observed_at": "2026-12-25T05:41:03.721259Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "intelligence:deep",
+      "prompt_tokens": 0,
+      "completion_tokens": 9174,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:41:03.719124Z",
+      "tool_calls": []
+    }
+  ],
+  "next_message_cursor": null,
+  "pending": null,
+  "latest_turn": {
+    "turn_id": "3a057e2b-7e73-4e25-aa5f-deccefbc14db",
+    "conversation_id": "ec6b462a-6efb-44d4-83bb-3e49d5f1d7a6",
+    "user_message_id": "7b60f7b5-1898-43b2-ad05-ddca7116ded3",
+    "reply_message_id": "3a057e2b-7e73-4e25-aa5f-deccefbc14db",
+    "status": "cancelled",
+    "result_status": null,
+    "writeback_status": "DELIVERED",
+    "intelligence_run_id": "401a2d47-ca58-48b0-827f-2527f842f5ff",
+    "mode": "DEEP",
+    "goal": "帮我查一下指定客户合同和回款记录。",
+    "task_refs": [],
+    "approval": {
+      "plan_version": 1,
+      "status": "required",
+      "required": {
+        "unit_4": [
+          "files_write"
+        ]
+      },
+      "required_tools": [
+        "files_write"
+      ],
+      "tools": [],
+      "expires_at": null
+    },
+    "clarification": [],
+    "error": null,
+    "result": {
+      "mode": "DEEP",
+      "error": null,
+      "units": [],
+      "usage": {
+        "used_tokens": 9174,
+        "used_tool_calls": 0,
+        "used_model_calls": 2
+      },
+      "run_id": "401a2d47-ca58-48b0-827f-2527f842f5ff",
+      "status": "cancelled",
+      "summary": "计划需要明确授权",
+      "approval": {
+        "tools": [],
+        "status": "required",
+        "required": {
+          "unit_4": [
+            "files_write"
+          ]
+        },
+        "expires_at": null,
+        "plan_version": 1,
+        "required_tools": [
+          "files_write"
+        ]
+      },
+      "task_refs": [],
+      "run_status": "cancelled",
+      "plan_version": 1,
+      "verification": {},
+      "clarification": [],
+      "result_status": null,
+      "termination_reason": "cancel_requested"
+    },
+    "cursor": 9886,
+    "created_at": "2026-12-25T05:40:37.308653Z",
+    "updated_at": "2026-12-25T05:41:03.719124Z",
+    "finished_at": "2026-12-25T05:41:03.711088Z"
+  },
+  "active_turns": []
+}

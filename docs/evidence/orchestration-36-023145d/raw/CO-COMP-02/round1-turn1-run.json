@@ -1,0 +1,257 @@
+{
+  "id": "b4b07d72-2c21-43ef-bacd-e77971dd9b04",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "3548415c85be4ced8f282b2f92e54cec",
+  "source_conversation_id": "3b3e320e-f852-4818-b7cf-ddc6072193e9",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "我要给管理层做一份12月经营简报，覆盖收入、利润、现金流和应收账款。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "含写入/发送等风险操作，执行前需要核权与必要授权",
+    "signals": [
+      "risk"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "我要给管理层做一份12月经营简报，覆盖收入、利润、现金流和应收账款。",
+    "confidence": 0.35,
+    "constraints": [],
+    "intent_type": "question",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_2",
+        "skill_id": "data-summary",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "bdc63e56673a0eb993a05c0e6ea6e245eba91f312086e4ed2c56d33dde7e87f5",
+        "skill_version": 1,
+        "timeout_seconds": 30
+      },
+      {
+        "unit_id": "unit_3",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_3": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T04:54:10.283988Z",
+  "finished_at": null,
+  "plan": {
+    "id": "73057edb-3ef5-4c4b-9882-166f60d136eb",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "我要给管理层做一份12月经营简报，覆盖收入、利润、现金流和应收账款。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "交付物为面向管理层的 12 月经营简报，必须覆盖四大板块：收入、利润、现金流、应收账款。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用工具中包含财务报表取数接口：get_income_statement（利润表）、get_balance_sheet（资产负债表）、get_cash_flow_statement（现金流量表）、get_collection_status（回款/应收状态）、get_metric_dictionary（指标口径字典）、get_individual_report（个别报表）、list_accessible_organizations（可访问组织）。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用 Skill：data-summary v1（数值列表求和与均值，依赖 system_calc）、report-writer v1（写入工作区 reports/*.md，依赖 files_write）。",
+          "reference": "fact-3"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "当前时点需以 system_now 校准，以确保“12月”指向最近已结账的会计期间。",
+          "reference": "fact-4"
+        }
+      ],
+      "risks": [
+        "报表期间/主体取错会导致整份简报口径错误，属高影响风险，需在取数阶段核对期间与主体。",
+        "应收账款若混用余额与回收额口径，会与资产负债表数字冲突。",
+        "财务数据涉及敏感信息，写入报告时应仅限工作区文件，不外发。"
+      ],
+      "assumptions": [
+        "“12月”默认指最近一个已结账的 12 月，并同时关注全年累计口径下的收入/利润/现金流。",
+        "若未指定主体，默认取当前账号下默认/全部可访问组织的合并口径；若返回多个主体则按主组织口径出简报并在简报中标注口径。",
+        "金额沿用报表原始币种与单位（通常为元/万元），不做币种换算。",
+        "应收账款以 get_collection_status 的回收/账龄口径为主，资产负债表应收账款余额作为交叉校验。",
+        "同比/环比在没有对应上期数据时省略，不臆造对比数字。"
+      ],
+      "conclusions": [
+        "本任务核心是取数→核算→成文三段式：先用财务类只读工具一次性取齐损益、资产负债、现金流与应收账款回收数据，再用 Skill 计算关键汇总，最后写入 Markdown 简报。",
+        "报表数据与应收回收数据均来自 weknora-remote 财务工具，需在同一单元批量取齐，避免为同一口径重复抓取。",
+        "汇总与撰写分别复用 data-summary 与 report-writer 两个 Skill，保持串行依赖且输出可核对。"
+      ],
+      "open_checks": [
+        "核对 get_income_statement / get_cash_flow_statement 返回的期间字段是否覆盖 12 月当月及全年累计。",
+        "核对金额单位与币种是否一致，避免万元与元混用。",
+        "核对 get_collection_status 的应收口径定义（余额 vs 回收额 vs 逾期额）。",
+        "核对主体名称与组织范围，必要时确认是否出具合并口径。"
+      ],
+      "uncertainties": [
+        "未明确公司主体与组织范围（单家还是合并）。",
+        "未明确报表口径为单月还是全年累计，也可能两者都要。",
+        "未明确是否需要同比/环比、预算完成率等对比维度。",
+        "应收账款的账龄分档与坏账口径需以指标字典为准。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "批量拉取 12 月（及必要时全年累计）的收入、利润、现金流、应收账款与指标口径数据，并校准当前时间，形成可核对的原始事实集。",
+        "risk": "L1",
+        "title": "一次性取齐财务与应收事实",
+        "tools": [
+          "system_now",
+          "mcp__weknora-remote__list_accessible_organizations",
+          "mcp__weknora-remote__get_metric_dictionary",
+          "mcp__weknora-remote__get_income_statement",
+          "mcp__weknora-remote__get_balance_sheet",
+          "mcp__weknora-remote__get_cash_flow_statement",
+          "mcp__weknora-remote__get_collection_status",
+          "mcp__weknora-remote__get_individual_report"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "mcp__weknora-remote__get_balance_sheet": {},
+          "mcp__weknora-remote__get_income_statement": {},
+          "mcp__weknora-remote__get_collection_status": {},
+          "mcp__weknora-remote__get_individual_report": {},
+          "mcp__weknora-remote__get_metric_dictionary": {},
+          "mcp__weknora-remote__get_cash_flow_statement": {},
+          "mcp__weknora-remote__list_accessible_organizations": {}
+        },
+        "success_criteria": [
+          "已取得当前时间，并据此确定“12月”对应的会计期间。",
+          "已取得可访问组织列表，并确定简报主体或合并口径。",
+          "已取得利润表数据，能读出 12 月收入与利润（至少营业收入、净利润）。",
+          "已取得现金流量表数据，能读出经营活动现金流净额及相关主要项目。",
+          "已取得资产负债表应收账款期末余额与回款/账龄数据，可交叉校验。",
+          "已取得指标字典中收入、利润、现金流、应收的定义口径。",
+          "所有数据均为一次批量调用返回，未对同一接口重复翻页抓取。"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "基于单元一已确认的事实，计算收入、利润、现金流、应收账款的核心数值与汇总（总额、均值、同比/环比可用项），输出可直接引用的数字清单。",
+        "risk": "L0",
+        "title": "核算四大板块关键指标",
+        "tools": [
+          "system_calc"
+        ],
+        "skill_id": "data-summary",
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "system_calc": {}
+        },
+        "skill_inputs": {
+          "label": "12月经营简报关键指标汇总",
+          "values": [
+            0
+          ]
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "得到收入数值（12 月及/或累计）并保留两位小数。",
+          "得到利润数值（至少净利润，含毛利率或同比若数据支持）。",
+          "得到经营/投资/筹资现金流净额及现金净增加额。",
+          "得到应收账款余额与回收相关指标，且与资产负债表余额口径一致。",
+          "所有汇总值经 system_calc 计算得出，不来自口算或推测。"
+        ],
+        "skill_timeout_seconds": 30
+      },
+      {
+        "id": "unit_3",
+        "goal": "将已核对的收入、利润、现金流、应收账款结论撰写为 12 月经营简报并写入工作区，返回可核对的报告路径。",
+        "risk": "L1",
+        "title": "生成管理层经营简报",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "files_write": {}
+        },
+        "skill_inputs": {
+          "title": "12月经营简报",
+          "content": "占位：将由单元一、单元二已核对的收入、利润、现金流、应收账款数据填充后写入。"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告标题包含“12月经营简报”字样且不超过 120 字。",
+          "正文完整覆盖收入、利润、现金流、应收账款四个板块，每板块给出数值与口径说明。",
+          "正文标注数据来源（利润表/资产负债表/现金流量表/应收回款）与期间、主体口径。",
+          "正文与单元二计算结果一致，无未核对的推测数字。",
+          "返回 report_path，文件位于工作区 reports/ 目录下。"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T04:54:10.309283Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 3961,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

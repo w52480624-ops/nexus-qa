@@ -1,0 +1,68 @@
+{
+  "scenario_id": "CS-SIMPLE-06",
+  "title": "无需执行任务的简单分析",
+  "category": "简单会话对照",
+  "repeat": 1,
+  "user_role": "普通用户",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_pid": 59474
+  },
+  "started_at": "2026-12-25T04:51:48.202069+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "销售额从80万涨到100万，环比增长多少？有什么风险？用三句话说明。",
+      "user_message_id": "0487c915-718f-4cfa-9dff-0ea1c886b39c",
+      "reply_message_id": "b445c843-5a62-4a2c-8190-83a214fd3455",
+      "turn_id": "b445c843-5a62-4a2c-8190-83a214fd3455",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 4085,
+      "completion_tokens": 124,
+      "tool_calls": [],
+      "assistant_text": "环比增长 25%（20 万 ÷ 80 万），这个数字本身没有歧义。\n\n但如果因此就认为业务明显好转，需要谨慎：一个月的环比容易受季节因素、单个大客户订单或渠道压货影响，最好同时看同比和至少 3 个月的连续性，才能确认这是趋势还是波动，而且这是销售额而不是回款，确认收入不等于钱收回来。\n\n建议再核对两件事：增量是否集中在少数客户或一次性订单，以及毛利率和回款周期有没有同步恶化；否则，可能是冲销量的低质量增长。",
+      "assistant_len": 205,
+      "run": null,
+      "elapsed_s": 4.8,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "9233",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-06-r1-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "无"
+    ],
+    "permission": [
+      "普通用户"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "7e59a795-9b07-4606-9329-2bf1c74e39a4",
+  "conversation_created_at": null
+}

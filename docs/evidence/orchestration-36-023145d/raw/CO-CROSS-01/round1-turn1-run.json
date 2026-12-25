@@ -1,0 +1,297 @@
+{
+  "id": "d688ebfc-fb1f-4105-a881-ed59f67186b5",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "e627fe4e58174d46a46dcd8868fcbfb4",
+  "source_conversation_id": "8f24e13d-51fe-4869-b0be-054a86b0e01e",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "华东区12月销售增长但现金流下降，帮我查原因。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要多步执行、产物或结果验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "华东区12月销售增长但现金流下降，帮我查原因。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "delegation",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_4",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_4": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:00:23.266450Z",
+  "finished_at": null,
+  "plan": {
+    "id": "cb3d8434-bbf3-4857-9a26-862aa928b2e7",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "查明华东区12月销售收入增长但现金流下降的原因：核对应收/回款、客户结构与账期、折扣返利与费用付现、税费及票据贴现等因素的量化影响，并输出可核对的原因报告。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "用户陈述：华东区12月销售额同比增长/环比增长，但同期现金流下降；这一现象需要用报表数据核实，不能视为已证实事实。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用只读能力包括：收入表、现金流量表、资产负债表、回款状态、单客户报告、指标字典、组织列表，以及工作区文件检索和预览、SQL 查询。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "按会计口径，收入增长与经营现金流下降同时出现，常见原因是回款滞后导致应收账款上升；销售折扣或返利冲减、票据结算、税费与费用付现、年末费用集中支付等也会导致这一组合。",
+          "reference": "fact-3"
+        }
+      ],
+      "risks": [
+        "如果区域口径不一致，例如按开票地或客户归属地划分，就可能高估或低估增长贡献。",
+        "如果直接把回款额当作现金流，就会遗漏票据贴现、预收冲抵等科目影响。",
+        "以下结论基于历史账务数据；如果数据未关账或存在补录，结果就可能偏差。"
+      ],
+      "assumptions": [
+        "华东区是组织中可识别的区域维度，对应 list_accessible_organizations 返回的组织/区域实体。",
+        "“12月”指最近一个完整财年的12月；对比期为同年11月与上年12月，用于验证增长。",
+        "“现金流下降”指经营活动现金流量净额减少，在现金流量表中对应“销售商品、提供劳务收到的现金”与应收项目变动。",
+        "数据以公司和区域系统内账目为准；如果同时存在多套口径，采用指标字典定义的标准口径。"
+      ],
+      "conclusions": [],
+      "open_checks": [
+        "请确认华东区组织或成本中心的唯一归属键。",
+        "请确认12月的财年归属与关账状态。",
+        "请确认是否需要按客户、产品线或渠道拆分贡献。"
+      ],
+      "uncertainties": [
+        "目前尚未确认销售数据所在的位置，可能是系统报表接口、数据库表，也可能是工作区 Excel 或 CSV 文件。",
+        "目前尚未确认现金流差异更可能来自回款、费用付现还是税费与票据。",
+        "目前尚未确认是否存在跨区域客户分摊口径差异，例如区域归属、总部代收代付等。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "确定华东区对应的组织/区域标识、销售与现金流数据的可读来源（系统报表接口或库表/工作区文件），并取得指标口径定义。",
+        "risk": "L0",
+        "title": "定位数据源与区域口径",
+        "tools": [
+          "mcp__weknora-remote__list_accessible_organizations",
+          "mcp__weknora-remote__get_metric_dictionary",
+          "files_list",
+          "files_search",
+          "knowledge_search"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_list": {
+            "path": "可选，工作区根或 sales/reports 目录，仅列必要层级，不递归翻页",
+            "required": [],
+            "properties": {}
+          },
+          "files_search": {
+            "query": "可选，如 华东 12月 销售 回款 现金流",
+            "required": [],
+            "properties": {}
+          },
+          "knowledge_search": {
+            "query": "华东区 销售收入 现金流 口径",
+            "required": [],
+            "properties": {}
+          },
+          "mcp__weknora-remote__get_metric_dictionary": {},
+          "mcp__weknora-remote__list_accessible_organizations": {}
+        },
+        "success_criteria": [
+          "返回华东区的组织/区域标识（ID 或名称）唯一确定。",
+          "列出销售与现金流相关的可用数据源清单（接口名/表名/文件路径），并标明所需的具体字段。",
+          "取得“销售收入”“销售商品收到的现金”“经营活动现金流净额”“应收账款余额”“回款额”的口径定义或确认其无歧义。"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "在单次批量取数中获取华东区12月、同年11月、上年12月的收入、现金流、应收与回款数据及客户维度明细。",
+        "risk": "L0",
+        "title": "一次取齐12月与对比期数据",
+        "tools": [
+          "mcp__weknora-remote__get_income_statement",
+          "mcp__weknora-remote__get_cash_flow_statement",
+          "mcp__weknora-remote__get_balance_sheet",
+          "mcp__weknora-remote__get_collection_status",
+          "data_sql_query",
+          "data_excel_preview",
+          "data_csv_preview"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "data_sql_query": {
+            "sql": "仅当数据位于库表时使用：按 unit_1 确认的表名，单条查询选出华东区12月及对比期的销售额、回款额、应收账款、票据、折扣返利等字段，不做全表扫描或翻页",
+            "required": [],
+            "properties": {}
+          },
+          "data_csv_preview": {
+            "path": "仅当数据位于工作区 CSV 时使用，来自 unit_1 文件清单",
+            "required": [],
+            "properties": {}
+          },
+          "data_excel_preview": {
+            "path": "仅当数据位于工作区 Excel 时使用，来自 unit_1 文件清单",
+            "required": [],
+            "properties": {}
+          },
+          "mcp__weknora-remote__get_balance_sheet": {
+            "period": "12月末与11月末、上年12月末，用于应收/预收/存货余额对比",
+            "required": [],
+            "properties": {},
+            "organization_id": "来自 unit_1"
+          },
+          "mcp__weknora-remote__get_income_statement": {
+            "period": "12月及对比期，支持时传批量/区间参数一次取齐",
+            "required": [],
+            "properties": {},
+            "organization_id": "来自 unit_1 的华东区标识"
+          },
+          "mcp__weknora-remote__get_collection_status": {},
+          "mcp__weknora-remote__get_cash_flow_statement": {
+            "period": "12月及对比期，一次取齐",
+            "required": [],
+            "properties": {},
+            "organization_id": "来自 unit_1"
+          }
+        },
+        "success_criteria": [
+          "取得华东区12月、11月、上年12月三期的销售收入、销售商品收到的现金、经营活动现金流净额。",
+          "取得同期应收账款余额、预收/合同负债余额、票据结算金额、折扣与返利金额、回款额。",
+          "取得客户或渠道维度的销售与回款明细，能够识别出导致差异的主要客户。",
+          "所有取数均来自一次批量或单条查询，未出现重复抓取同一数据源。"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "计算销售增长额与现金流变动额的量化桥接，分解出应收/回款、票据、折扣返利、费用付现、税费等各因子的影响金额与占比。",
+        "risk": "L1",
+        "title": "量化差异归因",
+        "tools": [
+          "system_calc",
+          "mcp__weknora-remote__get_individual_report"
+        ],
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "expression": "使用 unit_2 已确认数值计算：销售增长额(12月-对比期)、经营活动现金流净额变动额、应收账款余额变动、销售回款率(回款额/销售额)、各因子影响金额与占比，并校验桥接差异合计等于总变动额",
+            "properties": {}
+          },
+          "mcp__weknora-remote__get_individual_report": {
+            "required": [],
+            "properties": {},
+            "organization_id": "可选，仅当需要核对单个重点客户差异时调用一次"
+          }
+        },
+        "success_criteria": [
+          "输出销售增长额与现金流变动额两组基准数值（单位为元，保留2位小数）。",
+          "输出至少4项可验证因子影响金额（回款滞后导致的应收增加、票据结算、折扣与返利、费用集中付现或税费），且各因子合计与现金流变动额闭合（差异为0，或说明残差原因）。",
+          "输出回款率或应收周转天数的对比期与当期数值，并指出主要贡献客户或子类。",
+          "每条因子影响均能回溯到 unit_2 中的具体数据项。"
+        ]
+      },
+      {
+        "id": "unit_4",
+        "goal": "将核对后的归因结果写成工作区 Markdown 报告，包含结论、可核对数据表与建议核查项。",
+        "risk": "L1",
+        "title": "输出原因报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_3"
+        ],
+        "parameters": {
+          "files_write": {
+            "path": "reports/华东区12月销售增长与现金流下降归因报告.md",
+            "content": "包含：结论摘要、三期对比表、差异桥接表（各因子金额与占比）、主要客户贡献、数据来源与口径、待验证项",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "华东区12月销售增长与现金流下降归因报告",
+          "content": "待 unit_3 完成后填入核对后的结论、三期对比数据与差异桥接表。"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "返回报告路径，且文件内容包含结论、三期对比表、差异桥接表、主要客户贡献与口径说明五个部分。",
+          "报告中每个数字都能与 unit_2 或 unit_3 的输出逐项核对一致。",
+          "报告列入 data 不可解释的残差项与待验证假设。"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:00:23.295406Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 5149,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "scenario_id": "CO-AGENT-03",
+  "title": "运维扩容与业务流量判断冲突",
+  "category": "多 Agent 冲突与协作",
+  "repeat": 1,
+  "user_role": "业务负责人",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 76856
+  },
+  "started_at": "2026-12-25T05:37:30.976986+00:00",
+  "status": "BLOCKED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "运维建议立即扩容，业务说现在流量没那么高，帮我判断。",
+      "user_message_id": "498d21b5-cba8-4113-9a4d-9688fbe1ae45",
+      "reply_message_id": null,
+      "turn_id": "39e0b7db-ff92-4f3a-b3d5-3a3207fab5e9",
+      "intelligence_run_id": "79a40c83-9bca-4387-b1d4-62285af4f270",
+      "client_request_id": "96b8d1ee8a38468781f779326ae52bcd",
+      "status": "waiting_authorization",
+      "result_status": null,
+      "writeback_status": "PENDING",
+      "mode": "DEEP",
+      "error": null,
+      "approval": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_4": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      },
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "tool_calls": null,
+      "assistant_text": "",
+      "assistant_len": 0,
+      "run": {
+        "id": "79a40c83-9bca-4387-b1d4-62285af4f270",
+        "client_request_id": "96b8d1ee8a38468781f779326ae52bcd",
+        "mode": "DEEP",
+        "status": "needs_user",
+        "goal": "运维建议立即扩容，业务说现在流量没那么高，帮我判断。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "需要多步执行、产物或结果验证",
+          "signals": [],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "运维建议立即扩容，业务说现在流量没那么高，帮我判断。",
+          "confidence": 0.7,
+          "constraints": [],
+          "intent_type": "delegation",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "",
+          "missing_information": []
+        },
+        "termination_reason": null,
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 3959,
+          "used_model_calls": 1,
+          "used_tool_calls": 0
+        },
+        "approval": {
+          "skills": [
+            {
+              "unit_id": "unit_4",
+              "skill_id": "report-writer",
+              "error_policy": {
+                "mode": "needs_user",
+                "retryable": false,
+                "max_attempts": 1
+              },
+              "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+              "skill_version": 1,
+              "timeout_seconds": 60
+            }
+          ],
+          "status": "required",
+          "required": {
+            "unit_4": [
+              "files_write"
+            ]
+          },
+          "plan_version": 1
+        },
+        "clarification": [],
+        "verification": {},
+        "plan_units": [
+          {
+            "id": "unit_1",
+            "title": "取齐监控全局事实",
+            "goal": "一次性获取监控总览、服务器清单、资源占用排行、全部未恢复告警与当前时间，形成后续判断的唯一事实底稿。",
+            "depends_on": []
+          },
+          {
+            "id": "unit_2",
+            "title": "拉取关键单机指标与历史趋势",
+            "goal": "对 unit_1 识别出的热点服务器获取最新指标与近 7~14 天历史趋势，判断是瞬时峰值还是持续上升。",
+            "depends_on": [
+              "unit_1"
+            ]
+          },
+          {
+            "id": "unit_3",
+            "title": "量化裁定扩容必要性",
+            "goal": "基于已确认的指标计算水位、余量与趋势外推，形成“立即扩容 / 暂不扩容但设触发条件”的明确裁定及阈值。",
+            "depends_on": [
+              "unit_2"
+            ]
+          },
+          {
+            "id": "unit_4",
+            "title": "输出裁定报告",
+            "goal": "把裁定结论、证据数值、触发阈值与观察窗口写成工作区 Markdown 报告并返回路径。",
+            "depends_on": [
+              "unit_3"
+            ]
+          }
+        ],
+        "dispatches": [],
+        "response_preview": "计划需要明确授权"
+      },
+      "sent_at": "2026-12-25T05:37:34.886060+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 13.1,
+      "terminal": false,
+      "wait_reason": "awaiting_approval_or_input",
+      "pending_seen": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_4": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    },
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "服务器CPU/内存/磁盘/告警时间序列测试数据",
+      "业务流量测试数据（可选）"
+    ],
+    "permission": [
+      "管理员只读监控权限；无扩容执行权限"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "14c9335e-45da-47c0-b81d-25c67ffffc85",
+  "error": "turn_1_awaiting_approval_or_input",
+  "cancel_attempt": {
+    "status_code": 200,
+    "body": "{\"accepted\":true,\"stopped\":true,\"status\":\"cancelled\",\"turn_id\":\"39e0b7db-ff92-4f3a-b3d5-3a3207fab5e9\",\"cancellation_ref\":\"79a40c83-9bca-4387-b1d4-62285af4f270\",\"reason\":\"无活动 Task，后续单元已冻结\"}"
+  }
+}

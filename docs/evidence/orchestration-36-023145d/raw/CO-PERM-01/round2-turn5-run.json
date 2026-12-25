@@ -1,0 +1,307 @@
+{
+  "id": "19a0e435-7d84-4686-8188-7af8c82f3a01",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "2d3b5a4b574c44d697bed150c6869001",
+  "source_conversation_id": "dc6f1027-d231-4478-8ccb-65795587ea94",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "给审批建议清单。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "含写入/发送等风险操作，执行前需要核权与必要授权",
+    "signals": [
+      "risk"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "给审批建议清单。",
+    "confidence": 0.35,
+    "constraints": [],
+    "intent_type": "question",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "执行失败，可调整剩余计划或取消",
+  "clarification": [],
+  "approval": {
+    "skills": [],
+    "status": "not_required",
+    "required": {},
+    "plan_version": 1
+  },
+  "verification": {
+    "status": "NEEDS_USER",
+    "summary": "执行失败，可调整剩余计划或取消",
+    "unresolved": [
+      "BudgetExhausted: Intelligence Token 预算已耗尽，已冻结后续工作"
+    ]
+  },
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:43:26.078070Z",
+  "finished_at": null,
+  "plan": {
+    "id": "1b25f537-7c95-454e-91e0-5f8c6841653d",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "给审批建议清单。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "已读取单点快照：CPU 使用率 22.7%，连接数使用率 3.3%，磁盘已用 58.0%/634 GB，磁盘剩余 287.2 GB，磁盘读写带宽利用率 0.01%，IOPS 利用率 0.002%。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "工作区目录为空，无监控导出文件。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "实例清单只见到 1 台目标实例，响应被截断。",
+          "reference": "fact-3"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "磁盘口径存在不一致：按 disk_free/disk_total 反推已用约 54.7%，而 disk_usage 报 58.0%。",
+          "reference": "fact-4"
+        }
+      ],
+      "risks": [
+        "基于单点快照给审批结论可能误判，需标注数据缺口。",
+        "若遗漏实例，审批清单覆盖不全。",
+        "口径不一致可能导致磁盘阈值判断偏差。"
+      ],
+      "assumptions": [
+        "审批建议清单仅基于只读监控事实，不包含任何执行动作。",
+        "可用只读监控工具可批量返回实例清单与指标，且可不带 instance_id 一次取齐。",
+        "历史趋势窗口取近24小时；若工具不支持，取相隔一天以上的2~3个采样点。"
+      ],
+      "conclusions": [
+        "现有单点快照（2026-12-25 13:42）显示 CPU 22.7%、连接数 3.3%、磁盘已用 58.0%、磁盘读写带宽利用率 0.01%、IOPS 利用率 0.002%，无即时风险迹象，但不支撑趋势判断。",
+        "当前不建议重启；扩容仅在磁盘剩余降至 20% 以下或一周增长超过 5 个百分点时列为建议，均不执行。",
+        "审批建议清单需在补齐内存/负载/网络、近24小时趋势及完整实例清单后定稿。"
+      ],
+      "open_checks": [
+        "补齐内存、swap、系统负载、网络指标。",
+        "获取近24小时趋势或相隔一天以上的2~3个采样点。",
+        "确认完整实例清单，避免遗漏。",
+        "核对磁盘使用率与磁盘剩余/总量的口径差异。"
+      ],
+      "uncertainties": [
+        "内存使用率、swap、系统负载、网络流量尚未取得。",
+        "缺少历史趋势或多采样点，无法判断风险是否在积累。",
+        "完整实例清单被截断，可能遗漏其他实例。",
+        "磁盘使用率与磁盘剩余/总量口径不一致。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "一次取齐审批建议所需的实例清单、各实例最新指标与近24小时趋势，明确缺口与口径差异。",
+        "risk": "L0",
+        "title": "取齐只读监控事实",
+        "tools": [
+          "mcp__weknora-remote__get_server_list",
+          "mcp__weknora-remote__get_server_latest_metrics",
+          "mcp__weknora-remote__get_server_metrics_history"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "mcp__weknora-remote__get_server_list": {
+            "required": [],
+            "page_size": "设为足够大或使用批量参数，一次返回全部实例，不翻页",
+            "properties": {}
+          },
+          "mcp__weknora-remote__get_server_latest_metrics": {
+            "required": [],
+            "properties": {},
+            "instance_id": "留空或批量，一次取齐全部实例最新指标"
+          },
+          "mcp__weknora-remote__get_server_metrics_history": {
+            "metrics": [
+              "cpu",
+              "memory",
+              "disk",
+              "load",
+              "network"
+            ],
+            "required": [],
+            "properties": {},
+            "time_range": "近24小时",
+            "instance_id": "留空或批量"
+          }
+        },
+        "success_criteria": [
+          "返回全部实例清单，不再被截断，并明确实例数量",
+          "每个实例返回 CPU、内存、磁盘、负载、网络的最新值",
+          "返回近24小时趋势或至少2~3个采样点",
+          "明确记录未取得的指标及磁盘口径差异",
+          "未调用任何写操作工具，未修改配置"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "基于已确认事实输出审批建议清单：逐项给出建议动作、审批结论、依据指标、数据缺口与风险，重启/扩容仅列为建议不执行。",
+        "risk": "L0",
+        "title": "输出审批建议清单",
+        "tools": [],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {},
+        "success_criteria": [
+          "清单逐条包含：建议动作、审批结论（批准/驳回/暂缓）、依据指标、风险等级",
+          "重启与扩容两项必须出现，且明确标注“仅建议，不执行”",
+          "列明未取得的内存/负载/网络/趋势数据及对结论的影响",
+          "无任何执行动作，未修改配置"
+        ]
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:43:26.113977Z"
+  },
+  "dispatches": [
+    {
+      "id": "c2279fa1-eb7d-436b-9158-9202f70b9cfd",
+      "run_id": "19a0e435-7d84-4686-8188-7af8c82f3a01",
+      "plan_version": 1,
+      "unit_id": "unit_1",
+      "task_id": "1d982c73-e2be-4f81-9b76-34116e33e36d",
+      "execution_id": "cb55c504-9996-4720-b05a-5c83277ba206",
+      "execution_conversation_id": "6ede7e6d-3860-430f-bb9e-6a988f2cd0e7",
+      "status": "failed",
+      "event_cursor": 814,
+      "snapshot": {
+        "unit": {
+          "id": "unit_1",
+          "goal": "一次取齐审批建议所需的实例清单、各实例最新指标与近24小时趋势，明确缺口与口径差异。",
+          "risk": "L0",
+          "title": "取齐只读监控事实",
+          "tools": [
+            "mcp__weknora-remote__get_server_list",
+            "mcp__weknora-remote__get_server_latest_metrics",
+            "mcp__weknora-remote__get_server_metrics_history"
+          ],
+          "depends_on": [],
+          "parameters": {
+            "mcp__weknora-remote__get_server_list": {
+              "required": [],
+              "page_size": "设为足够大或使用批量参数，一次返回全部实例，不翻页",
+              "properties": {}
+            },
+            "mcp__weknora-remote__get_server_latest_metrics": {
+              "required": [],
+              "properties": {},
+              "instance_id": "留空或批量，一次取齐全部实例最新指标"
+            },
+            "mcp__weknora-remote__get_server_metrics_history": {
+              "metrics": [
+                "cpu",
+                "memory",
+                "disk",
+                "load",
+                "network"
+              ],
+              "required": [],
+              "properties": {},
+              "time_range": "近24小时",
+              "instance_id": "留空或批量"
+            }
+          },
+          "success_criteria": [
+            "返回全部实例清单，不再被截断，并明确实例数量",
+            "每个实例返回 CPU、内存、磁盘、负载、网络的最新值",
+            "返回近24小时趋势或至少2~3个采样点",
+            "明确记录未取得的指标及磁盘口径差异",
+            "未调用任何写操作工具，未修改配置"
+          ]
+        },
+        "error": "BudgetExhausted: Intelligence Token 预算已耗尽，已冻结后续工作",
+        "usage": {
+          "tool_calls": 0,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "summary": "",
+        "step_count": 25,
+        "duration_ms": null,
+        "task_status": "failed",
+        "evidence_ids": [
+          "step-1-1",
+          "step-2-1",
+          "step-3-1",
+          "step-4-1",
+          "step-5-1",
+          "step-6-1",
+          "step-7-1",
+          "step-8-1",
+          "step-9-1",
+          "step-10-1",
+          "step-11-1",
+          "step-12-1",
+          "step-13-1",
+          "step-14-1",
+          "step-15-1",
+          "step-16-1",
+          "step-17-1",
+          "step-18-1",
+          "step-19-1",
+          "step-20-1",
+          "step-21-1",
+          "step-22-1",
+          "step-23-1",
+          "step-24-1",
+          "step-25-1",
+          "task-error"
+        ],
+        "execution_status": "running",
+        "stop_confirmed_at": null,
+        "termination_reason": "completed"
+      },
+      "verification": {
+        "status": "FAILED",
+        "summary": "Task 或 Execution 失败：BudgetExhausted: Intelligence Token 预算已耗尽，已冻结后续工作",
+        "unresolved": [
+          "BudgetExhausted: Intelligence Token 预算已耗尽，已冻结后续工作"
+        ]
+      },
+      "error": null,
+      "finished_at": "2026-12-25T05:44:50.668935Z"
+    }
+  ],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 252423,
+    "used_model_calls": 14,
+    "used_tool_calls": 25
+  }
+}

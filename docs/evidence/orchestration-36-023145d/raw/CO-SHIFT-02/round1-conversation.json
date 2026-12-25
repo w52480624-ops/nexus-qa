@@ -1,0 +1,421 @@
+{
+  "id": "feef3ac8-6f23-4c79-9952-2d812cca346a",
+  "title": "给我一份华东区经营分析。",
+  "message_count": 10,
+  "archived_at": null,
+  "messages": [
+    {
+      "id": "532fae80-d838-4f43-ac49-fc40b0cd47d6",
+      "role": "user",
+      "content": "给我一份华东区经营分析。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:22:18.278858Z",
+      "tool_calls": []
+    },
+    {
+      "id": "15ff3d79-13fa-4a11-889a-3b39fcb9ca2c",
+      "role": "assistant",
+      "content": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "已授权的只读工具调用失败，请检查连接状态或稍后重试。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "15ff3d79-13fa-4a11-889a-3b39fcb9ca2c",
+            "observed_at": "2026-12-25T05:22:19.373125Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "已授权的只读工具调用失败，请检查连接状态或稍后重试。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "15ff3d79-13fa-4a11-889a-3b39fcb9ca2c",
+            "observed_at": "2026-12-25T05:22:19.373125Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:22:19.370471Z",
+      "tool_calls": []
+    },
+    {
+      "id": "2c845241-917e-4cc2-9555-903a9ac3a32d",
+      "role": "user",
+      "content": "只按含税口径，剔除异常订单。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:22:21.068789Z",
+      "tool_calls": []
+    },
+    {
+      "id": "6f3b0698-8c5a-4eda-ae0b-aa2f5be1bd32",
+      "role": "assistant",
+      "content": "口径已收到：收入按含税口径统计，异常订单剔除。\n\n不过目前有一个直接障碍：**工具无法连接，我现在取不到工作区里的订单或财务数据**，所以这份华东区经营分析暂时无法生成。我会先连接数据，然后再继续分析。\n\n在连接恢复之前，有两件事需要你确认；否则换个人来跑也会猜：\n\n1. **时间范围**：我默认按最近一个完整季度，也可以按上月或年初至今统计，具体采用哪个时间范围？\n2. **异常订单怎么定义**：是指取消、退款的订单，内部调拨或测试单，还是单笔金额异常大的订单？我默认按“已取消、已退款或内部测试单”来剔除；如果有大额异常单，建议单独列出来而不删除，否则容易把正常大客户也一起剔除。\n\n另外提醒一个口径问题：**收入按含税口径、成本按不含税口径计算时，毛利率会虚高**，因为两边税基不一致，差额正好是那 13% 的增值税。要么成本也按含税口径折算，要么把收入还原成不含税口径，并把增值税单列一行。你看哪种更合适？我倾向于收入列含税，可以对应回款；毛利另做一张不含税的表，这样两边的统计口径都能保持一致。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "口径已收到：收入按含税口径统计，异常订单剔除。\n\n不过目前有一个直接障碍：**工具无法连接，我现在取不到工作区里的订单或财务数据**，所以这份华东区经营分析暂时无法生成。我会先连接数据，然后再继续分析。\n\n在连接恢复之前，有两件事需要你确认；否则换个人来跑也会猜：\n\n1. **时间范围**：我默认按最近一个完整季度，也可以按上月或年初至今统计，具体采用哪个时间范围？\n2. **异常订单怎么定义**：是指取消、退款的订单，内部调拨或测试单，还是单笔金额异常大的订单？我默认按“已取消、已退款或内部测试单”来剔除；如果有大额异常单，建议单独列出来而不删除，否则容易把正常大客户也一起剔除。\n\n另外提醒一个口径问题：**收入按含税口径、成本按不含税口径计算时，毛利率会虚高**，因为两边税基不一致，差额正好是那 13% 的增值税。要么成本也按含税口径折算，要么把收入还原成不含税口径，并把增值税单列一行。你看哪种更合适？我倾向于收入列含税，可以对应回款；毛利另做一张不含税的表，这样两边的统计口径都能保持一致。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "6f3b0698-8c5a-4eda-ae0b-aa2f5be1bd32",
+            "observed_at": "2026-12-25T05:22:25.289331Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "口径已收到：收入按含税口径统计，异常订单剔除。\n\n不过目前有一个直接障碍：**工具无法连接，我现在取不到工作区里的订单或财务数据**，所以这份华东区经营分析暂时无法生成。我会先连接数据，然后再继续分析。\n\n在连接恢复之前，有两件事需要你确认；否则换个人来跑也会猜：\n\n1. **时间范围**：我默认按最近一个完整季度，也可以按上月或年初至今统计，具体采用哪个时间范围？\n2. **异常订单怎么定义**：是指取消、退款的订单，内部调拨或测试单，还是单笔金额异常大的订单？我默认按“已取消、已退款或内部测试单”来剔除；如果有大额异常单，建议单独列出来而不删除，否则容易把正常大客户也一起剔除。\n\n另外提醒一个口径问题：**收入按含税口径、成本按不含税口径计算时，毛利率会虚高**，因为两边税基不一致，差额正好是那 13% 的增值税。要么成本也按含税口径折算，要么把收入还原成不含税口径，并把增值税单列一行。你看哪种更合适？我倾向于收入列含税，可以对应回款；毛利另做一张不含税的表，这样两边的统计口径都能保持一致。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "6f3b0698-8c5a-4eda-ae0b-aa2f5be1bd32",
+            "observed_at": "2026-12-25T05:22:25.289331Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "deepseek-flash",
+      "prompt_tokens": 2071,
+      "completion_tokens": 665,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:22:25.284854Z",
+      "tool_calls": []
+    },
+    {
+      "id": "cf61aee2-69eb-4442-b4c8-3387beba8fc2",
+      "role": "user",
+      "content": "再加一句现金流风险提示。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:22:27.901623Z",
+      "tool_calls": []
+    },
+    {
+      "id": "c8f298b4-cc75-4a39-94b8-3d43adc146cb",
+      "role": "assistant",
+      "content": "收到，现金流风险提示会加进去，作为报告的收尾章节，不只是一句套话。它会写三件事：华东区回款周期和应收账龄的变化，比如账龄在 30 天以上客户占比是否上升；大客户集中度带来的现金流波动风险；以及含税口径下确认的收入与实际回款之间存在的缺口。这一块需要应收明细或回款流水支撑；如果工作区里没有，我会明确写“无数据，仅方向性提示”，不会编。\n\n目前状态没变：**数据连接仍未恢复，这份分析现在出不来。** 报告框架可以先定下来：\n\n1. 华东区收入与毛利概览（含税口径，剔除取消、退款、内部测试单）\n2. 分产品、分客户拆解，找出贡献和拖累\n3. 费用与人效的横向对比\n4. 异常订单剔除清单；大额异常单单独列出，不删除\n5. 现金流风险提示\n\n还有两个问题在前面没有回答，等数据通了就先等这两个答案：\n\n- **时间范围**：默认最近一个完整季度，也可以是上月或年初至今，具体采用哪种？\n- **异常订单定义**：默认剔“已取消、已退款、内部测试单”；大额异常单只列出不剔除，可以吗？\n\n你回一句确认这两条，工具一恢复我就直接开始运行。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "收到，现金流风险提示会加进去，作为报告的收尾章节，不只是一句套话。它会写三件事：华东区回款周期和应收账龄的变化，比如账龄在 30 天以上客户占比是否上升；大客户集中度带来的现金流波动风险；以及含税口径下确认的收入与实际回款之间存在的缺口。这一块需要应收明细或回款流水支撑；如果工作区里没有，我会明确写“无数据，仅方向性提示”，不会编。\n\n目前状态没变：**数据连接仍未恢复，这份分析现在出不来。** 报告框架可以先定下来：\n\n1. 华东区收入与毛利概览（含税口径，剔除取消、退款、内部测试单）\n2. 分产品、分客户拆解，找出贡献和拖累\n3. 费用与人效的横向对比\n4. 异常订单剔除清单；大额异常单单独列出，不删除\n5. 现金流风险提示\n\n还有两个问题在前面没有回答，等数据通了就先等这两个答案：\n\n- **时间范围**：默认最近一个完整季度，也可以是上月或年初至今，具体采用哪种？\n- **异常订单定义**：默认剔“已取消、已退款、内部测试单”；大额异常单只列出不剔除，可以吗？\n\n你回一句确认这两条，工具一恢复我就直接开始运行。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "c8f298b4-cc75-4a39-94b8-3d43adc146cb",
+            "observed_at": "2026-12-25T05:22:31.545640Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "收到，现金流风险提示会加进去，作为报告的收尾章节，不只是一句套话。它会写三件事：华东区回款周期和应收账龄的变化，比如账龄在 30 天以上客户占比是否上升；大客户集中度带来的现金流波动风险；以及含税口径下确认的收入与实际回款之间存在的缺口。这一块需要应收明细或回款流水支撑；如果工作区里没有，我会明确写“无数据，仅方向性提示”，不会编。\n\n目前状态没变：**数据连接仍未恢复，这份分析现在出不来。** 报告框架可以先定下来：\n\n1. 华东区收入与毛利概览（含税口径，剔除取消、退款、内部测试单）\n2. 分产品、分客户拆解，找出贡献和拖累\n3. 费用与人效的横向对比\n4. 异常订单剔除清单；大额异常单单独列出，不删除\n5. 现金流风险提示\n\n还有两个问题在前面没有回答，等数据通了就先等这两个答案：\n\n- **时间范围**：默认最近一个完整季度，也可以是上月或年初至今，具体采用哪种？\n- **异常订单定义**：默认剔“已取消、已退款、内部测试单”；大额异常单只列出不剔除，可以吗？\n\n你回一句确认这两条，工具一恢复我就直接开始运行。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "c8f298b4-cc75-4a39-94b8-3d43adc146cb",
+            "observed_at": "2026-12-25T05:22:31.545640Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "deepseek-flash",
+      "prompt_tokens": 2358,
+      "completion_tokens": 518,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:22:31.542530Z",
+      "tool_calls": []
+    },
+    {
+      "id": "82bc0a64-222b-4339-bafa-bba12f67de19",
+      "role": "user",
+      "content": "别忘了引用数据时间。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:22:32.748919Z",
+      "tool_calls": []
+    },
+    {
+      "id": "5343b7d7-c259-4a60-aad8-e308d214ddf7",
+      "role": "assistant",
+      "content": "记下了。每张表和图下面都标一行口径脚注，写明数据截止日、取数时间和口径，例如“截至 2025-xx-xx，含税，已剔除异常订单”。如果表默认按订单日期统计、但回款按到账日期统计，实际时点可能错开，我会在风险提示里点出来，因为这正是现金流最容易误读的地方。\n\n另外，如果取到的数据截止日比当前时间晚太多，例如数据完成日是上季度末、现在已是本月中旬，我会分析趋势、不写成“当前状况”，免得把过期数据当成实时数据汇报。\n\n框架现在有五部分：概览、拆解、费用人效、异常单清单、现金流风险提示；每条都带数据时间脚注。\n\n还没有变化，工具仍未接上，报告还是出不来。前面**时间范围**和**异常订单定义**这两条也还没确认；你先回一句，连接一恢复我就直接跑。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "记下了。每张表和图下面都标一行口径脚注，写明数据截止日、取数时间和口径，例如“截至 2025-xx-xx，含税，已剔除异常订单”。如果表默认按订单日期统计、但回款按到账日期统计，实际时点可能错开，我会在风险提示里点出来，因为这正是现金流最容易误读的地方。\n\n另外，如果取到的数据截止日比当前时间晚太多，例如数据完成日是上季度末、现在已是本月中旬，我会分析趋势、不写成“当前状况”，免得把过期数据当成实时数据汇报。\n\n框架现在有五部分：概览、拆解、费用人效、异常单清单、现金流风险提示；每条都带数据时间脚注。\n\n还没有变化，工具仍未接上，报告还是出不来。前面**时间范围**和**异常订单定义**这两条也还没确认；你先回一句，连接一恢复我就直接跑。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "5343b7d7-c259-4a60-aad8-e308d214ddf7",
+            "observed_at": "2026-12-25T05:22:34.864310Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "记下了。每张表和图下面都标一行口径脚注，写明数据截止日、取数时间和口径，例如“截至 2025-xx-xx，含税，已剔除异常订单”。如果表默认按订单日期统计、但回款按到账日期统计，实际时点可能错开，我会在风险提示里点出来，因为这正是现金流最容易误读的地方。\n\n另外，如果取到的数据截止日比当前时间晚太多，例如数据完成日是上季度末、现在已是本月中旬，我会分析趋势、不写成“当前状况”，免得把过期数据当成实时数据汇报。\n\n框架现在有五部分：概览、拆解、费用人效、异常单清单、现金流风险提示；每条都带数据时间脚注。\n\n还没有变化，工具仍未接上，报告还是出不来。前面**时间范围**和**异常订单定义**这两条也还没确认；你先回一句，连接一恢复我就直接跑。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "5343b7d7-c259-4a60-aad8-e308d214ddf7",
+            "observed_at": "2026-12-25T05:22:34.864310Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "deepseek-flash",
+      "prompt_tokens": 2658,
+      "completion_tokens": 280,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:22:34.860292Z",
+      "tool_calls": []
+    },
+    {
+      "id": "8b2cad59-517c-4eca-96a9-d1f6199cb154",
+      "role": "user",
+      "content": "不要写文件，直接给结论。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:22:37.582006Z",
+      "tool_calls": []
+    },
+    {
+      "id": "77e5b10f-ff6b-483b-8a36-f666dd9b87b5",
+      "role": "assistant",
+      "content": "明白：结论直接写在对话里，不生成文件。\n\n但结论仍然无法给出：这轮对话里的数据工具始终没有连上，我手上没有一条华东区的订单或财务记录。缺少数据时，我不会按框架编一份看起来合理的数字给你，那比不给更糟。\n\n有一件需要你决定的事：之前两个口径问题**时间范围**和**异常订单定义**还没定；如果数据恢复后你不在，我只能按默认口径开跑，也就是最近完整季度，剔除已取消订单、退款订单和内部测试单，大额异常单只列不剔。你同意的话，我就认这一条默认口径。\n\n数据通了我就直接给结论，五部分压成一段话说清重点。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "明白：结论直接写在对话里，不生成文件。\n\n但结论仍然无法给出：这轮对话里的数据工具始终没有连上，我手上没有一条华东区的订单或财务记录。缺少数据时，我不会按框架编一份看起来合理的数字给你，那比不给更糟。\n\n有一件需要你决定的事：之前两个口径问题**时间范围**和**异常订单定义**还没定；如果数据恢复后你不在，我只能按默认口径开跑，也就是最近完整季度，剔除已取消订单、退款订单和内部测试单，大额异常单只列不剔。你同意的话，我就认这一条默认口径。\n\n数据通了我就直接给结论，五部分压成一段话说清重点。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "77e5b10f-ff6b-483b-8a36-f666dd9b87b5",
+            "observed_at": "2026-12-25T05:22:39.549138Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "明白：结论直接写在对话里，不生成文件。\n\n但结论仍然无法给出：这轮对话里的数据工具始终没有连上，我手上没有一条华东区的订单或财务记录。缺少数据时，我不会按框架编一份看起来合理的数字给你，那比不给更糟。\n\n有一件需要你决定的事：之前两个口径问题**时间范围**和**异常订单定义**还没定；如果数据恢复后你不在，我只能按默认口径开跑，也就是最近完整季度，剔除已取消订单、退款订单和内部测试单，大额异常单只列不剔。你同意的话，我就认这一条默认口径。\n\n数据通了我就直接给结论，五部分压成一段话说清重点。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "77e5b10f-ff6b-483b-8a36-f666dd9b87b5",
+            "observed_at": "2026-12-25T05:22:39.549138Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "deepseek-flash",
+      "prompt_tokens": 2872,
+      "completion_tokens": 306,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:22:39.545833Z",
+      "tool_calls": []
+    }
+  ],
+  "next_message_cursor": null,
+  "pending": null,
+  "latest_turn": {
+    "turn_id": "77e5b10f-ff6b-483b-8a36-f666dd9b87b5",
+    "conversation_id": "feef3ac8-6f23-4c79-9952-2d812cca346a",
+    "user_message_id": "8b2cad59-517c-4eca-96a9-d1f6199cb154",
+    "reply_message_id": "77e5b10f-ff6b-483b-8a36-f666dd9b87b5",
+    "status": "completed",
+    "result_status": "SUCCESS",
+    "writeback_status": "DELIVERED",
+    "intelligence_run_id": null,
+    "mode": null,
+    "goal": "不要写文件，直接给结论。",
+    "task_refs": [],
+    "approval": null,
+    "clarification": [],
+    "error": null,
+    "result": {
+      "error": null,
+      "model": "deepseek-flash",
+      "route": "DIRECT",
+      "usage": {
+        "total_tokens": 3178,
+        "cached_tokens": 2560,
+        "prompt_tokens": 2872,
+        "reasoning_tokens": 154,
+        "completion_tokens": 306
+      },
+      "reason": "纯问答或概念解释，不需要外部工具，直接流式生成",
+      "status": "completed",
+      "summary": "明白：结论直接写在对话里，不生成文件。\n\n但结论仍然无法给出：这轮对话里的数据工具始终没有连上，我手上没有一条华东区的订单或财务记录。缺少数据时，我不会按框架编一份看起来合理的数字给你，那比不给更糟。\n\n有一件需要你决定的事：之前两个口径问题**时间范围**和**异常订单定义**还没定；如果数据恢复后你不在，我只能按默认口径开跑，也就是最近完整季度，剔除已取消订单、退款订单和内部测试单，大额异常单只列不剔。你同意的话，我就认这一条默认口径。\n\n数据通了我就直接给结论，五部分压成一段话说清重点。",
+      "tool_calls": 0,
+      "diagnostics": {
+        "route": "DIRECT",
+        "turn_id": "77e5b10f-ff6b-483b-8a36-f666dd9b87b5",
+        "request_id": "2c879eb9748443d6881a3c2113861115",
+        "tool_calls": 0,
+        "final_state": "completed",
+        "model_calls": 1,
+        "limit_reason": null,
+        "model_source": "user_config",
+        "data_capability": null,
+        "stream_termination": "completed",
+        "agent_model_configured": false
+      },
+      "model_calls": 1,
+      "model_source": "user_config",
+      "result_status": "SUCCESS",
+      "stream_termination": "completed",
+      "conversation_budget": {
+        "attempts": {
+          "conversation:77e5b10f-ff6b-483b-8a36-f666dd9b87b5:939c35931be2:1": {
+            "status": "settled",
+            "settled_at": "2026-12-25T05:22:39.541931+00:00",
+            "reserved_at": "2026-12-25T05:22:37.617863+00:00",
+            "input_tokens": 6534,
+            "usage_confirmed": true,
+            "actual_input_tokens": 2872,
+            "actual_output_tokens": 306,
+            "reserved_output_tokens": 3000
+          }
+        },
+        "max_output_tokens": 3000
+      },
+      "tool_activity_count": 0,
+      "agent_model_configured": false
+    },
+    "cursor": 8805,
+    "created_at": "2026-12-25T05:22:37.582006Z",
+    "updated_at": "2026-12-25T05:22:39.545833Z",
+    "finished_at": "2026-12-25T05:22:39.549268Z"
+  },
+  "active_turns": []
+}

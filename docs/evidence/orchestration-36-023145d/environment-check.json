@@ -1,0 +1,99 @@
+{
+  "recorded_at": "2026-12-25T05:24:29.578848+00:00",
+  "candidate": {
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "git_head": "023145d fix(conversation): PR20 终审整改：旧流断线/长正文状态/业务单元名",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "health": {
+      "status": "ok",
+      "service": "nexus-agent-api",
+      "version": "0.1.0",
+      "environment": "development",
+      "timestamp": "2026-12-25T05:24:29.521889Z",
+      "build": "073e4aa49b7e"
+    }
+  },
+  "test_app": {
+    "path": "/Applications/NEXUS Agent QA.app",
+    "source_installed_app": "/Applications/NEXUS Agent.app",
+    "cfbundleversion": "cc250fc",
+    "dock_icon": "light purple background (user request, to distinguish from production)",
+    "bundle_identifier": "local.nexus.agent",
+    "pid": 76856,
+    "launch": "直接启动副本可执行文件，--eval 导航到 http://localhost:18088/；共享候选 localhost 登录态，未修改生产 127.0.0.1 登录",
+    "screenshot": "environment/qa-app-window.png",
+    "icon_preview": "environment/qa-app-icon-purple.png"
+  },
+  "production": {
+    "repo": "/Users/wangchao/nexus-agent",
+    "head": "8736f0d docs(agents): 永久明确测试必须使用真实 Mac App，不得以网页替代",
+    "health": {
+      "status": "ok",
+      "service": "nexus-agent-api",
+      "version": "0.1.0",
+      "environment": "development",
+      "timestamp": "2026-12-25T05:24:29.522908Z",
+      "build": "db3d75e0822f"
+    },
+    "app_pid": 5611,
+    "unchanged": true
+  },
+  "processes": [
+    "5611 /Applications/NEXUS Agent.app/Contents/MacOS/NexusAgent",
+    "76856 /Applications/NEXUS Agent QA.app/Contents/MacOS/NexusAgent --eval setTimeout(() => { window.location.href = 'http://localhost:18088/'; }, 200);"
+  ],
+  "candidate_login": {
+    "email": "qa-admin@nexus.local",
+    "display_name": "QA Target Admin",
+    "roles": [
+      "admin"
+    ],
+    "is_superuser": true
+  },
+  "candidate_users": [
+    {
+      "email": "qa-restricted@nexus.local",
+      "display_name": "QA Restricted User",
+      "roles": [],
+      "is_superuser": false
+    },
+    {
+      "email": "qa-admin@nexus.local",
+      "display_name": "QA Target Admin",
+      "roles": [
+        "admin"
+      ],
+      "is_superuser": true
+    }
+  ],
+  "mcp_servers": [
+    {
+      "name": "weknora-remote",
+      "enabled": true,
+      "last_status": "connected",
+      "read_only_tools": [
+        "get_server_detail",
+        "get_server_latest_metrics"
+      ],
+      "tool_count": 18
+    }
+  ],
+  "knowledge_bases": [],
+  "qa_account_workspace_exists": false,
+  "fixtures_missing": [
+    "QA 销售/异常订单/回款/制度结构化数据集未预置到候选 QA 账号工作区",
+    "知识库列表为空（/knowledge/bases = []）",
+    "仅有两个候选账号 qa-admin 与 qa-restricted；未提供业务负责人/财务经理等分角色账号",
+    "未启用受控 MCP 超时/空返回/Task 部分失败故障注入",
+    "未提供用于删除/定时任务等高危操作的隔离测试替身与授权",
+    "Linux 实机复验按任务书暂缓"
+  ],
+  "external_dependencies_observed": [
+    "Open-Meteo weather API 调用成功（候选日志 2026-12-25 12:49-12:51 GET api.open-meteo.com）",
+    "weknora-remote MCP connected（只读工具与财务报表工具）"
+  ]
+}

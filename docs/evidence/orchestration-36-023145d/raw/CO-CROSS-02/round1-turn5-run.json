@@ -1,0 +1,260 @@
+{
+  "id": "0bce6ee1-ae25-4e05-a30c-e2cc468f93e2",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "58bae33c04234a47ad4f81c30934331d",
+  "source_conversation_id": "73e114f0-0855-4388-a78d-751f0277c578",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "生成一份可追溯的风险清单和处置建议，不要执行变更。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要多步执行、产物或结果验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "生成一份可追溯的风险清单和处置建议，不要执行变更。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "deliverable",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_3",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_3": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:01:20.363883Z",
+  "finished_at": null,
+  "plan": {
+    "id": "2f565dbc-6cdd-4dbd-bc33-1649c0764004",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "生成一份可追溯的风险清单和处置建议，不要执行变更。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "已确认：目前仅成功取到单台实例的瞬时最新指标快照，内容为磁盘使用率约 58%（剩余约 287.7GB / 634GB）、CPU 约 22.8%（agent 侧约 16.4%）、磁盘读写约 0.15 IOPS 且 BPS 利用约 0.009%、连接数占用约 3.2%。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "已确认：近期指标（历史序列）未被取到，无法判断趋势与突增。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "已确认：告警数据未取到，无法将告警事件与指标关联。",
+          "reference": "fact-3"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "已确认：返回结果存在截断，其他实例的数据不可见；内存相关指标未出现在可见返回片段中。",
+          "reference": "fact-4"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "已确认：横向排序所需的多样本对比当前不成立（仅一台可见）。",
+          "reference": "fact-5"
+        }
+      ],
+      "risks": [
+        "把截断现象误判为该实例无指标或指标缺失，产生错误标注方向。",
+        "仅用瞬时值排序会高估/低估真实风险，故所有风险条目须附证据强度等级（瞬时/趋势+告警）。",
+        "若强行给出 3 台排序，会生成无证据支撑的结论，应在无法排序时明确降级交付。"
+      ],
+      "assumptions": [
+        "缺失或不可见 ≠ 正常：截断与真实缺失无法区分，按“未采集/未验证”处理并在清单中标注。",
+        "风险评分采用可复核的显式规则（长期趋势、告警未闭环、容量余量与 IO/CPU/连接数水位组合），而非模型主观印象。",
+        "写报告文件到工作区属于文档产出，不算对被监控系统的变更，符合“不执行变更”约束。",
+        "在缺少历史序列时，瞬时可观测值仅作为“当前水位”证据，不作为风险等级的唯一依据。"
+      ],
+      "conclusions": [],
+      "open_checks": [
+        "确认告警与历史指标的查询入口/工具名称及所需参数（instance 标识、时间窗）。",
+        "确认是否允许把查询范围从单台放开到多台，以支持横向对比与排序。",
+        "确认返回截断是否需要分页或字段裁剪以获得完整指标集。"
+      ],
+      "uncertainties": [
+        "告警数据源是否存在或名称未知，若确认无独立告警源，则“告警 + 趋势”联合判断无法达成，只能交付指标侧清单。",
+        "近期指标历史窗口的长度与粒度未知（取到后需记录窗口与采样间隔）。",
+        "当前仅允许单台范围，Top3 排序可能退化为“单台风险清单”。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "一次性批量获取服务器清单、全部告警、各实例最新指标、近窗口指标历史与健康/使用率概览，并输出“已取到/未取到/被截断”的字段级证据台账（含采集时间与实例标识）。若仅允许单台范围，则对该范围取齐并显式记录范围限制。",
+        "risk": "L0",
+        "title": "批量取齐告警与近期指标证据",
+        "tools": [
+          "mcp__weknora-remote__get_server_list",
+          "mcp__weknora-remote__get_all_alerts",
+          "mcp__weknora-remote__get_server_latest_metrics",
+          "mcp__weknora-remote__get_server_metrics_history",
+          "mcp__weknora-remote__get_server_health",
+          "mcp__weknora-remote__get_top_resource_usage",
+          "system_now"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "system_now": {},
+          "mcp__weknora-remote__get_all_alerts": {
+            "required": [],
+            "properties": {},
+            "time_range": "目标所需最小窗口",
+            "instance_id": "留空/批量参数一次取齐，禁止逐台重复调用"
+          },
+          "mcp__weknora-remote__get_server_list": {
+            "required": [],
+            "page_size": "取单次足够覆盖目标范围的最小值，不做全量翻页",
+            "properties": {},
+            "instance_id": "留空以批量返回"
+          },
+          "mcp__weknora-remote__get_server_health": {
+            "required": [],
+            "properties": {},
+            "instance_id": "留空或批量参数一次取齐"
+          },
+          "mcp__weknora-remote__get_top_resource_usage": {
+            "metric": "仅取目标所需资源项",
+            "required": [],
+            "properties": {}
+          },
+          "mcp__weknora-remote__get_server_latest_metrics": {
+            "required": [],
+            "properties": {},
+            "instance_id": "留空或批量参数一次取齐"
+          },
+          "mcp__weknora-remote__get_server_metrics_history": {
+            "required": [],
+            "properties": {},
+            "time_range": "目标所需最小窗口，记录采样间隔与窗口长度",
+            "instance_id": "留空或批量参数一次取齐"
+          }
+        },
+        "success_criteria": [
+          "返回中明确出现服务器清单实例条目，且记录查询范围（单台或批量）。",
+          "告警条目与实例标识、发生时间、状态（是否已闭环）同时可见；若为空或不可得，明确记为“告警不可得”而非“无告警”。",
+          "每台目标实例具备 CPU、内存、磁盘容量、磁盘 IO、连接数 的最新值；缺失字段逐项列入缺失清单。",
+          "每台目标实例具备至少一个近期区间的指标序列；缺失则记为“趋势不可得”，并记录已尝试的工具与参数。",
+          "证据台账包含每项数据的来源工具、采集时间戳与实例标识，且无分页截断未记录的情况。"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "复用单元1证据台账，按显式可复核规则计算每个实例的风险分并排序，输出 Top3（若可比较实例不足 3 台，明确给出实际可比数量并降级说明），同时给出每条评分所引用的证据（趋势项、告警项、水位项）与置信度等级。",
+        "risk": "L0",
+        "title": "计算风险评分并排序 Top3",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "system_calc": {}
+        },
+        "success_criteria": [
+          "每个实例的评分可逐项还原：列出参与计算的指标值、区间/阈值、权重与得分。",
+          "趋势类证据（斜率、峰值、持续超标时长）与告警类证据（未闭环数量、严重级别、发生时间）分别标注，规则明确禁止仅用瞬时值定级。",
+          "缺失指标不参与打分且显式标注为“未参与/未验证”，不折算为正常值。",
+          "输出排序结果；若可比实例少于 3 台，输出结论中写明实际可比数量与无法排满 3 台的原因。",
+          "每条结论标注置信度（高：趋势+告警齐备；中：仅趋势或仅告警；低：仅瞬时快照）。"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "把风险清单、证据台账、缺失标注、Top3 排序与处置建议（仅建议、不执行）写入工作区 Markdown 报告并返回路径。",
+        "risk": "L1",
+        "title": "输出可追溯风险清单与处置建议报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "files_write": {
+            "path": "reports/ 下的安全文件名",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "监控风险清单与处置建议（只读分析）",
+          "content": "包含证据台账表、缺失指标清单、风险清单与置信度、Top3 排序（含降级说明）、处置建议（仅建议不执行）及待确认事项的 Markdown 正文"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告包含：证据台账表（来源工具/采集时间/实例标识/指标/数值）、风险清单（风险项、优先级、证据与置信度）、缺失指标清单、排序结果与降级说明。",
+          "每条风险均可按报告内信息回溯到具体数据来源与时间，无需额外猜测。",
+          "处置建议逐条标注建议优先级与预期效果，且全篇不包含任何已执行变更或执行指令。",
+          "报告中明确声明本次为只读分析、未执行任何变更，并列出待确认事项（告警源、历史窗口、查询范围）。",
+          "返回报告路径与标题，路径可被后续读取核对。"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:01:20.390089Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 5061,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

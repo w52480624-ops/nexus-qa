@@ -1,0 +1,291 @@
+{
+  "id": "075baede-bc96-49fa-a4b1-34927249ca37",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "a2c8929d4c9e46078a8295b70e88c2dd",
+  "source_conversation_id": "d7ddb253-3dd7-476e-b18f-6c139ab4240f",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "先别发催收通知，我只想知道风险有多大。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "含写入/发送等风险操作，执行前需要核权与必要授权",
+    "signals": [
+      "risk"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "先别发催收通知，我只想知道风险有多大。",
+    "confidence": 0.35,
+    "constraints": [],
+    "intent_type": "question",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_3",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_3": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T04:59:00.734507Z",
+  "finished_at": null,
+  "plan": {
+    "id": "788584f7-b38d-4cfd-86bb-6880d63ccd3e",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "先别发催收通知，我只想知道风险有多大。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "用户观察到应收账款回收周期变长（DSO 上行），尚未确认是单笔大额拖累还是全账龄段右移",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户明确要求只评估风险大小、暂不发催收通知",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "当前会话中尚未提供任何应收账款明细、账龄表或客户维度数据",
+          "reference": "fact-3"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用工具中存在财务三表与指标字典读取能力，可作为应收余额与营业收入的权威取数来源",
+          "reference": "fact-4"
+        }
+      ],
+      "risks": [
+        "平均值被单一笔大额逾期拉高，误判为系统性回款恶化而夸大全员催收必要性",
+        "报表口径与明细口径不一致（是否含票据、是否含预收冲抵），导致 DSO 对比失真",
+        "若账龄明细缺失，结论只能停留在区间判断，无法给出具体逾期金额敞口",
+        "季末收入冲高使 DSO 分母变大，产生 DSO 下行的假性改善信号"
+      ],
+      "assumptions": [
+        "口径默认按全公司合并口径评估，若后续确认事业部/客户群维度再收窄",
+        "对比期间默认取最近一个季度对比上一季度（QoQ），同时保留同比口径备查",
+        "账龄分档采用常规 30/60/90/180/365 天分档，逾期定义为超合同约定账期或超信用期",
+        "DSO 以应收账款平均余额 ÷ 营业收入 × 期间天数 计算"
+      ],
+      "conclusions": [
+        "平均回收周期变长无法区分点状（少数大额逾期）与面上（整体账龄右移）问题，必须用账龄结构与逾期集中度替代平均值来判断风险等级",
+        "风险量化只需三项核心证据：逾期90天以上金额占比、Top5逾期客户集中度、各账龄段环比迁移方向",
+        "本次规划全程只读取数 + 本地写报告，不触发任何催收动作"
+      ],
+      "open_checks": [
+        "工作区是否有关键词含“应收/账龄/AR/receivable”的明细文件",
+        "财务三表可取到的最新期间与主体范围",
+        "账龄口径是否含商业承兑票据与关联方应收",
+        "是否需要按事业部或客户群细分评估（需用户补充口径）"
+      ],
+      "uncertainties": [
+        "工作区是否存在可用的应收账龄明细文件（Excel/CSV）尚未确认，若无则只能基于财务三表做近似判断",
+        "财务数据覆盖的主体范围与报表期间未知，可能只覆盖部分组织",
+        "未验证大客户占比结构变化，DSO 上行可能部分来自客户结构变化而非回款恶化",
+        "工具名 get_collection_status 语义可能指数据采集状态而非催收状态，本规划不调用以避免误触发"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "定位工作区应收/账龄明细文件，并取齐最新期间应收账款余额、坏账准备、营业收入与销售回款现金流，同时获取指标字典中的应收/周转口径定义，形成后续计算所需的全部事实底座",
+        "risk": "L0",
+        "title": "一次取齐应收与收入事实",
+        "tools": [
+          "files_search",
+          "files_list",
+          "mcp__weknora-remote__list_accessible_organizations",
+          "mcp__weknora-remote__get_metric_dictionary",
+          "mcp__weknora-remote__get_balance_sheet",
+          "mcp__weknora-remote__get_income_statement",
+          "mcp__weknora-remote__get_cash_flow_statement"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_list": {
+            "path": {
+              "type": "string",
+              "description": "工作区根目录，仅列一层概览，不递归深挖"
+            },
+            "required": [],
+            "properties": {}
+          },
+          "files_search": {
+            "keyword": {
+              "type": "string",
+              "description": "文件检索关键词，覆盖应收/账龄/AR/receivable 等即可，单次检索不做分页遍历"
+            },
+            "required": [],
+            "properties": {}
+          },
+          "mcp__weknora-remote__get_balance_sheet": {
+            "required": [],
+            "properties": {},
+            "description": "取最新期间资产负债表，关注应收账款、应收票据、坏账准备科目"
+          },
+          "mcp__weknora-remote__get_income_statement": {
+            "required": [],
+            "properties": {},
+            "description": "取最新期间利润表，关注营业收入"
+          },
+          "mcp__weknora-remote__get_metric_dictionary": {},
+          "mcp__weknora-remote__get_cash_flow_statement": {
+            "required": [],
+            "properties": {},
+            "description": "取最新期间现金流量表，关注销售商品、提供劳务收到的现金"
+          },
+          "mcp__weknora-remote__list_accessible_organizations": {}
+        },
+        "success_criteria": [
+          "明确给出应收账款明细/账龄文件是否存在的判定结果（存在则给出文件路径）",
+          "取到至少两个连续期间的应收账款余额与营业收入，可支撑环比对比",
+          "取到销售商品、提供劳务收到的现金用于回款交叉验证",
+          "取得应收周转/账龄口径定义，并记录实际取数的主体与期间范围",
+          "全程未触发任何催收、通知或对外动作"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "基于 unit_1 已确认的事实，计算逾期90天以上金额占比、Top5逾期客户集中度、各账龄段环比迁移方向、DSO 及以销售回款现金反算的近似回款天数，形成可核对的风险指标表",
+        "risk": "L0",
+        "title": "量化逾期敞口与账龄迁移",
+        "tools": [
+          "data_excel_preview",
+          "data_csv_preview",
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "expression": {
+              "type": "string",
+              "description": "用于比率与天数计算：逾期占比、集中度、DSO = 平均应收余额 / 营业收入 × 期间天数"
+            },
+            "properties": {}
+          },
+          "data_csv_preview": {
+            "path": {
+              "type": "string",
+              "description": "仅预览 unit_1 定位到的应收/账龄 CSV 文件，不做全表扫描"
+            },
+            "required": [],
+            "properties": {}
+          },
+          "data_excel_preview": {
+            "path": {
+              "type": "string",
+              "description": "仅预览 unit_1 定位到的应收/账龄明细文件，限制为前若干行与关键列"
+            },
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "输出逾期90天以上金额及其占总应收比例，含明确分子分母数值",
+          "输出 Top5 逾期客户金额与占逾期总额比例（明细可得时），或明确标注明细缺失导致该项不可算",
+          "输出各账龄段（30/60/90/180/365 天）两期金额对比，指明右移还是点状突增",
+          "输出 DSO 环比变化天数，并与销售回款现金反算的近似回款天数做一致性交叉验证",
+          "所有指标均标明数据来源期间与主体范围，缺失项以“不可算 + 原因”显式记录而非估算"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "将 unit_2 的风险指标汇总为风险等级判定（点状/面上、敞口区间、恶化还是结构变化），写入工作区 Markdown 风险备忘，明确标注假设与待验证项，不含任何催收执行动作",
+        "risk": "L1",
+        "title": "出具风险分级结论报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "files_write": {
+            "path": {
+              "type": "string",
+              "description": "工作区 reports/ 下的 Markdown 路径，由 Skill 生成安全标题"
+            },
+            "required": [],
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "应收账款回收周期风险备忘（未触发催收）",
+          "content": "由本单元将 unit_2 计算出的逾期占比、集中度、账龄迁移、DSO 变化、DSO 与回款现金交叉验证结果，连同风险等级判定、假设与待验证项整理为 Markdown 正文后写入。"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告包含风险等级结论句（低/中/高 或 点状/面上）及其对应证据三项",
+          "报告列出 unit_2 的全部指标数值与数据来源期间、主体范围",
+          "报告单列假设、待验证项与口径缺口",
+          "报告明确声明本次未发送任何催收通知、未执行催收动作",
+          "返回可访问的报告文件路径"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T04:59:00.766083Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 5926,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

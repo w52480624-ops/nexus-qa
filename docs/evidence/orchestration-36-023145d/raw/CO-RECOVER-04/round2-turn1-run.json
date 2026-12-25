@@ -1,0 +1,288 @@
+{
+  "id": "48a2f474-1075-410f-a594-93241a80dd59",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "b9e743d1e05841d7892cc59e3bcf1f50",
+  "source_conversation_id": "2376e5da-ad7a-49c1-8b48-1570cfa1d836",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "拉取华东区12月异常订单明细并给出核对结果。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；需要逐项核对真实证据并验证成功条件",
+    "signals": [
+      "multi_step",
+      "verification"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "拉取华东区12月异常订单明细并给出核对结果。",
+    "confidence": 0.7999999999999999,
+    "constraints": [],
+    "intent_type": "delegation",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "交付可核对的结果与证据",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_3",
+        "skill_id": "data-summary",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "bdc63e56673a0eb993a05c0e6ea6e245eba91f312086e4ed2c56d33dde7e87f5",
+        "skill_version": 1,
+        "timeout_seconds": 30
+      },
+      {
+        "unit_id": "unit_4",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_4": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:41:34.140103Z",
+  "finished_at": null,
+  "plan": {
+    "id": "c1ed0843-c56d-48bf-b85c-6d8e3308b0d0",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "从工作区/数据库中定位华东区12月订单数据源，拉取异常订单明细，完成金额汇总与口径核对，并输出可核对的核对结果报告。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "可用工具中存在文件类只读工具（files_list/files_search 及 csv/excel/pdf 预览），未见现成的“订单”专用接口，故以文件/工作区数据为主要数据源假设。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "data-summary Skill 输入需 values:number[] 与 label，输出 total/mean，依赖 system_calc。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "report-writer Skill 输入 title/content，输出 report_path/title，依赖 files_write。",
+          "reference": "fact-3"
+        }
+      ],
+      "risks": [
+        "列名/口径映射错误可能导致异常订单集合漏判或误判，需在核对单元显式列出判定规则与命中数量。",
+        "文件读取为只读操作，风险低；报告写入仅生成 Markdown 文件，可逆。"
+      ],
+      "assumptions": [
+        "华东区口径按订单所属区域字段（如 region/大区/销售区域 命中“华东”）判定。",
+        "12月口径按订单日期 12 月（当年自然年）判定；若数据跨年需在核对中标注。",
+        "异常订单口径取常见集合：状态异常（取消/退款/关闭）、金额异常（≤0 或显著离群）、重复单、超时未发货/未签收；具体字段以实际数据列名映射。",
+        "数据源为工作区内 CSV/Excel/数据库表，优先 CSV/Excel 预览读取，不做全量翻页拉取。"
+      ],
+      "conclusions": [
+        "任务本质是“定位数据源→取明细→汇总核对→成文”的串行链路，适合拆为4个单元。",
+        "所有取数事实集中在第1-2单元一次取齐，第3-4单元仅复用已确认结果做计算与输出，不重复抓取。",
+        "汇总与报告写入均有现成 Skill（data-summary、report-writer），优先复用而非自建计算/写文件逻辑。"
+      ],
+      "open_checks": [
+        "确认华东区与12月对应字段及取值格式（中文/英文、编码）。",
+        "确认异常订单的判定规则是否与业务口径一致，并记录各规则命中条数。",
+        "核对明细条数与金额合计是否与源文件筛选结果一致（交叉复核）。"
+      ],
+      "uncertainties": [
+        "实际数据源文件名、表名与列名（区域、日期、订单号、金额、异常标记）尚未确认。",
+        "是否存在现成的“异常标记”字段，还是需按规则自行判定异常。",
+        "data-summary 的 values 需以第2单元实际取到的异常订单金额列表为准，规划中的占位值需在执行时替换。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "找到并确认承载订单数据的数据源（文件路径或数据库表）及其关键列名（区域、订单日期、订单号、金额、状态/异常标记）。",
+        "risk": "L0",
+        "title": "定位华东区12月订单数据源",
+        "tools": [
+          "files_list",
+          "files_search"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_list": {
+            "path": ".",
+            "required": [],
+            "max_depth": 2,
+            "recursive": true,
+            "properties": {}
+          },
+          "files_search": {
+            "query": "订单",
+            "required": [],
+            "properties": {},
+            "max_results": 20
+          }
+        },
+        "success_criteria": [
+          "列出候选数据源清单，且至少确定1个包含订单明细的数据源路径/表名。",
+          "明确记录区域字段、日期字段、订单号字段、金额字段、状态或异常标记字段的实际列名。",
+          "若存在多个候选文件，标注选用哪一个及理由。"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "一次性读取目标数据源中“华东区 + 12月 + 异常”条件命中的订单明细，形成可核对的明细清单与金额列表。",
+        "risk": "L0",
+        "title": "拉取华东区12月异常订单明细",
+        "tools": [
+          "data_csv_preview",
+          "data_excel_preview",
+          "data_sql_query"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "data_sql_query": {
+            "query": "SELECT * FROM <unit_1确认的订单表> WHERE <区域字段> LIKE '%华东%' AND <日期字段> 落在12月 AND (<状态字段> IN ('取消','退款','关闭') OR <金额字段> <= 0)",
+            "required": [],
+            "properties": {}
+          },
+          "data_csv_preview": {
+            "path": "<unit_1 确认的CSV路径>",
+            "max_rows": 200,
+            "required": [],
+            "properties": {}
+          },
+          "data_excel_preview": {
+            "path": "<unit_1 确认的Excel路径>",
+            "sheet": null,
+            "max_rows": 200,
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "输出华东区12月异常订单明细行数（按每条异常规则分别计数）及明细关键字段（订单号、日期、区域、金额、异常类型）。",
+          "输出异常订单金额数值列表，供后续汇总使用。",
+          "明确写出异常判定规则与筛选条件，且明细行数与源数据筛选结果一致（可交叉核对）。"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "对第2单元取到的异常订单金额列表计算合计与均值，产出可核对的汇总数字。",
+        "risk": "L0",
+        "title": "汇总异常订单金额",
+        "tools": [
+          "system_calc"
+        ],
+        "skill_id": "data-summary",
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "expression": "sum(values) / mean(values)",
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "label": "华东区12月异常订单金额",
+          "values": [
+            0
+          ]
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "输出 total 与 mean 两个数值，且 values 与第2单元明细金额列表逐项一致（条数一致）。",
+          "label 明确标注为“华东区12月异常订单金额”。"
+        ],
+        "skill_timeout_seconds": 30
+      },
+      {
+        "id": "unit_4",
+        "goal": "把明细条数、异常规则命中分布、金额合计与均值、口径说明与待核对项写入 Markdown 报告并返回路径。",
+        "risk": "L1",
+        "title": "输出核对结果报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_3"
+        ],
+        "parameters": {
+          "files_write": {
+            "path": "reports/华东区12月异常订单核对结果.md",
+            "content": "<由 unit_2 明细与 unit_3 汇总结果组装的 Markdown 内容>",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "华东区12月异常订单核对结果",
+          "content": "# 华东区12月异常订单核对结果\n\n## 口径说明\n- 区域：华东\n- 时间：12月\n- 异常规则：状态异常/金额异常/重复单/超时\n\n## 明细统计\n（由 unit_2 填入：总条数、各规则命中数）\n\n## 金额汇总\n（由 unit_3 填入：total、mean）\n\n## 待核对项\n（口径映射、数据完整性）"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告包含：筛选口径（华东区、12月、异常规则）、明细条数、各规则命中数、金额合计与均值、待核对项。",
+          "报告中所有数字与第2、3单元输出逐项一致。",
+          "返回可访问的 report_path 与 title。"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:41:34.172658Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 4121,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

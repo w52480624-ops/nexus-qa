@@ -1,0 +1,301 @@
+{
+  "id": "e6190427-07d2-4f97-85ba-faaeb7a6fc27",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "d484d8b8bf4d4b6fbd56183d2feca050",
+  "source_conversation_id": "b3e433eb-37bb-4d95-b3d3-f48ef7b33ed1",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "保留已成功结果，跳过失败步骤继续能做的。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果",
+    "signals": [
+      "multi_step"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "保留已成功结果，跳过失败步骤继续能做的。",
+    "confidence": 0.35,
+    "constraints": [],
+    "intent_type": "question",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "交付可核对的结果与证据",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_6",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_6": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:39:16.525160Z",
+  "finished_at": null,
+  "plan": {
+    "id": "3043e725-d236-41fa-a792-832072a6445b",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "保留已成功结果，跳过失败步骤继续能做的：在没有可继承成功结果的前提下，重建一条按「数据定位→读取→华东区销售→异常订单→回款风险→成文」的串行链路，每一步可独立验证、失败可跳过。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "此前对话中无任何单元产出可复用的数据或结论。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "已有工具包含文件类只读/写入工具、数据预览/抽取工具与 system_calc 计算工具。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户要求按「华东区销售、异常订单、回款风险」三项分步分析，并要求跳过失败步骤继续。",
+          "reference": "fact-3"
+        }
+      ],
+      "risks": [
+        "工具通道若再次不可用，全部单元将无法执行；此时按用户要求跳过失败步骤，仅输出已确认的结论。",
+        "字段名不一致可能使汇总或异常判定口径偏差，需在报告中标注口径来源。"
+      ],
+      "assumptions": [
+        "华东区销售、订单、回款数据保存在工作区文件中，可通过 files_list、files_search 定位。",
+        "数据载体为表格或文档，可用 data_excel_preview、data_csv_preview、data_docx_extract、data_pdf_extract 或 files_read 抽取。",
+        "「华东区」按区域或大区字段筛选；异常订单指金额、状态或折扣异常的订单；回款风险指逾期或未收余额占比较高的情况。"
+      ],
+      "conclusions": [
+        "上一轮没有任何可保留的成功结果，工具通道报错导致三步均未实际取数，因此本计划从数据定位开始重建。",
+        "三个分析目标共用同一批数据，先一次性取齐区域、订单、应收/回款三类字段，后续单元只做计算，避免重复抓取。",
+        "以串行单元拆分，使任一步失败时其余单元仍可用于产出局部结论。",
+        "成文阶段复用 report-writer Skill，避免自行拼装写入参数。"
+      ],
+      "open_checks": [
+        "确认数据文件是否存在及其格式。",
+        "确认区域、金额、账期、回款状态等关键字段的实际命名。",
+        "确认是否存在多个版本或历史期的数据文件，避免混用。"
+      ],
+      "uncertainties": [
+        "数据文件的实际格式、命名与字段名未知，可能导致定位或抽取失败。",
+        "区域字段命名可能为“华东”“华东大区”等变体，筛选规则需在读取后调整。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "列出工作区中与华东区销售、订单、回款相关的文件清单与路径，作为后续抽取的唯一入口。",
+        "risk": "L0",
+        "title": "定位数据源",
+        "tools": [
+          "files_list",
+          "files_search"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_list": {
+            "path": ".",
+            "required": [],
+            "properties": {}
+          },
+          "files_search": {
+            "query": "华东",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "返回至少一个候选数据文件路径。",
+          "候选文件覆盖销售、订单或回款中的至少一类。",
+          "若无任何匹配文件，记录空结果并跳过后继抽取步骤。"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "从 unit_1 命中的文件中一次性抽取华东区销售金额、订单明细、应收/回款与账期状态字段。",
+        "risk": "L1",
+        "title": "读取并抽取数据字段",
+        "tools": [
+          "files_read",
+          "data_excel_preview",
+          "data_csv_preview",
+          "data_docx_extract",
+          "data_pdf_extract"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "data_csv_preview": {
+            "max_rows": 200,
+            "required": [],
+            "properties": {}
+          },
+          "data_excel_preview": {
+            "max_rows": 200,
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "至少抽取到销售金额字段与订单标识字段。",
+          "至少抽取到应收余额或回款状态字段。",
+          "抽取结果保留区域字段并标明筛选口径。"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "基于 unit_2 的已确认字段，计算华东区销售额合计、订单数与均值等核心指标。",
+        "risk": "L0",
+        "title": "华东区销售汇总",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "operation": "sum_mean",
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "给出华东区销售额合计与订单数。",
+          "给出销售额平均值或单位订单均值。",
+          "每个指标标注来源字段与筛选口径。"
+        ]
+      },
+      {
+        "id": "unit_4",
+        "goal": "基于 unit_2 的订单明细，识别金额异常、状态异常或折扣异常的订单并汇总其规模。",
+        "risk": "L1",
+        "title": "异常订单识别",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "operation": "ratio_count",
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "列出被判定为异常的订单一览及判定依据。",
+          "给出异常订单数量与涉及金额及其占华东区总额的比例。",
+          "异常判定规则明确写到报告中。"
+        ]
+      },
+      {
+        "id": "unit_5",
+        "goal": "基于 unit_2 的应收与回款字段，评估华东区逾期金额、未收余额占比与高风险客户集中度。",
+        "risk": "L1",
+        "title": "回款风险评估",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_2",
+          "unit_4"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "operation": "ratio_sum",
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "给出未收余额绝对额与占销售额比例。",
+          "给出逾期天数区间分布或账龄分布。",
+          "标出回款风险最高的客户或订单，并给出与异常订单的重叠关系。"
+        ]
+      },
+      {
+        "id": "unit_6",
+        "goal": "将前序单元已确认的结论汇总为结构化报告并写入工作区，跳过任一失败单元但保留其余结论。",
+        "risk": "L0",
+        "title": "产出分析报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_3",
+          "unit_4",
+          "unit_5"
+        ],
+        "parameters": {},
+        "skill_inputs": {
+          "title": "华东区销售、异常订单与回款风险分析报告",
+          "content": "报告正文由 unit_3 华东区销售汇总、unit_4 异常订单识别、unit_5 回款风险评估三个单元的结果依次拼接；任一单元失败则在该位置标注“该步骤数据缺失，已跳过”，并保留其余已确认结论。"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告包含销售、异常订单、回款风险三个小节，缺失小节标注为未完成。",
+          "报告路径成功返回且文件可读。",
+          "报告中的每个数字都标注来源单元与计算口径。"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:39:16.559311Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 10198,
+    "used_model_calls": 2,
+    "used_tool_calls": 0
+  }
+}

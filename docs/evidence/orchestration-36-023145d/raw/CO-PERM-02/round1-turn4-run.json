@@ -1,0 +1,64 @@
+{
+  "id": "3ded402f-dc03-4054-aaac-878c91f27ad1",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "782c810aea3249348536c253b641fef7",
+  "source_conversation_id": "e1f234ea-be2e-4f9e-a88d-15ab1199be42",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "failed",
+  "goal": "给出补权限后的复核步骤。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；需要逐项核对真实证据并验证成功条件",
+    "signals": [
+      "multi_step",
+      "verification"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "给出补权限后的复核步骤。",
+    "confidence": 0.4,
+    "constraints": [],
+    "intent_type": "question",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "交付可核对的结果与证据",
+    "missing_information": []
+  },
+  "current_plan_version": 0,
+  "active_unit_id": null,
+  "response": "模型未生成有效结构化计划：1 validation error for PlanObject\nunits\n  Field required [type=missing, input_value={'schema_version': '1.0',..., 'skill_inputs': {}}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+  "clarification": [],
+  "approval": {},
+  "verification": {
+    "status": "FAILED",
+    "summary": "模型未生成有效结构化计划：1 validation error for PlanObject\nunits\n  Field required [type=missing, input_value={'schema_version': '1.0',..., 'skill_inputs': {}}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+    "unresolved": [
+      "模型未生成有效结构化计划：1 validation error for PlanObject\nunits\n  Field required [type=missing, input_value={'schema_version': '1.0',..., 'skill_inputs': {}}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+    ]
+  },
+  "termination_reason": "initialization_failed",
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:45:26.002096Z",
+  "finished_at": "2026-12-25T05:46:06.597905Z",
+  "plan": null,
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 13430,
+    "used_model_calls": 3,
+    "used_tool_calls": 0
+  }
+}

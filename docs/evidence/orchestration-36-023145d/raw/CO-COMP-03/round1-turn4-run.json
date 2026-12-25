@@ -1,0 +1,276 @@
+{
+  "id": "aa1b7dc0-803b-4ca3-b281-c9d96fc83172",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "9cc4ebfb7aa042ee8e706aacee198a4a",
+  "source_conversation_id": "45fd244f-1b50-4c4a-abd5-5455d9cb7673",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "帮我查一下相关记录和制度规定，再给改进建议。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要多步执行、产物或结果验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "帮我查一下相关记录和制度规定，再给改进建议。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "delegation",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_4",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_4": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T04:54:53.405146Z",
+  "finished_at": null,
+  "plan": {
+    "id": "b5d02ec0-ffc6-4996-b8e3-b6a41e0f51dd",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "检索与回款及应收账款相关的内部记录和制度文档，核对流程卡点与责任划分规定，并输出可执行的改进建议报告。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "客户近期持续反馈回款慢（用户陈述）",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "销售方称合同无问题，财务方称发票均已开具（用户陈述）",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户诉求为：查相关记录与制度规定，再给改进建议",
+          "reference": "fact-3"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "未提供任何应收明细、账龄数据或制度文件内容",
+          "reference": "fact-4"
+        }
+      ],
+      "risks": [
+        "内部制度文件可能含敏感条款，检索与引用范围应限于回款相关条款",
+        "未取得账龄数据前，卡点结论只能作为待验证假设，不宜直接下责任判定"
+      ],
+      "assumptions": [
+        "企业内部存在与回款、账期、信用、催收相关的制度文件或历史处理记录，可通过文件检索或知识库检索获取",
+        "发票已开具，但客户内部挂账和对账状况未知，因此默认按“开票不等于客户已挂账”处理",
+        "若检索不到成文制度，则以流程缺失本身作为诊断结论之一"
+      ],
+      "conclusions": [
+        "回款责任应按环节分段归属：合同条款、交付验收、开票、客户挂账、对账、到期付款、逾期催收；能否判定卡点，取决于能否取得制度原文与应收记录",
+        "当前仅有口述信息：客户反馈回款慢、销售称合同无问题、财务称已开票；缺少书面制度条款与账龄、挂账证据。改进建议必须基于检索结果，并标注假设"
+      ],
+      "open_checks": [
+        "每笔逾期是否已确认在客户应付系统中挂账",
+        "逾期金额是集中于少数客户（指向条款、对账），还是大面积分散（指向制度缺失）",
+        "从开票到客户挂账的确认环节是否有明确责任人与时效要求",
+        "逾期催收是否有分级、责任人和时限规定"
+      ],
+      "uncertainties": [
+        "是否存在成文的账期审批、信用管理与逾期催收制度",
+        "是否留存应收账龄表、催收记录、对账回函等记录文件",
+        "合同付款条款、验收触发条件、逾期责任归属的实际规定内容"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "取齐与回款、应收账款相关的内部制度文件与历史记录清单（含标题与路径），作为后续读取依据",
+        "risk": "L1",
+        "title": "检索制度与记录索引",
+        "tools": [
+          "files_search",
+          "files_list",
+          "knowledge_search"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_list": {
+            "path": "/",
+            "required": [],
+            "recursive": true,
+            "properties": {},
+            "仅返回目录结构与文件名，不读取内容": true
+          },
+          "files_search": {
+            "query": "回款 OR 应收账款 OR 账期 OR 催收 OR 信用管理 OR 开票 制度",
+            "required": [],
+            "properties": {},
+            "max_results": 30,
+            "限定为工作区一次性检索，不翻页": true
+          },
+          "knowledge_search": {
+            "query": "回款 账期 应收账款 催收 责任 流程 制度",
+            "top_k": 10,
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "返回至少一份与回款、应收、账期或催收相关的候选文档或记录（含标题与路径）",
+          "明确标注检索到 0 份制度文件的情况（若无，则为流程缺失的证据）",
+          "不进行翻页或全量抓取，单次调用取齐索引"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "从 unit_1 命中的文件中提取四类条款原文：账期与付款节点审批；开票与挂账确认时效；对账与逾期催收责任部门；逾期问责、考核指标",
+        "risk": "L1",
+        "title": "提取回款条款与责任规定",
+        "tools": [
+          "files_read",
+          "data_pdf_extract",
+          "data_docx_extract",
+          "data_excel_preview"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "files_read": {
+            "paths": "取自 unit_1 返回的回款相关文件路径，仅限命中列表，不扩大范围",
+            "required": [],
+            "properties": {}
+          },
+          "data_pdf_extract": {
+            "required": [],
+            "page_range": "仅回款、应收相关章节或前 20 页，不整本抽取",
+            "properties": {}
+          },
+          "data_docx_extract": {
+            "required": [],
+            "properties": {},
+            "section_filter": "仅含 账期、开票、对账、催收、责任 的段落"
+          },
+          "data_excel_preview": {
+            "用途": "若命中应收账龄或挂账记录，仅预览表头与样本行",
+            "max_rows": 50,
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "逐条列出制度原文条款，并标注出处（文件名和章节、条款号）",
+          "明确给出四类规定各自的结论：有明文规定、无规定、规定与实际不符",
+          "若制度中无逾期催收责任归属或时效要求，明确记为“制度缺口”"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "将制度条款与实际证据按环节逐项比对，输出卡点环节排序、责任部门与制度缺口清单，并标注每项结论的依据与假设",
+        "risk": "L0",
+        "title": "诊断卡点与责任归属",
+        "tools": [],
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {},
+        "success_criteria": [
+          "按七个环节（合同条款、交付验收、开票、客户挂账、对账、到期付款、逾期催收）逐项给出：现状依据、是否有制度覆盖、责任部门、卡点判断",
+          "区分事实结论（有制度或记录支撑）与假设结论（缺少数据、需向业务方核实）",
+          "列出至少 3 项制度缺口与对应的补强方向",
+          "每项建议标注可核对的责任人与时限要求"
+        ]
+      },
+      {
+        "id": "unit_4",
+        "goal": "将核查结果与改进建议整合为结构化 Markdown 报告并写入工作区，返回报告路径",
+        "risk": "L1",
+        "title": "写入改进建议报告",
+        "tools": [
+          "files_write",
+          "system_now"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_3"
+        ],
+        "parameters": {
+          "system_now": {},
+          "files_write": {
+            "format": "markdown",
+            "required": [],
+            "path_hint": "reports/回款流程卡点与制度改进建议.md",
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "回款流程卡点与制度改进建议",
+          "content": "依据 unit_2 提取的制度条款原文与 unit_3 卡点诊断结果，撰写完整 Markdown 报告：一、检索范围与依据（文件、条款出处）；二、七个环节的卡点与责任归属对照表；三、制度缺口清单；四、改进建议（每条含责任人、时限、衡量指标）；五、假设与待验证项。"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告包含四个部分：检索到的制度条款原文引用、逐环节卡点与责任归属表、制度缺口清单、可执行改进建议（含责任人、时限、衡量指标）",
+          "报告明确列出 assumptions 与 open_checks，标明哪些结论尚待业务数据验证",
+          "返回可用的报告文件路径"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T04:54:53.438278Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 14308,
+    "used_model_calls": 3,
+    "used_tool_calls": 0
+  }
+}

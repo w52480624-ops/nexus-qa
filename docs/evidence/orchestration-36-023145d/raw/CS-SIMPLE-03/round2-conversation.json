@@ -1,0 +1,164 @@
+{
+  "id": "034831aa-5076-448c-8580-1f31decd2fcd",
+  "title": "北京现在天气怎么样？",
+  "message_count": 2,
+  "archived_at": null,
+  "messages": [
+    {
+      "id": "0ac4a963-f410-4e24-9c75-e5c474e1038c",
+      "role": "user",
+      "content": "北京现在天气怎么样？",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T04:51:04.432234Z",
+      "tool_calls": []
+    },
+    {
+      "id": "7e89cc63-db1c-44a5-8c47-ad604b079ac4",
+      "role": "assistant",
+      "content": "**北京今天（12月25日）天气：晴冷、干燥、风不小。**\n\n当前实况：\n- 气温 **-5.7℃**，体感 **-11.5℃**（风寒效应明显，出门体感比温度计低 6 度左右）\n- 湿度只有 **17%**，很干\n- 风速约 **12.7 km/h**，白天阵风最大可到 **22.7 km/h**\n- 没有降水\n\n今天全天 **-9.5℃ ~ -0.9℃**，白天也到不了零上，是入冬以来的低温段。明后天更冷，最低到 -10.8℃（26 日），最高也只有 -2℃，到 27 日才略微回升。\n\n两点提醒：\n1. 体感 -11℃ 加上阵风，户外活动和通勤要按冬天最冷的标准穿（帽子手套别省），尤其是有心血管基础病的同事。\n2. 湿度 17% 属于极干，室内开暖气会更低，注意防火和呼吸道不适。\n\n出行基本不受影响，未来三天降水概率都是 0，不用带伞。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "**北京今天（12月25日）天气：晴冷、干燥、风不小。**\n\n当前实况：\n- 气温 **-5.7℃**，体感 **-11.5℃**（风寒效应明显，出门体感比温度计低 6 度左右）\n- 湿度只有 **17%**，很干\n- 风速约 **12.7 km/h**，白天阵风最大可到 **22.7 km/h**\n- 没有降水\n\n今天全天 **-9.5℃ ~ -0.9℃**，白天也到不了零上，是入冬以来的低温段。明后天更冷，最低到 -10.8℃（26 日），最高也只有 -2℃，到 27 日才略微回升。\n\n两点提醒：\n1. 体感 -11℃ 加上阵风，户外活动和通勤要按冬天最冷的标准穿（帽子手套别省），尤其是有心血管基础病的同事。\n2. 湿度 17% 属于极干，室内开暖气会更低，注意防火和呼吸道不适。\n\n出行基本不受影响，未来三天降水概率都是 0，不用带伞。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "7e89cc63-db1c-44a5-8c47-ad604b079ac4",
+            "observed_at": "2026-12-25T04:51:08.259457Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "**北京今天（12月25日）天气：晴冷、干燥、风不小。**\n\n当前实况：\n- 气温 **-5.7℃**，体感 **-11.5℃**（风寒效应明显，出门体感比温度计低 6 度左右）\n- 湿度只有 **17%**，很干\n- 风速约 **12.7 km/h**，白天阵风最大可到 **22.7 km/h**\n- 没有降水\n\n今天全天 **-9.5℃ ~ -0.9℃**，白天也到不了零上，是入冬以来的低温段。明后天更冷，最低到 -10.8℃（26 日），最高也只有 -2℃，到 27 日才略微回升。\n\n两点提醒：\n1. 体感 -11℃ 加上阵风，户外活动和通勤要按冬天最冷的标准穿（帽子手套别省），尤其是有心血管基础病的同事。\n2. 湿度 17% 属于极干，室内开暖气会更低，注意防火和呼吸道不适。\n\n出行基本不受影响，未来三天降水概率都是 0，不用带伞。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "7e89cc63-db1c-44a5-8c47-ad604b079ac4",
+            "observed_at": "2026-12-25T04:51:08.259457Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "deepseek-flash",
+      "prompt_tokens": 2789,
+      "completion_tokens": 358,
+      "latency_ms": null,
+      "created_at": "2026-12-25T04:51:08.256473Z",
+      "tool_calls": []
+    }
+  ],
+  "next_message_cursor": null,
+  "pending": null,
+  "latest_turn": {
+    "turn_id": "7e89cc63-db1c-44a5-8c47-ad604b079ac4",
+    "conversation_id": "034831aa-5076-448c-8580-1f31decd2fcd",
+    "user_message_id": "0ac4a963-f410-4e24-9c75-e5c474e1038c",
+    "reply_message_id": "7e89cc63-db1c-44a5-8c47-ad604b079ac4",
+    "status": "completed",
+    "result_status": "SUCCESS",
+    "writeback_status": "DELIVERED",
+    "intelligence_run_id": null,
+    "mode": null,
+    "goal": "北京现在天气怎么样？",
+    "task_refs": [],
+    "approval": null,
+    "clarification": [],
+    "error": null,
+    "result": {
+      "error": null,
+      "model": "deepseek-flash",
+      "route": "TOOL",
+      "usage": {
+        "total_tokens": 3147,
+        "cached_tokens": 2176,
+        "prompt_tokens": 2789,
+        "reasoning_tokens": 112,
+        "completion_tokens": 358
+      },
+      "reason": "明确天气请求使用确定性只读天气能力，不依赖模型选择工具",
+      "status": "completed",
+      "summary": "**北京今天（12月25日）天气：晴冷、干燥、风不小。**\n\n当前实况：\n- 气温 **-5.7℃**，体感 **-11.5℃**（风寒效应明显，出门体感比温度计低 6 度左右）\n- 湿度只有 **17%**，很干\n- 风速约 **12.7 km/h**，白天阵风最大可到 **22.7 km/h**\n- 没有降水\n\n今天全天 **-9.5℃ ~ -0.9℃**，白天也到不了零上，是入冬以来的低温段。明后天更冷，最低到 -10.8℃（26 日），最高也只有 -2℃，到 27 日才略微回升。\n\n两点提醒：\n1. 体感 -11℃ 加上阵风，户外活动和通勤要按冬天最冷的标准穿（帽子手套别省），尤其是有心血管基础病的同事。\n2. 湿度 17% 属于极干，室内开暖气会更低，注意防火和呼吸道不适。\n\n出行基本不受影响，未来三天降水概率都是 0，不用带伞。",
+      "tool_calls": 1,
+      "diagnostics": {
+        "route": "TOOL",
+        "turn_id": "7e89cc63-db1c-44a5-8c47-ad604b079ac4",
+        "request_id": "cfe9cc4688db4e718c3d8a4d4a2975ea",
+        "tool_calls": 1,
+        "final_state": "completed",
+        "model_calls": 1,
+        "limit_reason": null,
+        "model_source": "user_config",
+        "data_capability": "weather",
+        "stream_termination": "completed",
+        "agent_model_configured": false
+      },
+      "model_calls": 1,
+      "model_source": "user_config",
+      "weather_city": "北京",
+      "evidence_refs": [
+        {
+          "id": "7e89cc63-db1c-44a5-8c47-ad604b079ac4:weather-fa68d0d802",
+          "status": "success",
+          "reusable": false,
+          "observed_at": "2026-12-25T04:51:05.930425+00:00",
+          "reuse_reason": "该来源不在安全复用白名单",
+          "reuse_status": "unsupported_source"
+        }
+      ],
+      "result_status": "SUCCESS",
+      "weather_reused": false,
+      "data_capability": "weather",
+      "stream_termination": "completed",
+      "weather_day_offset": 0,
+      "conversation_budget": {
+        "attempts": {
+          "conversation:7e89cc63-db1c-44a5-8c47-ad604b079ac4:dcfea807c266:1": {
+            "status": "settled",
+            "settled_at": "2026-12-25T04:51:08.252974+00:00",
+            "reserved_at": "2026-12-25T04:51:05.936799+00:00",
+            "input_tokens": 6493,
+            "usage_confirmed": true,
+            "actual_input_tokens": 2789,
+            "actual_output_tokens": 358,
+            "reserved_output_tokens": 3000
+          }
+        },
+        "max_output_tokens": 3000
+      },
+      "tool_activity_count": 1,
+      "agent_model_configured": false,
+      "weather_compare_yesterday": false
+    },
+    "cursor": 6668,
+    "created_at": "2026-12-25T04:51:04.432234Z",
+    "updated_at": "2026-12-25T04:51:08.256473Z",
+    "finished_at": "2026-12-25T04:51:08.259623Z"
+  },
+  "active_turns": []
+}

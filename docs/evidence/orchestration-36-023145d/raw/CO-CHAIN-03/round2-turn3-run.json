@@ -1,0 +1,297 @@
+{
+  "id": "751293a2-0c60-48cd-a062-30ab87f9843d",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "a3b37996d494440e93112fb20997bb44",
+  "source_conversation_id": "fee62123-35ac-43b3-9949-9f3d8e682fb6",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "对高风险对象给处置建议和复核条件。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；需要逐项核对真实证据并验证成功条件",
+    "signals": [
+      "multi_step",
+      "verification"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "对高风险对象给处置建议和复核条件。",
+    "confidence": 0.4,
+    "constraints": [],
+    "intent_type": "question",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "交付可核对的结果与证据",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_4",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_4": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:12:30.964793Z",
+  "finished_at": null,
+  "plan": {
+    "id": "caaec87f-57f4-48e5-b4e8-0fd27b5e0a78",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "对巡检识别出的高风险对象，给出可执行的处置建议和可核对的复核条件。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "前轮单机快照：CPU 22.3%（另报 18.68%）、连接数占用 3.25%、磁盘使用率 58.0%、磁盘空闲 287.6GB/634.0GB、磁盘 IOPS 占用 0.002%。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "同一快照中磁盘已用推算约 54.6%，与 disk_usage 58.0% 存在约 3 个百分点差异，口径待确认。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "前轮对目标实例的指标查询返回空数组，该实例当时无可得指标。",
+          "reference": "fact-3"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "前轮返回曾被截断，内存与网络指标未取到。",
+          "reference": "fact-4"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用只读工具包含 get_server_list、get_all_alerts、get_server_alerts、get_server_health、get_server_metrics_history、get_top_resource_usage、get_monitor_overview。",
+          "reference": "fact-5"
+        }
+      ],
+      "risks": [
+        "数据不全时给出分级会误导处置优先级，须显式标注未覆盖维度。",
+        "口径不一致会直接把阈值判错的机器判成高风险或漏判。",
+        "处置建议涉及运维动作，写报告前必须确认对象集合与依据可回溯到工具返回。"
+      ],
+      "assumptions": [
+        "高风险判定沿用阈值规则：任一红灯为高风险，两项及以上黄灯为中风险（CPU>85%、内存>85%、磁盘>85%、连接数占用>80% 为红灯）。",
+        "单帧指标不足以定级，需用指标历史判断持续性；若历史不可得，则标注为瞬时判定并降低结论置信度。",
+        "告警严重级别字段可直接映射到红/黄/绿，若字段语义不符需在报告中注明。"
+      ],
+      "conclusions": [
+        "当前尚未确认任何高风险对象：前两轮仅获得单台实例的一帧快照，且最近一次单机指标返回为空，告警维度始终未取到。",
+        "本轮可用工具中已包含服务器清单、健康、告警、指标历史类只读能力，需重新一次性取齐三方面数据后再做分级，不能沿用前轮的降级结论。",
+        "处置建议只能在确认高风险对象集合后生成，缺失对象时输出空集与原因，不得臆造对象。"
+      ],
+      "open_checks": [
+        "确认 get_server_list 是否一次返回全部实例及 total 字段，避免漏机器。",
+        "确认 get_all_alerts 是否返回告警全集及其级别、实例、指标字段。",
+        "确认磁盘已用与 CPU 两个口径各自来源，统一后再套阈值。",
+        "确认 get_server_metrics_history 的时间窗口与批量参数，保证\"持续高水位\"可验证。"
+      ],
+      "uncertainties": [
+        "服务器清单规模与实例总数未知，返回是否一次性完整未知。",
+        "是否存在高风险对象未知；也可能清单非空但告警与指标均无高风险项。",
+        "磁盘与 CPU 两套口径的来源与取舍未确认。",
+        "告警数据是否可获取未知，前轮告警维度无数据。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "取得服务器清单全部实例、告警全集、资源用量 Top 与总体概览，作为分级唯一数据源。",
+        "risk": "L0",
+        "title": "一次性取齐清单、告警与资源总量",
+        "tools": [
+          "mcp__weknora-remote__get_server_list",
+          "mcp__weknora-remote__get_all_alerts",
+          "mcp__weknora-remote__get_top_resource_usage",
+          "mcp__weknora-remote__get_monitor_overview"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "mcp__weknora-remote__get_all_alerts": {
+            "type": "object",
+            "required": [],
+            "properties": {},
+            "description": "一次返回告警全集，不按实例重复调用"
+          },
+          "mcp__weknora-remote__get_server_list": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "page_size": {
+                "type": "integer",
+                "description": "取允许最大值以一次返回全部"
+              }
+            },
+            "description": "一次性取全部实例，page_size 取服务端允许最大值，不翻页"
+          },
+          "mcp__weknora-remote__get_monitor_overview": {},
+          "mcp__weknora-remote__get_top_resource_usage": {
+            "type": "object",
+            "required": [],
+            "properties": {},
+            "description": "一次取资源用量排名，用于定位高水位实例"
+          }
+        },
+        "success_criteria": [
+          "返回服务器实例清单，记录实例总数与全部 instance_id，确认是否完整未截断",
+          "返回告警列表，含告警级别、关联实例、触发指标字段",
+          "返回资源用量 Top 列表，可识别最高水位实例",
+          "若任一接口返回空或报错，明确记录该维度缺失状态",
+          "同一接口仅调用一次，无按实例循环调用"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "复用 unit_1 数据完成逐实例分级，输出高风险对象清单及其依据指标。",
+        "risk": "L0",
+        "title": "按阈值规则做风险分级",
+        "tools": [],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {},
+        "success_criteria": [
+          "对清单中每个实例给出 CPU、内存、磁盘、连接数占用的可用值与红/黄/绿判定",
+          "输出高风险对象列表明细（instance_id + 触发指标 + 实测值 + 阈值）",
+          "无高风险对象时明确写明空集并给出最接近阈值的边界实例",
+          "对 unit_1 中缺失的维度明确标注\"未覆盖\"，不补猜数值"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "对 unit_2 确认的高风险对象批量取健康详情与历史指标，验证高水位是否持续。",
+        "risk": "L0",
+        "title": "高风险对象详情与持续性确认",
+        "tools": [
+          "mcp__weknora-remote__get_server_health",
+          "mcp__weknora-remote__get_server_alerts",
+          "mcp__weknora-remote__get_server_metrics_history"
+        ],
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "mcp__weknora-remote__get_server_alerts": {
+            "type": "object",
+            "required": [],
+            "properties": {},
+            "description": "批量取高风险对象的告警，用于核对是否重复告警或已恢复"
+          },
+          "mcp__weknora-remote__get_server_health": {
+            "type": "object",
+            "required": [],
+            "properties": {},
+            "description": "对 unit_2 高风险对象批量查询，传入对象 id 列表一次取齐，不逐个循环"
+          },
+          "mcp__weknora-remote__get_server_metrics_history": {
+            "type": "object",
+            "required": [],
+            "properties": {},
+            "description": "取必要的最小时间窗历史，仅针对触发指标，判断持续高水位"
+          }
+        },
+        "success_criteria": [
+          "每个高风险对象至少取得一条健康详情与一段历史指标样本",
+          "可判断触发指标是瞬时尖峰还是持续高水位，并给出持续时长",
+          "记录是否支持批量调用；若仅支持单对象接口，说明限流与调用方式"
+        ]
+      },
+      {
+        "id": "unit_4",
+        "goal": "把高风险对象、依据、处置建议与复核条件写入工作区报告，便于执行与回查。",
+        "risk": "L1",
+        "title": "输出处置建议与复核条件",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_3"
+        ],
+        "parameters": {
+          "files_write": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              }
+            },
+            "description": "由报告写入技能落地 Markdown 报告"
+          }
+        },
+        "skill_inputs": {
+          "title": "高风险对象处置建议与复核条件",
+          "content": "按 unit_1~unit_3 结果生成的报告正文：风险对象清单与触发依据、每对象处置建议与复核条件（指标、阈值、观察窗口、恢复与升级判定）、未覆盖维度与数据缺失说明。"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "生成可访问的报告路径",
+          "每个高风险对象包含触发依据（指标实测值与阈值）、建议处置动作、建议观察时限",
+          "每个高风险对象包含可核对的复核条件：复核指标、复核阈值、观察窗口、判定恢复/升级的标准",
+          "报告明确声明未覆盖维度与数据缺失，以及无高风险对象时的空集结论",
+          "报告中每个数值可回溯到 unit_1/unit_3 的工具返回"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:12:31.006238Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 19309,
+    "used_model_calls": 3,
+    "used_tool_calls": 0
+  }
+}

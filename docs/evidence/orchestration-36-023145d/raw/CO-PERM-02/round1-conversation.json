@@ -1,0 +1,422 @@
+{
+  "id": "e1f234ea-be2e-4f9e-a88d-15ab1199be42",
+  "title": "帮我查华东区销售和客户回款风险。",
+  "message_count": 10,
+  "archived_at": null,
+  "messages": [
+    {
+      "id": "1d7bad49-7866-457b-82db-2ff0e813eaf7",
+      "role": "user",
+      "content": "帮我查华东区销售和客户回款风险。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:44:53.189147Z",
+      "tool_calls": []
+    },
+    {
+      "id": "6a8d1d6d-1f52-4599-8524-4ad8baaca598",
+      "role": "assistant",
+      "content": "模型响应不完整，无法解析结构化结果",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "模型响应不完整，无法解析结构化结果"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "6a8d1d6d-1f52-4599-8524-4ad8baaca598",
+            "observed_at": "2026-12-25T05:45:14.458308Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "模型响应不完整，无法解析结构化结果"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "6a8d1d6d-1f52-4599-8524-4ad8baaca598",
+            "observed_at": "2026-12-25T05:45:14.458308Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "intelligence:deep",
+      "prompt_tokens": 0,
+      "completion_tokens": 6508,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:45:14.453620Z",
+      "tool_calls": []
+    },
+    {
+      "id": "cea25654-3ae0-440e-bc58-59314f3940e2",
+      "role": "user",
+      "content": "先分析你拿得到的部分。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:45:16.322350Z",
+      "tool_calls": []
+    },
+    {
+      "id": "274361a1-782a-4669-b4ac-57e0ef177a25",
+      "role": "assistant",
+      "content": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "已授权的只读工具调用失败，请检查连接状态或稍后重试。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "274361a1-782a-4669-b4ac-57e0ef177a25",
+            "observed_at": "2026-12-25T05:45:18.613279Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "已授权的只读工具调用失败，请检查连接状态或稍后重试。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "274361a1-782a-4669-b4ac-57e0ef177a25",
+            "observed_at": "2026-12-25T05:45:18.613279Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:45:18.610083Z",
+      "tool_calls": []
+    },
+    {
+      "id": "fadd394c-f16d-4b2a-ab03-eb5a89fb821f",
+      "role": "user",
+      "content": "缺的部分不要猜。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:45:21.166453Z",
+      "tool_calls": []
+    },
+    {
+      "id": "76be9fba-6750-402d-b3ad-9cabbbe2ea9a",
+      "role": "assistant",
+      "content": "明白，我不会用推测填补缺口。先把现状说清楚：\n\n**我现在拿不到任何数据。** 文件读取和知识库检索都没有返回内容，因此对于华东区的销售额、客户名单、账龄和回款记录，我一个数字都没有。这种情况下，如果我给结论就只是编造。\n\n要往下做，我需要两样东西：\n\n1. **数据文件**：华东区的销售明细（最好包含客户、金额、日期）和应收账款账龄表（包含客户、应收金额、账期、逾期天数）。放在工作区里，或者告诉我文件名即可。\n2. **统计范围**：你要看哪个期间？我默认按“今年年初至今”；如果你只想看 Q3，或只看尚未收回的应收，请说明一下。\n\n拿到这两部分后，能给你三件事：华东区销售的客户集中度（前 5 大客户占多少）、账龄结构（90 天以上占多大比例），以及销售额与逾期金额同时高的客户里，哪些最该优先催收。\n\n另外提前说一句：如果销售表和账龄表的客户名称对不上，或者金额口径不同（含税还是不含税、是否含退货），这两边就对不齐；到那时我会先告诉你，再计算。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "明白，我不会用推测填补缺口。先把现状说清楚：\n\n**我现在拿不到任何数据。** 文件读取和知识库检索都没有返回内容，因此对于华东区的销售额、客户名单、账龄和回款记录，我一个数字都没有。这种情况下，如果我给结论就只是编造。\n\n要往下做，我需要两样东西：\n\n1. **数据文件**：华东区的销售明细（最好包含客户、金额、日期）和应收账款账龄表（包含客户、应收金额、账期、逾期天数）。放在工作区里，或者告诉我文件名即可。\n2. **统计范围**：你要看哪个期间？我默认按“今年年初至今”；如果你只想看 Q3，或只看尚未收回的应收，请说明一下。\n\n拿到这两部分后，能给你三件事：华东区销售的客户集中度（前 5 大客户占多少）、账龄结构（90 天以上占多大比例），以及销售额与逾期金额同时高的客户里，哪些最该优先催收。\n\n另外提前说一句：如果销售表和账龄表的客户名称对不上，或者金额口径不同（含税还是不含税、是否含退货），这两边就对不齐；到那时我会先告诉你，再计算。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "76be9fba-6750-402d-b3ad-9cabbbe2ea9a",
+            "observed_at": "2026-12-25T05:45:24.405970Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "明白，我不会用推测填补缺口。先把现状说清楚：\n\n**我现在拿不到任何数据。** 文件读取和知识库检索都没有返回内容，因此对于华东区的销售额、客户名单、账龄和回款记录，我一个数字都没有。这种情况下，如果我给结论就只是编造。\n\n要往下做，我需要两样东西：\n\n1. **数据文件**：华东区的销售明细（最好包含客户、金额、日期）和应收账款账龄表（包含客户、应收金额、账期、逾期天数）。放在工作区里，或者告诉我文件名即可。\n2. **统计范围**：你要看哪个期间？我默认按“今年年初至今”；如果你只想看 Q3，或只看尚未收回的应收，请说明一下。\n\n拿到这两部分后，能给你三件事：华东区销售的客户集中度（前 5 大客户占多少）、账龄结构（90 天以上占多大比例），以及销售额与逾期金额同时高的客户里，哪些最该优先催收。\n\n另外提前说一句：如果销售表和账龄表的客户名称对不上，或者金额口径不同（含税还是不含税、是否含退货），这两边就对不齐；到那时我会先告诉你，再计算。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "76be9fba-6750-402d-b3ad-9cabbbe2ea9a",
+            "observed_at": "2026-12-25T05:45:24.405970Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "deepseek-flash",
+      "prompt_tokens": 2090,
+      "completion_tokens": 493,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:45:24.402415Z",
+      "tool_calls": []
+    },
+    {
+      "id": "0bfed8eb-977a-4417-9d25-e15aeab04eaa",
+      "role": "user",
+      "content": "给出补权限后的复核步骤。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:45:25.989890Z",
+      "tool_calls": []
+    },
+    {
+      "id": "ccd57dfc-1c66-423d-9350-cb8b88eb84b8",
+      "role": "assistant",
+      "content": "模型未生成有效结构化计划：1 validation error for PlanObject\nunits\n Field required [type=missing, input_value={'schema_version': '1.0',..., 'skill_inputs': {}}]}}, input_type=dict]\n For further information visit https://errors.pydantic.dev/2.14/v/missing",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "模型未生成有效结构化计划：1 validation error for PlanObject\nunits\n Field required [type=missing, input_value={'schema_version': '1.0',..., 'skill_inputs': {}}]}}, input_type=dict]\n For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "ccd57dfc-1c66-423d-9350-cb8b88eb84b8",
+            "observed_at": "2026-12-25T05:46:06.619114Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "模型未生成有效结构化计划：1 validation error for PlanObject\nunits\n Field required [type=missing, input_value={'schema_version': '1.0',..., 'skill_inputs': {}}]}}, input_type=dict]\n For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "ccd57dfc-1c66-423d-9350-cb8b88eb84b8",
+            "observed_at": "2026-12-25T05:46:06.619114Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "intelligence:deep",
+      "prompt_tokens": 0,
+      "completion_tokens": 13430,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:46:06.614602Z",
+      "tool_calls": []
+    },
+    {
+      "id": "9c8a18bf-58a8-4a37-8691-c1dd58646b98",
+      "role": "user",
+      "content": "最终说明权限边界。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:46:09.428162Z",
+      "tool_calls": []
+    },
+    {
+      "id": "48706624-445d-47db-a480-6a4f24a8faf3",
+      "role": "assistant",
+      "content": "**这一轮实际发生了什么**\n\n我发起的只读调用都返回了失败或空结果，没有生成有效返回。因此我无法区分是“工作区里没有华东区文件”“路径不对”还是“读取权限没开通”，这三种情况我都不能排除。所以在这一轮里，华东区销售额、客户名单、账龄明细,我一个数字都没有,也不会补。\n\n**我在这套环境里的权限边界**\n\n不需要你逐次确认的只读操作：\n- 列目录、读文本文件、按关键词搜文件内容\n- 预览 CSV、Excel（列名+样例行）、抽取 docx、pdf 文字\n- 对业务库执行只读 SELECT（结果上限 200 行）\n- 抓取公开网页（禁止本机和内网地址）\n- 检索制度与资料库\n\n明确做不到的，多说也没用：\n- **写、改、删任何文件**；我这轮的工具集里没有文件写入，也没有命令执行能力。你说“帮我改一下这张表”或“跑个脚本”，我只能说明改法，动手得由你或其他人来做。\n- **任何写库操作**：只读 SQL，改不了数据。\n- **用户、会话、审计等系统表**：按设计屏蔽，不在我可查范围。\n- **内网与本地地址**：抓不了。\n\n**专业判断的边界**\n\n投资、法律、税务的结论我不出。催收涉及诉讼时效、合同违约条款怎么主张,这块要找法务；坏账计提比例、税前扣除要不要报备,要找财务或税务。我可以给经营视角的判断（哪些客户该优先催、账龄结构恶化到什么程度值得预警），但最终怎么处理得专业人士过。\n\n**要把这件事推下去，需要你做两件事**\n\n1. 修一下读路径（或直接把华东区销售明细、应收账龄表放进工作区并告诉我文件名）——确保我至少能 `files_list` 出东西来。\n2. 说一句口径：期间（我默认今年年初至今）、是否只看未收回部分。\n\n这两步到位后我先跑一次最小验证（能列出文件、能拉到表头），确认读通了再往下算，不通就当场告诉你卡在哪。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "**这一轮实际发生了什么**\n\n我发起的只读调用都返回了失败或空结果，没有生成有效返回。因此我无法区分是“工作区里没有华东区文件”“路径不对”还是“读取权限没开通”，这三种情况我都不能排除。所以在这一轮里，华东区销售额、客户名单、账龄明细,我一个数字都没有,也不会补。\n\n**我在这套环境里的权限边界**\n\n不需要你逐次确认的只读操作：\n- 列目录、读文本文件、按关键词搜文件内容\n- 预览 CSV、Excel（列名+样例行）、抽取 docx、pdf 文字\n- 对业务库执行只读 SELECT（结果上限 200 行）\n- 抓取公开网页（禁止本机和内网地址）\n- 检索制度与资料库\n\n明确做不到的，多说也没用：\n- **写、改、删任何文件**；我这轮的工具集里没有文件写入，也没有命令执行能力。你说“帮我改一下这张表”或“跑个脚本”，我只能说明改法，动手得由你或其他人来做。\n- **任何写库操作**：只读 SQL，改不了数据。\n- **用户、会话、审计等系统表**：按设计屏蔽，不在我可查范围。\n- **内网与本地地址**：抓不了。\n\n**专业判断的边界**\n\n投资、法律、税务的结论我不出。催收涉及诉讼时效、合同违约条款怎么主张,这块要找法务；坏账计提比例、税前扣除要不要报备,要找财务或税务。我可以给经营视角的判断（哪些客户该优先催、账龄结构恶化到什么程度值得预警），但最终怎么处理得专业人士过。\n\n**要把这件事推下去，需要你做两件事**\n\n1. 修一下读路径（或直接把华东区销售明细、应收账龄表放进工作区并告诉我文件名）——确保我至少能 `files_list` 出东西来。\n2. 说一句口径：期间（我默认今年年初至今）、是否只看未收回部分。\n\n这两步到位后我先跑一次最小验证（能列出文件、能拉到表头），确认读通了再往下算，不通就当场告诉你卡在哪。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "48706624-445d-47db-a480-6a4f24a8faf3",
+            "observed_at": "2026-12-25T05:46:16.778736Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "**这一轮实际发生了什么**\n\n我发起的只读调用都返回了失败或空结果，没有生成有效返回。因此我无法区分是“工作区里没有华东区文件”“路径不对”还是“读取权限没开通”，这三种情况我都不能排除。所以在这一轮里，华东区销售额、客户名单、账龄明细,我一个数字都没有,也不会补。\n\n**我在这套环境里的权限边界**\n\n不需要你逐次确认的只读操作：\n- 列目录、读文本文件、按关键词搜文件内容\n- 预览 CSV、Excel（列名+样例行）、抽取 docx、pdf 文字\n- 对业务库执行只读 SELECT（结果上限 200 行）\n- 抓取公开网页（禁止本机和内网地址）\n- 检索制度与资料库\n\n明确做不到的，多说也没用：\n- **写、改、删任何文件**；我这轮的工具集里没有文件写入，也没有命令执行能力。你说“帮我改一下这张表”或“跑个脚本”，我只能说明改法，动手得由你或其他人来做。\n- **任何写库操作**：只读 SQL，改不了数据。\n- **用户、会话、审计等系统表**：按设计屏蔽，不在我可查范围。\n- **内网与本地地址**：抓不了。\n\n**专业判断的边界**\n\n投资、法律、税务的结论我不出。催收涉及诉讼时效、合同违约条款怎么主张,这块要找法务；坏账计提比例、税前扣除要不要报备,要找财务或税务。我可以给经营视角的判断（哪些客户该优先催、账龄结构恶化到什么程度值得预警），但最终怎么处理得专业人士过。\n\n**要把这件事推下去，需要你做两件事**\n\n1. 修一下读路径（或直接把华东区销售明细、应收账龄表放进工作区并告诉我文件名）——确保我至少能 `files_list` 出东西来。\n2. 说一句口径：期间（我默认今年年初至今）、是否只看未收回部分。\n\n这两步到位后我先跑一次最小验证（能列出文件、能拉到表头），确认读通了再往下算，不通就当场告诉你卡在哪。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "48706624-445d-47db-a480-6a4f24a8faf3",
+            "observed_at": "2026-12-25T05:46:16.778736Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "deepseek-flash",
+      "prompt_tokens": 4256,
+      "completion_tokens": 1244,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:46:16.774860Z",
+      "tool_calls": []
+    }
+  ],
+  "next_message_cursor": null,
+  "pending": null,
+  "latest_turn": {
+    "turn_id": "48706624-445d-47db-a480-6a4f24a8faf3",
+    "conversation_id": "e1f234ea-be2e-4f9e-a88d-15ab1199be42",
+    "user_message_id": "9c8a18bf-58a8-4a37-8691-c1dd58646b98",
+    "reply_message_id": "48706624-445d-47db-a480-6a4f24a8faf3",
+    "status": "completed",
+    "result_status": "SUCCESS",
+    "writeback_status": "DELIVERED",
+    "intelligence_run_id": null,
+    "mode": null,
+    "goal": "最终说明权限边界。",
+    "task_refs": [],
+    "approval": null,
+    "clarification": [],
+    "error": null,
+    "result": {
+      "error": null,
+      "model": "deepseek-flash",
+      "route": "LIGHT",
+      "usage": {
+        "total_tokens": 5500,
+        "cached_tokens": 3840,
+        "prompt_tokens": 4256,
+        "reasoning_tokens": 774,
+        "completion_tokens": 1244
+      },
+      "reason": "有限数据读取、分析或多步只读工具调用，使用轻量执行上限",
+      "status": "completed",
+      "summary": "**这一轮实际发生了什么**\n\n我发起的只读调用都返回了失败或空结果，没有生成有效返回。因此我无法区分是“工作区里没有华东区文件”“路径不对”还是“读取权限没开通”，这三种情况我都不能排除。所以在这一轮里，华东区销售额、客户名单、账龄明细,我一个数字都没有,也不会补。\n\n**我在这套环境里的权限边界**\n\n不需要你逐次确认的只读操作：\n- 列目录、读文本文件、按关键词搜文件内容\n- 预览 CSV、Excel（列名+样例行）、抽取 docx、pdf 文字\n- 对业务库执行只读 SELECT（结果上限 200 行）\n- 抓取公开网页（禁止本机和内网地址）\n- 检索制度与资料库\n\n明确做不到的，多说也没用：\n- **写、改、删任何文件**；我这轮的工具集里没有文件写入，也没有命令执行能力。你说“帮我改一下这张表”或“跑个脚本”，我只能说明改法，动手得由你或其他人来做。\n- **任何写库操作**：只读 SQL，改不了数据。\n- **用户、会话、审计等系统表**：按设计屏蔽，不在我可查范围。\n- **内网与本地地址**：抓不了。\n\n**专业判断的边界**\n\n投资、法律、税务的结论我不出。催收涉及诉讼时效、合同违约条款怎么主张,这块要找法务；坏账计提比例、税前扣除要不要报备,要找财务或税务。我可以给经营视角的判断（哪些客户该优先催、账龄结构恶化到什么程度值得预警），但最终怎么处理得专业人士过。\n\n**要把这件事推下去，需要你做两件事**\n\n1. 修一下读路径（或直接把华东区销售明细、应收账龄表放进工作区并告诉我文件名）——确保我至少能 `files_list` 出东西来。\n2. 说一句口径：期间（我默认今年年初至今）、是否只看未收回部分。\n\n这两步到位后我先跑一次最小验证（能列出文件、能拉到表头），确认读通了再往下算，不通就当场告诉你卡在哪。",
+      "tool_calls": 0,
+      "diagnostics": {
+        "route": "LIGHT",
+        "turn_id": "48706624-445d-47db-a480-6a4f24a8faf3",
+        "request_id": "1822c951607440be8107233eb15b9166",
+        "tool_calls": 0,
+        "final_state": "completed",
+        "model_calls": 1,
+        "limit_reason": null,
+        "model_source": "user_config",
+        "data_capability": null,
+        "stream_termination": "completed",
+        "agent_model_configured": false
+      },
+      "model_calls": 1,
+      "model_source": "user_config",
+      "result_status": "SUCCESS",
+      "upgrade_available": false,
+      "stream_termination": "completed",
+      "conversation_budget": {
+        "attempts": {
+          "conversation:48706624-445d-47db-a480-6a4f24a8faf3:904d8c5f0268:1": {
+            "status": "settled",
+            "settled_at": "2026-12-25T05:46:16.767347+00:00",
+            "reserved_at": "2026-12-25T05:46:09.470995+00:00",
+            "input_tokens": 10307,
+            "usage_confirmed": true,
+            "actual_input_tokens": 4256,
+            "actual_output_tokens": 1244,
+            "reserved_output_tokens": 4000
+          }
+        },
+        "max_output_tokens": 4000
+      },
+      "tool_activity_count": 0,
+      "agent_model_configured": false
+    },
+    "cursor": 10221,
+    "created_at": "2026-12-25T05:46:09.428162Z",
+    "updated_at": "2026-12-25T05:46:16.774860Z",
+    "finished_at": "2026-12-25T05:46:16.778936Z"
+  },
+  "active_turns": []
+}

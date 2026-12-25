@@ -1,0 +1,218 @@
+{
+  "id": "2ad526a2-e3d7-47cb-a494-a53c844e0503",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "a0b869b642824ecbbc9f3b3ca0cc68ac",
+  "source_conversation_id": "554d03fb-8f79-4e2e-8be8-17d420203b41",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "先别发催收通知，我只想知道风险有多大。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "含写入/发送等风险操作，执行前需要核权与必要授权",
+    "signals": [
+      "risk"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "先别发催收通知，我只想知道风险有多大。",
+    "confidence": 0.35,
+    "constraints": [],
+    "intent_type": "question",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_3",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_3": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T04:58:42.011669Z",
+  "finished_at": null,
+  "plan": {
+    "id": "4645bbed-d6d5-49ec-8ba4-3ccb6e3c7100",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "在不触发任何催收动作的前提下，量化应收账款回收周期变长的风险等级，并定位风险来源（客户集中、账龄结构、季节性/结构变化），仅输出风险评估结论与报告。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "用户观察到应收账款回收周期（DSO）变长，但未提供具体数值、计算口径与比较期间",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户明确要求先不发催收通知，仅评估风险大小",
+          "reference": "fact-2"
+        }
+      ],
+      "risks": [
+        "若仅凭 DSO 单一指标下结论，可能把季节性/结构性变化误判为信用风险",
+        "若把争议款项误判为逾期欠款，会高估风险并导致后续错误催收",
+        "数据口径不一致（含税/不含税、期间不匹配）会导致 DSO 被系统性高估或低估"
+      ],
+      "assumptions": [
+        "DSO 计算采用含税营业收入口径、滚动12个月（若数据仅到季度则退化为最近4个季度滚动）",
+        "比较基准为上一期同口径数据；至少需要连续6个月应收余额与收入序列才能判断趋势",
+        "若无法取得客户级账龄明细，则用应收余额/收入结构与逾期汇总替代，并在结论中降级置信度",
+        "账期结构变化（新签长账期客户）视为商业选择而非坏账风险，需与真实逾期区分"
+      ],
+      "conclusions": [
+        "DSO 变长本身不足以判定风险，需拆解为：客户集中度、账龄结构（逾期>90天占比）、季节性/结构性因素",
+        "关键判断指标应为逾期金额占比、逾期>90天客户集中度，以及同期应付账款账期是否同步拉长（净营运资本是否真实恶化）",
+        "本次任务只产出风险分级结论，不产出催收名单或行动指令"
+      ],
+      "open_checks": [
+        "确认 DSO 计算口径与比较期间",
+        "确认是否可取得客户级账龄明细与争议标记",
+        "确认应收账款是否包含应收票据、关联方应收（可能需要剔除后再评估）"
+      ],
+      "uncertainties": [
+        "DSO 的具体计算口径（是否含税、是否滚动、比较期间）未确认",
+        "是否存在客户级账龄明细（逾期分档、争议/退换货标记）未知",
+        "逾期中属于争议款项的比例未知，直接影响催收有效性判断",
+        "同期应付账款与存货数据可得性未知，影响净营运资本判断"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "一次性获取风险评估所需的全部基础事实：当前时间、营业额口径下的收入数据、资产负债表中的应收/应付/存货余额、现金流量表中的经营性现金流，以及指标定义与口径确认",
+        "risk": "L0",
+        "title": "取齐财务事实",
+        "tools": [
+          "system_now",
+          "mcp__weknora-remote__get_metric_dictionary",
+          "mcp__weknora-remote__get_income_statement",
+          "mcp__weknora-remote__get_balance_sheet",
+          "mcp__weknora-remote__get_cash_flow_statement"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "system_now": {},
+          "mcp__weknora-remote__get_balance_sheet": {},
+          "mcp__weknora-remote__get_income_statement": {},
+          "mcp__weknora-remote__get_metric_dictionary": {},
+          "mcp__weknora-remote__get_cash_flow_statement": {}
+        },
+        "success_criteria": [
+          "已获取当前日期，用于确定最近期间与滚动窗口",
+          "已取得至少 4 期收入数据与应收/应付/存货余额数据（若可获得）",
+          "已取得经营性现金流数据（若可获得）",
+          "已记录 DSO 及应收相关指标的定义与口径（含税/不含税、期间口径）",
+          "对任何未返回的数据项明确标注为缺失，不臆造数值"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "基于 unit_1 已确认数据计算 DSO 序列与变化幅度、应收余额相对收入的变化、应付账期（DIO/DPO 对照）是否同步拉长，并尽可能拆解逾期金额占比与逾期>90天集中度，形成可核对的风险量化指标集",
+        "risk": "L0",
+        "title": "量化 DSO 与账龄结构风险",
+        "tools": [
+          "system_calc",
+          "data_sql_query"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "system_calc": {},
+          "data_sql_query": {}
+        },
+        "success_criteria": [
+          "给出至少两期的 DSO 数值与环比变化（附计算式与所用口径）",
+          "给出应收余额与营业收入的变化方向对照，判断是余额上升还是收入下滑导致 DSO 拉长",
+          "给出应付账款账期变化的对照结果，或明确标注数据缺失无法判断",
+          "若存在账龄数据，给出逾期金额占比与逾期>90天金额占总应收比例；若不存在，明确标注为待验证项",
+          "所有数值均标明来源期间与口径，可逐项复核"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "将量化指标归并为风险分级结论（风险来源归类为：客户集中型 / 季节性时点型 / 结构变化型 / 争议型 / 数据不足待验证），说明证据强度与置信度，并写入内部风险评估报告，全程不产出催收动作",
+        "risk": "L1",
+        "title": "输出风险分级结论与报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "files_write": {}
+        },
+        "skill_inputs": {
+          "title": "应收账款回收周期变长风险评估",
+          "content": "待 unit_2 量化结果回填：DSO 序列与变化、应收/应付账期对照、逾期结构与集中度、风险分级结论（低/中/高）及证据强度、事实与假设分离、待验证项清单。本报告仅为内部风险评估，不含任何催收指令或对外沟通内容。"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "给出一个明确的风险等级结论（低/中/高）及其判定依据，并注明证据支持度",
+          "明确区分事实与假设，列出所有因数据缺失而降级置信度的部分",
+          "报告内容仅含风险评估与验证建议，不包含任何催收指令、催收名单或对外沟通话术",
+          "返回可核对的工作区报告路径"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T04:58:42.045995Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 4388,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

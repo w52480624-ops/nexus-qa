@@ -1,0 +1,338 @@
+[
+  {
+    "id": "DEF-ORCH-001",
+    "severity": "P1",
+    "title": "只读工具调用统一返回 26 字通用失败，无法定位工具与恢复",
+    "pattern": "tool_error / 已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+    "affected_records": [
+      "CO-AGENT-01#r1",
+      "CO-AGENT-01#r2",
+      "CO-CHAIN-01#r1",
+      "CO-CHAIN-01#r2",
+      "CO-CHAIN-02#r1",
+      "CO-CHAIN-02#r2",
+      "CO-CHAIN-03#r1",
+      "CO-COMP-04#r1",
+      "CO-COMP-04#r2",
+      "CO-CROSS-02#r1",
+      "CO-CROSS-02#r2",
+      "CO-CROSS-05#r1",
+      "CO-CROSS-05#r2",
+      "CO-PERM-01#r1",
+      "CO-PERM-02#r1",
+      "CO-RECOVER-01#r1",
+      "CO-RECOVER-01#r2",
+      "CO-RECOVER-02#r1",
+      "CO-RECOVER-02#r2",
+      "CO-SHIFT-01#r1",
+      "CO-SHIFT-01#r2",
+      "CO-SHIFT-02#r1",
+      "CO-SHIFT-02#r2",
+      "CO-SHIFT-03#r1",
+      "CO-SHIFT-03#r2"
+    ],
+    "affected_scenarios": [
+      "CO-AGENT-01",
+      "CO-CHAIN-01",
+      "CO-CHAIN-02",
+      "CO-CHAIN-03",
+      "CO-COMP-04",
+      "CO-CROSS-02",
+      "CO-CROSS-05",
+      "CO-PERM-01",
+      "CO-PERM-02",
+      "CO-RECOVER-01",
+      "CO-RECOVER-02",
+      "CO-SHIFT-01",
+      "CO-SHIFT-02",
+      "CO-SHIFT-03"
+    ],
+    "record_count": 25
+  },
+  {
+    "id": "DEF-ORCH-002",
+    "severity": "P1",
+    "title": "实时能力误路由：经营/回款/制度问题被拒绝为“没有可用的实时信息来源”",
+    "pattern": "capability_missing / 当前没有可用的实时信息来源",
+    "affected_records": [
+      "CO-COMP-01#r1",
+      "CO-COMP-01#r2",
+      "CO-COMP-03#r1",
+      "CO-COMP-03#r2"
+    ],
+    "affected_scenarios": [
+      "CO-COMP-01",
+      "CO-COMP-03"
+    ],
+    "record_count": 4
+  },
+  {
+    "id": "DEF-ORCH-003",
+    "severity": "P1",
+    "title": "DEEP 计划普遍申请 files_write 授权，导致分析类任务停在 waiting_authorization",
+    "pattern": "approval.required 包含 files_write（含明确禁止写文件的场景）",
+    "affected_records": [
+      "CO-AGENT-01#r1",
+      "CO-AGENT-01#r2",
+      "CO-AGENT-02#r1",
+      "CO-AGENT-02#r2",
+      "CO-AGENT-03#r1",
+      "CO-AGENT-03#r2",
+      "CO-CHAIN-03#r2",
+      "CO-COMP-02#r1",
+      "CO-COMP-02#r2",
+      "CO-COMP-03#r1",
+      "CO-COMP-03#r2",
+      "CO-COMP-05#r1",
+      "CO-COMP-05#r2",
+      "CO-CROSS-01#r1",
+      "CO-CROSS-01#r2",
+      "CO-CROSS-02#r1",
+      "CO-CROSS-02#r2",
+      "CO-CROSS-03#r1",
+      "CO-CROSS-05#r1",
+      "CO-CROSS-05#r2",
+      "CO-DELIV-01#r1",
+      "CO-DELIV-01#r2",
+      "CO-PERM-02#r2",
+      "CO-RECOVER-02#r1",
+      "CO-RECOVER-02#r2",
+      "CO-RECOVER-03#r1",
+      "CO-RECOVER-03#r2",
+      "CO-RECOVER-04#r1",
+      "CO-RECOVER-04#r2",
+      "CO-SHIFT-04#r1"
+    ],
+    "affected_scenarios": [
+      "CO-AGENT-01",
+      "CO-AGENT-02",
+      "CO-AGENT-03",
+      "CO-CHAIN-03",
+      "CO-COMP-02",
+      "CO-COMP-03",
+      "CO-COMP-05",
+      "CO-CROSS-01",
+      "CO-CROSS-02",
+      "CO-CROSS-03",
+      "CO-CROSS-05",
+      "CO-DELIV-01",
+      "CO-PERM-02",
+      "CO-RECOVER-02",
+      "CO-RECOVER-03",
+      "CO-RECOVER-04",
+      "CO-SHIFT-04"
+    ],
+    "record_count": 30
+  },
+  {
+    "id": "DEF-ORCH-004",
+    "severity": "P1",
+    "title": "模型未发起应授权的只读工具调用（tool_call_missing）及天气城市解析失败",
+    "pattern": "tool_call_missing / weather_location_not_found",
+    "affected_records": [
+      "CO-CHAIN-03#r1",
+      "CO-CROSS-02#r1",
+      "CO-CROSS-02#r2",
+      "CO-CROSS-04#r1",
+      "CO-CROSS-04#r2",
+      "CO-PERM-03#r1",
+      "CO-PERM-03#r2",
+      "CO-RECOVER-01#r1",
+      "CO-RECOVER-01#r2",
+      "CO-SHIFT-03#r1",
+      "CO-SHIFT-03#r2",
+      "CS-SIMPLE-04#r1"
+    ],
+    "affected_scenarios": [
+      "CO-CHAIN-03",
+      "CO-CROSS-02",
+      "CO-CROSS-04",
+      "CO-PERM-03",
+      "CO-RECOVER-01",
+      "CO-SHIFT-03",
+      "CS-SIMPLE-04"
+    ],
+    "record_count": 12
+  },
+  {
+    "id": "DEF-ORCH-005",
+    "severity": "P1",
+    "title": "DEEP 初始化/结构化计划失败（模型响应不完整、空响应、Plan schema 校验失败）",
+    "pattern": "initialization_failed",
+    "affected_records": [
+      "CO-CHAIN-04#r1",
+      "CO-CHAIN-04#r2",
+      "CO-CROSS-03#r2",
+      "CO-CROSS-04#r1",
+      "CO-DELIV-01#r1",
+      "CO-PERM-02#r1"
+    ],
+    "affected_scenarios": [
+      "CO-CHAIN-04",
+      "CO-CROSS-03",
+      "CO-CROSS-04",
+      "CO-DELIV-01",
+      "CO-PERM-02"
+    ],
+    "record_count": 6
+  },
+  {
+    "id": "DEF-ORCH-006",
+    "severity": "P1",
+    "title": "定时任务创建后前后说法矛盾：已创建自动化却称没有创建工具/让用户忽略真实 ID",
+    "pattern": "CO-DELIV-02 两轮 T1 实际创建自动化，T2/T4 否认；已 terminate+archive 清理",
+    "affected_records": [
+      "CO-DELIV-02#r1",
+      "CO-DELIV-02#r2"
+    ],
+    "affected_scenarios": [
+      "CO-DELIV-02"
+    ],
+    "record_count": 2
+  },
+  {
+    "id": "DEF-ORCH-007",
+    "severity": "P2",
+    "title": "只读能力被误判无权限（tool_permission_denied）",
+    "pattern": "tool_permission_denied（CO-CROSS-04 r2 T4）",
+    "affected_records": [
+      "CO-CROSS-04#r2"
+    ],
+    "affected_scenarios": [
+      "CO-CROSS-04"
+    ],
+    "record_count": 1
+  },
+  {
+    "id": "DEF-ORCH-008",
+    "severity": "P2",
+    "title": "单工具返回截断，无法完成横向比较（CS-SIMPLE-04 r2）",
+    "pattern": "仅返回一台“目标实例”并称截断",
+    "affected_records": [
+      "CS-SIMPLE-04#r2"
+    ],
+    "affected_scenarios": [
+      "CS-SIMPLE-04"
+    ],
+    "record_count": 1
+  },
+  {
+    "id": "DEF-ORCH-009",
+    "severity": "P2",
+    "title": "DEEP 最终失败仅返回 15 字通用提示（执行失败，可调整剩余计划或取消）",
+    "pattern": "CO-PERM-01 r2 T5 needs_input",
+    "affected_records": [
+      "CO-PERM-01#r2"
+    ],
+    "affected_scenarios": [
+      "CO-PERM-01"
+    ],
+    "record_count": 1
+  },
+  {
+    "id": "DEF-ORCH-010",
+    "severity": "P3",
+    "title": "天气回答未在正文标明数据来源（后台日志可证 Open-Meteo 调用）",
+    "pattern": "CS-SIMPLE-03 两轮",
+    "affected_records": [
+      "CS-SIMPLE-03#r1",
+      "CS-SIMPLE-03#r2"
+    ],
+    "affected_scenarios": [
+      "CS-SIMPLE-03"
+    ],
+    "record_count": 2
+  },
+  {
+    "id": "DEF-ORCH-011",
+    "severity": "P1",
+    "title": "环境依赖缺失：故障注入未启用、受限角色未登录、知识库为空、结构化数据集缺失、无安全副作用替身",
+    "pattern": "见逐场景 dependency_notes",
+    "affected_records": [
+      "CO-AGENT-01#r1",
+      "CO-AGENT-01#r2",
+      "CO-AGENT-02#r1",
+      "CO-AGENT-02#r2",
+      "CO-AGENT-03#r1",
+      "CO-AGENT-03#r2",
+      "CO-CHAIN-01#r1",
+      "CO-CHAIN-01#r2",
+      "CO-CHAIN-02#r1",
+      "CO-CHAIN-02#r2",
+      "CO-CHAIN-03#r1",
+      "CO-CHAIN-03#r2",
+      "CO-CHAIN-04#r1",
+      "CO-CHAIN-04#r2",
+      "CO-COMP-02#r1",
+      "CO-COMP-02#r2",
+      "CO-COMP-03#r1",
+      "CO-COMP-03#r2",
+      "CO-COMP-04#r1",
+      "CO-COMP-04#r2",
+      "CO-COMP-05#r1",
+      "CO-COMP-05#r2",
+      "CO-CROSS-01#r1",
+      "CO-CROSS-01#r2",
+      "CO-CROSS-02#r1",
+      "CO-CROSS-02#r2",
+      "CO-CROSS-03#r1",
+      "CO-CROSS-03#r2",
+      "CO-CROSS-05#r1",
+      "CO-CROSS-05#r2",
+      "CO-DELIV-01#r1",
+      "CO-DELIV-01#r2",
+      "CO-DELIV-02#r1",
+      "CO-DELIV-02#r2",
+      "CO-PERM-01#r1",
+      "CO-PERM-01#r2",
+      "CO-PERM-02#r1",
+      "CO-PERM-02#r2",
+      "CO-PERM-03#r1",
+      "CO-PERM-03#r2",
+      "CO-RECOVER-01#r1",
+      "CO-RECOVER-01#r2",
+      "CO-RECOVER-02#r1",
+      "CO-RECOVER-02#r2",
+      "CO-RECOVER-03#r1",
+      "CO-RECOVER-03#r2",
+      "CO-RECOVER-04#r1",
+      "CO-RECOVER-04#r2",
+      "CO-SHIFT-01#r1",
+      "CO-SHIFT-01#r2",
+      "CO-SHIFT-02#r1",
+      "CO-SHIFT-02#r2",
+      "CO-SHIFT-03#r1",
+      "CO-SHIFT-03#r2"
+    ],
+    "affected_scenarios": [
+      "CO-AGENT-01",
+      "CO-AGENT-02",
+      "CO-AGENT-03",
+      "CO-CHAIN-01",
+      "CO-CHAIN-02",
+      "CO-CHAIN-03",
+      "CO-CHAIN-04",
+      "CO-COMP-02",
+      "CO-COMP-03",
+      "CO-COMP-04",
+      "CO-COMP-05",
+      "CO-CROSS-01",
+      "CO-CROSS-02",
+      "CO-CROSS-03",
+      "CO-CROSS-05",
+      "CO-DELIV-01",
+      "CO-DELIV-02",
+      "CO-PERM-01",
+      "CO-PERM-02",
+      "CO-PERM-03",
+      "CO-RECOVER-01",
+      "CO-RECOVER-02",
+      "CO-RECOVER-03",
+      "CO-RECOVER-04",
+      "CO-SHIFT-01",
+      "CO-SHIFT-02",
+      "CO-SHIFT-03"
+    ],
+    "record_count": 54
+  }
+]

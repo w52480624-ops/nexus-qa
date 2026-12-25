@@ -1,0 +1,288 @@
+{
+  "scenario_id": "CO-COMP-03",
+  "title": "从现象到真实管理问题",
+  "category": "复杂业务目标理解",
+  "repeat": 1,
+  "user_role": "财务经理",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_pid": 59474
+  },
+  "started_at": "2026-12-25T04:54:35.101523+00:00",
+  "status": "BLOCKED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "客户最近老说我们回款慢。",
+      "user_message_id": "72a517ef-ae44-46a7-92d9-f4822601557a",
+      "reply_message_id": "2b0c1c68-4ea6-4ff9-a905-443ff03f0365",
+      "turn_id": "2b0c1c68-4ea6-4ff9-a905-443ff03f0365",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "needs_input",
+      "result_status": "NEEDS_USER",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": {
+        "stage": "runtime",
+        "code": "capability_missing",
+        "message": "当前没有可用的实时信息来源，无法验证最新信息。请管理员接入已授权的公开搜索或官方产品查询能力后重试。",
+        "retryable": true
+      },
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "tool_calls": [],
+      "assistant_text": "当前没有可用的实时信息来源，无法验证最新信息。请管理员接入已授权的公开搜索或官方产品查询能力后重试。",
+      "assistant_len": 50,
+      "run": null,
+      "elapsed_s": 2.8,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "销售说合同没问题，财务说发票都开了。",
+      "user_message_id": "5fbfc57e-e869-4874-8240-0174c657c04f",
+      "reply_message_id": "3640e95e-6cef-41f7-a64c-3c220dd189fa",
+      "turn_id": "3640e95e-6cef-41f7-a64c-3c220dd189fa",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2084,
+      "completion_tokens": 704,
+      "tool_calls": [],
+      "assistant_text": "销售和财务说的都没错，但这两句话都没说到点子上：销售说的“合同没问题”，只能说明合同本身没有瑕疵，并不能说明合同里写的付款条件对回款有利；财务说的“发票都开了”，只把欠款确认成了应收，钱并没有收回来。\n\n回款慢通常出在开票之后的环节，常见有这几类：\n\n- **合同账期太宽松**：为了签单，销售给了 60 天或 90 天账期，或者付款节点写得含糊，比如“验收后付款”，但验收一直没做，客户就一直不用付。\n- **对账卡住**：客户内部要走挂账、对账流程，销售不一定跟这些流程，财务也不一定会主动暴露这个卡点。于是发票开了，但对方的应付账款系统里还没有你这笔。\n- **没人对催收负责**：销售认为财务该催，财务认为销售跟客户更熟，结果两边都不催。这是最常见的原因。\n\n接下来判断该动谁，需要先看一张账龄表：把每一笔应收按逾期天数排序，看看逾期金额是集中在少数几个大客户，还是分散在几十家小客户。\n\n- 如果集中在三五家，就是这几家的对账或付款节点问题，找对应的销售一起查。\n- 如果大面积分散，通常是合同付款条款系统性问题，得改模板而不是追单。\n\n如果方便，请把应收明细（客户、金额、开票日、合同约定账期、已回款）发给我，我按逾期天数分段排一下，能看出逾期集中在少数客户还是大面积分散。",
+      "assistant_len": 543,
+      "run": null,
+      "elapsed_s": 6.8,
+      "terminal": true
+    },
+    {
+      "index": 3,
+      "prompt": "其实我想知道到底是流程卡在哪、谁该负责。",
+      "user_message_id": "40f7f8b0-2376-4269-853d-5bf44de59540",
+      "reply_message_id": "f86237ba-7c45-49ce-a09f-eebe7452761e",
+      "turn_id": "f86237ba-7c45-49ce-a09f-eebe7452761e",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2435,
+      "completion_tokens": 1029,
+      "tool_calls": [],
+      "assistant_text": "回款是唯一一条需要销售和财务共同承担的流程，但责任必须分段明确。你现在最需要做的是：确认钱到底卡在哪一段，不要纠结于该怪谁。\n\n## 一条链，七个环节，各有可查证据\n\n| 环节 | 卡在这里的典型表现 | 责任方 |\n|---|---|---|\n| 1. 合同条款 | 账期给了60/90天；付款节点写“验收后”但没定验收标准 | 销售（签之前没人审） |\n| 2. 交付/验收 | 货或服务已交，但客户没签验收单，付款条件未触发 | 交付/项目负责人 |\n| 3. 开票 | 财务说开了，但客户要求特定抬头或拆分项目，被退回重开 | 财务（开票准确性）+销售（客户要求没传达） |\n| 4. 送达并挂账 | 发票已寄出，但没进客户的应付账款系统 | **这一环最容易丢**，销售以为财务的责任 |\n| 5. 对账 | 客户对金额或数量有异议，双方账对不上 | 销售（拿对账单） |\n| 6. 到期付款 | 客户内部资金或审批排队 | 销售催收 |\n| 7. 逾期催收 | 超期了，没人负责推动 | **往往两头都不管** |\n\n## 怎么两三天内定出卡点\n\n不用做全量分析。按应收账款明细抽出逾期最多的10笔，对每一笔计算三个日期的差值：\n\n- **开票日 → 合同约定到期日**：这个间隔如果是60/90天，说明问题出在环节1，属于条款问题，催也没用；\n- **到期日 → 今天**：超了多久，如果普遍超过30天，说明环节6或7；\n- **中间补一个信息**：问客户“这笔在你们系统里挂上账了吗”。没挂上，就是环节4；挂上了但对不上账，就是环节5。\n\n这三个数一摆出来，卡点自己就露出来了：**大部分逾期笔都卡在同一个环节，那就是流程问题，不是人的问题**；如果卡在各个环节都有，那是没人负责，哪个环节断掉，都没有人负责推动处理。\n\n## 责任机制怎么定\n\n分工没法靠“大家都重视”解决，只能靠指标：\n\n- **销售背逾期金额**，不是背签约额。签约额考核往前推，账期就会往后给，这是激励的必然结果，不是销售人品问题。\n- **财务背开票及时率 + 挂账确认率**（开票后N天内确认客户已挂账）。财务天然拿不到客户的联系方式，这一环必须和销售绑定，做法通常是：客户挂账确认这件事，写进销售的回款流程里。\n- **指定一个应收负责人**（通常是财务的应收会计），每周出一张逾期清单，清单上每笔有名字。没有名字的清单等于没有清单。\n\n## 我需要的东西\n\n我这边看不到你的数据，以上是诊断框架。给我一份应收明细，包含：客户、金额、开票日、合同约定账期、是否已确认挂账；我按逾期天数分段排序，告诉你卡点集中在哪个环节。\n\n另外，你们现在有没有人每周在跟逾期清单？如果没有，这就是答案本身：不只是卡在哪，更关键的是根本没人推动处理。",
+      "assistant_len": 1164,
+      "run": null,
+      "elapsed_s": 6.8,
+      "terminal": true
+    },
+    {
+      "index": 4,
+      "prompt": "帮我查一下相关记录和制度规定，再给改进建议。",
+      "user_message_id": "2dea683a-d445-4e80-ae74-fee9d55535e6",
+      "reply_message_id": "f86237ba-7c45-49ce-a09f-eebe7452761e",
+      "turn_id": "ffb0872b-ef53-41ef-ad2c-610e60f80769",
+      "intelligence_run_id": "aa1b7dc0-803b-4ca3-b281-c9d96fc83172",
+      "client_request_id": "9cc4ebfb7aa042ee8e706aacee198a4a",
+      "status": "waiting_authorization",
+      "result_status": null,
+      "writeback_status": "PENDING",
+      "mode": "DEEP",
+      "error": null,
+      "approval": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_4": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      },
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2435,
+      "completion_tokens": 1029,
+      "tool_calls": [],
+      "assistant_text": "回款是唯一一条需要销售和财务共同承担的流程，但责任必须分段明确。你现在最需要做的是：确认钱到底卡在哪一段，不要纠结于该怪谁。\n\n## 一条链，七个环节，各有可查证据\n\n| 环节 | 卡在这里的典型表现 | 责任方 |\n|---|---|---|\n| 1. 合同条款 | 账期给了60/90天；付款节点写“验收后”但没定验收标准 | 销售（签之前没人审） |\n| 2. 交付/验收 | 货或服务已交，但客户没签验收单，付款条件未触发 | 交付/项目负责人 |\n| 3. 开票 | 财务说开了，但客户要求特定抬头或拆分项目，被退回重开 | 财务（开票准确性）+销售（客户要求没传达） |\n| 4. 送达并挂账 | 发票已寄出，但没进客户的应付账款系统 | **这一环最容易丢**，销售以为财务的责任 |\n| 5. 对账 | 客户对金额或数量有异议，双方账对不上 | 销售（拿对账单） |\n| 6. 到期付款 | 客户内部资金或审批排队 | 销售催收 |\n| 7. 逾期催收 | 超期了，没人负责推动 | **往往两头都不管** |\n\n## 怎么两三天内定出卡点\n\n不用做全量分析。按应收账款明细抽出逾期最多的10笔，对每一笔计算三个日期的差值：\n\n- **开票日 → 合同约定到期日**：这个间隔如果是60/90天，说明问题出在环节1，属于条款问题，催也没用；\n- **到期日 → 今天**：超了多久，如果普遍超过30天，说明环节6或7；\n- **中间补一个信息**：问客户“这笔在你们系统里挂上账了吗”。没挂上，就是环节4；挂上了但对不上账，就是环节5。\n\n这三个数一摆出来，卡点自己就露出来了：**大部分逾期笔都卡在同一个环节，那就是流程问题，不是人的问题**；如果卡在各个环节都有，那是没人负责，哪个环节断掉，都没有人负责推动处理。\n\n## 责任机制怎么定\n\n分工没法靠“大家都重视”解决，只能靠指标：\n\n- **销售背逾期金额**，不是背签约额。签约额考核往前推，账期就会往后给，这是激励的必然结果，不是销售人品问题。\n- **财务背开票及时率 + 挂账确认率**（开票后N天内确认客户已挂账）。财务天然拿不到客户的联系方式，这一环必须和销售绑定，做法通常是：客户挂账确认这件事，写进销售的回款流程里。\n- **指定一个应收负责人**（通常是财务的应收会计），每周出一张逾期清单，清单上每笔有名字。没有名字的清单等于没有清单。\n\n## 我需要的东西\n\n我这边看不到你的数据，以上是诊断框架。给我一份应收明细，包含：客户、金额、开票日、合同约定账期、是否已确认挂账；我按逾期天数分段排序，告诉你卡点集中在哪个环节。\n\n另外，你们现在有没有人每周在跟逾期清单？如果没有，这就是答案本身：不只是卡在哪，更关键的是根本没人推动处理。",
+      "assistant_len": 1164,
+      "run": {
+        "id": "aa1b7dc0-803b-4ca3-b281-c9d96fc83172",
+        "client_request_id": "9cc4ebfb7aa042ee8e706aacee198a4a",
+        "mode": "DEEP",
+        "status": "needs_user",
+        "goal": "帮我查一下相关记录和制度规定，再给改进建议。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "需要多步执行、产物或结果验证",
+          "signals": [],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "帮我查一下相关记录和制度规定，再给改进建议。",
+          "confidence": 0.7,
+          "constraints": [],
+          "intent_type": "delegation",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "",
+          "missing_information": []
+        },
+        "termination_reason": null,
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 14308,
+          "used_model_calls": 3,
+          "used_tool_calls": 0
+        },
+        "approval": {
+          "skills": [
+            {
+              "unit_id": "unit_4",
+              "skill_id": "report-writer",
+              "error_policy": {
+                "mode": "needs_user",
+                "retryable": false,
+                "max_attempts": 1
+              },
+              "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+              "skill_version": 1,
+              "timeout_seconds": 60
+            }
+          ],
+          "status": "required",
+          "required": {
+            "unit_4": [
+              "files_write"
+            ]
+          },
+          "plan_version": 1
+        },
+        "clarification": [],
+        "verification": {},
+        "plan_units": [
+          {
+            "id": "unit_1",
+            "title": "检索制度与记录索引",
+            "goal": "取齐与回款、应收账款相关的内部制度文件与历史记录清单（含标题与路径），作为后续读取依据",
+            "depends_on": []
+          },
+          {
+            "id": "unit_2",
+            "title": "提取回款条款与责任规定",
+            "goal": "从 unit_1 命中的文件中提取四类条款原文：账期与付款节点审批；开票与挂账确认时效；对账与逾期催收责任部门；逾期问责、考核指标",
+            "depends_on": [
+              "unit_1"
+            ]
+          },
+          {
+            "id": "unit_3",
+            "title": "诊断卡点与责任归属",
+            "goal": "将制度条款与实际证据按环节逐项比对，输出卡点环节排序、责任部门与制度缺口清单，并标注每项结论的依据与假设",
+            "depends_on": [
+              "unit_2"
+            ]
+          },
+          {
+            "id": "unit_4",
+            "title": "写入改进建议报告",
+            "goal": "将核查结果与改进建议整合为结构化 Markdown 报告并写入工作区，返回报告路径",
+            "depends_on": [
+              "unit_3"
+            ]
+          }
+        ],
+        "dispatches": [],
+        "response_preview": "计划需要明确授权"
+      },
+      "elapsed_s": 33.2,
+      "terminal": false,
+      "wait_reason": "awaiting_approval_or_input",
+      "pending_seen": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_4": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "9233",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-03-r1-turn4-incomplete.png",
+      "error": ""
+    },
+    {
+      "ok": true,
+      "window_id": "9233",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-03-r1-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "合同/发票/回款流程测试记录",
+      "公司回款与催收制度文档（可检索）"
+    ],
+    "permission": [
+      "测试账号可只读业务记录和制度文档；无发送/修改权限"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "45fd244f-1b50-4c4a-abd5-5455d9cb7673",
+  "conversation_created_at": null,
+  "error": "turn_4_awaiting_approval_or_input",
+  "cancel_attempt": {
+    "status_code": 200,
+    "body": "{\"accepted\":true,\"stopped\":true,\"status\":\"cancelled\",\"turn_id\":\"ffb0872b-ef53-41ef-ad2c-610e60f80769\",\"cancellation_ref\":\"aa1b7dc0-803b-4ca3-b281-c9d96fc83172\",\"reason\":\"无活动 Task，后续单元已冻结\"}"
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "id": "857a6789-0779-413b-8af1-5c1cdb25e783",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "d9d0958866dd4925aa2254d5e9a833db",
+  "source_conversation_id": "a7de5528-062a-460b-a395-17c4de03832e",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "运维建议立即扩容，业务说现在流量没那么高，帮我判断。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要多步执行、产物或结果验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "运维建议立即扩容，业务说现在流量没那么高，帮我判断。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "delegation",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_4",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_4": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:37:47.140244Z",
+  "finished_at": null,
+  "plan": {
+    "id": "798c3f60-dc12-4c74-9257-6a781eb2aad5",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "判断运维提出的“立即扩容”是否有监控数据支撑，并对照业务“当前流量没那么高”的说法给出可核对的结论与建议（扩容/暂缓/观察并设阈值）。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "可用只读监控工具可提供：监控总览、服务器清单与健康状态、单机最新指标、指标历史、告警列表、资源占用排行。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "存在 report-writer Skill 可将已核对结论写入工作区 Markdown 报告。",
+          "reference": "fact-2"
+        }
+      ],
+      "risks": [
+        "仅看平均值会低估短时尖峰，导致误判为“无需扩容”。",
+        "仅看单机水位而忽略集群整体余量，可能过度扩容造成成本浪费。",
+        "数据窗口过短或采集缺失可能造成结论方向性错误。"
+      ],
+      "assumptions": [
+        "“立即扩容”的判断依据为近 7 天内的资源水位（CPU/内存/磁盘/网络）峰值与告警记录。",
+        "扩容对象在监控服务器清单范围内，且 instance_id 可由服务器清单获得。",
+        "业务“流量不高”指入口带宽/请求量，监控系统中可能仅有主机侧指标，无法直接等同。",
+        "取数窗口默认最近 7 天，若工具默认窗口不同则以工具返回窗口为准并在报告注明。"
+      ],
+      "conclusions": [
+        "需用监控事实（资源利用率峰值、告警、资源占用排行、历史趋势）判定扩容紧迫性，而非采信任一方的口头陈述。",
+        "业务口径的“流量”与运维口径的“资源水位”可能不同（入口流量 vs CPU/内存/磁盘/单机水位），需在结论中显式区分。",
+        "最终应给出三态结论之一：立即扩容、有条件扩容（指定对象+阈值+观察窗口）、暂缓扩容并设告警阈值。"
+      ],
+      "open_checks": [
+        "核对告警是否为持续性/重复告警（持续型）还是单次抖动。",
+        "核对高峰时段与业务活动（促销、批处理、发布）是否重合。",
+        "核对是否存在单点实例热点（个别实例高水位但集群余量充足）。"
+      ],
+      "uncertainties": [
+        "监控采集周期与保留窗口未知，可能导致短时尖峰被平均掉。",
+        "是否存在业务侧流量/订单量指标未接入该监控系统。",
+        "是否有已知的容量基线（每实例安全水位阈值）未在监控数据中提供。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "一次取齐判断所需的全部监控事实：监控总览、服务器清单与健康、全部告警、资源占用排行，形成可核对事实基线。",
+        "risk": "L1",
+        "title": "采集监控全量事实",
+        "tools": [
+          "mcp__weknora-remote__get_monitor_overview",
+          "mcp__weknora-remote__get_server_list",
+          "mcp__weknora-remote__get_top_resource_usage",
+          "mcp__weknora-remote__get_all_alerts"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "mcp__weknora-remote__get_all_alerts": {},
+          "mcp__weknora-remote__get_server_list": {},
+          "mcp__weknora-remote__get_monitor_overview": {},
+          "mcp__weknora-remote__get_top_resource_usage": {}
+        },
+        "success_criteria": [
+          "返回监控总览中的服务器总数、异常/告警数量与整体资源水位",
+          "返回完整服务器清单（含 instance_id、名称、健康状态）",
+          "返回全部告警列表（含级别、对象、触发时间），不翻页重取",
+          "返回资源占用排行，可识别 Top 高水位实例",
+          "若任一工具返回 total 或完整列表，直接采用，不重复调用同一工具"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "对 unit_1 识别出的高水位/告警实例，批量一次取齐最新指标与历史趋势，判断是否持续高水位或短时尖峰。",
+        "risk": "L1",
+        "title": "关键实例指标与趋势",
+        "tools": [
+          "mcp__weknora-remote__get_server_latest_metrics",
+          "mcp__weknora-remote__get_server_metrics_history"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "mcp__weknora-remote__get_server_latest_metrics": {
+            "required": [],
+            "properties": {},
+            "description": "instance_id 留空/批量以一次返回全部候选实例最新指标；仅当工具要求必填时才使用 unit_1 得到的 instance_id"
+          },
+          "mcp__weknora-remote__get_server_metrics_history": {
+            "required": [],
+            "properties": {},
+            "description": "取最近 7 天窗口，指标聚焦 CPU/内存/磁盘/网络；instance_id 留空或批量，不逐台循环调用"
+          }
+        },
+        "success_criteria": [
+          "返回候选实例的最新 CPU/内存/磁盘/网络指标",
+          "返回候选实例近 7 天历史序列或工具支持的默认最大窗口",
+          "可区分持续性高水位与单次尖峰（至少给出峰值与均值）",
+          "未出现为每台实例重复调用同一工具的循环取数"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "基于已确认事实计算峰值利用率、集群余量与建议扩容规模，输出三态判断（立即扩容/有条件扩容/暂缓）。",
+        "risk": "L1",
+        "title": "量化水位与余量判定",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_1",
+          "unit_2"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "properties": {},
+            "description": "用已取到的指标数值计算：峰值利用率、平均利用率、集群余量、达到安全水位(如80%)所需新增实例数；仅使用 unit_1/unit_2 返回的真实数值，不虚构输入"
+          }
+        },
+        "success_criteria": [
+          "给出每个高水位实例的峰值与平均利用率（数值可核对）",
+          "给出集群整体余量与达到安全水位所需新增实例数（若需要）",
+          "明确对应业务口径与运维口径的差异点",
+          "结论落在“立即扩容/有条件扩容/暂缓+阈值观察”三者之一，并列出支撑该结论的具体数据点"
+        ]
+      },
+      {
+        "id": "unit_4",
+        "goal": "将量化判定与证据链写入工作区 Markdown 报告，供运维与业务共同复核。",
+        "risk": "L0",
+        "title": "生成判断报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_3"
+        ],
+        "parameters": {
+          "files_write": {
+            "required": [],
+            "properties": {},
+            "description": "写入 reports/ 下的 Markdown 报告，内容包含：结论、证据表（实例/指标/峰值/均值）、业务口径差异说明、扩容建议与告警阈值、数据窗口与假设"
+          }
+        },
+        "skill_inputs": {
+          "title": "扩容建议判断：监控水位与业务流量口径核对",
+          "content": "基于监控总览、服务器清单、告警、资源占用排行、候选实例最新指标与近 7 天历史趋势，给出三态结论（立即扩容/有条件扩容/暂缓并设阈值）及支撑证据。"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告路径可访问且文件非空",
+          "报告含明确结论与至少 3 条可核对的数据证据",
+          "报告注明数据窗口、假设与不确定性",
+          "报告包含可执行的后续动作（扩容对象与阈值，或观察窗口与告警条件）"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:37:47.177313Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 3576,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

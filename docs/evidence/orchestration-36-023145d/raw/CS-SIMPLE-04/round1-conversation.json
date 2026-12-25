@@ -1,0 +1,154 @@
+{
+  "id": "69394de3-a9c8-4f7e-83f4-4db8f60a80c2",
+  "title": "查一下当前服务器健康状态，告诉我最需要关注的一台。",
+  "message_count": 2,
+  "archived_at": null,
+  "messages": [
+    {
+      "id": "e94062b1-7df0-47aa-93ec-50e57edb5996",
+      "role": "user",
+      "content": "查一下当前服务器健康状态，告诉我最需要关注的一台。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T04:51:10.399425Z",
+      "tool_calls": []
+    },
+    {
+      "id": "a0788ed6-d30d-4eea-8e04-46830fd84990",
+      "role": "assistant",
+      "content": "模型未返回可执行的授权工具调用，未取得实时数据；如缺少目标或参数，请补充后重试。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "模型未返回可执行的授权工具调用，未取得实时数据；如缺少目标或参数，请补充后重试。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "a0788ed6-d30d-4eea-8e04-46830fd84990",
+            "observed_at": "2026-12-25T04:51:12.862944Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "模型未返回可执行的授权工具调用，未取得实时数据；如缺少目标或参数，请补充后重试。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "a0788ed6-d30d-4eea-8e04-46830fd84990",
+            "observed_at": "2026-12-25T04:51:12.862944Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T04:51:12.858267Z",
+      "tool_calls": []
+    }
+  ],
+  "next_message_cursor": null,
+  "pending": null,
+  "latest_turn": {
+    "turn_id": "a0788ed6-d30d-4eea-8e04-46830fd84990",
+    "conversation_id": "69394de3-a9c8-4f7e-83f4-4db8f60a80c2",
+    "user_message_id": "e94062b1-7df0-47aa-93ec-50e57edb5996",
+    "reply_message_id": "a0788ed6-d30d-4eea-8e04-46830fd84990",
+    "status": "needs_input",
+    "result_status": "NEEDS_USER",
+    "writeback_status": "DELIVERED",
+    "intelligence_run_id": null,
+    "mode": null,
+    "goal": "查一下当前服务器健康状态，告诉我最需要关注的一台。",
+    "task_refs": [],
+    "approval": null,
+    "clarification": [],
+    "error": {
+      "stage": "runtime",
+      "code": "tool_call_missing",
+      "message": "模型未返回可执行的授权工具调用，未取得实时数据；如缺少目标或参数，请补充后重试。",
+      "retryable": true
+    },
+    "result": {
+      "error": {
+        "code": "tool_call_missing",
+        "stage": "runtime",
+        "message": "模型未返回可执行的授权工具调用，未取得实时数据；如缺少目标或参数，请补充后重试。",
+        "retryable": true
+      },
+      "route": "TOOL",
+      "reason": "单台服务器单次指标读取，执行一个批准的只读调用后生成答案",
+      "status": "needs_input",
+      "summary": "模型未返回可执行的授权工具调用，未取得实时数据；如缺少目标或参数，请补充后重试。",
+      "tool_calls": 0,
+      "diagnostics": {
+        "route": "TOOL",
+        "turn_id": "a0788ed6-d30d-4eea-8e04-46830fd84990",
+        "request_id": "91126204c2b741f190d59d1943378738",
+        "tool_calls": 0,
+        "final_state": "needs_input",
+        "model_calls": 1,
+        "limit_reason": null,
+        "model_source": "user_config",
+        "data_capability": null,
+        "stream_termination": "completed",
+        "agent_model_configured": false
+      },
+      "model_calls": 1,
+      "model_source": "user_config",
+      "result_status": "NEEDS_USER",
+      "stream_termination": "completed",
+      "conversation_budget": {
+        "attempts": {
+          "conversation:a0788ed6-d30d-4eea-8e04-46830fd84990:efb034d402b4:1": {
+            "status": "settled",
+            "settled_at": "2026-12-25T04:51:12.853129+00:00",
+            "reserved_at": "2026-12-25T04:51:10.441449+00:00",
+            "input_tokens": 4690,
+            "usage_confirmed": true,
+            "actual_input_tokens": 2328,
+            "actual_output_tokens": 464,
+            "reserved_output_tokens": 3000
+          }
+        },
+        "max_output_tokens": 3000
+      },
+      "authorized_tool_count": 1,
+      "tool_selection_counts": [
+        0
+      ],
+      "agent_model_configured": false
+    },
+    "cursor": 6673,
+    "created_at": "2026-12-25T04:51:10.399425Z",
+    "updated_at": "2026-12-25T04:51:12.858267Z",
+    "finished_at": "2026-12-25T04:51:12.863088Z"
+  },
+  "active_turns": []
+}

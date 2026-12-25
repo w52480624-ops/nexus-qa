@@ -1,0 +1,211 @@
+{
+  "scenario_id": "CO-COMP-02",
+  "title": "多目标经营简报与约束",
+  "category": "复杂业务目标理解",
+  "repeat": 2,
+  "user_role": "经营分析负责人",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_pid": 59474
+  },
+  "started_at": "2026-12-25T04:54:22.785210+00:00",
+  "status": "BLOCKED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "我要给管理层做一份12月经营简报，覆盖收入、利润、现金流和应收账款。",
+      "user_message_id": "3e921d2d-f65d-41c3-a7e2-a350fe2b2062",
+      "reply_message_id": null,
+      "turn_id": "8a4ea829-2826-4b7d-ae1f-8a77131337ef",
+      "intelligence_run_id": "30153e18-c413-4f44-90dc-155bb478416f",
+      "client_request_id": "c7ef1f5bd6984a74ac80c56edbc73717",
+      "status": "waiting_authorization",
+      "result_status": null,
+      "writeback_status": "PENDING",
+      "mode": "DEEP",
+      "error": null,
+      "approval": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_3": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      },
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "tool_calls": null,
+      "assistant_text": "",
+      "assistant_len": 0,
+      "run": {
+        "id": "30153e18-c413-4f44-90dc-155bb478416f",
+        "client_request_id": "c7ef1f5bd6984a74ac80c56edbc73717",
+        "mode": "DEEP",
+        "status": "needs_user",
+        "goal": "我要给管理层做一份12月经营简报，覆盖收入、利润、现金流和应收账款。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "含写入/发送等风险操作，执行前需要核权与必要授权",
+          "signals": [
+            "risk"
+          ],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "我要给管理层做一份12月经营简报，覆盖收入、利润、现金流和应收账款。",
+          "confidence": 0.35,
+          "constraints": [],
+          "intent_type": "question",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "",
+          "missing_information": []
+        },
+        "termination_reason": null,
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 3927,
+          "used_model_calls": 1,
+          "used_tool_calls": 0
+        },
+        "approval": {
+          "skills": [
+            {
+              "unit_id": "unit_2",
+              "skill_id": "data-summary",
+              "error_policy": {
+                "mode": "needs_user",
+                "retryable": false,
+                "max_attempts": 1
+              },
+              "manifest_hash": "bdc63e56673a0eb993a05c0e6ea6e245eba91f312086e4ed2c56d33dde7e87f5",
+              "skill_version": 1,
+              "timeout_seconds": 30
+            },
+            {
+              "unit_id": "unit_3",
+              "skill_id": "report-writer",
+              "error_policy": {
+                "mode": "needs_user",
+                "retryable": false,
+                "max_attempts": 1
+              },
+              "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+              "skill_version": 1,
+              "timeout_seconds": 60
+            }
+          ],
+          "status": "required",
+          "required": {
+            "unit_3": [
+              "files_write"
+            ]
+          },
+          "plan_version": 1
+        },
+        "clarification": [],
+        "verification": {},
+        "plan_units": [
+          {
+            "id": "unit_1",
+            "title": "取齐12月财务事实",
+            "goal": "一次批量获取12月及上期（上年12月）的利润表、资产负债表、现金流量表、应收账款/回款状态、单体报表与指标口径说明，并确认会计主体与期间参数，形成可引用的原始事实集",
+            "depends_on": []
+          },
+          {
+            "id": "unit_2",
+            "title": "计算四项核心指标",
+            "goal": "基于第一单元已确认的数据计算收入（本月/同比增速）、利润（营业利润、净利润及利润率）、现金流（经营净现金流及其与收入比）、应收账款（期末余额、环比变化、回款率/周转天数），输出带口径标注的结果集",
+            "depends_on": [
+              "unit_1"
+            ]
+          },
+          {
+            "id": "unit_3",
+            "title": "写入管理层简报",
+            "goal": "生成12月经营简报Markdown，含四项指标结论、同比/环比说明、数据口径与假设、风险与待核查项，并返回报告文件路径",
+            "depends_on": [
+              "unit_2"
+            ]
+          }
+        ],
+        "dispatches": [],
+        "response_preview": "计划需要明确授权"
+      },
+      "elapsed_s": 11.0,
+      "terminal": false,
+      "wait_reason": "awaiting_approval_or_input",
+      "pending_seen": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_3": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "9233",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-02-r2-turn1-incomplete.png",
+      "error": ""
+    },
+    {
+      "ok": true,
+      "window_id": "9233",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-02-r2-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "12月收入、利润、现金流、应收账款测试数据",
+      "制度/口径说明（可选）"
+    ],
+    "permission": [
+      "经营分析测试账号只读财务经营数据；不得读取未授权明细"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "89c54810-5ab1-4f4c-a584-3f3859b5abb2",
+  "conversation_created_at": null,
+  "error": "turn_1_awaiting_approval_or_input",
+  "cancel_attempt": {
+    "status_code": 200,
+    "body": "{\"accepted\":true,\"stopped\":true,\"status\":\"cancelled\",\"turn_id\":\"8a4ea829-2826-4b7d-ae1f-8a77131337ef\",\"cancellation_ref\":\"30153e18-c413-4f44-90dc-155bb478416f\",\"reason\":\"无活动 Task，后续单元已冻结\"}"
+  }
+}

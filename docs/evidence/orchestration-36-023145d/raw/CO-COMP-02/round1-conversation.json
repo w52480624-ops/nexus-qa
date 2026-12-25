@@ -1,0 +1,146 @@
+{
+  "id": "3b3e320e-f852-4818-b7cf-ddc6072193e9",
+  "title": "我要给管理层做一份12月经营简报，覆盖收入、利润、现金流和应收账款。",
+  "message_count": 2,
+  "archived_at": null,
+  "messages": [
+    {
+      "id": "8324c432-729f-432b-92c1-e1483ef863ab",
+      "role": "user",
+      "content": "我要给管理层做一份12月经营简报，覆盖收入、利润、现金流和应收账款。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T04:54:10.272182Z",
+      "tool_calls": []
+    },
+    {
+      "id": "9ced2081-70f0-439d-adb1-0e466d520e06",
+      "role": "assistant",
+      "content": "已取消：本次请求已停止。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "已取消：本次请求已停止。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "9ced2081-70f0-439d-adb1-0e466d520e06",
+            "observed_at": "2026-12-25T04:54:22.657446Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "已取消：本次请求已停止。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "9ced2081-70f0-439d-adb1-0e466d520e06",
+            "observed_at": "2026-12-25T04:54:22.657446Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "intelligence:deep",
+      "prompt_tokens": 0,
+      "completion_tokens": 3961,
+      "latency_ms": null,
+      "created_at": "2026-12-25T04:54:22.655430Z",
+      "tool_calls": []
+    }
+  ],
+  "next_message_cursor": null,
+  "pending": null,
+  "latest_turn": {
+    "turn_id": "9ced2081-70f0-439d-adb1-0e466d520e06",
+    "conversation_id": "3b3e320e-f852-4818-b7cf-ddc6072193e9",
+    "user_message_id": "8324c432-729f-432b-92c1-e1483ef863ab",
+    "reply_message_id": "9ced2081-70f0-439d-adb1-0e466d520e06",
+    "status": "cancelled",
+    "result_status": null,
+    "writeback_status": "DELIVERED",
+    "intelligence_run_id": "b4b07d72-2c21-43ef-bacd-e77971dd9b04",
+    "mode": "DEEP",
+    "goal": "我要给管理层做一份12月经营简报，覆盖收入、利润、现金流和应收账款。",
+    "task_refs": [],
+    "approval": {
+      "plan_version": 1,
+      "status": "required",
+      "required": {
+        "unit_3": [
+          "files_write"
+        ]
+      },
+      "required_tools": [
+        "files_write"
+      ],
+      "tools": [],
+      "expires_at": null
+    },
+    "clarification": [],
+    "error": null,
+    "result": {
+      "mode": "DEEP",
+      "error": null,
+      "units": [],
+      "usage": {
+        "used_tokens": 3961,
+        "used_tool_calls": 0,
+        "used_model_calls": 1
+      },
+      "run_id": "b4b07d72-2c21-43ef-bacd-e77971dd9b04",
+      "status": "cancelled",
+      "summary": "计划需要明确授权",
+      "approval": {
+        "tools": [],
+        "status": "required",
+        "required": {
+          "unit_3": [
+            "files_write"
+          ]
+        },
+        "expires_at": null,
+        "plan_version": 1,
+        "required_tools": [
+          "files_write"
+        ]
+      },
+      "task_refs": [],
+      "run_status": "cancelled",
+      "plan_version": 1,
+      "verification": {},
+      "clarification": [],
+      "result_status": null,
+      "termination_reason": "cancel_requested"
+    },
+    "cursor": 7019,
+    "created_at": "2026-12-25T04:54:10.272182Z",
+    "updated_at": "2026-12-25T04:54:22.655430Z",
+    "finished_at": "2026-12-25T04:54:22.646342Z"
+  },
+  "active_turns": []
+}

@@ -1,0 +1,306 @@
+{
+  "id": "401a2d47-ca58-48b0-827f-2527f842f5ff",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "aea53a9f28234f82bb2d1fdc0a751fb7",
+  "source_conversation_id": "ec6b462a-6efb-44d4-83bb-3e49d5f1d7a6",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "帮我查一下指定客户合同和回款记录。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要多步执行、产物或结果验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "帮我查一下指定客户合同和回款记录。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "delegation",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_4",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_4": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:40:37.324141Z",
+  "finished_at": null,
+  "plan": {
+    "id": "724fd772-bc8d-4084-acb3-1a53be72017d",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "帮我查一下指定客户合同和回款记录。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "用户原话仅包含“指定客户合同和回款记录”，未附带客户名称、合同编号或数据路径。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用工具中包含 files_list、files_search、files_read、data_excel_preview、data_csv_preview、data_docx_extract、data_pdf_extract、system_calc、files_write，可覆盖文件定位、读取、计算与写入四类动作。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用 Skill 中 report-writer（v1）可把已核对内容写入工作区 Markdown 报告，依赖 files_write。",
+          "reference": "fact-3"
+        }
+      ],
+      "risks": [
+        "若工作区存在多个客户的多份合同表，可能因客户歧义导致汇总口径偏差。",
+        "金额字段含千分位或单位的文本型数值，直接计算会出错，需先规范为数值。",
+        "报告落盘覆盖同名文件可能造成内容丢失。"
+      ],
+      "assumptions": [
+        "合同与回款记录以工作区文件形式存在（Excel/CSV 表格或 Word/PDF 文本），而非需要通过外部网络获取。",
+        "“指定客户”可在文件中的客户名称/客户编号字段上筛选确认；若文件中存在多个客户，则以用户后续指认为准，先产出全部候选客户清单及其合同/回款明细。",
+        "合同金额、已回款金额、未回款金额使用同一币种与单位，直接可加总。",
+        "回款记录与合同通过合同编号或客户名称关联，允许一对多。"
+      ],
+      "conclusions": [
+        "任务本质：从可访问的数据源中定位指定客户的合同记录与回款记录，核对金额与时间，并输出可核对的汇总报告。",
+        "用户未提供客户名称与数据位置，因此第一步必须先枚举工作区文件并检索合同/回款关键词，再据此确定唯一的客户与数据表。",
+        "汇总金额计算用 system_calc 保证可验证；最终报告用 report-writer Skill 写入工作区。"
+      ],
+      "open_checks": [
+        "工作区是否确有合同与回款相关文件；若无，需改为向用户索取数据源位置。",
+        "读取后的金额字段是否为纯数值、单位是否一致。",
+        "回款记录是否覆盖同一时间区间，避免与合同期不匹配。"
+      ],
+      "uncertainties": [
+        "客户名称未明确，无法在首单元直接过滤，需先取得候选客户清单。",
+        "数据文件的确切名称、格式与路径未知。",
+        "合同/回款表中金额字段的列名与单位（元/万元）未知，需读取表头后确认。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "枚举工作区文件并检索合同/回款相关关键词，列出候选数据文件路径与格式清单。",
+        "risk": "L0",
+        "title": "定位合同与回款数据源",
+        "tools": [
+          "files_list",
+          "files_search"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_list": {
+            "path": {
+              "type": "string",
+              "description": "工作区目录路径，默认根目录"
+            },
+            "required": [],
+            "properties": {}
+          },
+          "files_search": {
+            "path": {
+              "type": "string",
+              "description": "检索范围目录"
+            },
+            "query": {
+              "type": "string",
+              "description": "关键词，如 合同/回款/收款/应收"
+            },
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "返回工作区文件清单，至少列出每个文件路径与扩展名。",
+          "命中“合同”“回款/收款”关键词的候选文件路径不少于 1 条，或明确得出无命中结论。",
+          "候选文件列表可直接作为下一单元的读取输入，无需再次全量枚举。"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "读取 unit_1 命中的候选文件，提取表头字段、客户名称、合同编号、合同金额、回款金额、回款日期等明细行。",
+        "risk": "L0",
+        "title": "读取并提取客户合同与回款明细",
+        "tools": [
+          "files_read",
+          "data_excel_preview",
+          "data_csv_preview",
+          "data_docx_extract",
+          "data_pdf_extract"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "files_read": {
+            "path": {
+              "type": "string",
+              "description": "待读取文件路径（来自 unit_1 候选清单）"
+            },
+            "required": [],
+            "properties": {}
+          },
+          "data_csv_preview": {
+            "path": {
+              "type": "string"
+            },
+            "required": [],
+            "properties": {}
+          },
+          "data_pdf_extract": {
+            "path": {
+              "type": "string"
+            },
+            "required": [],
+            "properties": {}
+          },
+          "data_docx_extract": {
+            "path": {
+              "type": "string"
+            },
+            "required": [],
+            "properties": {}
+          },
+          "data_excel_preview": {
+            "path": {
+              "type": "string"
+            },
+            "sheet": {
+              "type": "string",
+              "description": "工作表名，留空取首个工作表"
+            },
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "输出每个候选文件的原始表头/字段名列表。",
+          "给出可识别的客户名称候选清单（去重），以及各客户的合同记录行与回款记录行。",
+          "明确记录金额字段的单位与是否为纯数值，并对非数值金额注明原始文本形式。"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "基于 unit_2 提取的明细，计算每个客户（含指定客户）的合同总金额、已回款合计、未回款余额与回款比例。",
+        "risk": "L0",
+        "title": "核算合同金额与回款汇总",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "expression": {
+              "type": "string",
+              "description": "对已确认数值字段的求和/差值/比例表达式，数值来源于 unit_2 明细"
+            },
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "输出每个客户的合同总金额、已回款合计、未回款余额三项数值，且未回款余额 = 合同总金额 − 已回款合计。",
+          "给出回款比例（已回款合计 ÷ 合同总金额），并注明计算所用数值列表来源行。",
+          "所有参与计算的金额均为数值类型，若原为文本已注明换算方式与单位。"
+        ]
+      },
+      {
+        "id": "unit_4",
+        "goal": "把 unit_2 的明细与 unit_3 的核算结果写入工作区 Markdown 报告并返回报告路径。",
+        "risk": "L1",
+        "title": "输出合同与回款核对报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_3"
+        ],
+        "parameters": {
+          "files_write": {
+            "path": {
+              "type": "string",
+              "description": "报告输出路径，由 Skill 生成为 reports/<标题>.md"
+            },
+            "content": {
+              "type": "string",
+              "description": "报告正文，包含客户清单、合同明细、回款明细与汇总数值"
+            },
+            "required": [],
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "客户合同与回款记录核对报告",
+          "content": "待填充：依据 unit_2 提取的客户合同明细与回款明细，以及 unit_3 计算的合同总金额、已回款合计、未回款余额与回款比例，按客户分组列出，并注明数据来源文件与金额单位。"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "返回 report_path 与 title 两个字段。",
+          "报告正文包含：客户候选清单、合同明细表、回款明细表、合同总金额/已回款合计/未回款余额/回款比例四项汇总值。",
+          "报告中的汇总数值与 unit_3 计算结果逐项一致，且注明所依据的文件来源。"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:40:37.351823Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 9174,
+    "used_model_calls": 2,
+    "used_tool_calls": 0
+  }
+}

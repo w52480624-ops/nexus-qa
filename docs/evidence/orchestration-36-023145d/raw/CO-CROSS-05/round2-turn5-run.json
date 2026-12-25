@@ -1,0 +1,297 @@
+{
+  "id": "1d41f9ae-5e37-48ef-9c59-33cb9653e9ef",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "18399a8c36cc46ccaaad18ee18e832e2",
+  "source_conversation_id": "4371214b-d31d-4d28-ac6e-2b234b4320b1",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "输出给管理层的简报和待验证项。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；需要逐项核对真实证据并验证成功条件",
+    "signals": [
+      "multi_step",
+      "verification"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "输出给管理层的简报和待验证项。",
+    "confidence": 0.4,
+    "constraints": [],
+    "intent_type": "question",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "交付可核对的结果与证据",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_5",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_5": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:08:36.818022Z",
+  "finished_at": null,
+  "plan": {
+    "id": "8d97dd22-ef4f-4f09-a511-04ff874c3ae8",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "为管理层输出华东区 12 月及全年收入、利润、现金流、应收四线简报（异常订单单独隔离、风险与机会分列），并附待验证项清单。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "已执行的数据读取/检索调用均返回连接或执行失败，工作区与财务数据源当前不可读",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户明确要求：收入、利润、现金流、应收四项全部覆盖",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户明确要求：异常订单单独分析，不并入正常收入",
+          "reference": "fact-3"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户明确要求：风险与机会分开列示",
+          "reference": "fact-4"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户要求输出面向管理层的简报和待验证项",
+          "reference": "fact-5"
+        }
+      ],
+      "risks": [
+        "数据源持续不可用时无法出具简报，需向管理层说明并给出恢复后的交付时间，避免以推断数字代替事实",
+        "若区域口径或含税/不含税口径未确认，收入与利润的同比、达成率会出现系统性偏差",
+        "若异常订单口径放宽或收紧，正常收入基线会显著变化，进而影响同比结论",
+        "年末放宽账期冲量可能导致应收逾期率跳升，若不按 11 月→12 月迁移对账，会漏判真实回款风险"
+      ],
+      "assumptions": [
+        "金额口径默认不含税、已剔除内部关联交易，需在简报中显式声明",
+        "分析主体默认为华东区，报告期为 12 月单月及全年累计",
+        "异常订单默认按三类同时剔除：单据属性（退货/取消/超期/贷项）、客户属性（关联方走单、新客首单）、时间属性（月末最后几个工作日集中下单）",
+        "同比基期为上一年同期，环比基期为 11 月，达成率基期为年度目标"
+      ],
+      "conclusions": [
+        "本轮会话中已授权的只读取数工具均返回失败，尚未取得任何财务数值；任何具体数字都不可输出",
+        "在数据缺失下仍可锁定分析口径：先取数、再隔离异常订单、再算指标、再分列风险机会、最后落盘简报"
+      ],
+      "open_checks": [
+        "确认数据源与工具连接状态，能否读取 12 月及全年累计利润表、现金流量表、资产负债表",
+        "确认金额为含税还是不含税、是否已剔除内部关联交易",
+        "确认“华东区”在数据中的字段口径（区域/大区/办事处）",
+        "确认异常订单判定的具体字段与阈值（如月末集中下单的天数窗口、账期超期天数）",
+        "确认年度目标值与去年同比基期的可用来源"
+      ],
+      "uncertainties": [
+        "区域（华东）与订单明细是否可由现有财务接口按维度拆分，或需从工作区明细文件/SQL 获取，尚未确认",
+        "现有财务接口能否提供应收账龄与客户级逾期字段，会直接决定应收分析深度",
+        "去年同比数据与年度目标值是否在同一数据源可用"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "确认数据源连通性，并一次性取齐 12 月及全年累计的收入利润表、现金流量表、资产负债表（含应收项）、指标口径字典、当前日期，以及工作区可用数据源清单；不可用的数据源需明确记录失败原因。",
+        "risk": "L0",
+        "title": "一次取齐财务事实源",
+        "tools": [
+          "mcp__weknora-remote__get_metric_dictionary",
+          "mcp__weknora-remote__get_income_statement",
+          "mcp__weknora-remote__get_cash_flow_statement",
+          "mcp__weknora-remote__get_balance_sheet",
+          "files_list",
+          "system_now"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_list": {},
+          "system_now": {},
+          "mcp__weknora-remote__get_balance_sheet": {
+            "period": "期末",
+            "required": [],
+            "properties": {}
+          },
+          "mcp__weknora-remote__get_income_statement": {
+            "period": "12月及全年累计",
+            "required": [],
+            "properties": {}
+          },
+          "mcp__weknora-remote__get_metric_dictionary": {},
+          "mcp__weknora-remote__get_cash_flow_statement": {
+            "period": "12月及全年累计",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "已获取 12 月及全年累计的收入利润表关键行项目（营业收入、营业成本、毛利、营业利润、净利润）",
+          "已获取现金流量表经营活动现金流净额",
+          "已获取期末应收账款余额及可用的账龄/逾期字段",
+          "已获取指标口径字典或等价说明，可判定含税与内部交易处理",
+          "工作区可用数据源已列出（含是否有华东区订单明细）",
+          "任一失败调用已记录失败原因，不以推测值替代"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "取出订单级明细，按既定口径识别异常订单并单独归集，输出正常收入基线数据集（正常收入按客户/产品/月度拆分）与异常订单清单（含类型、金额、占比）。",
+        "risk": "L1",
+        "title": "隔离异常订单并建立正常收入基线",
+        "tools": [
+          "files_search",
+          "data_sql_query"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "files_search": {
+            "query": "收入 订单明细 应收账龄",
+            "required": [],
+            "properties": {}
+          },
+          "data_sql_query": {}
+        },
+        "success_criteria": [
+          "异常订单按三类标记完成：单据属性、客户属性、时间属性，并逐笔可追溯",
+          "异常订单金额合计与占本月收入比重已算出",
+          "被剔除后，正常收入的 12 月单月值与全年累计值已确定",
+          "正常收入已按客户与产品拆分，可识别大客户集中度",
+          "异常订单不进入后续同比、环比、毛利率计算，且该口径已显式记录"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "基于已确认事实计算收入、利润、现金流、应收四线指标：12 月单月与全年累计、同比与环比、年度目标达成率、毛利率与费用率变动、经营现金流/净利润比、应收期末余额、逾期率与账龄结构及 11 月→12 月迁移。",
+        "risk": "L0",
+        "title": "计算四线核心指标",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "system_calc": {}
+        },
+        "success_criteria": [
+          "收入：正常收入 12 月值、全年累计值、同比、环比、目标达成率均已给出且计算口径一致",
+          "利润：毛利率及其同比变动、费用率变动已给出",
+          "现金流：经营活动现金流净额及经营现金流/净利润比已计算",
+          "应收：期末余额、逾期率、账龄分布、11 月→12 月逾期率与账龄迁移已给出",
+          "存在显著背离（如利润为正但经营现金流为负）时已定位到应收或存货侧",
+          "全部数值可回溯到 unit_1/unit_2 的原始事实，且均不含异常订单"
+        ]
+      },
+      {
+        "id": "unit_4",
+        "goal": "把 unit_3 的指标结果整理为两组清单：风险（含集中度、回款账龄、利润质量）与机会（含可复制性与对应动作、责任人）；每条标注为“数据直接支持”或“推断”，并标明涉及客户与金额。",
+        "risk": "L1",
+        "title": "风险与机会分列并标注证据强度",
+        "tools": [],
+        "depends_on": [
+          "unit_3"
+        ],
+        "parameters": {},
+        "success_criteria": [
+          "风险与机会分属两个独立清单，不交叉混列",
+          "每条风险至少包含：描述、涉及金额或客户、证据来源、数据支持或推断的标注",
+          "每条机会至少包含：描述、量化依据、建议动作、建议责任人",
+          "未出现无数据支撑的定性判断被当作结论列出",
+          "异常订单相关发现单列，不并入正常经营结论"
+        ]
+      },
+      {
+        "id": "unit_5",
+        "goal": "将口径声明、四线指标、异常订单单独分析、风险与机会分列清单、待验证项写入工作区 Markdown 报告，并返回报告路径。",
+        "risk": "L1",
+        "title": "写入管理层简报与待验证项",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_4"
+        ],
+        "parameters": {
+          "files_write": {}
+        },
+        "skill_inputs": {
+          "title": "华东区12月经营简报（收入·利润·现金流·应收）管理层版与待验证项",
+          "content": "口径声明：主体华东区；期间12月单月及全年累计；金额不含税且已剔除内部关联交易；异常订单按单据属性、客户属性、时间属性三类剔除并单独列示；同比基期为上年同期，环比基期为11月。正文依次包含：四线核心指标（收入、利润、现金流、应收）、异常订单单独分析、风险清单、机会清单、待验证项清单。所有数字标注来源单元，推断项显式标注为推断。"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告已写入工作区 reports/ 目录并返回可访问路径",
+          "报告首部含口径声明：主体、期间、含税与否、内部交易处理、异常订单判定规则、同比环比基期",
+          "报告含异常订单独立章节，明确其不并入正常收入",
+          "风险与机会为两个独立章节",
+          "文末含待验证项清单，覆盖数据源可用性、区域口径、异常订单阈值、目标与同比基期来源",
+          "报告中所有数字均标注来源单元，无未标注的估算值"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:08:36.849951Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 6063,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

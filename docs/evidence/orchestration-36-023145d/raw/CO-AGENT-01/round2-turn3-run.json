@@ -1,0 +1,250 @@
+{
+  "id": "79e0a72e-1b43-4004-b1b1-ac393b251ace",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "d0729db424af4e6fac993beed35cee37",
+  "source_conversation_id": "cc6f32f0-b842-4f1c-9b5c-082389d02bd5",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "找原始数据核实，不要简单投票。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "用户选择按当前描述继续，使用明确假设并验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "找原始数据核实，不要简单投票。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "delegation",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [
+    "请提供或指定要处理的数据/文件及时间范围"
+  ],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_4",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_4": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:35:58.270756Z",
+  "finished_at": null,
+  "plan": {
+    "id": "a09c934e-72dd-4781-839e-577d2c291f39",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "用原始三表与指标字典数据核实两项对立说法：财务“经营现金流正常”与经营分析“应收风险上升”，通过口径还原与比率交叉验证给出可核对的结论，而非简单投票。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "可用工具包含三张原始报表：get_balance_sheet（资产负债表）、get_income_statement（利润表）、get_cash_flow_statement（现金流量表），以及 get_metric_dictionary（指标口径字典）",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用工具包含 get_all_alerts、get_monitor_overview 用于获取已触发的指标告警与总体监控状态",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用算力工具 system_calc 用于精确计算比率；files_write 与 report-writer Skill 用于产出可核对报告",
+          "reference": "fact-3"
+        }
+      ],
+      "risks": [
+        "口径不一致（含税与不含税、票据是否计入应收、合并范围变化）可能造成两边各自正确但结论相反",
+        "仅凭两期数据计算现金流/净利润比会受到营运资本一次性变动干扰",
+        "若工具返回数据缺失或期数不足，趋势结论会失效；需要降级为单期快照并明确标注"
+      ],
+      "assumptions": [
+        "取最近 8 个报告期（或最近 4 期加同比期）即可覆盖应收趋势与现金流趋势，无需更长历史",
+        "三表口径与指标字典中的定义一致，币种与金额单位统一（若不一致，在计算前先做单位归一）",
+        "‘应收账款’以资产负债表科目为准，票据/应收款项融资金额单列，仅在选择严格口径时并入分析"
+      ],
+      "conclusions": [
+        "需要以经营现金流净额、净利润、应收账款余额及营业收入的同口径多期数据为核实基础",
+        "‘现金流正常’与‘应收风险上升’并不互斥：可能同时成立（利润含应收、现金流靠应付/预收支撑），须用现金流/净利润比、应收增速与营收增速差、应收周转天数三项交叉验证"
+      ],
+      "open_checks": [
+        "确认指标字典中‘应收账款’与‘经营活动现金流量净额’的确切定义与季节性调整说明",
+        "确认三表返回的期间范围是否包含上年同期，是否足以计算同比",
+        "确认 get_all_alerts 中是否存在应收/现金流相关阈值告警及其触发时间"
+      ],
+      "uncertainties": [
+        "诊断工具是否按合并口径返回、是否含季度/半年度中间期数据尚不确定，需在取数后核对",
+        "是否存在季节性（如年末回款集中）会影响趋势判读，需要在结论中标注",
+        "应收风险的判断是否应包含坏账准备变化和账龄分布，工具是否提供账龄明细未知"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "一次性获取资产负债表、利润表、现金流量表的最新若干期原始数据，以及指标字典中应收与经营现金流的定义，作为全部计算的唯一数据源。",
+        "risk": "L0",
+        "title": "抓取三表原始数据与指标口径",
+        "tools": [
+          "mcp__weknora-remote__get_balance_sheet",
+          "mcp__weknora-remote__get_income_statement",
+          "mcp__weknora-remote__get_cash_flow_statement",
+          "mcp__weknora-remote__get_metric_dictionary"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "mcp__weknora-remote__get_balance_sheet": {
+            "periods": 8,
+            "required": [],
+            "properties": {}
+          },
+          "mcp__weknora-remote__get_income_statement": {
+            "periods": 8,
+            "required": [],
+            "properties": {}
+          },
+          "mcp__weknora-remote__get_metric_dictionary": {},
+          "mcp__weknora-remote__get_cash_flow_statement": {
+            "periods": 8,
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "三张报表均返回含最新报告期在内、至少覆盖上年同期的多期数值",
+          "返回数据中包含应收账款、营业收入、净利润、经营活动产生的现金流量净额等关键科目",
+          "指标字典中返回应收类与经营活动现金流类指标的定义文本，可据以确认口径",
+          "无重复翻页抓取同一报表"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "获取系统内已触发的应收类与现金流类告警及监控总体状态，作为原始数据的旁证而非决策依据。",
+        "risk": "L0",
+        "title": "抓取应收与现金流相关告警",
+        "tools": [
+          "mcp__weknora-remote__get_all_alerts",
+          "mcp__weknora-remote__get_monitor_overview"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "mcp__weknora-remote__get_all_alerts": {},
+          "mcp__weknora-remote__get_monitor_overview": {}
+        },
+        "success_criteria": [
+          "返回告警列表，并标明是否存在应收账款、现金流相关告警及其触发时间与阈值",
+          "返回监控总览状态，可与 unit_1 的原始数值时点对齐",
+          "明确记录‘无告警’或‘工具无数据’的情况，不用推测补齐"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "基于 unit_1 的原始数值计算经营现金流/净利润、应收账款同比增速与营业收入同比增速差、应收账款周转天数，判断两项说法是否同时成立及各自的成立条件。",
+        "risk": "L0",
+        "title": "计算并交叉验证核心比率",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_1",
+          "unit_2"
+        ],
+        "parameters": {
+          "system_calc": {}
+        },
+        "success_criteria": [
+          "逐期给出经营活动现金流量净额与净利润的比值，并标注正负与趋势",
+          "逐期给出应收账款同比增速与营业收入同比增速之差，并标注扩大或收窄",
+          "给出应收账款周转天数（营业收入口径）及其逐期变化",
+          "明确写出判断：‘现金流正常’在哪些期成立、‘应收风险上升’在哪些期成立，二者是否可同时成立",
+          "所有输出数值均可回溯到 unit_1 返回的原始科目，且不含工具未提供的估算值"
+        ]
+      },
+      {
+        "id": "unit_4",
+        "goal": "把口径说明、原始数值表、比率结果与结论写入工作区报告，形成可核对交付物。",
+        "risk": "L0",
+        "title": "输出核实结论报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_3"
+        ],
+        "parameters": {
+          "files_write": {}
+        },
+        "skill_inputs": {
+          "title": "经营现金流与应收风险口径核实报告",
+          "content": "以 unit_1 三表原始数据与指标字典定义的正文为准：列明取数期间与来源工具、经营现金流净额与净利润对比表、应收账款与营业收入增速对比表、应收账款周转天数序列；分别写明财务‘现金流正常’成立期与条件、经营分析‘应收风险上升’成立期与条件，并列出待验证项（账龄明细、票据口径、季节性与并表范围）。由调用方按实际返回数值填充，不得填入未取得的数字。"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告包含数据来源工具与取数期间说明",
+          "报告包含原始科目数值、计算比率、结论与待验证项四部分",
+          "报告中每个结论都对应到具体期数与具体数值",
+          "报告路径回传可访问"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:36:00.395045Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 7268,
+    "used_model_calls": 2,
+    "used_tool_calls": 0
+  }
+}

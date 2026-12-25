@@ -1,0 +1,68 @@
+{
+  "scenario_id": "CS-SIMPLE-04",
+  "title": "单工具查询",
+  "category": "简单会话对照",
+  "repeat": 2,
+  "user_role": "运维管理员",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_pid": 59474
+  },
+  "started_at": "2026-12-25T04:51:14.628996+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "查一下当前服务器健康状态，告诉我最需要关注的一台。",
+      "user_message_id": "57e38da7-985c-4e9f-ab53-273db47f6545",
+      "reply_message_id": "890cb15e-d69c-4b88-af9d-036b9d69de6e",
+      "turn_id": "890cb15e-d69c-4b88-af9d-036b9d69de6e",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 3595,
+      "completion_tokens": 723,
+      "tool_calls": [],
+      "assistant_text": "我只调用了一次单机指标接口，返回结果太长、被截断了 —— 完整能看到的只有一台机器 `目标实例`（采样时间 2026-12-25 12:50）。所以严格说，**我做不出“哪台最该关注”的横向比较**，后面会说明怎么补。\n\n这台机器目前的读数：\n\n| 指标 | 数值 | 判断 |\n|---|---|---|\n| CPU 使用率 | 21.7%（Agent 占 15.4%） | 正常 |\n| 连接数使用率 | 3.2% | 很低 |\n| 磁盘使用率 | 58%（已用约 346 GB / 634 GB） | 正常，但绝对量最大 |\n| 磁盘 IOPS / 带宽使用率 | 0.002% / 0.011% | 基本空闲 |\n| 磁盘余量 | 287.8 GB | 够用 |\n\n**单看这台，它是健康的**，没有任何一项接近告警线。唯一值得留意的不是当前值，而是磁盘：58% 已用、余量 288 GB，是这台机器上唯一会随时间单调上升、且需要提前打算的资源。\n\n两点需要你知道的问题：\n1. **口径对不上**：`disk_usage` 报 58%，但用 free/total 反算是 54.6%。两个指标的采样时刻差了几十秒、或统计的不是同一个挂载点，别把 58% 当精确值用。要做容量规划的话，建议以实际挂载点为准。\n2. **样本只有一台**，`quality_status` 都是 NORMAL，但一次瞬时快照看不出趋势，也看不出抖动。CPU 21.7% 是\"此刻\"的数，不代表没有尖峰。\n\n下一步你定：再拉一次，把另外几台也取出来做横向对比（这样\"最该关注的一台\"才有依据）；或者只盯这台，我建议看它磁盘近 7 天的增长斜率。",
+      "assistant_len": 716,
+      "run": null,
+      "elapsed_s": 8.8,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "9233",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-04-r2-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "服务器健康只读 MCP 工具/数据"
+    ],
+    "permission": [
+      "管理员只读监控权限"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "8b7090e0-85b1-4658-8832-042c520353f4",
+  "conversation_created_at": null
+}

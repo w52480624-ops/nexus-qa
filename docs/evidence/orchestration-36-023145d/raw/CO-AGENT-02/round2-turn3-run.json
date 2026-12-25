@@ -1,0 +1,242 @@
+{
+  "id": "7f754bfc-2b58-43fa-9d5f-401608f5e504",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "f312795f6a8e4d92939a9ef0c7527a28",
+  "source_conversation_id": "8dae901e-b4b7-4288-aa22-5dd7c45883cb",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "如果两边都有道理，给出分阶段方案。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；涉及跨系统/多来源汇总",
+    "signals": [
+      "multi_step",
+      "cross_system"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "如果两边都有道理，给出分阶段方案。",
+    "confidence": 0.7999999999999999,
+    "constraints": [],
+    "intent_type": "deliverable",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "交付可核对的结果与证据",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_3",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_3": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:37:18.621911Z",
+  "finished_at": null,
+  "plan": {
+    "id": "4db64674-7ea7-4ef7-b198-0b1f43726c9a",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "在销售主张继续赊销、风控主张风险过高的分歧下，基于该客户的逾期记录、账龄和订单金额产出可执行的分阶段赊销方案（含触发条件、额度与账期约束、责任归属），并写入工作区报告。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "销售主张该客户可以继续赊销，风控认为风险过高，双方都有一定道理。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "赊销的收益归销售、坏账损失归公司，存在责任与决策权错配。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "评估赊销质量的最小数据集为：逾期记录、账龄分布（0-30/31-60/61-90/90+）、订单金额与账期。",
+          "reference": "fact-3"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "当前未获取到该客户的应收明细、账龄分布与订单金额数据；上一轮已说明无法直接读取账务数据源。",
+          "reference": "fact-4"
+        }
+      ],
+      "risks": [
+        "在缺乏回款数据的情况下直接批准赊销，可能放大已有逾期敞口。",
+        "直接否决可能损失真实可回款订单，并引发销售与风控长期对立。",
+        "分阶段方案若未设硬的自动停货触发点，会退化为无限期试用。",
+        "销售承担回款责任但未与考核挂钩，机制难以持续。"
+      ],
+      "assumptions": [
+        "该客户在系统内存在应收明细或销售台账可供检索；若不存在，则方案以条件式条款交付，由销售与风控补充数据后套用。",
+        "可用该客户近12个月销售额与毛利估算毛利覆盖比；若无毛利数据，以行业常见毛利率15%-25%区间做敏感性判断。",
+        "订单金额指本次申请的赊销金额，账期以天计。"
+      ],
+      "conclusions": [
+        "分歧的实质是决策依据缺失而非立场对立：赊销决策权在销售、坏账成本由公司承担，应转为按指标与触发条件的授权机制。",
+        "建议分四阶段：阶段0（本单）现有额度内小额短账期+预付30%-50%+分批发货；阶段1（30-60天）以硬指标观察，超期即停货；阶段2（60-90天）按期回款则恢复/上调额度，逾期则冻结转催收；阶段3长期将额度上限与客户年毛利覆盖比、回款周期挂钩纳入常规政策。",
+        "额度设计原则：新增敞口不超过该客户年毛利×可调系数，账期不得短于其历史平均实际回款周期以外的乐观假设。",
+        "需先有数据再落数字：无逾期与账龄数据时只能给出条件式方案，不能给出具体额度。"
+      ],
+      "open_checks": [
+        "检索工作区是否存在该客户的应收台账/销售台账文件及其字段（开票日、到期日、实收日、金额、账期）。",
+        "核对账龄分布中90天以上余额占比，判断是否已触发冻结条件。",
+        "核对本次申请赊销金额占该客户全年毛利的比例。",
+        "核对申请账期与该客户历史平均实际回款周期的差额。"
+      ],
+      "uncertainties": [
+        "客户历史逾期次数、最长逾期天数未知。",
+        "各账龄段余额占比未知，无法判断存量敞口是否已实质恶化。",
+        "客户历史平均实际回款周期未知，无法判断申请账期是否现实。",
+        "本次申请金额与账期未知，无法计算敞口与毛利覆盖比的具体数值。",
+        "客户是否有下游订单或担保等增信措施未知。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "在工作区检索并读取该客户的应收明细与订单台账，取齐逾期记录（开票日/到期日/实收日）、账龄各段余额、本次申请赊销金额与账期、近12个月销售额与毛利六个字段。",
+        "risk": "L1",
+        "title": "取齐客户应收与订单数据",
+        "tools": [
+          "files_search",
+          "files_list",
+          "data_csv_preview",
+          "data_excel_preview"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_search": {
+            "query": "应收 账龄 客户 台账",
+            "required": [],
+            "properties": {}
+          },
+          "data_csv_preview": {
+            "rows": 50,
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "确认是否找到该客户应收明细文件并给出路径或明确结论为不存在",
+          "提取到至少包含开票日、到期日、实收日、金额的字段清单",
+          "提取到本次申请赊销金额与账期两个数值",
+          "若无毛利数据，明确标记为缺失而不臆造"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "基于已取齐的事实计算：历史逾期次数与最长逾期天数、各账龄段余额及90天以上占比、新增赊销后总敞口、总敞口占该客户年毛利的覆盖比、申请账期与历史平均实际回款周期的差额，并据此给出三项可核对的阈值。",
+        "risk": "L1",
+        "title": "计算敞口与毛利覆盖比",
+        "tools": [
+          "system_calc",
+          "data_csv_preview"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "expression": "敞口/毛利 覆盖比与账期差额计算",
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "输出逾期次数、最长逾期天数两个数值",
+          "输出账龄四段余额与90天以上占比",
+          "输出总敞口与年毛利覆盖比的具体数值或明确的区间假设",
+          "输出申请账期减历史平均实际回款周期的天数差",
+          "三项阈值（额度上限、账期上限、停货触发点）均有具体数值"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "把评估结果与四阶段方案（阶段0本单约束、阶段1观察期硬指标、阶段2放行或冻结、阶段3纳入常规政策）写入工作区Markdown报告，明确每阶段的触发条件、额度与账期、决策与责任归属。",
+        "risk": "L0",
+        "title": "输出分阶段赊销方案报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "files_write": {
+            "path": "reports/客户赊销分阶段方案.md",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "客户赊销分阶段方案",
+          "content": "依据逾期记录、账龄分布与订单金额的分阶段赊销方案（阶段0-3、触发条件、额度与账期约束、决策与责任归属）"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告文件已生成并返回可核对路径",
+          "报告包含四个阶段及每阶段的触发条件、额度上限、账期、责任归属",
+          "报告中所有数值均引用unit_2的计算结果，缺失数据处标注为假设",
+          "报告明确最终拍板人为业务负责人，销售承担回款责任"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:37:18.648795Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 4288,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

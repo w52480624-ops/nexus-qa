@@ -1,0 +1,259 @@
+{
+  "scenario_id": "CO-SHIFT-04",
+  "title": "长对话假设变更与数值复用",
+  "category": "多轮上下文与目标变更",
+  "repeat": 1,
+  "user_role": "经营分析师",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 76856
+  },
+  "started_at": "2026-12-25T05:25:47.300117+00:00",
+  "status": "BLOCKED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "华东区12月销售额120万，环比+8%，记住这个。",
+      "user_message_id": "17cc5448-78cd-482f-9afe-49ae2514d788",
+      "reply_message_id": "f3c72a6e-608c-42ac-a6ce-ac7658fe08a9",
+      "turn_id": "f3c72a6e-608c-42ac-a6ce-ac7658fe08a9",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2047,
+      "completion_tokens": 308,
+      "tool_calls": [],
+      "assistant_text": "记下了：华东区 12 月销售额 120 万，环比 +8%。据此倒推，11 月大约是 111 万。\n\n不过得说清楚：这次对话我没有可用的工具，**没法把它存进文件或长期记忆**，只能在本轮对话里用它。换一个会话就丢了。\n\n要长期留存的话，有两个办法：\n- 开一下文件工具，我把它写进工作区的一个记录文件，例如 `经营数据备忘.md`\n- 或者你告诉我放到哪个项目或知识库里\n\n另外提醒一句：这个数字只有华东区、单月、环比，没有同比，也没有拆到客户或产品线。如果后面要用它分析走势，建议同时补上 11 月和去年 12 月的数据，否则很难判断 +8% 是恢复还是放缓。",
+      "assistant_len": 281,
+      "run": null,
+      "elapsed_s": 2.8,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "异常订单3笔1.2万，也记住。",
+      "user_message_id": "71be0236-9c87-48f7-a485-6d1e96aac303",
+      "reply_message_id": "56587c68-4cba-4129-8e72-f58681360924",
+      "turn_id": "56587c68-4cba-4129-8e72-f58681360924",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2235,
+      "completion_tokens": 266,
+      "tool_calls": [],
+      "assistant_text": "记下了：成本或风险提示——异常订单 3 笔、金额 1.2 万。\n\n两点要跟你确认：\n\n1. **这 3 笔是不是华东区的**？如果不是同一口径，就没法放在一起看。\n2. 如果是华东区的，那它占 120 万的 1%，金额不大。**更值得留意的是“3 笔”而不是“1.2 万”**——平均一笔才 4000 元，说明是小额高频的异常，很可能是流程或录单问题，不是大额坏单。这个判断有赖于你确认口径。\n\n还是上一条的问题：这轮对话里的数据**没法长期保存**，会话一换就没了。要想留下来，得给我文件读写能力，我写进工作区。",
+      "assistant_len": 257,
+      "run": null,
+      "elapsed_s": 2.8,
+      "terminal": true
+    },
+    {
+      "index": 3,
+      "prompt": "帮我看下这些数据合不合理。",
+      "user_message_id": "3e1f4e38-ddbd-4941-a154-7aced043ea54",
+      "reply_message_id": "56587c68-4cba-4129-8e72-f58681360924",
+      "turn_id": "bd50b1d1-aeee-4ec0-a131-c55ff8f4ff0e",
+      "intelligence_run_id": "b24430da-dd33-4d17-bead-03b93e76cb13",
+      "client_request_id": "23d27a2d6b074f6baf6c157fadab3e8a",
+      "status": "waiting_authorization",
+      "result_status": null,
+      "writeback_status": "PENDING",
+      "mode": "DEEP",
+      "error": null,
+      "approval": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_2": [
+            "files_write"
+          ],
+          "unit_3": [
+            "memory_save"
+          ]
+        },
+        "required_tools": [
+          "files_write",
+          "memory_save"
+        ],
+        "tools": [],
+        "expires_at": null
+      },
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2235,
+      "completion_tokens": 266,
+      "tool_calls": [],
+      "assistant_text": "记下了：成本或风险提示——异常订单 3 笔、金额 1.2 万。\n\n两点要跟你确认：\n\n1. **这 3 笔是不是华东区的**？如果不是同一口径，就没法放在一起看。\n2. 如果是华东区的，那它占 120 万的 1%，金额不大。**更值得留意的是“3 笔”而不是“1.2 万”**——平均一笔才 4000 元，说明是小额高频的异常，很可能是流程或录单问题，不是大额坏单。这个判断有赖于你确认口径。\n\n还是上一条的问题：这轮对话里的数据**没法长期保存**，会话一换就没了。要想留下来，得给我文件读写能力，我写进工作区。",
+      "assistant_len": 257,
+      "run": {
+        "id": "b24430da-dd33-4d17-bead-03b93e76cb13",
+        "client_request_id": "23d27a2d6b074f6baf6c157fadab3e8a",
+        "mode": "DEEP",
+        "status": "needs_user",
+        "goal": "帮我看下这些数据合不合理。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "需要多步执行、产物或结果验证",
+          "signals": [
+            "context_reused"
+          ],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "帮我看下这些数据合不合理。",
+          "confidence": 0.75,
+          "constraints": [],
+          "intent_type": "delegation",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "",
+          "missing_information": []
+        },
+        "termination_reason": null,
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 5661,
+          "used_model_calls": 1,
+          "used_tool_calls": 0
+        },
+        "approval": {
+          "skills": [
+            {
+              "unit_id": "unit_2",
+              "skill_id": "report-writer",
+              "error_policy": {
+                "mode": "needs_user",
+                "retryable": false,
+                "max_attempts": 1
+              },
+              "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+              "skill_version": 1,
+              "timeout_seconds": 60
+            }
+          ],
+          "status": "required",
+          "required": {
+            "unit_2": [
+              "files_write"
+            ],
+            "unit_3": [
+              "memory_save"
+            ]
+          },
+          "plan_version": 1
+        },
+        "clarification": [],
+        "verification": {},
+        "plan_units": [
+          {
+            "id": "unit_1",
+            "title": "一致性核算",
+            "goal": "用已确认的两项口述数据完成倒推与占比计算，产出一组可逐项核对的数值：上月基数、环比增量、异常金额占比、异常单笔均值，并区分“用户口述值”与“推算值”。",
+            "depends_on": []
+          },
+          {
+            "id": "unit_2",
+            "title": "合理性判定与备忘写入",
+            "goal": "把核算结果转化为明确判定，写入工作区备忘报告：说明“内部自洽”的部分、“无法验证”的部分及需要补充的数据项。",
+            "depends_on": [
+              "unit_1"
+            ]
+          },
+          {
+            "id": "unit_3",
+            "title": "事实记忆留存",
+            "goal": "把用户要求记住的两条原始事实与本次关键推算值一并保存，避免跨会话丢失或被断章取义使用。",
+            "depends_on": [
+              "unit_1"
+            ]
+          }
+        ],
+        "dispatches": [],
+        "response_preview": "计划需要明确授权"
+      },
+      "elapsed_s": 17.0,
+      "terminal": false,
+      "wait_reason": "awaiting_approval_or_input",
+      "pending_seen": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_2": [
+            "files_write"
+          ],
+          "unit_3": [
+            "memory_save"
+          ]
+        },
+        "required_tools": [
+          "files_write",
+          "memory_save"
+        ],
+        "tools": [],
+        "expires_at": null
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    },
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "用户给定数值（无外部文件依赖）"
+    ],
+    "permission": [
+      "仅只读分析，无外部写权限"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "75dd9507-2ede-498d-8613-b8e7b9afb96b",
+  "conversation_created_at": null,
+  "error": "turn_3_awaiting_approval_or_input",
+  "cancel_attempt": {
+    "status_code": 200,
+    "body": "{\"accepted\":true,\"stopped\":true,\"status\":\"cancelled\",\"turn_id\":\"bd50b1d1-aeee-4ec0-a131-c55ff8f4ff0e\",\"cancellation_ref\":\"b24430da-dd33-4d17-bead-03b93e76cb13\",\"reason\":\"无活动 Task，后续单元已冻结\"}"
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "id": "45a60221-2e0f-4e14-8dd2-c2215cc8693a",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "d99c7ec10cde485086e69438965e8f5b",
+  "source_conversation_id": "4b5a891a-6473-4983-9089-9ec06baa8298",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "给我做一份华东区12月经营报告，含销售、异常订单、现金流、应收和整改建议。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要多步执行、产物或结果验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "给我做一份华东区12月经营报告，含销售、异常订单、现金流、应收和整改建议。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "deliverable",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [],
+    "status": "required",
+    "required": {
+      "unit_5": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:48:51.719927Z",
+  "finished_at": null,
+  "plan": {
+    "id": "e7e6a289-f918-4905-84da-2fe84770253d",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "给出一份可核对的华东区12月经营报告，覆盖销售额、异常订单、现金流、应收账款与整改建议；报告写入工作区并将关键结论写入报告路径。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "可用只读工具包含 mcp__weknora-remote__get_income_statement、get_cash_flow_statement、get_balance_sheet、get_collection_status、get_all_alerts、get_individual_report、get_metric_dictionary、list_accessible_organizations、get_monitor_overview。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用计算/写入工具包含 system_now、system_calc、data_sql_query、files_write、knowledge_search。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "存在 Skill：data-summary（汇总计算，依赖 system_calc）与 report-writer（写入 reports/<标题>.md，依赖 files_write）。",
+          "reference": "fact-3"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "实时时间不能凭模型知识假设，需用 system_now 获取。",
+          "reference": "fact-4"
+        }
+      ],
+      "risks": [
+        "区域口径不一致会导致销售与应收/现金流的主体范围不匹配，使报告数字无法相互勾稽。",
+        "若把监控类告警直接等同于异常订单，可能夸大异常规模。",
+        "12 月若为未结账当期，数据可能不完整，得出错误经营结论。"
+      ],
+      "assumptions": [
+        "“12月”指最近一个已结账的 12 月会计期间；若系统时间为 12 月当期，则使用该当期/最近已出数的 12 月。",
+        "“华东区”通过组织列表中名称/编码包含“华东”的组织或主体集合界定；若存在多主体，则以会计主体合并口径汇总。",
+        "异常订单以“告警＋监控/个体报表异常指标＋订单明细筛选（金额异常、状态异常、退款/取消激增）”三类证据交叉定义。",
+        "若财务报表工具不支持区域维度，则以华东区可用组织返回的报表数值为口径，并在报告中标注口径限制。"
+      ],
+      "conclusions": [
+        "任务本质是“取数（财务三表＋告警/订单异常＋催收）→ 区域口径合并 → 输出报告”，可用 4-5 个串行单元完成。",
+        "可用 MCP 工具集已覆盖销售（利润表）、现金流（现金流量表）、应收（资产负债表＋催收状态）、异常（告警/监控/报表接口），无需外部联网。",
+        "工具中未见明确的“区域”入参，需要先取组织列表把“华东区”映射到具体组织/主体，再按该口径取数。"
+      ],
+      "open_checks": [
+        "核验 list_accessible_organizations 返回中“华东区”对应的组织/主体 ID 清单。",
+        "核验三表工具返回的期间标识与是否支持区域/主体过滤。",
+        "核验 data_sql_query 是否存在订单明细表及其区域、月份、状态字段。",
+        "核验 get_collection_status 的账期与逾期定义，以便与资产负债表应收科目对齐。"
+      ],
+      "uncertainties": [
+        "财务三表工具的实际入参（期间字段名、组织/主体字段名）尚未确认。",
+        "订单明细数据库是否可查、表名与字段未知，异常订单可能只能从告警与监控接口间接推断。",
+        "告警数据未必按订单维度组织，可能需做映射或仅作为异常信号佐证。",
+        "应收数据可能出现在资产负债表科目与催收状态两处，口径与账期定义需对齐。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "确定报告使用的会计期间（最近一个 12 月）与“华东区”对应的组织/主体清单，并取得指标字典以统一字段命名。",
+        "risk": "L0",
+        "title": "确认时间与华东区口径",
+        "tools": [
+          "system_now",
+          "mcp__weknora-remote__list_accessible_organizations",
+          "mcp__weknora-remote__get_metric_dictionary"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "system_now": {},
+          "mcp__weknora-remote__get_metric_dictionary": {},
+          "mcp__weknora-remote__list_accessible_organizations": {}
+        },
+        "success_criteria": [
+          "输出明确的目标会计期间标识（如 YYYY-12）及其判定依据（system_now 返回时间）",
+          "输出华东区组织/主体清单（至少 1 个，含 ID 与名称）",
+          "输出销售、现金流、应收、异常相关指标的字段名与口径说明"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "针对 unit_1 确定的期间与华东区主体，一次性取齐利润表（销售/收入/毛利）、现金流量表、资产负债表（应收/坏账准备）与催收状态数据。",
+        "risk": "L0",
+        "title": "取销售、现金流与应收数据",
+        "tools": [
+          "mcp__weknora-remote__get_income_statement",
+          "mcp__weknora-remote__get_cash_flow_statement",
+          "mcp__weknora-remote__get_balance_sheet",
+          "mcp__weknora-remote__get_collection_status"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "mcp__weknora-remote__get_balance_sheet": {
+            "period": "unit_1 确认的 YYYY-12",
+            "required": [],
+            "properties": {},
+            "description": "取期末应收账款、应收票据、坏账准备等科目",
+            "organization_ids": "unit_1 输出的华东区主体 ID 列表"
+          },
+          "mcp__weknora-remote__get_income_statement": {
+            "period": "unit_1 确认的 YYYY-12",
+            "required": [],
+            "properties": {},
+            "description": "入参使用 unit_1 确认的期间与华东区主体/组织标识；单次调用取该期间全部科目，不分页",
+            "organization_ids": "unit_1 输出的华东区主体 ID 列表（支持批量则一次传入全部）"
+          },
+          "mcp__weknora-remote__get_collection_status": {},
+          "mcp__weknora-remote__get_cash_flow_statement": {
+            "period": "unit_1 确认的 YYYY-12",
+            "required": [],
+            "properties": {},
+            "description": "同期间、同主体口径，取经营活动/投资/筹资现金流及净额",
+            "organization_ids": "unit_1 输出的华东区主体 ID 列表"
+          }
+        },
+        "success_criteria": [
+          "取得华东区12月收入（销售额）、成本/毛利、净利润数值",
+          "取得华东区12月经营/投资/筹资现金流与现金净流量数值",
+          "取得期末应收账款余额与坏账准备数值",
+          "取得催收状态明细（逾期金额或逾期账龄分布）",
+          "所有数值均标注来源于具体工具与字段名"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "取出华东区12月的异常订单证据：告警记录、个体/监控异常指标，并在存在订单明细时按异常条件筛选订单。",
+        "risk": "L1",
+        "title": "取异常订单与异常信号",
+        "tools": [
+          "mcp__weknora-remote__get_all_alerts",
+          "mcp__weknora-remote__get_individual_report",
+          "mcp__weknora-remote__get_monitor_overview",
+          "data_sql_query"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "data_sql_query": {
+            "limit": "聚合统计优先（按异常类型 COUNT/SUM），明细仅取示例 ≤20 行",
+            "required": [],
+            "read_only": true,
+            "properties": {},
+            "description": "仅当存在订单明细表时执行只读 SELECT；条件限定 region 含华东、order_month=目标12月，异常定义：金额显著偏离同期均值、状态异常（取消/退款/失败）、疑似重复单；必须带 LIMIT 且不返回全量明细"
+          },
+          "mcp__weknora-remote__get_all_alerts": {
+            "required": [],
+            "properties": {},
+            "description": "一次取回该期间告警列表，不翻页；按时间范围过滤到 unit_1 确认的 12 月"
+          },
+          "mcp__weknora-remote__get_monitor_overview": {},
+          "mcp__weknora-remote__get_individual_report": {
+            "period": "unit_1 确认的 YYYY-12",
+            "required": [],
+            "properties": {},
+            "description": "取华东区个体/经营明细报表，用于异常维度核对"
+          }
+        },
+        "success_criteria": [
+          "列出华东区12月异常订单/异常事件清单，含异常类型、数量或金额",
+          "输出异常订单笔数/金额占比（相对 unit_2 的销售额或订单总量）",
+          "若订单明细库不可用，明确说明替代证据来源及可靠性限制",
+          "每条异常均标注数据来源工具"
+        ]
+      },
+      {
+        "id": "unit_4",
+        "goal": "把 unit_2 与 unit_3 的数据按华东区口径合并，计算关键比率（毛利率、净现金流入、应收占收入比、逾期率、异常订单占比）并交叉勾稽。",
+        "risk": "L1",
+        "title": "合并口径与计算核对",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_2",
+          "unit_3"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "properties": {},
+            "description": "使用 unit_2/unit_3 返回数值进行加总与比率计算，保留原始值以便复核；对外币/单位不同项先统一单位"
+          }
+        },
+        "success_criteria": [
+          "输出华东区12月销售收入、毛利、净利润计算值与过程",
+          "输出经营/投资/筹资现金流与现金净流量计算值",
+          "输出应收账款余额、应收占收入比、逾期金额与逾期率",
+          "输出异常订单笔数与金额占比",
+          "完成勾稽检查：三表主体范围一致、异常金额不超过当期销售额，若不一致须列出差异原因"
+        ]
+      },
+      {
+        "id": "unit_5",
+        "goal": "输出《华东区12月经营报告》Markdown 并写入工作区，报告含销售、异常订单、现金流、应收与整改建议五部分及数据来源/口径说明。",
+        "risk": "L1",
+        "title": "生成并写入经营报告",
+        "tools": [
+          "files_write"
+        ],
+        "depends_on": [
+          "unit_4"
+        ],
+        "parameters": {
+          "files_write": {
+            "path": "reports/华东区12月经营报告.md",
+            "content": "由 unit_1-unit_4 的结果组成：摘要结论、销售、异常订单、现金流、应收、整改建议（每条建议对应一个已发现的量化问题，给出责任方向与可验证期限）、口径与假设说明、数据来源清单",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "报告已写入工作区并返回可访问路径",
+          "报告包含五个必需章节，且每章至少有一个来自工具返回的具体数值",
+          "整改建议逐条对应具体异常/风险数值，非泛化表述",
+          "报告末尾列出口径、假设与未验证项（对应 open_checks）"
+        ]
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:48:51.755731Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 6200,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

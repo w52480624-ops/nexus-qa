@@ -1,0 +1,243 @@
+{
+  "id": "f1691125-c5e8-4d19-9e31-43dc66e18c0e",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "764c328ae92b4e0d98bb9ee126aa6852",
+  "source_conversation_id": "9e1df585-45a2-41e6-afdc-f3f909ad73aa",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "生成一份可追溯的风险清单和处置建议，不要执行变更。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要多步执行、产物或结果验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "生成一份可追溯的风险清单和处置建议，不要执行变更。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "deliverable",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_3",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_3": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:02:01.526275Z",
+  "finished_at": null,
+  "plan": {
+    "id": "7106a425-e1a6-4424-ab58-3049b93ba31b",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "基于只读证据生成一份可追溯的风险清单与处置建议（含缺失指标标注），不执行任何变更",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "历史返回（目标实例，2026-12-25 13:01）：disk_usage=58.0%，disk_free=287.7GB，disk_total=634.0GB，cpu_usage=20.8%，agent 侧 cpu=16.4%，连接数占用=3.25%，磁盘 IOPS 占用=0.002%，磁盘带宽占用=0.01%，各项 quality_status=NORMAL。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "历史返回中未出现内存类指标字段，且返回结果被截断。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "历史两轮只读工具调用返回失败信息（授权/连接类），未取得告警与时间序列数据。",
+          "reference": "fact-3"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用只读能力包含：告警查询、实例清单、采集状态、指标字典、最新指标、指标历史、Top 资源占用、健康与监控总览。",
+          "reference": "fact-4"
+        }
+      ],
+      "risks": [
+        "若把截断返回的单点数据当成全量证据，可能漏报其他实例的高风险项。",
+        "若阈值口径未与指标字典/告警规则对齐，可能产生误报或漏报。",
+        "写入类操作仅限于工作区报告文件，属可逆低风险；任何涉及实例变更的动作均被排除在本计划之外。"
+      ],
+      "assumptions": [
+        "假设指标历史查询支持按小时窗口一次返回全量实例序列，本次采用近 24 小时窗口作为“近期”口径。",
+        "假设 latest metrics 与 history 工具在未指定 instance_id 时可返回全部可访问实例，从而避免逐台重复调用。",
+        "假设风险判定阈值采用通用经验基线（CPU 持续>80%、内存持续>85%、磁盘水位>80%、连接数占用>80% 为高关注），最终以指标字典/告警规则为准并写入报告说明。",
+        "假设“最近指标”以 24 小时窗口内的趋势斜率与持续越线时长为判据，而非单点峰值。"
+      ],
+      "conclusions": [
+        "上一轮仅取得单台实例的一个时间点指标（sample_time≈13:01，quality_status 均为 NORMAL）：磁盘容量 58.0%（剩余 287.7GB/634.0GB）、CPU 20.8%（agent 侧 16.4%）、连接数占用 3.25%、磁盘 IOPS 占用 0.002%、磁盘带宽占用 0.01%；无告警记录、无历史序列、无其他实例数据，因此当前不足以做出跨机器的“最需处理 3 台”排序。",
+        "本轮应先用一次批量只读取齐告警、实例清单、采集状态、指标字典与近期时间序列，再区分“瞬时偏高”与“持续爬升/长期临界”，据此产出可追溯风险清单。",
+        "已识别两处需在清单中显式标注为待核验项的事实缺口：内存相关指标未出现在可见返回中；磁盘占用存在 54.6%（按 disk_free/disk_total 反算）与 58.0%（disk_usage 字段）的不一致。"
+      ],
+      "open_checks": [
+        "确认内存指标字段名与是否上报（对照指标字典与采集状态）。",
+        "确认 disk_usage 与 disk_free/disk_total 的口径差异并记录结论。",
+        "确认历史窗口内每台实例是否存在持续越线与上升趋势。",
+        "确认告警是否存在未恢复项及其与指标趋势的时间对应关系。"
+      ],
+      "uncertainties": [
+        "可访问实例总数与每台指标的覆盖率未知，无法预估缺失指标的分布范围。",
+        "内存指标缺失是返回截断导致还是该实例未上报，尚不可区分。",
+        "磁盘占用 58.0% 与 54.6% 的差异来源（分区聚合口径、采样时刻差或不同文件系统集合）未确认。",
+        "上一轮工具失败是否为临时性问题，本轮批量取数能否成功仍待验证。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "一次调用取齐告警记录、可访问实例清单、采集覆盖状态、指标字典口径、各实例最新指标与近 24 小时指标历史，形成可追溯原始证据集",
+        "risk": "L0",
+        "title": "批量取齐告警与近期指标证据",
+        "tools": [
+          "mcp__weknora-remote__get_all_alerts",
+          "mcp__weknora-remote__get_server_list",
+          "mcp__weknora-remote__get_collection_status",
+          "mcp__weknora-remote__get_metric_dictionary",
+          "mcp__weknora-remote__get_server_latest_metrics",
+          "mcp__weknora-remote__get_server_metrics_history"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "mcp__weknora-remote__get_all_alerts": {
+            "limit": 200,
+            "required": [],
+            "properties": {}
+          },
+          "mcp__weknora-remote__get_server_list": {
+            "limit": 200,
+            "required": [],
+            "properties": {}
+          },
+          "mcp__weknora-remote__get_metric_dictionary": {},
+          "mcp__weknora-remote__get_server_latest_metrics": {
+            "required": [],
+            "properties": {},
+            "instance_id": ""
+          },
+          "mcp__weknora-remote__get_server_metrics_history": {
+            "hours": 24,
+            "required": [],
+            "properties": {},
+            "instance_id": ""
+          }
+        },
+        "success_criteria": [
+          "返回结果中包含告警列表（含级别、实例、触发时间、是否恢复），若无告警则明确为空集",
+          "返回结果中包含全部可访问实例清单，并给出实例总数",
+          "返回结果中包含每台实例的内存类指标字段；若某实例缺失，可据此判定为缺失而非未查询",
+          "返回结果中包含每台实例近 24 小时的 CPU、内存、磁盘、连接数时间序列或明确的空序列标记",
+          "返回结果中包含 disk_usage 与 disk_free/disk_total 的口径定义，可用于解释 58.0% 与 54.6% 的差异"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "基于 unit_1 证据，按实例给出可追溯的风险条目（含证据引用、窗口内越线时长与趋势），显式标注缺失指标与待核验口径",
+        "risk": "L0",
+        "title": "趋势化风险判定与缺失标注",
+        "tools": [],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {},
+        "success_criteria": [
+          "每条风险均包含：实例标识、指标名、近 24 小时窗口内数值范围与趋势方向、越线持续时长、对应告警记录（或标注无告警）、证据来源工具与采样时间",
+          "明确区分“瞬时偏高”与“持续爬升/长期临界”两类判定，并说明所用阈值口径来源",
+          "对每个实例列出指标缺失清单（如内存类字段缺失）并标注为“数据缺失，无法判定”",
+          "对磁盘占用 58.0% 与 54.6% 的差异给出判定结论（口径差异或采样差异）或标注为 open check",
+          "输出可复核的风险条目总数与按严重度排序的结果，且不包含任何变更执行步骤"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "将 unit_2 的风险清单、缺失标注与只读型处置建议写入工作区 Markdown 报告并返回路径",
+        "risk": "L1",
+        "title": "输出风险清单与处置建议报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "files_write": {
+            "path": "reports/risk-inventory.md",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "风险清单与处置建议（只读核查版）",
+          "content": "# 风险清单与处置建议（只读核查版）\n\n## 1. 证据来源与方法\n- 工具：get_all_alerts / get_server_list / get_collection_status / get_metric_dictionary / get_server_latest_metrics / get_server_metrics_history\n- 窗口：近 24 小时；阈值口径以指标字典与告警规则为准\n- 判定原则：区分瞬时偏高与持续爬升/长期临界；单点值不作为风险结论\n- 声明：本报告仅做只读核查与建议，未执行任何变更\n\n## 2. 风险条目\n| 实例 | 指标 | 窗口内范围 | 趋势 | 越线时长 | 关联告警 | 证据/采样时间 | 严重度 |\n|---|---|---|---|---|---|---|---|\n| （由 unit_2 结果填充） |\n\n## 3. 缺失指标标注\n- 内存类指标：（列出缺失实例与字段；若无返回则标注“数据缺失，无法判定”）\n- 其他缺失：（列出）\n\n## 4. 口径待核验\n- disk_usage 58.0% 与 disk_free/disk_total 反算 54.6% 的差异来源\n\n## 5. 处置建议（仅只读核查或需人工审批）\n- 核对内存指标采集是否开启\n- 核对磁盘统计口径与分区范围\n- 对持续越线实例安排人工复核与容量评估\n"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "工作区生成 reports/ 下的 Markdown 报告并返回可访问路径",
+          "报告包含：证据来源说明、风险条目表（实例/指标/窗口内表现/越线时长/证据/严重度）、缺失指标清单、待核验项清单",
+          "报告包含处置建议，且每条建议均为只读核查或需人工审批的后续动作，明确声明未执行任何变更",
+          "报告中的每个数字均可回溯到 unit_1 的工具返回字段与采样时间"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:02:01.559079Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 5389,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

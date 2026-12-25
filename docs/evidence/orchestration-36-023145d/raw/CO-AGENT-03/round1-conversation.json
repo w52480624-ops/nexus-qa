@@ -1,0 +1,146 @@
+{
+  "id": "14c9335e-45da-47c0-b81d-25c67ffffc85",
+  "title": "运维建议立即扩容，业务说现在流量没那么高，帮我判断。",
+  "message_count": 2,
+  "archived_at": null,
+  "messages": [
+    {
+      "id": "498d21b5-cba8-4113-9a4d-9688fbe1ae45",
+      "role": "user",
+      "content": "运维建议立即扩容，业务说现在流量没那么高，帮我判断。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:37:32.835862Z",
+      "tool_calls": []
+    },
+    {
+      "id": "39e0b7db-ff92-4f3a-b3d5-3a3207fab5e9",
+      "role": "assistant",
+      "content": "已取消：本次请求已停止。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "已取消：本次请求已停止。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "39e0b7db-ff92-4f3a-b3d5-3a3207fab5e9",
+            "observed_at": "2026-12-25T05:37:45.192919Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "已取消：本次请求已停止。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "39e0b7db-ff92-4f3a-b3d5-3a3207fab5e9",
+            "observed_at": "2026-12-25T05:37:45.192919Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "intelligence:deep",
+      "prompt_tokens": 0,
+      "completion_tokens": 3959,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:37:45.189598Z",
+      "tool_calls": []
+    }
+  ],
+  "next_message_cursor": null,
+  "pending": null,
+  "latest_turn": {
+    "turn_id": "39e0b7db-ff92-4f3a-b3d5-3a3207fab5e9",
+    "conversation_id": "14c9335e-45da-47c0-b81d-25c67ffffc85",
+    "user_message_id": "498d21b5-cba8-4113-9a4d-9688fbe1ae45",
+    "reply_message_id": "39e0b7db-ff92-4f3a-b3d5-3a3207fab5e9",
+    "status": "cancelled",
+    "result_status": null,
+    "writeback_status": "DELIVERED",
+    "intelligence_run_id": "79a40c83-9bca-4387-b1d4-62285af4f270",
+    "mode": "DEEP",
+    "goal": "运维建议立即扩容，业务说现在流量没那么高，帮我判断。",
+    "task_refs": [],
+    "approval": {
+      "plan_version": 1,
+      "status": "required",
+      "required": {
+        "unit_4": [
+          "files_write"
+        ]
+      },
+      "required_tools": [
+        "files_write"
+      ],
+      "tools": [],
+      "expires_at": null
+    },
+    "clarification": [],
+    "error": null,
+    "result": {
+      "mode": "DEEP",
+      "error": null,
+      "units": [],
+      "usage": {
+        "used_tokens": 3959,
+        "used_tool_calls": 0,
+        "used_model_calls": 1
+      },
+      "run_id": "79a40c83-9bca-4387-b1d4-62285af4f270",
+      "status": "cancelled",
+      "summary": "计划需要明确授权",
+      "approval": {
+        "tools": [],
+        "status": "required",
+        "required": {
+          "unit_4": [
+            "files_write"
+          ]
+        },
+        "expires_at": null,
+        "plan_version": 1,
+        "required_tools": [
+          "files_write"
+        ]
+      },
+      "task_refs": [],
+      "run_status": "cancelled",
+      "plan_version": 1,
+      "verification": {},
+      "clarification": [],
+      "result_status": null,
+      "termination_reason": "cancel_requested"
+    },
+    "cursor": 9581,
+    "created_at": "2026-12-25T05:37:32.835862Z",
+    "updated_at": "2026-12-25T05:37:45.189598Z",
+    "finished_at": "2026-12-25T05:37:45.168220Z"
+  },
+  "active_turns": []
+}

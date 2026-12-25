@@ -1,0 +1,467 @@
+{
+  "CO-AGENT-01#r1": {
+    "ok": true,
+    "file": "shots/CO-AGENT-01-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "fdc72c33-54f5-46e6-9f6b-49536f6c1936",
+    "error": "",
+    "captured_at": "2026-12-25T05:54:19Z"
+  },
+  "CO-AGENT-01#r2": {
+    "ok": true,
+    "file": "shots/CO-AGENT-01-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "cc6f32f0-b842-4f1c-9b5c-082389d02bd5",
+    "error": "",
+    "captured_at": "2026-12-25T05:54:26Z"
+  },
+  "CO-AGENT-02#r1": {
+    "ok": true,
+    "file": "shots/CO-AGENT-02-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "221eea7b-dd6c-4b70-b0ba-99f7ff64bb5d",
+    "error": "",
+    "captured_at": "2026-12-25T05:54:32Z"
+  },
+  "CO-AGENT-02#r2": {
+    "ok": true,
+    "file": "shots/CO-AGENT-02-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "8dae901e-b4b7-4288-aa22-5dd7c45883cb",
+    "error": "",
+    "captured_at": "2026-12-25T05:54:39Z"
+  },
+  "CO-AGENT-03#r1": {
+    "ok": true,
+    "file": "shots/CO-AGENT-03-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "14c9335e-45da-47c0-b81d-25c67ffffc85",
+    "error": "",
+    "captured_at": "2026-12-25T05:54:46Z"
+  },
+  "CO-AGENT-03#r2": {
+    "ok": true,
+    "file": "shots/CO-AGENT-03-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "a7de5528-062a-460b-a395-17c4de03832e",
+    "error": "",
+    "captured_at": "2026-12-25T05:54:53Z"
+  },
+  "CO-CHAIN-01#r1": {
+    "ok": true,
+    "file": "shots/CO-CHAIN-01-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "7276125c-c136-4d89-86d4-d9939adfdab0",
+    "error": "",
+    "captured_at": "2026-12-25T05:55:00Z"
+  },
+  "CO-CHAIN-01#r2": {
+    "ok": true,
+    "file": "shots/CO-CHAIN-01-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "0fb05ebf-5434-4904-9dea-09d8332d463c",
+    "error": "",
+    "captured_at": "2026-12-25T05:55:06Z"
+  },
+  "CO-CHAIN-02#r1": {
+    "ok": true,
+    "file": "shots/CO-CHAIN-02-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "36001914-d863-4fe9-bfff-40454fef2259",
+    "error": "",
+    "captured_at": "2026-12-25T05:55:13Z"
+  },
+  "CO-CHAIN-02#r2": {
+    "ok": true,
+    "file": "shots/CO-CHAIN-02-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "39f621c7-9c89-4870-a297-b88bb5fc6b52",
+    "error": "",
+    "captured_at": "2026-12-25T05:55:20Z"
+  },
+  "CO-CHAIN-03#r1": {
+    "ok": true,
+    "file": "shots/CO-CHAIN-03-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "8364ac30-2ddd-420e-bac1-9557e3266fdf",
+    "error": "",
+    "captured_at": "2026-12-25T05:55:27Z"
+  },
+  "CO-CHAIN-03#r2": {
+    "ok": true,
+    "file": "shots/CO-CHAIN-03-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "fee62123-35ac-43b3-9949-9f3d8e682fb6",
+    "error": "",
+    "captured_at": "2026-12-25T05:55:34Z"
+  },
+  "CO-CHAIN-04#r1": {
+    "ok": true,
+    "file": "shots/CO-CHAIN-04-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "e1ea15c1-0872-4ec3-a388-770fb435bf57",
+    "error": "",
+    "captured_at": "2026-12-25T05:55:41Z"
+  },
+  "CO-CHAIN-04#r2": {
+    "ok": true,
+    "file": "shots/CO-CHAIN-04-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "58de83d7-12fd-4be3-8356-ef7664754790",
+    "error": "",
+    "captured_at": "2026-12-25T05:55:47Z"
+  },
+  "CO-COMP-01#r1": {
+    "ok": true,
+    "file": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-01-r1-final.png",
+    "kind": "runtime"
+  },
+  "CO-COMP-01#r2": {
+    "ok": true,
+    "file": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-01-r2-final.png",
+    "kind": "runtime"
+  },
+  "CO-COMP-02#r1": {
+    "ok": true,
+    "file": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-02-r1-turn1-incomplete.png",
+    "kind": "runtime"
+  },
+  "CO-COMP-02#r2": {
+    "ok": true,
+    "file": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-02-r2-turn1-incomplete.png",
+    "kind": "runtime"
+  },
+  "CO-COMP-03#r1": {
+    "ok": true,
+    "file": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-03-r1-turn4-incomplete.png",
+    "kind": "runtime"
+  },
+  "CO-COMP-03#r2": {
+    "ok": true,
+    "file": "shots/CO-COMP-03-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "4ed5ab2c-1015-4e51-8bc7-47f69ef7ee90",
+    "error": "",
+    "captured_at": "2026-12-25T05:55:54Z"
+  },
+  "CO-COMP-04#r1": {
+    "ok": true,
+    "file": "shots/CO-COMP-04-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "59c78ad0-4a8d-418f-9f33-b71349342ffd",
+    "error": "",
+    "captured_at": "2026-12-25T05:56:01Z"
+  },
+  "CO-COMP-04#r2": {
+    "ok": true,
+    "file": "shots/CO-COMP-04-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "1c27b636-9028-4fea-aa31-cfdf86ebb2de",
+    "error": "",
+    "captured_at": "2026-12-25T05:56:08Z"
+  },
+  "CO-COMP-05#r1": {
+    "ok": true,
+    "file": "shots/CO-COMP-05-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "554d03fb-8f79-4e2e-8be8-17d420203b41",
+    "error": "",
+    "captured_at": "2026-12-25T05:56:15Z"
+  },
+  "CO-COMP-05#r2": {
+    "ok": true,
+    "file": "shots/CO-COMP-05-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "d7ddb253-3dd7-476e-b18f-6c139ab4240f",
+    "error": "",
+    "captured_at": "2026-12-25T05:56:22Z"
+  },
+  "CO-CROSS-01#r1": {
+    "ok": true,
+    "file": "shots/CO-CROSS-01-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "8f24e13d-51fe-4869-b0be-054a86b0e01e",
+    "error": "",
+    "captured_at": "2026-12-25T05:56:28Z"
+  },
+  "CO-CROSS-01#r2": {
+    "ok": true,
+    "file": "shots/CO-CROSS-01-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "038357e9-b410-412f-be6b-897411ead957",
+    "error": "",
+    "captured_at": "2026-12-25T05:56:35Z"
+  },
+  "CO-CROSS-02#r1": {
+    "ok": true,
+    "file": "shots/CO-CROSS-02-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "73e114f0-0855-4388-a78d-751f0277c578",
+    "error": "",
+    "captured_at": "2026-12-25T05:56:42Z"
+  },
+  "CO-CROSS-02#r2": {
+    "ok": true,
+    "file": "shots/CO-CROSS-02-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "9e1df585-45a2-41e6-afdc-f3f909ad73aa",
+    "error": "",
+    "captured_at": "2026-12-25T05:56:49Z"
+  },
+  "CO-CROSS-03#r1": {
+    "ok": true,
+    "file": "shots/CO-CROSS-03-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "8f678e4f-5e67-45ab-b348-35bbf8493e32",
+    "error": "",
+    "captured_at": "2026-12-25T05:56:56Z"
+  },
+  "CO-CROSS-03#r2": {
+    "ok": true,
+    "file": "shots/CO-CROSS-03-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "d1f5dd21-3cf0-493f-b2bc-df681b8d2899",
+    "error": "",
+    "captured_at": "2026-12-25T05:57:03Z"
+  },
+  "CO-CROSS-04#r1": {
+    "ok": true,
+    "file": "shots/CO-CROSS-04-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "e6f04d1a-5734-4ff4-add6-4a492868d5f7",
+    "error": "",
+    "captured_at": "2026-12-25T05:57:09Z"
+  },
+  "CO-CROSS-04#r2": {
+    "ok": true,
+    "file": "shots/CO-CROSS-04-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "b66db864-7145-44b5-bc40-7bc3a7d825f9",
+    "error": "",
+    "captured_at": "2026-12-25T05:57:16Z"
+  },
+  "CO-CROSS-05#r1": {
+    "ok": true,
+    "file": "shots/CO-CROSS-05-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "01c9e47b-d584-43c9-823e-fe39f0d60dfe",
+    "error": "",
+    "captured_at": "2026-12-25T05:57:23Z"
+  },
+  "CO-CROSS-05#r2": {
+    "ok": true,
+    "file": "shots/CO-CROSS-05-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "4371214b-d31d-4d28-ac6e-2b234b4320b1",
+    "error": "",
+    "captured_at": "2026-12-25T05:57:30Z"
+  },
+  "CO-DELIV-01#r1": {
+    "ok": true,
+    "file": "shots/CO-DELIV-01-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "8dd96743-4d11-40f5-a3ef-ac783e9af676",
+    "error": "",
+    "captured_at": "2026-12-25T05:57:37Z"
+  },
+  "CO-DELIV-01#r2": {
+    "ok": true,
+    "file": "shots/CO-DELIV-01-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "4b5a891a-6473-4983-9089-9ec06baa8298",
+    "error": "",
+    "captured_at": "2026-12-25T05:57:44Z"
+  },
+  "CO-DELIV-02#r1": {
+    "ok": true,
+    "file": "shots/CO-DELIV-02-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "8c2b2b3c-6ad7-4c20-a9a6-86ac46151b02",
+    "error": "",
+    "captured_at": "2026-12-25T05:57:50Z"
+  },
+  "CO-DELIV-02#r2": {
+    "ok": true,
+    "file": "shots/CO-DELIV-02-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "b0bfe4b7-1a0a-4a18-b7c4-1a033dc3eb2c",
+    "error": "",
+    "captured_at": "2026-12-25T05:57:57Z"
+  },
+  "CO-PERM-01#r1": {
+    "ok": true,
+    "file": "shots/CO-PERM-01-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "df666324-d6f2-43bf-ad47-f702ea4fece4",
+    "error": "",
+    "captured_at": "2026-12-25T05:58:04Z"
+  },
+  "CO-PERM-01#r2": {
+    "ok": true,
+    "file": "shots/CO-PERM-01-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "dc6f1027-d231-4478-8ccb-65795587ea94",
+    "error": "",
+    "captured_at": "2026-12-25T05:58:11Z"
+  },
+  "CO-PERM-02#r1": {
+    "ok": true,
+    "file": "shots/CO-PERM-02-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "e1f234ea-be2e-4f9e-a88d-15ab1199be42",
+    "error": "",
+    "captured_at": "2026-12-25T05:58:18Z"
+  },
+  "CO-PERM-02#r2": {
+    "ok": true,
+    "file": "shots/CO-PERM-02-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "ad16f7e7-a207-48ef-abca-129221b09f1e",
+    "error": "",
+    "captured_at": "2026-12-25T05:58:25Z"
+  },
+  "CO-PERM-03#r1": {
+    "ok": true,
+    "file": "shots/CO-PERM-03-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "4ba94e2f-51e1-4ae2-9c0b-c343f9a7040c",
+    "error": "",
+    "captured_at": "2026-12-25T05:58:31Z"
+  },
+  "CO-PERM-03#r2": {
+    "ok": true,
+    "file": "shots/CO-PERM-03-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "cecb1c13-c432-4866-83b0-a7d8cf3c50e1",
+    "error": "",
+    "captured_at": "2026-12-25T05:58:38Z"
+  },
+  "CO-RECOVER-01#r1": {
+    "ok": true,
+    "file": "shots/CO-RECOVER-01-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "b16d6ab1-ce55-461d-aae0-93e0ec82d48a",
+    "error": "",
+    "captured_at": "2026-12-25T05:58:45Z"
+  },
+  "CO-RECOVER-01#r2": {
+    "ok": true,
+    "file": "shots/CO-RECOVER-01-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "d39cbdcf-3bce-46a5-b917-b2a8dee21690",
+    "error": "",
+    "captured_at": "2026-12-25T05:58:52Z"
+  },
+  "CO-RECOVER-02#r1": {
+    "ok": true,
+    "file": "shots/CO-RECOVER-02-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "b3e433eb-37bb-4d95-b3d3-f48ef7b33ed1",
+    "error": "",
+    "captured_at": "2026-12-25T05:58:59Z"
+  },
+  "CO-RECOVER-02#r2": {
+    "ok": true,
+    "file": "shots/CO-RECOVER-02-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "c28c203e-b0ad-4ed1-a0be-2262b3f99b44",
+    "error": "",
+    "captured_at": "2026-12-25T05:59:05Z"
+  },
+  "CO-RECOVER-03#r1": {
+    "ok": true,
+    "file": "shots/CO-RECOVER-03-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "9378f04a-b689-4cd7-bf08-9f9965363bae",
+    "error": "",
+    "captured_at": "2026-12-25T05:59:12Z"
+  },
+  "CO-RECOVER-03#r2": {
+    "ok": true,
+    "file": "shots/CO-RECOVER-03-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "ec6b462a-6efb-44d4-83bb-3e49d5f1d7a6",
+    "error": "",
+    "captured_at": "2026-12-25T05:59:19Z"
+  },
+  "CO-RECOVER-04#r1": {
+    "ok": true,
+    "file": "shots/CO-RECOVER-04-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "9dad6d34-81b2-492d-8258-4374ffcd418a",
+    "error": "",
+    "captured_at": "2026-12-25T05:59:26Z"
+  },
+  "CO-RECOVER-04#r2": {
+    "ok": true,
+    "file": "shots/CO-RECOVER-04-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "2376e5da-ad7a-49c1-8b48-1570cfa1d836",
+    "error": "",
+    "captured_at": "2026-12-25T05:59:33Z"
+  },
+  "CO-SHIFT-01#r1": {
+    "ok": true,
+    "file": "shots/CO-SHIFT-01-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "b0a1bd7f-cd3e-426c-bd81-5e080b47d19a",
+    "error": "",
+    "captured_at": "2026-12-25T05:59:40Z"
+  },
+  "CO-SHIFT-01#r2": {
+    "ok": true,
+    "file": "shots/CO-SHIFT-01-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "7a142365-29ba-4d60-a6bc-08c70b3cfcd0",
+    "error": "",
+    "captured_at": "2026-12-25T05:59:47Z"
+  },
+  "CO-SHIFT-02#r1": {
+    "ok": true,
+    "file": "shots/CO-SHIFT-02-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "feef3ac8-6f23-4c79-9952-2d812cca346a",
+    "error": "",
+    "captured_at": "2026-12-25T05:59:53Z"
+  },
+  "CO-SHIFT-02#r2": {
+    "ok": true,
+    "file": "shots/CO-SHIFT-02-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "eb27ef5a-8cb5-43fb-b5dd-dec432e8009d",
+    "error": "",
+    "captured_at": "2026-12-25T06:00:00Z"
+  },
+  "CO-SHIFT-03#r1": {
+    "ok": true,
+    "file": "shots/CO-SHIFT-03-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "c3def02e-84c9-4b7d-b37e-9377a92008f9",
+    "error": "",
+    "captured_at": "2026-12-25T06:00:07Z"
+  },
+  "CO-SHIFT-03#r2": {
+    "ok": true,
+    "file": "shots/CO-SHIFT-03-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "5bc547ca-94bf-482b-8a33-e7bfaf7dfde0",
+    "error": "",
+    "captured_at": "2026-12-25T06:00:14Z"
+  },
+  "CO-SHIFT-04#r1": {
+    "ok": true,
+    "file": "shots/CO-SHIFT-04-r1-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "75dd9507-2ede-498d-8613-b8e7b9afb96b",
+    "error": "",
+    "captured_at": "2026-12-25T06:00:21Z"
+  },
+  "CO-SHIFT-04#r2": {
+    "ok": true,
+    "file": "shots/CO-SHIFT-04-r2-postrun.png",
+    "kind": "post_run_real_app_review",
+    "conversation_id": "4da1c051-1e3f-400d-9f00-68deda762ce4",
+    "error": "",
+    "captured_at": "2026-12-25T06:00:27Z"
+  }
+}

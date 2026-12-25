@@ -1,0 +1,94 @@
+{
+  "scenario_id": "CS-SIMPLE-05",
+  "title": "简单多轮追问",
+  "category": "简单会话对照",
+  "repeat": 2,
+  "user_role": "普通用户",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_pid": 59474
+  },
+  "started_at": "2026-12-25T04:51:37.395847+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "什么是复利？",
+      "user_message_id": "b58637c5-021a-4570-87ab-2313d349874d",
+      "reply_message_id": "b6c17e26-39d7-4003-8198-38146b4f63cd",
+      "turn_id": "b6c17e26-39d7-4003-8198-38146b4f63cd",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2036,
+      "completion_tokens": 415,
+      "tool_calls": [],
+      "assistant_text": "复利就是\"利滚利\"——利息不只按本金算，还把之前赚到的利息一起算进去，于是每期计息的基数变大，增长越来越快。\n\n用一个例子说明：10 万元本金，年利率 5%：\n\n- 单利：每年都按 10 万元算利息，20 年后是 10 万 + 10 万×5%×20 = 20 万元\n- 复利：每年按\"本金 + 已累积利息\"算，20 年后约 10 万 × 1.05²⁰ ≈ 26.5 万元\n\n差别来自时间：前面几年看不出什么，越到后面差距越大。这也是为什么复利对时间长度特别敏感——同样的利率，20 年和 30 年的结果差很远。\n\n放到经营里，它有两层含义，方向相反：\n\n- **对你有利的时候**：留存的利润再投入生产或扩产，如果回报率稳定，就是复利效应。\n- **对你不利的时候**：应收账款拖着不回、账期拉长，资金占用的成本也是复利式累积的；逾期利息按复利计，欠款方拖得越久压力越大。\n\n具体到利率口径、计息周期（年/季/月复利结果不同），属于财务口径问题，实际算的时候需要和财务同事确认。需要的话我可以帮你算一下某个具体利率、期数下的复利结果。",
+      "assistant_len": 467,
+      "run": null,
+      "elapsed_s": 4.8,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "那它和利润有什么区别？",
+      "user_message_id": "e73b67ff-6e4d-42c7-a274-abe5ca7cf777",
+      "reply_message_id": "e74cefb9-61fb-4496-9390-eccd604bf2bd",
+      "turn_id": "e74cefb9-61fb-4496-9390-eccd604bf2bd",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2350,
+      "completion_tokens": 493,
+      "tool_calls": [],
+      "assistant_text": "两者不在一个维度上，所以严格说不是\"对立\"关系，而是**一个是结果，一个是机制**。\n\n**利润**是会计概念：某个期间内，收入减去成本费用后剩下多少。它回答\"这段时间赚了多少钱\"，是一个**金额**，有明确的时间口径（季度利润、年度利润）。\n\n**复利**是增长机制：描述的是\"已经赚到的钱留下来再生钱，下一轮按更大的基数赚\"。它回答\"钱怎么随时间滚大\"，是一个**增长率逻辑**，本身不是钱。\n\n关键差别在于：\n\n- 利润**不会自动变成复利**。赚了 1000 万，如果全部分红分掉，明年还是拿原来的本金去赚，那就是单利式的重复，没有滚起来。\n- 要形成复利，需要三个条件同时成立：利润**留存**并再投入、再投入的**回报率稳定**、时间**足够长**。任何一条断了都不是复利。\n- 反过来，亏损也是复利的——持续亏损会侵蚀本金，基数变小，越往后越难翻身。\n\n举个经营上的例子：两家公司今年都赚 500 万。A 把利润全分掉，明年还是拿同样的资产规模去赚 500 万；B 把 500 万再投入扩产，如果新增产能回报率和原来一致，明年基数变 1050 万对应的利润，就算后年是滚上去的。B 走的是复利路径，A 只是每年重复赚一次。\n\n所以真正的经营问题不是\"有没有利润\"，而是**利润留存率多少、再投入的回报率稳不稳**——这两个数决定了利润能不能变成复利。",
+      "assistant_len": 582,
+      "run": null,
+      "elapsed_s": 4.8,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "9233",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-05-r2-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "无"
+    ],
+    "permission": [
+      "普通用户基础访问"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "bdead163-12e8-4100-ae03-895885f11f5a",
+  "conversation_created_at": null
+}

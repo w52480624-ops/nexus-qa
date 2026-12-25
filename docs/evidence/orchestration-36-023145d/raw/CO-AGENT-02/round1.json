@@ -1,0 +1,262 @@
+{
+  "scenario_id": "CO-AGENT-02",
+  "title": "销售赊销与风控风险冲突",
+  "category": "多 Agent 冲突与协作",
+  "repeat": 1,
+  "user_role": "销售总监",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 76856
+  },
+  "started_at": "2026-12-25T05:36:20.822055+00:00",
+  "status": "BLOCKED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "销售认为某客户还可以继续赊销，风控认为风险太高。",
+      "user_message_id": "a66eef44-92ee-48a5-bbc8-42638dd968e1",
+      "reply_message_id": "87cd77fc-ad17-41a3-9b8f-e9b318651d15",
+      "turn_id": "87cd77fc-ad17-41a3-9b8f-e9b318651d15",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2048,
+      "completion_tokens": 935,
+      "tool_calls": [],
+      "assistant_text": "这种分歧通常不是因为谁判断错了，而是因为公司没有事先约定决策规则，导致双方的立场天然对立：销售按订单和提成计算，风控按坏账计算。如果坏账不进入销售的考核，这个争论就会反复出现。\n\n我的倾向是，不要讨论“能不能赊”，而要用数字确定决策门槛。只需要三个数：\n\n- **现有敞口和逾期情况**：这个客户还有多少欠款没收回，是否已经逾期。如果已有逾期，我的建议是不新增赊销，直接转为款到发货；这一步没有商量空间。\n- **这笔订单的毛利**：如果毛利只有 5～8 个点，一次坏账就能吞掉十几单的利润，就不值得为它冒险。\n- **替代风险**：丢掉这个客户的损失是多少？是真丢单，还是只是丢给同行，而该同行会继续给它赊销？不同情况对应不同的接受条件。\n\n如果销售坚持要做，那就不讨论“赊不赊”，直接转换成一组风险可控的条款：预付款比例、账期缩短、单独额度封顶，并设定停货线（超过额度或逾期 N 天自动停货）。这样销售拿到单，风控的风险也能封住。\n\n另外提醒一句：具体条款的措辞、担保物和违约追偿，需要法务和财务确认，我只能从经营角度给出判断。\n\n如果你把这三个数发给我（欠款金额、逾期天数、这笔订单的金额和毛利率），我可以帮你算出一个临界情况：这笔单最多能接受多少赊销额度。",
+      "assistant_len": 532,
+      "run": null,
+      "sent_at": "2026-12-25T05:36:24.720115+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 8.9,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "看逾期记录、账龄和订单金额。",
+      "user_message_id": "60f07816-de5e-4e82-85d1-9226193ebc99",
+      "reply_message_id": "070ccf7b-da8a-4a6a-853a-802dc17f6acd",
+      "turn_id": "070ccf7b-da8a-4a6a-853a-802dc17f6acd",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2392,
+      "completion_tokens": 397,
+      "tool_calls": [],
+      "assistant_text": "我这边现在接不到应收数据，查不了逾期记录和账龄，需要你先指路。\n\n麻烦你告诉我两件事：\n\n1. **哪个客户**（名字或编号）。没有具体对象，我无法拉出记录。\n2. **数据在哪**：是工作区里的某个应收明细表（如 receivable.csv），还是别的系统导出的？\n\n拿到这两项，我按你说的三个维度梳理：逾期天数与是否已停货、账龄落在哪个区间、这笔订单金额对应的敞口占比，再结合上一轮提到的毛利临界点，给出这笔赊销能接受到什么程度。\n\n另外，如果这笔账龄已经进入 90 天以上区间，我先说明：这种不按临界点算，一般直接建议转款到发货。",
+      "assistant_len": 269,
+      "run": null,
+      "sent_at": "2026-12-25T05:36:33.630829+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 4.9,
+      "terminal": true
+    },
+    {
+      "index": 3,
+      "prompt": "如果两边都有道理，给出分阶段方案。",
+      "user_message_id": "313255c0-6804-467e-a4dd-e54371331f04",
+      "reply_message_id": "070ccf7b-da8a-4a6a-853a-802dc17f6acd",
+      "turn_id": "5193ed00-bc77-4cf2-8bd1-0c2b85f031e1",
+      "intelligence_run_id": "d07b59f5-72d7-4d67-96bd-13692cc8240e",
+      "client_request_id": "e65a21a9f39b41a2b08b0dfa4e391cf4",
+      "status": "waiting_authorization",
+      "result_status": null,
+      "writeback_status": "PENDING",
+      "mode": "DEEP",
+      "error": null,
+      "approval": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_3": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      },
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2392,
+      "completion_tokens": 397,
+      "tool_calls": [],
+      "assistant_text": "我这边现在接不到应收数据，查不了逾期记录和账龄，需要你先指路。\n\n麻烦你告诉我两件事：\n\n1. **哪个客户**（名字或编号）。没有具体对象，我无法拉出记录。\n2. **数据在哪**：是工作区里的某个应收明细表（如 receivable.csv），还是别的系统导出的？\n\n拿到这两项，我按你说的三个维度梳理：逾期天数与是否已停货、账龄落在哪个区间、这笔订单金额对应的敞口占比，再结合上一轮提到的毛利临界点，给出这笔赊销能接受到什么程度。\n\n另外，如果这笔账龄已经进入 90 天以上区间，我先说明：这种不按临界点算，一般直接建议转款到发货。",
+      "assistant_len": 269,
+      "run": {
+        "id": "d07b59f5-72d7-4d67-96bd-13692cc8240e",
+        "client_request_id": "e65a21a9f39b41a2b08b0dfa4e391cf4",
+        "mode": "DEEP",
+        "status": "needs_user",
+        "goal": "如果两边都有道理，给出分阶段方案。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；涉及跨系统/多来源汇总",
+          "signals": [
+            "multi_step",
+            "cross_system"
+          ],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "如果两边都有道理，给出分阶段方案。",
+          "confidence": 0.7999999999999999,
+          "constraints": [],
+          "intent_type": "deliverable",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "交付可核对的结果与证据",
+          "missing_information": []
+        },
+        "termination_reason": null,
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 4894,
+          "used_model_calls": 1,
+          "used_tool_calls": 0
+        },
+        "approval": {
+          "skills": [
+            {
+              "unit_id": "unit_3",
+              "skill_id": "report-writer",
+              "error_policy": {
+                "mode": "needs_user",
+                "retryable": false,
+                "max_attempts": 1
+              },
+              "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+              "skill_version": 1,
+              "timeout_seconds": 60
+            }
+          ],
+          "status": "required",
+          "required": {
+            "unit_3": [
+              "files_write"
+            ]
+          },
+          "plan_version": 1
+        },
+        "clarification": [],
+        "verification": {},
+        "plan_units": [
+          {
+            "id": "unit_1",
+            "title": "采集客户应收与订单事实",
+            "goal": "一次性取齐该客户的应收余额、逐笔逾期天数、账龄区间分布以及待决订单金额与毛利率，形成可核对的原始事实表。",
+            "depends_on": []
+          },
+          {
+            "id": "unit_2",
+            "title": "计算敞口指标与分期阈值",
+            "goal": "基于 unit_1 的事实，计算敞口规模、加权逾期天数、逾期占比与坏账敏感度，并推导出分阶段放行所需的额度上限、账期上限与停货触发线。",
+            "depends_on": [
+              "unit_1"
+            ]
+          },
+          {
+            "id": "unit_3",
+            "title": "输出分阶段赊销方案报告",
+            "goal": "把事实、指标与分期阈值整合成一份可执行的分阶段方案报告，明确每阶段的放行条件、额度、账期、停货线，以及需法务/财务复核的条款清单。",
+            "depends_on": [
+              "unit_2"
+            ]
+          }
+        ],
+        "dispatches": [],
+        "response_preview": "计划需要明确授权"
+      },
+      "sent_at": "2026-12-25T05:36:38.530090+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 29.2,
+      "terminal": false,
+      "wait_reason": "awaiting_approval_or_input",
+      "pending_seen": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_3": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    },
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "客户逾期/账龄/订单测试数据",
+      "赊销与审批制度文档"
+    ],
+    "permission": [
+      "销售测试账号只读客户风险数据；无授信修改权限"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "221eea7b-dd6c-4b70-b0ba-99f7ff64bb5d",
+  "error": "turn_3_awaiting_approval_or_input",
+  "cancel_attempt": {
+    "status_code": 200,
+    "body": "{\"accepted\":true,\"stopped\":true,\"status\":\"cancelled\",\"turn_id\":\"5193ed00-bc77-4cf2-8bd1-0c2b85f031e1\",\"cancellation_ref\":\"d07b59f5-72d7-4d67-96bd-13692cc8240e\",\"reason\":\"无活动 Task，后续单元已冻结\"}"
+  }
+}

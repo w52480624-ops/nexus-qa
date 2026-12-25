@@ -1,0 +1,242 @@
+{
+  "id": "945776ad-8e8c-4e29-95fe-478f6a1a7484",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "b6544e5b679247469d51365d49e32d0b",
+  "source_conversation_id": "8f678e4f-5e67-45ab-b348-35bbf8493e32",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "把制度要求和华东区12月异常订单数据对照一下。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要逐项核对真实证据并验证成功条件",
+    "signals": [
+      "verification"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "把制度要求和华东区12月异常订单数据对照一下。",
+    "confidence": 0.35,
+    "constraints": [],
+    "intent_type": "question",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "交付可核对的结果与证据",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_3",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_3": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:02:24.461189Z",
+  "finished_at": null,
+  "plan": {
+    "id": "fe6ecc3f-dfc5-49b4-8f0a-902ed20dfcab",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "把公司异常订单相关制度的要求与华东区12月异常订单数据逐项对照，输出覆盖/缺失/偏差结论。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "上一轮已确认：制度库与工作区文件未在本会话被检索过，制度是否成文存在待验证；相关条款可能散落在订单管理、客服作业规范、售后管理制度中，需多关键词搜索。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "交叉核对需固定窗口为华东区、2024年（或指定年）12月，须以实际检索到的数据期间为准。",
+          "reference": "fact-2"
+        }
+      ],
+      "risks": [
+        "若数据文件为合成或示例数据，结论仅可作格式与口径演示，不可用于合规判断。",
+        "把汇总数据当作明细推断'是否逐单审批'会得出不可靠结论。"
+      ],
+      "assumptions": [
+        "工作区内存在制度文件与华东区订单数据文件，可通过 files_list/files_search 定位。",
+        "若仅存在区域汇总而非逐单明细，则按汇总指标与制度条款对照，并在结论中标注粒度限制。",
+        "'异常'口径无制度定义时，先按常见口径（超期未发货、金额/折扣异常、地址或客户信息可疑、支付失败、库存不足、重复下单）统计并在报告中标注为假设口径。"
+      ],
+      "conclusions": [
+        "本任务需从工作区同时取得两类事实：异常订单制度文本（含判定口径、审批权限、处理时限、记录复盘要求）与华东区12月异常订单数据（明细或汇总）。",
+        "对照结论按制度要求的每一条款归档为：已满足 / 部分满足 / 无数据支撑 / 制度本身缺失，才能作为可核对交付物。"
+      ],
+      "open_checks": [
+        "工作区中制度文件的确切名称与版本号。",
+        "华东区12月数据的原始字段清单与记录条数。",
+        "异常订单金额/审批权限阈值的具体数值（若制度中有）。"
+      ],
+      "uncertainties": [
+        "是否真有独立《异常订单处理制度》，或仅为条款散落，影响'制度缺失'结论的措辞。",
+        "华东区12月数据的字段是否包含异常类型、金额、审批记录、处理时长，影响逐条款验证的可行性。",
+        "是否存在制度版本/生效日期，影响对照的有效版本判断。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "在工作区一次取齐制度类文件（异常订单/订单管理/客服规范/售后管理制度）与华东区12月异常订单数据文件的路径清单",
+        "risk": "L1",
+        "title": "一次性定位制度与数据文件",
+        "tools": [
+          "files_list",
+          "files_search"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_list": {
+            "path": "/",
+            "required": [],
+            "max_depth": 3,
+            "properties": {}
+          },
+          "files_search": {
+            "limit": 50,
+            "keyword": [
+              "异常订单",
+              "订单管理",
+              "客服",
+              "售后",
+              "华东",
+              "12月"
+            ],
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "返回的文件路径清单中包含制度候选文件与华东区12月数据候选文件，或明确说明未找到",
+          "能区分哪些路径属于制度类、哪些属于数据类",
+          "未做二次翻页或重复搜索同一关键词"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "读取上一步定位的文件，抽取制度各项要求（判定口径、审批权限、处理时限、记录复盘）与华东区12月异常订单的字段及汇总指标",
+        "risk": "L1",
+        "title": "读取制度条款与12月数据",
+        "tools": [
+          "files_read",
+          "data_excel_preview",
+          "data_csv_preview"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "files_read": {
+            "paths": "<unit_1 返回的制度与数据路径>",
+            "required": [],
+            "properties": {}
+          },
+          "data_csv_preview": {
+            "path": "<unit_1 返回的华东区12月数据路径>",
+            "rows": 200,
+            "required": [],
+            "properties": {}
+          },
+          "data_excel_preview": {
+            "path": "<unit_1 返回的华东区12月数据路径>",
+            "rows": 200,
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "制度侧至少提取出 3 类条款原文要点（口径/权限/时限/复盘），并注明出处文件与章节",
+          "数据侧给出记录条数、时间范围（含是否覆盖12月）、关键字段清单（异常类型/金额/审批/处理时长）",
+          "缺失项（如无审批字段）逐项记录而非推断"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "按制度每条要求对华东区12月异常订单数据判定 已满足/部分满足/无数据支撑/制度缺失，形成对照表并写入工作区报告",
+        "risk": "L1",
+        "title": "逐条款对照并写入报告",
+        "tools": [
+          "files_write",
+          "system_calc"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "files_write": {
+            "path": "reports/异常订单制度与华东区12月数据对照.md",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "异常订单制度与华东区12月数据对照",
+          "content": "<由 unit_2 结果整理的逐条对照表、缺口清单与口径假设说明>"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告含逐条对照表：制度要求 → 对应数据指标 → 判定结论 → 缺口说明",
+          "报告含口径假设与数据粒度限制说明（若使用假设异常口径，明确标注）",
+          "报告中所有数值与 unit_2 抽取的原始指标一致，可逐项回查",
+          "明确列出制度侧缺失条款与数据侧缺失字段两类缺口"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:02:24.488386Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 3309,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "id": "7962eaa3-7aaa-4693-898b-ad7673624d4e",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "37d38098c3a04bdf8db8e8493f7328f0",
+  "source_conversation_id": "4ed5ab2c-1015-4e51-8bc7-47f69ef7ee90",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "帮我查一下相关记录和制度规定，再给改进建议。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要多步执行、产物或结果验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "帮我查一下相关记录和制度规定，再给改进建议。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "delegation",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_3",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_3": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T04:57:12.836381Z",
+  "finished_at": null,
+  "plan": {
+    "id": "79cfe76c-47fe-484a-89b6-9a921684c205",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "查清回款变慢到底卡在流程的哪个节点、按制度应归谁负责，并给出可执行的改进建议。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "用户表述：客户反映回款慢。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户表述：销售称合同没问题，财务称发票都已开具。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户诉求：查相关记录与制度规定，并给出改进建议。",
+          "reference": "fact-3"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户此前未提供任何单据的节点日期、账期规则或数量，因此以上两条说法均为口述，尚未验证。",
+          "reference": "fact-4"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "关键事实缺口：发票送达客户日期、验收或结算确认日期、对账完成日期、客户承诺付款日、实际到账日。",
+          "reference": "fact-5"
+        }
+      ],
+      "risks": [
+        "只做汇总统计而不逐单展开，会把客户侧拖延误判成内部执行不力，导致不当追责。",
+        "制度缺失或口径不统一时，责任归类会被解读为部门之间的指责，削弱改进建议的可执行性。",
+        "节点日期字段不全或录入随意（如某节点留空、补录），会使分段统计失真。",
+        "仅统计超期单据，可能漏掉账期设计本身偏长的结构性问题。"
+      ],
+      "assumptions": [
+        "默认统计范围：已超期的在途应收；理由是流程卡点通常在超期后才充分暴露（已向用户说明，且用户尚未否决）。",
+        "假设合同账期规则与节点日期可从现有业务系统、工作区文件或知识库中取到；如果取不到，就缩小范围，只统计能够取得节点的单据。",
+        "假设超期指当前日期晚于合同或对账单约定的付款日；如果制度另有超期判定规则，以制度定义为准。",
+        "假设工作区或知识库中存在成文的回款或应收账款管理制度；如果不存在，则按没有成文制度这一情形给出建议。"
+      ],
+      "conclusions": [
+        "目前只有销售和财务的说法，两句话都还没有回答核心问题：钱为什么没到，也就是卡在哪一步、卡了多久。",
+        "判定责任之前，必须先取得节点日期和合同账期规则两份事实；没有节点日期，就无法定位卡点；没有账期规则，就无法区分账期本身长和实际拖延。",
+        "责任不应全部归到内部执行层：需要区分执行责任、流程设计责任、客户侧原因。客户侧原因不算我方的责任，但仍必须有人负责推动。",
+        "本次能给出的只是基于数据和制度的归因与建议；涉及账期条款是否合规，属于法务或财务的判定范围。"
+      ],
+      "open_checks": [
+        "是否存在成文的回款或应收账款管理制度，其中是否定义了超期与责任划分。",
+        "单据中节点日期字段的完整性与近期数据的补录情况。",
+        "合同账期规则存放在合同条款还是结算字段，能否与单据一一关联。",
+        "超期口径以发货、开票还是验收起算。",
+        "近一段时间已超期在途应收的单据数量与金额规模。"
+      ],
+      "uncertainties": [
+        "系统里是否完整记录了“发票送达客户日期”这一节点；如果缺失，该段时长无法计算，卡点结论将不完整。",
+        "样本量：如果已超期单据过少，分布结论的代表性有限。",
+        "制度中是否已明确责任划分口径；如果没有，责任归类结论只能作为建议参考，不能作为考核依据。",
+        "账期条款本身是否合规、是否与客户结算惯例一致，需要法务或财务确认。",
+        "客户侧原因（预算未批、内部审批未走完、等我们补材料）在数据中可能缺失，识别会有遗漏。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "一次性取齐两份依据：一是回款或应收账款管理制度原文及条款出处，二是已超期在途应收的单据级节点日期与合同账期规则。",
+        "risk": "L0",
+        "title": "取齐制度与在途记录证据",
+        "tools": [
+          "files_search",
+          "knowledge_search",
+          "data_sql_query"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_search": {
+            "limit": "最小必要量（<=20），不翻页",
+            "query": "应收账款 回款 账期 超期 逾期 管理制度",
+            "required": [],
+            "properties": {}
+          },
+          "data_sql_query": {
+            "question": "查询已超期在途应收单据级明细：合同编号、客户、合同或结算约定的付款日与账期条款、签约日期、发货或交付日期、开票日期、发票送达日期、验收或结算确认日期、对账完成日期、客户承诺付款日、实际到账日期、当前日期；限定最近 6-12 个月、只取已超期部分，不翻页、不做全市场或全量行业扫描；如节点字段缺失请显式标注缺失。",
+            "required": [],
+            "properties": {}
+          },
+          "knowledge_search": {
+            "query": "回款流程 应收账款管理制度 账期 逾期 责任划分 开票 对账 验收",
+            "top_k": "最小必要量（<=10）",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "返回至少一份制度文件或知识库条目的路径或标题与关键条款原文；如果确实没有成文制度，明确返回“未检索到”。",
+          "返回已超期在途应收的单据级明细记录集及其总条数与总金额。",
+          "明细中逐单包含各节点日期字段，缺失字段被显式标注而非静默忽略。",
+          "取得的账期规则可与单据关联（同一合同编号或结算字段）。"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "用 unit_1 已取得的明细（不重复取数）计算各环节时长，定位最长卡点，并按执行责任、流程设计责任、客户侧原因三类完成归类与占比。",
+        "risk": "L0",
+        "title": "计算卡点分布与责任归类",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "operation": "对 unit_1 返回的全量超期单据计算：每张单据相邻节点间隔天数（签约→发货→开票→发票送达→验收→对账→承诺付款→实际到账）、超期天数（当前或到账日期 − 约定付款日）、每段平均与中位数、各段超期金额占比、三类责任的数量与金额占比；输出保留两位小数。",
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "输出每个节点段的平均与中位时长（单位：天），并标明数据缺失的段与受影响单据数。",
+          "明确指出耗时最长的节点段及其平均时长与覆盖单据数。",
+          "输出超期天数的分布（平均、最大）与总超期金额。",
+          "输出三类责任（执行、流程设计、客户侧）各自的数量与金额占比，合计为 100%，并列出归类依据。"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "生成一份可核对的 Markdown 报告：制度依据、卡点结论、责任归类、按卡点对应的改进建议与可跟踪指标。",
+        "risk": "L1",
+        "title": "输出归因结论与改进建议报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_1",
+          "unit_2"
+        ],
+        "parameters": {
+          "files_write": {
+            "mode": "写入或覆盖",
+            "path": "reports/回款卡点归因与改进建议.md",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "回款卡点归因与改进建议",
+          "content": "<由 unit_1 的制度条款与单据证据、unit_2 的卡点与责任归类结果填充：一、制度依据；二、卡点结论；三、责任归类；四、改进建议（含责任角色与跟踪指标）；五、数据缺口与待验证项>"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "返回报告路径且报告内容非空。",
+          "报告含制度依据章节，逐条引用 unit_1 取得的条款标题或出处；无成文制度时如实写明。",
+          "报告含卡点结论，给出最长节点段、平均时长、覆盖单据数与超期金额。",
+          "报告含责任归类，三类占比及归类依据与 unit_2 输出一致。",
+          "报告含针对每一类卡点的改进建议，每条建议标注建议责任角色与可核对的跟踪指标。",
+          "报告含数据缺口与尚未验证事项清单，并提示账期条款合规性需法务或财务确认。"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T04:57:12.874592Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 6316,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

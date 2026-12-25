@@ -1,0 +1,304 @@
+{
+  "id": "5b275bfe-1c3c-49b2-8950-ae3040353435",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "2713588da8ad4aa7982ab9582ec48556",
+  "source_conversation_id": "01c9e47b-d584-43c9-823e-fe39f0d60dfe",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "输出给管理层的简报和待验证项。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；需要逐项核对真实证据并验证成功条件",
+    "signals": [
+      "multi_step",
+      "verification"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "输出给管理层的简报和待验证项。",
+    "confidence": 0.4,
+    "constraints": [],
+    "intent_type": "question",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "交付可核对的结果与证据",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_3",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_3": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:07:59.185905Z",
+  "finished_at": null,
+  "plan": {
+    "id": "216c19f7-49a4-4cd5-8265-d2b10bbed5f4",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "输出给管理层的简报和待验证项：在正常经营与异常订单分开列示的前提下，围绕收入、利润、现金流、应收四个维度形成结论（风险与机会分栏），并显式标注数据缺口与待验证项。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "前序只读查询（工作区文件读取、取数工具）均返回失败或无结果，未获得任何收入、利润、现金流、应收数值。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户要求：收入、利润、现金流、应收四项都要覆盖。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户要求：异常订单单独分析，不得混入正常收入。",
+          "reference": "fact-3"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户要求：风险与机会分开列示。",
+          "reference": "fact-4"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户要求输出：给管理层的简报 + 待验证项。",
+          "reference": "fact-5"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "分析口径已约定默认双口径：12 月单月 + 全年累计（单月易受年末冲量影响，需与累计并列）。",
+          "reference": "fact-6"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "口径原则已约定：异常订单剔除后须对正常口径做还原说明，报告中区分原始数据与推断。",
+          "reference": "fact-7"
+        }
+      ],
+      "risks": [
+        "数据缺口未闭合前输出数值结论，存在向管理层传递错误经营判断的合规与决策风险。",
+        "口径不一致风险：异常订单剔除标准与前次对外披露口径不同，可能造成管理层对标偏差。",
+        "年末单月数据的季节性放大了误判风险，需与累计、同比并列解读。",
+        "若按推断补齐数字，可能掩盖真实经营问题（如为冲收入向渠道压货导致应收与现金流恶化）。"
+      ],
+      "assumptions": [
+        "华东区范围按公司现行销售大区/分公司划分执行，具体省份清单以财务或业务口径为准。",
+        "异常订单判定优先沿用财务现有认定（系统标记、关联方、退货冲红、一次性大单、超阈值金额等）；若财务无统一标准，则采用上述组合规则并在报告中列明规则明细。",
+        "待验证项的责任方默认归属：财务（口径、账龄、损益）、业务（订单异常原因、冲红背景）、数据/IT（数据通道恢复）。",
+        "管理层简报篇幅控制在 1 至 2 页，明细与口径还原放入附注。"
+      ],
+      "conclusions": [
+        "前序多次数据查询均未返回结果，当前可用事实仅为需求口径约定，不构成任何经营结论。",
+        "因此本次交付物分为两层：简报中的方式说明、口径约定、已知缺口；待验证项清单，作为任何数字结论的前置条件。",
+        "建议简报不出现具体数值结论；如管理层需要结论，需先由财务提供四项关键数字或恢复数据通道后重新取数。"
+      ],
+      "open_checks": [
+        "确认华东区覆盖省份、分公司清单。",
+        "确认异常订单判定标准及其在系统/账表中的可获取标记。",
+        "取得华东区 12 月及全年累计：收入、毛利率、期间费用、经营现金流净额、应收余额与账龄分布（含 90 天以上占比）。",
+        "确认工作区是否存放原始文件（损益/现金流量表/账龄表），及其文件名与位置。",
+        "澄清前序取数失败原因并恢复数据通道。"
+      ],
+      "uncertainties": [
+        "华东区具体覆盖范围未确认。",
+        "异常订单的判定标准未由财务确认，不同标准会显著改变剔除后的收入与毛利口径。",
+        "12 月收入是否存在跨期确认或压货，需发票与发货时点匹配才能判断。",
+        "应收账龄是否可下钻至客户级，前几大欠款客户是否已知。",
+        "数据通道失败原因未知（连接问题、权限问题或文件不存在）。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "在工作区内一次取齐华东区 12 月及全年累计的收入、毛利率/利润、经营现金流净额、应收余额与账龄分布，以及异常订单标记；同时定位原始文件与可用字段。若取数不可用，明确返回失败清单（缺哪些文件与字段），作为后续简报的事实依据。",
+        "risk": "L0",
+        "title": "取数与数据源定位",
+        "tools": [
+          "files_list",
+          "files_search",
+          "knowledge_search"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_list": {
+            "path": ".",
+            "required": [],
+            "extensions": [
+              ".xlsx",
+              ".csv",
+              ".pdf"
+            ],
+            "properties": {}
+          },
+          "files_search": {
+            "query": "华东区 收入 利润 现金流 应收 账龄 12月",
+            "required": [],
+            "properties": {}
+          },
+          "knowledge_search": {
+            "query": "华东区 12月 收入 利润 现金流 应收账龄 口径 异常订单 判定标准",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "返回工作区中与华东区财务数据相关的文件清单（路径 + 类型），或明确返回“未找到可用文件”。",
+          "四维度字段（收入、利润/毛利率、经营现金流净额、应收余额与账龄）逐项标注为“已获取”或“缺失”，无未标注字段。",
+          "异常订单相关字段或标记的可得性被明确记录（可得/不可得/需财务提供）。",
+          "不重复调用同一工具做更小范围取数以刷取结果。"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "基于 unit_1 已确认的数据计算四维指标（单月与累计双口径并列），并将异常订单从正常经营口径中剔除、单列成节并给出还原说明；对缺失字段不做推算，仅登记为待验证项。",
+        "risk": "L1",
+        "title": "四维核算与异常订单分离",
+        "tools": [
+          "system_calc",
+          "data_excel_preview",
+          "data_csv_preview"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "expression": "sum / mean / ratio(毛利率=毛利/收入, 现金流净额/净利润, 90天以上应收占比) 等基础算式；仅对已确认数值计算",
+            "properties": {}
+          },
+          "data_csv_preview": {
+            "required": [],
+            "delimiter": ",",
+            "properties": {}
+          },
+          "data_excel_preview": {
+            "sheet": "按文件实际工作表，仅预览财务相关表",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "收入、利润、现金流、应收四项指标各有 12 月单月与全年累计两组数值（或明确标注为缺失）。",
+          "异常订单形成独立章节，含剔除金额、涉及订单清单、判定依据；正常口径附还原说明（剔除前后对比）。",
+          "异常订单金额未被计入正常收入与正常利润的任何合计中。",
+          "所有由本次计算得出的数字均可回溯到 unit_1 的文件与字段来源。",
+          "缺失数据一律登记为待验证项，无凭空补齐的数值。"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "输出面向管理层的 Markdown 简报：正常经营与异常订单分区、四维结论、风险与机会分栏、以及待验证项清单（含所需材料与责任方），并写入工作区返回路径。",
+        "risk": "L1",
+        "title": "管理层简报与待验证项落盘",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "files_write": {
+            "path": "reports/",
+            "format": "markdown",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "华东区经营质量简报（收入·利润·现金流·应收）——含异常订单单独分析与待验证项",
+          "content": "# 华东区经营质量简报（管理层简报）\n\n## 0. 数据状态说明\n本简报中标注“数据未获取，待验证”的部分，因取数通道未返回结果，未形成数值结论，不做推算。\n\n## 1. 正常经营口径：四维结论\n- 收入：12 月单月 / 全年累计（数据未获取，待验证）\n- 利润：毛利额与毛利率、期间费用率（数据未获取，待验证）\n- 现金流：经营活动现金流净额及其与净利润的比值（数据未获取，待验证）\n- 应收：应收余额、账龄分布、90 天以上占比、前几大欠款客户（数据未获取，待验证）\n\n## 2. 异常订单单独分析（不并入正常收入与正常利润）\n- 判定依据：沿用财务现有认定（系统标记、关联方、退货冲红、一次性大单、超阈值金额）\n- 剔除金额与订单清单（数据未获取，待验证）\n- 正常口径还原说明：剔除前后对比（数据未获取，待验证）\n\n## 3. 风险\n- 数据缺口未闭合前输出数值结论的风险\n- 异常订单口径与前次披露口径不一致的对标风险\n- 年末单月季节性放大误判风险\n- 为冲收入向渠道压货导致应收与现金流恶化的风险\n\n## 4. 机会\n- 四维交叉核验可识别渠道压货，改善收入质量\n- 应收账龄治理与回款前置（以下机会均需数据确认后成立）\n\n## 5. 待验证项\n（逐条列出：问题 / 所需材料 / 责任方 / 对结论的影响）\n"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "简报文件已写入工作区并返回可核对的 report_path。",
+          "简报包含四个明确分节：正常经营四维结论、异常订单单独分析（含剔除与还原说明）、风险栏、机会栏；风险与机会不混写。",
+          "待验证项逐条列出，每条含：待验证问题、所需材料、责任方、对结论的影响。",
+          "凡因数据缺失而未下结论之处，正文显式标注“数据未获取，待验证”，无未标注的臆测数值。",
+          "简报中出现的每个数值均可在 unit_2 的计算结果中找到对应来源。"
+        ],
+        "skill_timeout_seconds": 60
+      },
+      {
+        "id": "unit_4",
+        "goal": "对简报做一次一致性复核：确认数值可回溯、风险机会分栏、异常订单未混入正常口径，并将仍未闭合的缺口固化为待验证项清单返回管理层。",
+        "risk": "L0",
+        "title": "结论复核与缺口确认",
+        "tools": [
+          "files_read"
+        ],
+        "depends_on": [
+          "unit_3"
+        ],
+        "parameters": {
+          "files_read": {
+            "path": "reports/",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "复核逐项通过：数值可回溯、风险与机会分栏、异常订单未混入正常口径、缺失项均已标注。",
+          "输出最终待验证项清单（不少于：华东区范围、异常订单判定标准、四项指标数值、数据通道失败原因）。",
+          "如发现不一致，明确列出需修改的条目，不做静默修改。"
+        ]
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:07:59.219494Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 5275,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

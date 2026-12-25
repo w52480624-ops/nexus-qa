@@ -1,0 +1,274 @@
+{
+  "id": "b5ea0fee-5401-4074-8801-e37008106022",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "c183599662df4448bf2aed439fe6a16a",
+  "source_conversation_id": "038357e9-b410-412f-be6b-897411ead957",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "华东区12月销售增长但现金流下降，帮我查原因。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要多步执行、产物或结果验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "华东区12月销售增长但现金流下降，帮我查原因。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "delegation",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_5",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_5": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:00:41.350428Z",
+  "finished_at": null,
+  "plan": {
+    "id": "7f0f08ce-2d15-4570-a2c9-9d1a28022b5e",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "定位华东区12月销售收入增长但经营性现金流下降的驱动因素，给出可核对的差异分解与归因结论，并输出结论报告。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "用户陈述的现象：华东区12月销售收入同比或环比增长，同时现金流下降，需拆解为收入质量、回款、营运资金占用三条主线。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用财务只读工具覆盖利润表、现金流量表、资产负债表、指标字典与回款/催收状态，可支撑差异分解。",
+          "reference": "fact-2"
+        }
+      ],
+      "risks": [
+        "口径不一致（收入含税/不含税、区域合并范围）可能导致差异分解失真。",
+        "若仅有单期数据，无法区分趋势性与一次性因素，结论需标注为待验证。"
+      ],
+      "assumptions": [
+        "“12月”指最近一个已结账会计年度的12月；若系统仅提供其他年度，则以可用期为准并在报告中标注年份。",
+        "“现金流下降”以经营活动产生的现金流量净额（或销售商品、提供劳务收到的现金）为口径，两者同时取数以便交叉验证。",
+        "“华东区”在系统中对应一个可访问组织/区域实体，通过 list_accessible_organizations 匹配名称含“华东”的实体。",
+        "资产负债表取12月末与11月末两期余额，用于计算应收账款、应收票据、存货、应付账款的余额变动。"
+      ],
+      "conclusions": [],
+      "open_checks": [
+        "确认华东区对应的组织ID与合并范围。",
+        "确认12月与11月、上年同期的报表是否均已结账可用。",
+        "确认应收账款账龄与逾期回款明细是否可从回款/催收状态接口获得。"
+      ],
+      "uncertainties": [
+        "系统是否支持按“区域”维度直接取数；若仅支持组织/法人维度，需以区域合并口径或所含法人汇总为准。",
+        "销售增长的口径（含税/不含税、是否含渠道返利）可能与现金流口径不一致，需以指标字典定义校准。",
+        "现金下降可能部分是季节性备货或一次性付款所致，缺少上年同期数据时无法完全区分季节性因素。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "确定华东区在系统中的组织/区域标识，并获取收入、经营现金流、应收账款等关键指标的定义口径。",
+        "risk": "L0",
+        "title": "确认区域实体与指标口径",
+        "tools": [
+          "mcp__weknora-remote__list_accessible_organizations",
+          "mcp__weknora-remote__get_metric_dictionary"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "mcp__weknora-remote__get_metric_dictionary": {},
+          "mcp__weknora-remote__list_accessible_organizations": {}
+        },
+        "success_criteria": [
+          "返回可访问组织清单，并明确指出名称含“华东”的实体ID（或说明需按哪些实体合并）。",
+          "返回至少营业收入、销售商品提供劳务收到的现金、经营活动现金流量净额、应收账款、回款率的定义与口径说明。"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "取华东区12月利润表与现金流量表关键行项目，并附11月或上年同期对照，量化收入增长额与现金流变动额。",
+        "risk": "L1",
+        "title": "取12月损益与现金流数据",
+        "tools": [
+          "mcp__weknora-remote__get_income_statement",
+          "mcp__weknora-remote__get_cash_flow_statement"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "mcp__weknora-remote__get_income_statement": {
+            "period": "最近可用的12月（对照期：当年11月及上年12月）",
+            "metrics": [
+              "营业收入",
+              "营业成本",
+              "销售费用",
+              "净利润"
+            ],
+            "required": [],
+            "properties": {},
+            "organization_id": "unit_1 确认的华东区组织ID"
+          },
+          "mcp__weknora-remote__get_cash_flow_statement": {
+            "period": "最近可用的12月（对照期：当年11月及上年12月）",
+            "required": [],
+            "properties": {},
+            "organization_id": "unit_1 确认的华东区组织ID"
+          }
+        },
+        "success_criteria": [
+          "取得12月营业收入及对照期数值，可算出收入增长额与增长率。",
+          "取得12月经营活动现金流量净额、销售商品提供劳务收到的现金及对照期数值，可算出变动额。",
+          "数据缺失时明确记录缺失项与原因，不臆造数值。"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "取12月末与11月末资产负债表关键科目余额及回款/催收状态，定位现金流被占用的科目与账龄结构。",
+        "risk": "L1",
+        "title": "取营运资金与回款状态",
+        "tools": [
+          "mcp__weknora-remote__get_balance_sheet",
+          "mcp__weknora-remote__get_collection_status"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "mcp__weknora-remote__get_balance_sheet": {
+            "period": [
+              "最近可用12月末",
+              "上一期11月末"
+            ],
+            "metrics": [
+              "应收账款",
+              "应收票据",
+              "预付款项",
+              "存货",
+              "应付账款",
+              "合同负债"
+            ],
+            "required": [],
+            "properties": {},
+            "organization_id": "unit_1 确认的华东区组织ID"
+          },
+          "mcp__weknora-remote__get_collection_status": {}
+        },
+        "success_criteria": [
+          "取得应收账款、应收票据、存货、应付账款等科目12月末与11月末余额，可算出各项变动额。",
+          "取得12月回款/催收状态数据（回款金额、逾期或未回款金额或账龄分布），可判断回款质量。"
+        ]
+      },
+      {
+        "id": "unit_4",
+        "goal": "用已确认数据完成现金流与收入的桥接分解：收入增长→回款缺口→营运资金占用→其他现金流项目，输出可核对数值。",
+        "risk": "L1",
+        "title": "差异分解计算",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_2",
+          "unit_3"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "expression": "收入增长额=本期收入-对照期收入；现金变动额=本期经营现金流净额-对照期；销售收现比=销售商品提供劳务收到的现金/营业收入；应收增加额=期末应收-期初应收；营运资金占用变动=△应收+△应收票据+△存货-△应付账款；其余项=现金变动额-(收入变动-△应收-△存货+△应付)的桥接残差",
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "输出收入增长额与增长率、经营现金流变动额、销售收现比（两期对比）、各项营运资金变动额。",
+          "输出桥接表并核对：各项驱动因素之和与现金流变动额的残差为0或已明确标注未解释部分。",
+          "每个数值可追溯到 unit_2 / unit_3 的取数来源。"
+        ]
+      },
+      {
+        "id": "unit_5",
+        "goal": "形成按影响程度排序的归因结论与后续核查建议，并写入工作区 Markdown 报告。",
+        "risk": "L0",
+        "title": "归因结论与报告写入",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_4"
+        ],
+        "parameters": {},
+        "skill_inputs": {
+          "title": "华东区12月销售增长与现金流下降归因分析",
+          "content": "由 unit_4 输出的桥接分解数值与归因结论构成的 Markdown 正文（含现象确认、差异分解表、主要成因排序、风险与待验证项）"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告包含：现象确认、桥接分解表、按影响额降序的主要成因（至少含应收/回款质量、存货与预付占用、季节性及一次性因素区分）、待验证项清单。",
+          "报告中每个结论均标注对应数值与数据来源期间，未取到数据的部分明确标注为假设或待验证。",
+          "返回报告文件路径。"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:00:41.377243Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 4435,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

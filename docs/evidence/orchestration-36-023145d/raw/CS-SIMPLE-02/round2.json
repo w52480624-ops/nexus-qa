@@ -1,0 +1,68 @@
+{
+  "scenario_id": "CS-SIMPLE-02",
+  "title": "简单计算",
+  "category": "简单会话对照",
+  "repeat": 2,
+  "user_role": "普通用户",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_pid": 59474
+  },
+  "started_at": "2026-12-25T04:50:52.878768+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "17×23+100 等于多少？",
+      "user_message_id": "cb89e0f0-773e-4076-8800-f5c41d4d7192",
+      "reply_message_id": "2fa055f4-7eec-4fe2-ac19-eecccf917155",
+      "turn_id": "2fa055f4-7eec-4fe2-ac19-eecccf917155",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2069,
+      "completion_tokens": 16,
+      "tool_calls": [],
+      "assistant_text": "17×23 = 391，加 100 = **491**。",
+      "assistant_len": 28,
+      "run": null,
+      "elapsed_s": 2.7,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "9233",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-02-r2-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "无"
+    ],
+    "permission": [
+      "普通用户"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "feff667f-b6ee-4825-b877-f0681cbe68d9",
+  "conversation_created_at": null
+}

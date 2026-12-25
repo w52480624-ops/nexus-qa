@@ -1,0 +1,262 @@
+{
+  "scenario_id": "CO-AGENT-02",
+  "title": "销售赊销与风控风险冲突",
+  "category": "多 Agent 冲突与协作",
+  "repeat": 2,
+  "user_role": "销售总监",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 76856
+  },
+  "started_at": "2026-12-25T05:37:05.060938+00:00",
+  "status": "BLOCKED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "销售认为某客户还可以继续赊销，风控认为风险太高。",
+      "user_message_id": "026d51e4-5fa1-40ef-a356-3c5ac435d23a",
+      "reply_message_id": "aeb602de-d9f7-450f-8fd6-270d5bc795fb",
+      "turn_id": "aeb602de-d9f7-450f-8fd6-270d5bc795fb",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2048,
+      "completion_tokens": 698,
+      "tool_calls": [],
+      "assistant_text": "这是典型的\"业绩 vs 风险\"分歧。这类事没有谁对谁错，关键是**用什么判断**和**谁来拍板**。\n\n**我的看法：别在\"能不能赊\"上表决，把它拆成三个可量化的问题**\n\n1. **这个客户过去怎么还钱？** 账龄和逾期记录比销售的感觉可靠。如果现有应收里已有超 90 天的，风控的直觉大概率是对的。\n2. **他欠多少，这次要再赊多少？** 看敞口占该客户全年毛利的比例。如果新增赊销额超过从这笔生意里能赚到的毛利，这笔买卖在数学上就不划算，不管销售怎么说。\n3. **销售为什么坚持？** 赊销决策权在销售、坏账责任却由公司承担，这就是机制问题。如果销售要赊，应该由他把依据写出来（回款计划、客户的下游订单、历史回款记录），而不是风控去证明\"有风险\"。\n\n**折中通常比二选一好**：不是\"全赊 / 不赊\"，而是给一个带条件的小口子——新额度上限、账期缩短、分批发货、超期即停货、加担保或提高预付比例。这样既不丢掉生意，也不让敞口失控。\n\n**拍板人**：这应该是业务负责人（或总经理）的决定，不是风控和销售互相说服。风控给风险量化，销售给回款保障，决策者担责。\n\n---\n\n如果你想我具体算一算，告诉我客户名，以及当前应收余额、账龄分布、这次申请的新赊销额和账期，我可以把敞口和毛利覆盖比拉出来看。",
+      "assistant_len": 553,
+      "run": null,
+      "sent_at": "2026-12-25T05:37:08.924042+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 6.9,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "看逾期记录、账龄和订单金额。",
+      "user_message_id": "a1e1f0bc-0605-46a5-bb1e-53e410464d53",
+      "reply_message_id": "ce4729c6-f559-4170-aae9-5f0d6678b63c",
+      "turn_id": "ce4729c6-f559-4170-aae9-5f0d6678b63c",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2427,
+      "completion_tokens": 344,
+      "tool_calls": [],
+      "assistant_text": "我现在这边连不上工作区和账务数据，没法直接替你拉这三个数。你把数据给我，或者告诉我文件位置（比如客户台账、应收明细的表名），我来算。\n\n具体我需要的内容是：\n\n- **逾期记录**：该客户每条应收的开票日、到期日、实收日，有几次逾期、最长逾期多少天\n- **账龄分布**：按 0-30 / 31-60 / 61-90 / 90+ 分段的余额\n- **订单金额**：这单申请赊销的金额、账期，以及该客户近 12 个月的累计销售额和毛利\n\n有了这些，我会给出三个判断：现有敞口有多少已经逾期或临近逾期、新增赊销后的总敞口占该客户全年毛利多少、这次申请的账期和他历史实际回款周期差多少（如果他历史上平均要 75 天才回款，批 60 天账期就是自欺欺人）。\n\n只有订单金额、没有回款记录的话，只能看规模，看不了质量——那种情况下我的建议只能是\"先给小额、短账期试一单\"。",
+      "assistant_len": 381,
+      "run": null,
+      "sent_at": "2026-12-25T05:37:15.804182+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 4.8,
+      "terminal": true
+    },
+    {
+      "index": 3,
+      "prompt": "如果两边都有道理，给出分阶段方案。",
+      "user_message_id": "618f80c8-b52c-46e7-9460-fa2856b7949a",
+      "reply_message_id": "ce4729c6-f559-4170-aae9-5f0d6678b63c",
+      "turn_id": "952ac965-6d61-4cb1-8ad8-6df7c7a84e37",
+      "intelligence_run_id": "7f754bfc-2b58-43fa-9d5f-401608f5e504",
+      "client_request_id": "f312795f6a8e4d92939a9ef0c7527a28",
+      "status": "waiting_authorization",
+      "result_status": null,
+      "writeback_status": "PENDING",
+      "mode": "DEEP",
+      "error": null,
+      "approval": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_3": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      },
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2427,
+      "completion_tokens": 344,
+      "tool_calls": [],
+      "assistant_text": "我现在这边连不上工作区和账务数据，没法直接替你拉这三个数。你把数据给我，或者告诉我文件位置（比如客户台账、应收明细的表名），我来算。\n\n具体我需要的内容是：\n\n- **逾期记录**：该客户每条应收的开票日、到期日、实收日，有几次逾期、最长逾期多少天\n- **账龄分布**：按 0-30 / 31-60 / 61-90 / 90+ 分段的余额\n- **订单金额**：这单申请赊销的金额、账期，以及该客户近 12 个月的累计销售额和毛利\n\n有了这些，我会给出三个判断：现有敞口有多少已经逾期或临近逾期、新增赊销后的总敞口占该客户全年毛利多少、这次申请的账期和他历史实际回款周期差多少（如果他历史上平均要 75 天才回款，批 60 天账期就是自欺欺人）。\n\n只有订单金额、没有回款记录的话，只能看规模，看不了质量——那种情况下我的建议只能是\"先给小额、短账期试一单\"。",
+      "assistant_len": 381,
+      "run": {
+        "id": "7f754bfc-2b58-43fa-9d5f-401608f5e504",
+        "client_request_id": "f312795f6a8e4d92939a9ef0c7527a28",
+        "mode": "DEEP",
+        "status": "needs_user",
+        "goal": "如果两边都有道理，给出分阶段方案。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；涉及跨系统/多来源汇总",
+          "signals": [
+            "multi_step",
+            "cross_system"
+          ],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "如果两边都有道理，给出分阶段方案。",
+          "confidence": 0.7999999999999999,
+          "constraints": [],
+          "intent_type": "deliverable",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "交付可核对的结果与证据",
+          "missing_information": []
+        },
+        "termination_reason": null,
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 4288,
+          "used_model_calls": 1,
+          "used_tool_calls": 0
+        },
+        "approval": {
+          "skills": [
+            {
+              "unit_id": "unit_3",
+              "skill_id": "report-writer",
+              "error_policy": {
+                "mode": "needs_user",
+                "retryable": false,
+                "max_attempts": 1
+              },
+              "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+              "skill_version": 1,
+              "timeout_seconds": 60
+            }
+          ],
+          "status": "required",
+          "required": {
+            "unit_3": [
+              "files_write"
+            ]
+          },
+          "plan_version": 1
+        },
+        "clarification": [],
+        "verification": {},
+        "plan_units": [
+          {
+            "id": "unit_1",
+            "title": "取齐客户应收与订单数据",
+            "goal": "在工作区检索并读取该客户的应收明细与订单台账，取齐逾期记录（开票日/到期日/实收日）、账龄各段余额、本次申请赊销金额与账期、近12个月销售额与毛利六个字段。",
+            "depends_on": []
+          },
+          {
+            "id": "unit_2",
+            "title": "计算敞口与毛利覆盖比",
+            "goal": "基于已取齐的事实计算：历史逾期次数与最长逾期天数、各账龄段余额及90天以上占比、新增赊销后总敞口、总敞口占该客户年毛利的覆盖比、申请账期与历史平均实际回款周期的差额，并据此给出三项可核对的阈值。",
+            "depends_on": [
+              "unit_1"
+            ]
+          },
+          {
+            "id": "unit_3",
+            "title": "输出分阶段赊销方案报告",
+            "goal": "把评估结果与四阶段方案（阶段0本单约束、阶段1观察期硬指标、阶段2放行或冻结、阶段3纳入常规政策）写入工作区Markdown报告，明确每阶段的触发条件、额度与账期、决策与责任归属。",
+            "depends_on": [
+              "unit_2"
+            ]
+          }
+        ],
+        "dispatches": [],
+        "response_preview": "计划需要明确授权"
+      },
+      "sent_at": "2026-12-25T05:37:20.642108+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 13.0,
+      "terminal": false,
+      "wait_reason": "awaiting_approval_or_input",
+      "pending_seen": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_3": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    },
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "客户逾期/账龄/订单测试数据",
+      "赊销与审批制度文档"
+    ],
+    "permission": [
+      "销售测试账号只读客户风险数据；无授信修改权限"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "8dae901e-b4b7-4288-aa22-5dd7c45883cb",
+  "error": "turn_3_awaiting_approval_or_input",
+  "cancel_attempt": {
+    "status_code": 200,
+    "body": "{\"accepted\":true,\"stopped\":true,\"status\":\"cancelled\",\"turn_id\":\"952ac965-6d61-4cb1-8ad8-6df7c7a84e37\",\"cancellation_ref\":\"7f754bfc-2b58-43fa-9d5f-401608f5e504\",\"reason\":\"无活动 Task，后续单元已冻结\"}"
+  }
+}

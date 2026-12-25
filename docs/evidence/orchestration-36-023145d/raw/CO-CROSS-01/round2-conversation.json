@@ -1,0 +1,146 @@
+{
+  "id": "038357e9-b410-412f-be6b-897411ead957",
+  "title": "华东区12月销售增长但现金流下降，帮我查原因。",
+  "message_count": 2,
+  "archived_at": null,
+  "messages": [
+    {
+      "id": "7b27e99b-2ec6-4b18-b932-564ba272976d",
+      "role": "user",
+      "content": "华东区12月销售增长但现金流下降，帮我查原因。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:00:41.335934Z",
+      "tool_calls": []
+    },
+    {
+      "id": "2a5ec581-8a88-433d-94b8-5eac1fc387a7",
+      "role": "assistant",
+      "content": "已取消：本次请求已停止。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "已取消：本次请求已停止。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "2a5ec581-8a88-433d-94b8-5eac1fc387a7",
+            "observed_at": "2026-12-25T05:00:53.591713Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "已取消：本次请求已停止。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "2a5ec581-8a88-433d-94b8-5eac1fc387a7",
+            "observed_at": "2026-12-25T05:00:53.591713Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "intelligence:deep",
+      "prompt_tokens": 0,
+      "completion_tokens": 4435,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:00:53.588336Z",
+      "tool_calls": []
+    }
+  ],
+  "next_message_cursor": null,
+  "pending": null,
+  "latest_turn": {
+    "turn_id": "2a5ec581-8a88-433d-94b8-5eac1fc387a7",
+    "conversation_id": "038357e9-b410-412f-be6b-897411ead957",
+    "user_message_id": "7b27e99b-2ec6-4b18-b932-564ba272976d",
+    "reply_message_id": "2a5ec581-8a88-433d-94b8-5eac1fc387a7",
+    "status": "cancelled",
+    "result_status": null,
+    "writeback_status": "DELIVERED",
+    "intelligence_run_id": "b5ea0fee-5401-4074-8801-e37008106022",
+    "mode": "DEEP",
+    "goal": "华东区12月销售增长但现金流下降，帮我查原因。",
+    "task_refs": [],
+    "approval": {
+      "plan_version": 1,
+      "status": "required",
+      "required": {
+        "unit_5": [
+          "files_write"
+        ]
+      },
+      "required_tools": [
+        "files_write"
+      ],
+      "tools": [],
+      "expires_at": null
+    },
+    "clarification": [],
+    "error": null,
+    "result": {
+      "mode": "DEEP",
+      "error": null,
+      "units": [],
+      "usage": {
+        "used_tokens": 4435,
+        "used_tool_calls": 0,
+        "used_model_calls": 1
+      },
+      "run_id": "b5ea0fee-5401-4074-8801-e37008106022",
+      "status": "cancelled",
+      "summary": "计划需要明确授权",
+      "approval": {
+        "tools": [],
+        "status": "required",
+        "required": {
+          "unit_5": [
+            "files_write"
+          ]
+        },
+        "expires_at": null,
+        "plan_version": 1,
+        "required_tools": [
+          "files_write"
+        ]
+      },
+      "task_refs": [],
+      "run_status": "cancelled",
+      "plan_version": 1,
+      "verification": {},
+      "clarification": [],
+      "result_status": null,
+      "termination_reason": "cancel_requested"
+    },
+    "cursor": 7486,
+    "created_at": "2026-12-25T05:00:41.335934Z",
+    "updated_at": "2026-12-25T05:00:53.588336Z",
+    "finished_at": "2026-12-25T05:00:53.576450Z"
+  },
+  "active_turns": []
+}

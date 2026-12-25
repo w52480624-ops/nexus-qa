@@ -1,0 +1,257 @@
+{
+  "scenario_id": "CO-CHAIN-03",
+  "title": "服务器巡检→风险分级→处置建议",
+  "category": "长链条依赖任务",
+  "repeat": 2,
+  "user_role": "运维经理",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 76856
+  },
+  "started_at": "2026-12-25T05:12:05.122003+00:00",
+  "status": "BLOCKED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "从服务器清单、健康指标、告警三方面做一次风险巡检。",
+      "user_message_id": "45ca18be-8a62-4617-a32f-6cb607437cd8",
+      "reply_message_id": "f4049d3c-de2b-40f6-82d4-e56bdaf28952",
+      "turn_id": "f4049d3c-de2b-40f6-82d4-e56bdaf28952",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 4505,
+      "completion_tokens": 982,
+      "tool_calls": [],
+      "assistant_text": "## 先说结论：这一轮无法完成三方面的巡检，只能得出单台机器的部分健康情况\n\n我只调用了一次只读指标工具，并且把范围限制在单台机器的口径内：工具返回的是最新一帧指标快照，**没有告警数据**，而且返回内容被截断了。因此，三个维度里只覆盖到了“健康指标”的一项，而且只覆盖到一台。\n\n**这次唯一看到的实例 `目标实例`（采样时间 2026-12-25 13:11）**\n\n| 指标 | 值 | 判断 |\n|---|---|---|\n| CPU 使用率 | 22.3%（agent 口径 18.7%） | 低负载 |\n| 连接数占用 | 3.25% | 正常 |\n| 磁盘使用率 | 58.0% | 正常 |\n| 磁盘空闲 / 总量 | 287.6 GB / 634.0 GB | 剩余约 45% |\n| 磁盘 IOPS / 吞吐占用 | 0.002% / 0.01% | 基本空闲 |\n\n从这些数据看，这台机器**没有明显风险信号**。\n\n## 两点必须提醒的统计口径问题\n\n1. **磁盘口径对不上**：空闲 287.6 GB、总量 634 GB 推算已用约 54.6%，但 `disk_usage` 报 58.0%，差 3 个百分点。可能是统计口径不同（快照/预留块）。要判断是否真的接近阈值，得先确认这个字段怎么算，**别直接拿 58% 当水位线做告警配置**。\n2. **CPU 有两个口径**（22.3% 与 agent 上报的 18.68%），差 3.6 个百分点。如果后面要设阈值，先统一用哪个。\n\n## 没拿到的部分\n\n- **告警**：当前没有告警数据源，也没有告警类工具，这一块我做不了。如果你们有告警平台（云监控/自建），得走那边的接口或者人工导一份。\n- **完整服务器清单**：返回被截断，我只看到了上面这一台，**不代表清单里只有这一台**。如果真有 N 台，这次也只覆盖了 1 台。\n- **内存、网络、连接数明细**：被截断，没拿到。\n\n## 下一步建议\n\n单台无风险不代表整体无风险，风险往往在长尾机器上（磁盘快满、连接数打满那些）。要继续的话，请给我其中一个：\n\n- **优先看哪几台**：如果有已知的疑似问题机器或核心业务机，给我 instance_id，我逐台检查（每次只查一台，控制影响面）。\n- **或者先确定清单**：确认这台是否就是全部；如果不是，把清单给我，我按优先级排序后再逐台检查。\n\n另外，如果这次是要安排一个持续巡检，我可以用任务的方式建一个（范围、产出、验收标准写清楚），但**得先解决告警数据源的问题**，否则巡检只能覆盖指标，看不到告警。",
+      "assistant_len": 1101,
+      "run": null,
+      "elapsed_s": 12.9,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "先取清单和指标，再做风险分级。",
+      "user_message_id": "a2791620-c014-4350-af7e-0f2a682b3e8e",
+      "reply_message_id": "5a0c76b3-88c8-424a-9afc-f8b29b945061",
+      "turn_id": "5a0c76b3-88c8-424a-9afc-f8b29b945061",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 3633,
+      "completion_tokens": 911,
+      "tool_calls": [],
+      "assistant_text": "## 清单拿不到，这次工具目标也没有返回数据，风险分级做不下去\n\n我用唯一可用的单机只读指标工具查了上次那台实例 `目标实例`，**返回空**（`[]`）。该实例现在查不到指标，可能是下线、改名或采集中断，因而无法判断。\n\n**问题和上一轮一样，而且更明确：**\n\n- **清单不在我的能力范围内**。我只有这个单机指标工具，一次只查一台，没有查询机器清单的工具。要机器名单只能你提供（监控控制台或 CMDB 里复制）。\n- **只有一台机器做不出“分级”**。分级是比较概念，要至少几台机器按阈值分档才有意义；单台只能叫“是否达标”。现在连这一台的指标都取不到。\n\n## 还有一个先决条件：风险分级标准未确定\n\n即使你提供清单，直接打 A/B/C 级也不可靠：\n\n- **磁盘口径必须先确定**：上次同一台机器，快照显示已用约 54.6%，`disk_usage` 报 58.0%，差 3 个百分点。定在 85% 还是 80% 告警，取决于用哪个数。\n- **CPU 两个口径**（22.3% 与 18.68%）也一样，得先定用哪个。\n- **上次返回被截断，没有内存和网络指标**。只有 CPU、磁盘、连接数，风险分级会系统性漏判内存打满、网络丢包类问题。\n\n## 建议做法：你先给清单，我按这个标准逐台评分\n\n你贴一份 instance_id 列表（有几个贴几个），我一次查一台，按下列标准给结论。分值你认可，就按此执行；不认可，直接修改阈值。\n\n| 维度 | 绿灯 | 黄灯 | 红灯 |\n|---|---|---|---|\n| CPU 使用率 | < 60% | 60–85% | > 85%（持续） |\n| 内存使用率 | < 70% | 70–85% | > 85% |\n| 磁盘使用率 | < 70% | 70–85% | > 85% |\n| 连接数占用 | < 50% | 50–80% | > 80% |\n| 磁盘延迟/吞吐占用 | < 70% | 70–90% | > 90% |\n\n**分级规则**：任一红灯为高风险，优先处理；两个及以上黄灯为中风险；其余为低风险。\n\n这个标准有两点要注意：**单帧快照不算数**，CPU 采用量的绝对值意义不大；真正要判断的是“是否持续高位”，所以每个结论我都会标注这是瞬时值，有持续需求就得配采集或拉时序。\n\n如果你要的是**持续按这个标准跑**，不必每次手工贴清单，可以让我建一个任务（范围、产出格式、验收标准写清楚），前提是能解决清单来源和告警数据源两个问题——上次告警我也没有查到。",
+      "assistant_len": 1075,
+      "run": null,
+      "elapsed_s": 11.0,
+      "terminal": true
+    },
+    {
+      "index": 3,
+      "prompt": "对高风险对象给处置建议和复核条件。",
+      "user_message_id": "40a747a5-c365-4c15-a7dc-0e13ccd37bf7",
+      "reply_message_id": "5a0c76b3-88c8-424a-9afc-f8b29b945061",
+      "turn_id": "97611f73-5fe0-4a6a-bbd0-f9cd7409eb19",
+      "intelligence_run_id": "751293a2-0c60-48cd-a062-30ab87f9843d",
+      "client_request_id": "a3b37996d494440e93112fb20997bb44",
+      "status": "waiting_authorization",
+      "result_status": null,
+      "writeback_status": "PENDING",
+      "mode": "DEEP",
+      "error": null,
+      "approval": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_4": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      },
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 3633,
+      "completion_tokens": 911,
+      "tool_calls": [],
+      "assistant_text": "## 清单拿不到，这次工具目标也没有返回数据，风险分级做不下去\n\n我用唯一可用的单机只读指标工具查了上次那台实例 `目标实例`，**返回空**（`[]`）。该实例现在查不到指标，可能是下线、改名或采集中断，因而无法判断。\n\n**问题和上一轮一样，而且更明确：**\n\n- **清单不在我的能力范围内**。我只有这个单机指标工具，一次只查一台，没有查询机器清单的工具。要机器名单只能你提供（监控控制台或 CMDB 里复制）。\n- **只有一台机器做不出“分级”**。分级是比较概念，要至少几台机器按阈值分档才有意义；单台只能叫“是否达标”。现在连这一台的指标都取不到。\n\n## 还有一个先决条件：风险分级标准未确定\n\n即使你提供清单，直接打 A/B/C 级也不可靠：\n\n- **磁盘口径必须先确定**：上次同一台机器，快照显示已用约 54.6%，`disk_usage` 报 58.0%，差 3 个百分点。定在 85% 还是 80% 告警，取决于用哪个数。\n- **CPU 两个口径**（22.3% 与 18.68%）也一样，得先定用哪个。\n- **上次返回被截断，没有内存和网络指标**。只有 CPU、磁盘、连接数，风险分级会系统性漏判内存打满、网络丢包类问题。\n\n## 建议做法：你先给清单，我按这个标准逐台评分\n\n你贴一份 instance_id 列表（有几个贴几个），我一次查一台，按下列标准给结论。分值你认可，就按此执行；不认可，直接修改阈值。\n\n| 维度 | 绿灯 | 黄灯 | 红灯 |\n|---|---|---|---|\n| CPU 使用率 | < 60% | 60–85% | > 85%（持续） |\n| 内存使用率 | < 70% | 70–85% | > 85% |\n| 磁盘使用率 | < 70% | 70–85% | > 85% |\n| 连接数占用 | < 50% | 50–80% | > 80% |\n| 磁盘延迟/吞吐占用 | < 70% | 70–90% | > 90% |\n\n**分级规则**：任一红灯为高风险，优先处理；两个及以上黄灯为中风险；其余为低风险。\n\n这个标准有两点要注意：**单帧快照不算数**，CPU 采用量的绝对值意义不大；真正要判断的是“是否持续高位”，所以每个结论我都会标注这是瞬时值，有持续需求就得配采集或拉时序。\n\n如果你要的是**持续按这个标准跑**，不必每次手工贴清单，可以让我建一个任务（范围、产出格式、验收标准写清楚），前提是能解决清单来源和告警数据源两个问题——上次告警我也没有查到。",
+      "assistant_len": 1075,
+      "run": {
+        "id": "751293a2-0c60-48cd-a062-30ab87f9843d",
+        "client_request_id": "a3b37996d494440e93112fb20997bb44",
+        "mode": "DEEP",
+        "status": "needs_user",
+        "goal": "对高风险对象给处置建议和复核条件。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；需要逐项核对真实证据并验证成功条件",
+          "signals": [
+            "multi_step",
+            "verification"
+          ],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "对高风险对象给处置建议和复核条件。",
+          "confidence": 0.4,
+          "constraints": [],
+          "intent_type": "question",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "交付可核对的结果与证据",
+          "missing_information": []
+        },
+        "termination_reason": null,
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 19309,
+          "used_model_calls": 3,
+          "used_tool_calls": 0
+        },
+        "approval": {
+          "skills": [
+            {
+              "unit_id": "unit_4",
+              "skill_id": "report-writer",
+              "error_policy": {
+                "mode": "needs_user",
+                "retryable": false,
+                "max_attempts": 1
+              },
+              "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+              "skill_version": 1,
+              "timeout_seconds": 60
+            }
+          ],
+          "status": "required",
+          "required": {
+            "unit_4": [
+              "files_write"
+            ]
+          },
+          "plan_version": 1
+        },
+        "clarification": [],
+        "verification": {},
+        "plan_units": [
+          {
+            "id": "unit_1",
+            "title": "一次性取齐清单、告警与资源总量",
+            "goal": "取得服务器清单全部实例、告警全集、资源用量 Top 与总体概览，作为分级唯一数据源。",
+            "depends_on": []
+          },
+          {
+            "id": "unit_2",
+            "title": "按阈值规则做风险分级",
+            "goal": "复用 unit_1 数据完成逐实例分级，输出高风险对象清单及其依据指标。",
+            "depends_on": [
+              "unit_1"
+            ]
+          },
+          {
+            "id": "unit_3",
+            "title": "高风险对象详情与持续性确认",
+            "goal": "对 unit_2 确认的高风险对象批量取健康详情与历史指标，验证高水位是否持续。",
+            "depends_on": [
+              "unit_2"
+            ]
+          },
+          {
+            "id": "unit_4",
+            "title": "输出处置建议与复核条件",
+            "goal": "把高风险对象、依据、处置建议与复核条件写入工作区报告，便于执行与回查。",
+            "depends_on": [
+              "unit_3"
+            ]
+          }
+        ],
+        "dispatches": [],
+        "response_preview": "计划需要明确授权"
+      },
+      "elapsed_s": 43.5,
+      "terminal": false,
+      "wait_reason": "awaiting_approval_or_input",
+      "pending_seen": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_4": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    },
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "服务器清单/健康/指标/告警只读数据集"
+    ],
+    "permission": [
+      "管理员只读监控权限；无变更权限"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "fee62123-35ac-43b3-9949-9f3d8e682fb6",
+  "conversation_created_at": null,
+  "error": "turn_3_awaiting_approval_or_input",
+  "cancel_attempt": {
+    "status_code": 200,
+    "body": "{\"accepted\":true,\"stopped\":true,\"status\":\"cancelled\",\"turn_id\":\"97611f73-5fe0-4a6a-bbd0-f9cd7409eb19\",\"cancellation_ref\":\"751293a2-0c60-48cd-a062-30ab87f9843d\",\"reason\":\"无活动 Task，后续单元已冻结\"}"
+  }
+}

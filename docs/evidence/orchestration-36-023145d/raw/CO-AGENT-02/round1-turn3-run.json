@@ -1,0 +1,252 @@
+{
+  "id": "d07b59f5-72d7-4d67-96bd-13692cc8240e",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "e65a21a9f39b41a2b08b0dfa4e391cf4",
+  "source_conversation_id": "221eea7b-dd6c-4b70-b0ba-99f7ff64bb5d",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "如果两边都有道理，给出分阶段方案。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；涉及跨系统/多来源汇总",
+    "signals": [
+      "multi_step",
+      "cross_system"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "如果两边都有道理，给出分阶段方案。",
+    "confidence": 0.7999999999999999,
+    "constraints": [],
+    "intent_type": "deliverable",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "交付可核对的结果与证据",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_3",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_3": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:36:36.495743Z",
+  "finished_at": null,
+  "plan": {
+    "id": "6b8ef25c-c91d-4671-80c7-bfb30b078c27",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "针对销售主张继续赊销、风控主张风险过高的分歧，基于该客户的实际逾期记录、账龄分布与待决订单金额（含毛利）计算敞口指标，得出可执行的阈值，并输出一份‘两边都成立、分阶段放行’的赊销方案（含条件、额度封顶与停货线）。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "用户已确认要看三个维度：逾期记录、账龄、订单金额。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "用户要求：两边都有道理时给出分阶段方案。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "当前尚未提供客户名称或编号，也未指明数据所在位置，需先定位数据源。",
+          "reference": "fact-3"
+        }
+      ],
+      "risks": [
+        "数据缺失时按默认阈值决策，可能低估真实坏账敞口。",
+        "过度依赖单笔订单毛利会忽略客户集中度与行业系统性风险。",
+        "方案条款若未经法务/财务复核，可能无法落地执行或引发合规争议。"
+      ],
+      "assumptions": [
+        "分歧对象为单一客户，取数范围限于该客户的应收明细与待决订单。",
+        "账龄按常规区间划分（0-30 / 31-60 / 61-90 / 90+ 天），逾期天数以单据到期日为基准。",
+        "毛利口径为订单层面不含资金成本的毛利润，若缺失则以订单金额与行业常见毛利区间做敏感性测算并在 uncertainties 中标注。",
+        "分阶段放行以‘先收后延、额度递增、触发即停’为默认规则模板。",
+        "数据源优先在工作区以应收/账龄/订单命名的表格或文件中，其次为数据库表。"
+      ],
+      "conclusions": [
+        "分歧源于缺少事前约定的决策规则，应把‘能不能赊’转化为可量化的门槛：当期敞口、逾期天数与账龄、以及该单毛利能否覆盖预期损失。",
+        "若账龄已进入 90 天以上或存在实质逾期，方案起点应为款到发货/现款现货，仅在有可核查的还款记录或担保后逐级放开。",
+        "销售侧诉求（保客户、保提成）与风控侧诉求（控坏账）可通过‘分批额度 + 账期递减 + 自动停货线 + 逾期即冻结’同时满足。"
+      ],
+      "open_checks": [
+        "确认客户名称/编号及对应的应收与订单数据源位置。",
+        "核查该客户是否已触发既有停货线或存在未结清逾期。",
+        "确认方案中额度封顶与账期条款需由法务、财务复核后方可执行。"
+      ],
+      "uncertainties": [
+        "客户身份与数据位置未知，可能导致取不到实际记录。",
+        "订单毛利率与资金成本数据可能缺失，影响临界额度测算精度。",
+        "是否存在已发生但未记录的逾期、或该客户在其他部门的授信占用，无法从应收表单独确认。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "一次性取齐该客户的应收余额、逐笔逾期天数、账龄区间分布以及待决订单金额与毛利率，形成可核对的原始事实表。",
+        "risk": "L1",
+        "title": "采集客户应收与订单事实",
+        "tools": [
+          "files_list",
+          "files_search",
+          "data_csv_preview",
+          "data_excel_preview",
+          "data_sql_query"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_list": {
+            "path": "/",
+            "required": [],
+            "recursive": true,
+            "properties": {}
+          },
+          "files_search": {
+            "query": "应收|账龄|逾期|订单|receivable|aging|credit",
+            "required": [],
+            "properties": {}
+          },
+          "data_sql_query": {
+            "query": "SELECT * FROM <应收/账龄/订单表> WHERE customer_id = <目标客户> LIMIT 200",
+            "required": [],
+            "properties": {}
+          },
+          "data_csv_preview": {
+            "path": "<由 files_search 命中的应收/订单文件路径>",
+            "rows": 50,
+            "required": [],
+            "properties": {}
+          },
+          "data_excel_preview": {
+            "path": "<由 files_search 命中的账龄/订单文件路径>",
+            "rows": 50,
+            "sheet": "<命中工作表名>",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "列出该客户的应收余额合计与逐笔到期日、逾期天数",
+          "给出账龄区间分布（0-30/31-60/61-90/90+ 天）对应的金额",
+          "给出待决订单金额、数量与毛利率（若缺失则明确标注并给替代口径）",
+          "所有数值均标注来源文件或表名，缺失字段在输出中显式列出"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "基于 unit_1 的事实，计算敞口规模、加权逾期天数、逾期占比与坏账敏感度，并推导出分阶段放行所需的额度上限、账期上限与停货触发线。",
+        "risk": "L0",
+        "title": "计算敞口指标与分期阈值",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "expression": "<敞口合计、加权平均逾期天数、逾期金额占比、单笔订单毛利与预期损失差额、分期额度上限(如敞口的30%/60%/100%)>",
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "输出敞口合计、加权平均逾期天数、逾期金额占比三项指标",
+          "输出该单毛利与预期损失（敞口×坏账率情景）的差额，给出可承受赊销额临界值",
+          "输出三阶段额度上限与对应账期，以及明确的自动停货线（逾期天数阈值与超额阈值）",
+          "每个数值标注计算式与输入来源，可被第三方复核"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "把事实、指标与分期阈值整合成一份可执行的分阶段方案报告，明确每阶段的放行条件、额度、账期、停货线，以及需法务/财务复核的条款清单。",
+        "risk": "L1",
+        "title": "输出分阶段赊销方案报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "files_write": {
+            "path": "reports/<客户名>-赊销分阶段方案.md",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "<客户名>赊销分阶段方案",
+          "content": "<由 unit_1 事实与 unit_2 指标阈值整合的方案正文：现状敞口、逾期与账龄、分期放行条件、额度封顶、账期、自动停货线、需复核条款>"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告包含三阶段：现状冻结/小额试单/有条件放量，每阶段写明放行条件、额度上限、账期与停货线",
+          "报告显式列出取数事实来源与缺失项的假设说明",
+          "报告单列一节‘待法务与财务复核条款’",
+          "报告路径可访问，标题与客户对应"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:36:36.523579Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 4894,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

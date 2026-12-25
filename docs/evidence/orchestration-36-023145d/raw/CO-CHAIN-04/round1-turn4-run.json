@@ -1,0 +1,65 @@
+{
+  "id": "65451c1b-bc72-4163-8c34-e72fbb741403",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "37e9c7f7f2b44614bd5d688991def38a",
+  "source_conversation_id": "e1ea15c1-0872-4ec3-a388-770fb435bf57",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "failed",
+  "goal": "最后输出整改清单和责任人建议，不要修改业务数据。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；含写入/发送等风险操作，执行前需要核权与必要授权；识别为对既有目标或产物的修改意图",
+    "signals": [
+      "modification",
+      "multi_step",
+      "risk"
+    ],
+    "goal_type": "modification",
+    "long_term": false,
+    "user_goal": "最后输出整改清单和责任人建议，不要修改业务数据。",
+    "confidence": 0.45,
+    "constraints": [],
+    "intent_type": "question",
+    "modification": true,
+    "automation_note": "",
+    "expected_output": "交付可核对的结果与证据",
+    "missing_information": []
+  },
+  "current_plan_version": 0,
+  "active_unit_id": null,
+  "response": "模型返回了空响应",
+  "clarification": [],
+  "approval": {},
+  "verification": {
+    "status": "FAILED",
+    "summary": "模型返回了空响应",
+    "unresolved": [
+      "模型返回了空响应"
+    ]
+  },
+  "termination_reason": "initialization_failed",
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:33:43.047037Z",
+  "finished_at": "2026-12-25T05:33:51.184084Z",
+  "plan": null,
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 4640,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

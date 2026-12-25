@@ -1,0 +1,67 @@
+{
+  "id": "ba0b966c-d0aa-4d55-a1d8-1f0c69cda89f",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "ea9c098c118a4fc1b13d4d2a55a32ddd",
+  "source_conversation_id": "58de83d7-12fd-4be3-8356-ef7664754790",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "failed",
+  "goal": "查一下异常订单处理制度，然后对照本区数据做合规检查。",
+  "constraints": [],
+  "intent": {
+    "mode": "CLARIFY",
+    "reason": "必要信息缺失，澄清前不派发",
+    "signals": [
+      "missing_information"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "查一下异常订单处理制度，然后对照本区数据做合规检查。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "delegation",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": [
+      "请提供或指定要处理的数据/文件及时间范围"
+    ]
+  },
+  "current_plan_version": 0,
+  "active_unit_id": null,
+  "response": "模型响应不完整，无法解析结构化结果",
+  "clarification": [
+    "请提供或指定要处理的数据/文件及时间范围"
+  ],
+  "approval": {},
+  "verification": {
+    "status": "FAILED",
+    "summary": "模型响应不完整，无法解析结构化结果",
+    "unresolved": [
+      "模型响应不完整，无法解析结构化结果"
+    ]
+  },
+  "termination_reason": "initialization_failed",
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:33:55.119456Z",
+  "finished_at": "2026-12-25T05:34:42.060962Z",
+  "plan": null,
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 12822,
+    "used_model_calls": 2,
+    "used_tool_calls": 0
+  }
+}

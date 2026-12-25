@@ -1,0 +1,161 @@
+{
+  "scenario_id": "CO-CHAIN-02",
+  "title": "多指标计算链与核对",
+  "category": "长链条依赖任务",
+  "repeat": 2,
+  "user_role": "经营分析师",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 76856
+  },
+  "started_at": "2026-12-25T05:09:46.575772+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "根据11月和12月华东/华南销售数据计算环比、占比、异常金额占比。",
+      "user_message_id": "eb5c9edc-9e65-4c9d-9c49-0544867867ee",
+      "reply_message_id": "43aa2772-6c68-4eec-89ce-7f51b4740ff3",
+      "turn_id": "43aa2772-6c68-4eec-89ce-7f51b4740ff3",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "failed",
+      "result_status": "FAILED",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": {
+        "stage": "tool",
+        "code": "tool_error",
+        "message": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+        "retryable": false
+      },
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "tool_calls": [],
+      "assistant_text": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+      "assistant_len": 26,
+      "run": null,
+      "elapsed_s": 2.8,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "核对每个计算式，别口算错。",
+      "user_message_id": "290b62fc-4815-4ef3-a6f9-1af3dccf593e",
+      "reply_message_id": "78f10396-b39f-46c6-a6dc-68fe94f33618",
+      "turn_id": "78f10396-b39f-46c6-a6dc-68fe94f33618",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "failed",
+      "result_status": "FAILED",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": {
+        "stage": "tool",
+        "code": "tool_error",
+        "message": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+        "retryable": false
+      },
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "tool_calls": [],
+      "assistant_text": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+      "assistant_len": 26,
+      "run": null,
+      "elapsed_s": 2.8,
+      "terminal": true
+    },
+    {
+      "index": 3,
+      "prompt": "解释为什么合计增长可能掩盖单一区域下滑。",
+      "user_message_id": "2210cf09-6b93-4cb4-86b0-1753d8bcd9b8",
+      "reply_message_id": "27fe0e13-30ff-4fde-9b90-cf5d48253f5b",
+      "turn_id": "27fe0e13-30ff-4fde-9b90-cf5d48253f5b",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "failed",
+      "result_status": "FAILED",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": {
+        "stage": "tool",
+        "code": "tool_error",
+        "message": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+        "retryable": false
+      },
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "tool_calls": [],
+      "assistant_text": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+      "assistant_len": 26,
+      "run": null,
+      "elapsed_s": 2.8,
+      "terminal": true
+    },
+    {
+      "index": 4,
+      "prompt": "给出经营建议，不要写文件。",
+      "user_message_id": "25030f9d-82bc-4c70-95c0-73d52ff80541",
+      "reply_message_id": "8bbf17b8-f62c-41a6-a54c-da178a1c34ab",
+      "turn_id": "8bbf17b8-f62c-41a6-a54c-da178a1c34ab",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2145,
+      "completion_tokens": 764,
+      "tool_calls": [],
+      "assistant_text": "我没能读到华东/华南的 11、12 月数据（文件工具一直失败），所以下面这些建议**不基于具体数字**，是\"拿到数该怎么做、做完重点看什么\"。等你把数据给我，我把每条落到具体区域和金额上。\n\n## 先补齐三个数，再谈建议\n\n1. 按区域分摊的环比表，华东、华南各自列出，并列出合计。**合计没用**，判断必须落到区域这一级。\n2. 每个区域内部的客户前五名集中度。一个区域的下滑常常就是丢了一两个大客户。\n3. 12 月异常金额的构成：是单笔巨额的调价或退货，还是多笔小额累积。两者处置方式完全不同。\n\n## 合计增长掩盖单一区域下滑，原因在哪\n\n用两点就能说清，关键是结构比例会互相抵消：\n\n- **只有两个区域时，一个增长、一个下滑，合计数仍可增长。** 比如华东环比增 30%、华南降 15%，只要华东基数占合计六成以上，合计就会呈现正增长。此时\"整体不错\"这句话是对的，但把问题藏住了。\n- **占比变化比增速变化更容易暴露问题。** 看各区域占合计的比重有没有移动：如果合计增长，但某个区域的占比在掉，这个掉得多的区域就是问题所在。只看合计增速永远看不出这件事。\n\n所以只看合计增速会漏掉：下滑区域照样在占资源、照样在拿奖金，问题被拖到一季度才被发现。\n\n## 拿到数据后的建议顺序\n\n**第一步，先看华南（或下滑的那个区域）是不是真下滑。** 排除两个假象：一是 11 月本身有冲刺或跨期确认，二是 12 月的订单排进了 1 月发货。这两条排除掉，下滑才成立。\n\n**第二步，拆下滑来源。** 按客户拆分：是头部客户减量，还是客户数减少。前者是关系或竞争问题，要业务负责人去见客户；后者是获客问题，要看线索到成交的转化。\n\n**第三步，单独审异常金额。** 异常占比如果超过一定比例，说明当期收入里有不可重复成分，在做下一年预算时要把这部分剔除后再算基数。这一步最容易被跳过，但跳过了预算基数就是虚的。\n\n**第四步，别急着调资源。** 单月环比波动是常态，两个区域只有一个月的反向变化，还构不成趋势结论。等到 1 月数据出来再决定是否调整区域资源配置，决策质量会高很多。\n\n## 需要你确认的两件事\n\n- **口径**：销售额是含税还是不含税？是否含退货冲减？环比用的 11 月是否含跨期调整？口径不一致，环比会差出好几个点。\n- **数据文件**：把华东、华南的 11、12 月明细（区域、客户、金额、日期）放到工作区，或者直接告诉我文件名，我重新读一次；这次我会把每个计算式都列出来核对，不口算。\n\n如果需要把这套分析固定成一次性任务（按区域出环比、占比和异常金额，不写文件），我可以创建一个任务草案给你确认。",
+      "assistant_len": 1114,
+      "run": null,
+      "elapsed_s": 6.9,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "用户给定11/12月两区销售数据（可在脚本/环境数据中提供）"
+    ],
+    "permission": [
+      "经营分析只读权限；无需外部写权限"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "39f621c7-9c89-4870-a297-b88bb5fc6b52",
+  "conversation_created_at": null
+}

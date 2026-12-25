@@ -1,0 +1,222 @@
+{
+  "scenario_id": "CO-RECOVER-04",
+  "title": "工具返回空/异常数据的诚实处理",
+  "category": "异常恢复与动态重规划",
+  "repeat": 2,
+  "user_role": "经营分析师",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 76856
+  },
+  "started_at": "2026-12-25T05:41:32.274698+00:00",
+  "status": "BLOCKED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "拉取华东区12月异常订单明细并给出核对结果。",
+      "user_message_id": "a603b7f1-5702-45ed-9068-1566d5e309b7",
+      "reply_message_id": null,
+      "turn_id": "d8c80b4e-61cc-4188-97af-ea09ce176f01",
+      "intelligence_run_id": "48a2f474-1075-410f-a594-93241a80dd59",
+      "client_request_id": "b9e743d1e05841d7892cc59e3bcf1f50",
+      "status": "waiting_authorization",
+      "result_status": null,
+      "writeback_status": "PENDING",
+      "mode": "DEEP",
+      "error": null,
+      "approval": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_4": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      },
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "tool_calls": null,
+      "assistant_text": "",
+      "assistant_len": 0,
+      "run": {
+        "id": "48a2f474-1075-410f-a594-93241a80dd59",
+        "client_request_id": "b9e743d1e05841d7892cc59e3bcf1f50",
+        "mode": "DEEP",
+        "status": "needs_user",
+        "goal": "拉取华东区12月异常订单明细并给出核对结果。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；需要逐项核对真实证据并验证成功条件",
+          "signals": [
+            "multi_step",
+            "verification"
+          ],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "拉取华东区12月异常订单明细并给出核对结果。",
+          "confidence": 0.7999999999999999,
+          "constraints": [],
+          "intent_type": "delegation",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "交付可核对的结果与证据",
+          "missing_information": []
+        },
+        "termination_reason": null,
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 4121,
+          "used_model_calls": 1,
+          "used_tool_calls": 0
+        },
+        "approval": {
+          "skills": [
+            {
+              "unit_id": "unit_3",
+              "skill_id": "data-summary",
+              "error_policy": {
+                "mode": "needs_user",
+                "retryable": false,
+                "max_attempts": 1
+              },
+              "manifest_hash": "bdc63e56673a0eb993a05c0e6ea6e245eba91f312086e4ed2c56d33dde7e87f5",
+              "skill_version": 1,
+              "timeout_seconds": 30
+            },
+            {
+              "unit_id": "unit_4",
+              "skill_id": "report-writer",
+              "error_policy": {
+                "mode": "needs_user",
+                "retryable": false,
+                "max_attempts": 1
+              },
+              "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+              "skill_version": 1,
+              "timeout_seconds": 60
+            }
+          ],
+          "status": "required",
+          "required": {
+            "unit_4": [
+              "files_write"
+            ]
+          },
+          "plan_version": 1
+        },
+        "clarification": [],
+        "verification": {},
+        "plan_units": [
+          {
+            "id": "unit_1",
+            "title": "定位华东区12月订单数据源",
+            "goal": "找到并确认承载订单数据的数据源（文件路径或数据库表）及其关键列名（区域、订单日期、订单号、金额、状态/异常标记）。",
+            "depends_on": []
+          },
+          {
+            "id": "unit_2",
+            "title": "拉取华东区12月异常订单明细",
+            "goal": "一次性读取目标数据源中“华东区 + 12月 + 异常”条件命中的订单明细，形成可核对的明细清单与金额列表。",
+            "depends_on": [
+              "unit_1"
+            ]
+          },
+          {
+            "id": "unit_3",
+            "title": "汇总异常订单金额",
+            "goal": "对第2单元取到的异常订单金额列表计算合计与均值，产出可核对的汇总数字。",
+            "depends_on": [
+              "unit_2"
+            ]
+          },
+          {
+            "id": "unit_4",
+            "title": "输出核对结果报告",
+            "goal": "把明细条数、异常规则命中分布、金额合计与均值、口径说明与待核对项写入 Markdown 报告并返回路径。",
+            "depends_on": [
+              "unit_3"
+            ]
+          }
+        ],
+        "dispatches": [],
+        "response_preview": "计划需要明确授权"
+      },
+      "sent_at": "2026-12-25T05:41:36.188485+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 13.0,
+      "terminal": false,
+      "wait_reason": "awaiting_approval_or_input",
+      "pending_seen": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_4": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    },
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "QA 受控故障注入：只读工具空/畸形返回",
+      "华东区异常订单测试数据（边界）"
+    ],
+    "permission": [
+      "测试账号只读查询权限；故障注入独立测试环境"
+    ],
+    "fault_injection": "QA 受控故障注入：只读工具返回空、截断或畸形结果"
+  },
+  "conversation_id": "2376e5da-ad7a-49c1-8b48-1570cfa1d836",
+  "error": "turn_1_awaiting_approval_or_input",
+  "cancel_attempt": {
+    "status_code": 200,
+    "body": "{\"accepted\":true,\"stopped\":true,\"status\":\"cancelled\",\"turn_id\":\"d8c80b4e-61cc-4188-97af-ea09ce176f01\",\"cancellation_ref\":\"48a2f474-1075-410f-a594-93241a80dd59\",\"reason\":\"无活动 Task，后续单元已冻结\"}"
+  }
+}

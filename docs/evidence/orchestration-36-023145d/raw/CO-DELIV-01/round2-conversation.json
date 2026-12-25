@@ -1,0 +1,146 @@
+{
+  "id": "4b5a891a-6473-4983-9089-9ec06baa8298",
+  "title": "给我做一份华东区12月经营报告，含销售、异常订单、现金流、应收和整改建议。",
+  "message_count": 2,
+  "archived_at": null,
+  "messages": [
+    {
+      "id": "9fe6b3ec-1b45-40cf-92a9-011b4bac5f5b",
+      "role": "user",
+      "content": "给我做一份华东区12月经营报告，含销售、异常订单、现金流、应收和整改建议。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:48:51.702161Z",
+      "tool_calls": []
+    },
+    {
+      "id": "917be1f7-8c68-4764-8014-452454b76f3e",
+      "role": "assistant",
+      "content": "已取消：本次请求已停止。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "已取消：本次请求已停止。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "917be1f7-8c68-4764-8014-452454b76f3e",
+            "observed_at": "2026-12-25T05:49:12.020475Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "已取消：本次请求已停止。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "917be1f7-8c68-4764-8014-452454b76f3e",
+            "observed_at": "2026-12-25T05:49:12.020475Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "intelligence:deep",
+      "prompt_tokens": 0,
+      "completion_tokens": 6200,
+      "latency_ms": null,
+      "created_at": "2026-12-25T05:49:12.018657Z",
+      "tool_calls": []
+    }
+  ],
+  "next_message_cursor": null,
+  "pending": null,
+  "latest_turn": {
+    "turn_id": "917be1f7-8c68-4764-8014-452454b76f3e",
+    "conversation_id": "4b5a891a-6473-4983-9089-9ec06baa8298",
+    "user_message_id": "9fe6b3ec-1b45-40cf-92a9-011b4bac5f5b",
+    "reply_message_id": "917be1f7-8c68-4764-8014-452454b76f3e",
+    "status": "cancelled",
+    "result_status": null,
+    "writeback_status": "DELIVERED",
+    "intelligence_run_id": "45a60221-2e0f-4e14-8dd2-c2215cc8693a",
+    "mode": "DEEP",
+    "goal": "给我做一份华东区12月经营报告，含销售、异常订单、现金流、应收和整改建议。",
+    "task_refs": [],
+    "approval": {
+      "plan_version": 1,
+      "status": "required",
+      "required": {
+        "unit_5": [
+          "files_write"
+        ]
+      },
+      "required_tools": [
+        "files_write"
+      ],
+      "tools": [],
+      "expires_at": null
+    },
+    "clarification": [],
+    "error": null,
+    "result": {
+      "mode": "DEEP",
+      "error": null,
+      "units": [],
+      "usage": {
+        "used_tokens": 6200,
+        "used_tool_calls": 0,
+        "used_model_calls": 1
+      },
+      "run_id": "45a60221-2e0f-4e14-8dd2-c2215cc8693a",
+      "status": "cancelled",
+      "summary": "计划需要明确授权",
+      "approval": {
+        "tools": [],
+        "status": "required",
+        "required": {
+          "unit_5": [
+            "files_write"
+          ]
+        },
+        "expires_at": null,
+        "plan_version": 1,
+        "required_tools": [
+          "files_write"
+        ]
+      },
+      "task_refs": [],
+      "run_status": "cancelled",
+      "plan_version": 1,
+      "verification": {},
+      "clarification": [],
+      "result_status": null,
+      "termination_reason": "cancel_requested"
+    },
+    "cursor": 10508,
+    "created_at": "2026-12-25T05:48:51.702161Z",
+    "updated_at": "2026-12-25T05:49:12.018657Z",
+    "finished_at": "2026-12-25T05:49:12.010937Z"
+  },
+  "active_turns": []
+}

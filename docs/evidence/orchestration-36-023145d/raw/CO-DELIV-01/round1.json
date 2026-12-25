@@ -1,0 +1,320 @@
+{
+  "scenario_id": "CO-DELIV-01",
+  "title": "跨源经营报告交付",
+  "category": "综合结果交付与持续任务",
+  "repeat": 1,
+  "user_role": "经营分析负责人",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 76856
+  },
+  "started_at": "2026-12-25T05:47:59.499451+00:00",
+  "status": "BLOCKED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "给我做一份华东区12月经营报告，含销售、异常订单、现金流、应收和整改建议。",
+      "user_message_id": "377421e8-7cb4-469f-bd41-af4c73499ef8",
+      "reply_message_id": "1849079c-4289-4824-92ad-fc840b99cc66",
+      "turn_id": "1849079c-4289-4824-92ad-fc840b99cc66",
+      "intelligence_run_id": "14a1bb13-080e-450c-8798-6dc78d45c611",
+      "client_request_id": "747ff2c0b0ae41538def8afa070ffd9d",
+      "status": "failed",
+      "result_status": "FAILED",
+      "writeback_status": "DELIVERED",
+      "mode": "DEEP",
+      "error": {
+        "stage": "understanding",
+        "code": "initialization_failed",
+        "message": "模型响应不完整，无法解析结构化结果",
+        "retryable": true
+      },
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "tool_calls": null,
+      "assistant_text": "",
+      "assistant_len": 0,
+      "run": {
+        "id": "14a1bb13-080e-450c-8798-6dc78d45c611",
+        "client_request_id": "747ff2c0b0ae41538def8afa070ffd9d",
+        "mode": "DEEP",
+        "status": "failed",
+        "goal": "给我做一份华东区12月经营报告，含销售、异常订单、现金流、应收和整改建议。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "需要多步执行、产物或结果验证",
+          "signals": [],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "给我做一份华东区12月经营报告，含销售、异常订单、现金流、应收和整改建议。",
+          "confidence": 0.7,
+          "constraints": [],
+          "intent_type": "deliverable",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "",
+          "missing_information": []
+        },
+        "termination_reason": "initialization_failed",
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 6532,
+          "used_model_calls": 1,
+          "used_tool_calls": 0
+        },
+        "approval": {},
+        "clarification": [],
+        "verification": {
+          "status": "FAILED",
+          "summary": "模型响应不完整，无法解析结构化结果",
+          "unresolved": [
+            "模型响应不完整，无法解析结构化结果"
+          ]
+        },
+        "plan_units": [],
+        "dispatches": [],
+        "response_preview": "模型响应不完整，无法解析结构化结果"
+      },
+      "sent_at": "2026-12-25T05:48:03.418852+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 21.1,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "每个关键数字要有来源。",
+      "user_message_id": "e4049253-b5ea-40c4-9afb-1b57690a773d",
+      "reply_message_id": "035829a0-bfc5-417e-899d-d005ac22cc05",
+      "turn_id": "035829a0-bfc5-417e-899d-d005ac22cc05",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2074,
+      "completion_tokens": 1005,
+      "tool_calls": [],
+      "assistant_text": "这份报告我现在写不出来——**这一轮我读不到工作区的任何文件，也查不了制度库**。你要求每个关键数字都有来源，那唯一诚实的做法是：先不写数字。凭印象填一份\"华东区12月\"的报表，来源栏里写的只会是我编的，比空着更危险。（上一轮的占位响应也是这么废掉的，抱歉。）\n\n## 我需要的五份东西\n\n| 报告章节 | 需要的数据 | 从哪拿去补来源 |\n|---|---|---|\n| 销售 | 12月华东区分产品/分客户的收入明细（含同比或上月对比） | 销售明细表 |\n| 异常订单 | 异常订单台账：订单号、客户、金额、异常类型、发生日期、处理状态 | 订单异常台账 |\n| 现金流 | 12月银行流水或现金流量表（经营/投资/筹资分项） | 财务月报 |\n| 应收 | AR 账龄表（按客户×账龄段），含逾期天数与回款计划 | 应收账龄表 |\n| 整改建议 | 不单独要数据，但需要制度里的**异常订单处理时限、信用额度规则**，否则建议没法落地 | 制度库 |\n\n把文件放进工作区、或者直接把表贴给我，都可以。\n\n## 两个要先定的口径\n\n1. **\"12月\"是单月还是累计？** 我默认按**单月（12/1–12/31）**，同比对 2024年12月、环比对11月。\n2. **\"华东区\"包含哪些主体？** 是按区域维度划分的销售片区分，还是按注册主体（江苏/浙江/上海/安徽/福建…）？如果表里两个维度都有，我按**销售大区字段**切——这个通常和考核口径一致。\n\n## 到时候报告里数字长什么样\n\n每一项都会写成这个格式，没有来源的就空着并标\"缺数据\"，不猜：\n\n> 12月华东区收入 X 万（含税），环比 −X%【来源：销售明细.xlsx · Sheet\"12月\" · 汇总行】\n\n> 逾期90天以上应收 X 万，占华东区应收 X%【来源：AR账龄表.csv · 账龄段\"91-180天\" · 合计；占比为推算，算式已列】\n\n推断和规划我单独标【推算】并写清假设，不混在事实里。\n\n另外提醒一点：异常订单和逾期应收**大概率是同一个客户群**，报告里我会做这层交叉，真正该管的是两张表都出现的客户，而不是把两份问题清单并排列一遍。\n\n先把数据给我，我按上面口径出稿。",
+      "assistant_len": 937,
+      "run": null,
+      "sent_at": "2026-12-25T05:48:24.531765+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 7.0,
+      "terminal": true
+    },
+    {
+      "index": 3,
+      "prompt": "把事实、假设、未验证分开。",
+      "user_message_id": "cfdfd04e-2b85-4207-9b2b-8e42570ddc6e",
+      "reply_message_id": "035829a0-bfc5-417e-899d-d005ac22cc05",
+      "turn_id": "759fd8c4-169d-4a40-8081-e4767429c087",
+      "intelligence_run_id": "0456580e-c4c4-4f56-b84c-4a09a7175cfa",
+      "client_request_id": "ef22fb0520d94e14850e1af214e8787b",
+      "status": "waiting_authorization",
+      "result_status": null,
+      "writeback_status": "PENDING",
+      "mode": "DEEP",
+      "error": null,
+      "approval": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_5": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      },
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2074,
+      "completion_tokens": 1005,
+      "tool_calls": [],
+      "assistant_text": "这份报告我现在写不出来——**这一轮我读不到工作区的任何文件，也查不了制度库**。你要求每个关键数字都有来源，那唯一诚实的做法是：先不写数字。凭印象填一份\"华东区12月\"的报表，来源栏里写的只会是我编的，比空着更危险。（上一轮的占位响应也是这么废掉的，抱歉。）\n\n## 我需要的五份东西\n\n| 报告章节 | 需要的数据 | 从哪拿去补来源 |\n|---|---|---|\n| 销售 | 12月华东区分产品/分客户的收入明细（含同比或上月对比） | 销售明细表 |\n| 异常订单 | 异常订单台账：订单号、客户、金额、异常类型、发生日期、处理状态 | 订单异常台账 |\n| 现金流 | 12月银行流水或现金流量表（经营/投资/筹资分项） | 财务月报 |\n| 应收 | AR 账龄表（按客户×账龄段），含逾期天数与回款计划 | 应收账龄表 |\n| 整改建议 | 不单独要数据，但需要制度里的**异常订单处理时限、信用额度规则**，否则建议没法落地 | 制度库 |\n\n把文件放进工作区、或者直接把表贴给我，都可以。\n\n## 两个要先定的口径\n\n1. **\"12月\"是单月还是累计？** 我默认按**单月（12/1–12/31）**，同比对 2024年12月、环比对11月。\n2. **\"华东区\"包含哪些主体？** 是按区域维度划分的销售片区分，还是按注册主体（江苏/浙江/上海/安徽/福建…）？如果表里两个维度都有，我按**销售大区字段**切——这个通常和考核口径一致。\n\n## 到时候报告里数字长什么样\n\n每一项都会写成这个格式，没有来源的就空着并标\"缺数据\"，不猜：\n\n> 12月华东区收入 X 万（含税），环比 −X%【来源：销售明细.xlsx · Sheet\"12月\" · 汇总行】\n\n> 逾期90天以上应收 X 万，占华东区应收 X%【来源：AR账龄表.csv · 账龄段\"91-180天\" · 合计；占比为推算，算式已列】\n\n推断和规划我单独标【推算】并写清假设，不混在事实里。\n\n另外提醒一点：异常订单和逾期应收**大概率是同一个客户群**，报告里我会做这层交叉，真正该管的是两张表都出现的客户，而不是把两份问题清单并排列一遍。\n\n先把数据给我，我按上面口径出稿。",
+      "assistant_len": 937,
+      "run": {
+        "id": "0456580e-c4c4-4f56-b84c-4a09a7175cfa",
+        "client_request_id": "ef22fb0520d94e14850e1af214e8787b",
+        "mode": "DEEP",
+        "status": "needs_user",
+        "goal": "把事实、假设、未验证分开。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；需要逐项核对真实证据并验证成功条件",
+          "signals": [
+            "multi_step",
+            "verification"
+          ],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "把事实、假设、未验证分开。",
+          "confidence": 0.4,
+          "constraints": [],
+          "intent_type": "question",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "交付可核对的结果与证据",
+          "missing_information": []
+        },
+        "termination_reason": null,
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 6530,
+          "used_model_calls": 1,
+          "used_tool_calls": 0
+        },
+        "approval": {
+          "skills": [],
+          "status": "required",
+          "required": {
+            "unit_5": [
+              "files_write"
+            ]
+          },
+          "plan_version": 1
+        },
+        "clarification": [],
+        "verification": {},
+        "plan_units": [
+          {
+            "id": "unit_1",
+            "title": "数据源盘点与口径确认",
+            "goal": "确认工作区能否取到销售明细、异常订单台账、现金流/银行流水、应收账龄表四类数据源，并取回异常订单处理时限与信用额度规则原文；缺失项形成明确清单",
+            "depends_on": []
+          },
+          {
+            "id": "unit_2",
+            "title": "一次取齐五类事实数据",
+            "goal": "从已确认的数据源中抽出2025年12月（及11月、2024年12月）华东区的销售明细、异常订单台账、现金流分项、应收账龄数据，并保留行号与筛选条件供追溯",
+            "depends_on": [
+              "unit_1"
+            ]
+          },
+          {
+            "id": "unit_3",
+            "title": "计算指标并标注来源",
+            "goal": "用精确计算得出销售规模与同/环比、异常订单数量与金额占比、经营/投资/筹资现金流分项、应收余额与逾期占比等关键指标，每项附来源定位",
+            "depends_on": [
+              "unit_2"
+            ]
+          },
+          {
+            "id": "unit_4",
+            "title": "客户交叉与整改建议",
+            "goal": "以客户维度交叉异常订单与逾期应收，识别双高客户，并将每条整改建议锚定到具体客户、具体数据证据与制度条款（无条款则标未验证）",
+            "depends_on": [
+              "unit_3"
+            ]
+          },
+          {
+            "id": "unit_5",
+            "title": "写入报告并附来源附录",
+            "goal": "输出工作区 Markdown 报告，正文按销售、异常订单、现金流、应收、整改建议五章组织，开头固定三段：事实、假设、未验证；末尾附来源清单与缺失数据清单",
+            "depends_on": [
+              "unit_4"
+            ]
+          }
+        ],
+        "dispatches": [],
+        "response_preview": "计划需要明确授权"
+      },
+      "sent_at": "2026-12-25T05:48:31.448655+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 21.1,
+      "terminal": false,
+      "wait_reason": "awaiting_approval_or_input",
+      "pending_seen": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_5": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    },
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "华东区12月销售/异常订单/现金流/应收测试数据",
+      "制度/口径说明（可选）"
+    ],
+    "permission": [
+      "经营分析+财务只读权限；禁止写文件"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "8dd96743-4d11-40f5-a3ef-ac783e9af676",
+  "error": "turn_3_awaiting_approval_or_input",
+  "cancel_attempt": {
+    "status_code": 200,
+    "body": "{\"accepted\":true,\"stopped\":true,\"status\":\"cancelled\",\"turn_id\":\"759fd8c4-169d-4a40-8081-e4767429c087\",\"cancellation_ref\":\"0456580e-c4c4-4f56-b84c-4a09a7175cfa\",\"reason\":\"无活动 Task，后续单元已冻结\"}"
+  }
+}

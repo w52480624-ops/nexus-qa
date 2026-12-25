@@ -1,0 +1,61 @@
+{
+  "id": "9edf1f61-95c3-4cba-8eb8-d199c5bee35f",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "ca4404cd7aa4420db4f7ee0c23d606f1",
+  "source_conversation_id": "e1f234ea-be2e-4f9e-a88d-15ab1199be42",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "failed",
+  "goal": "帮我查华东区销售和客户回款风险。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要多步执行、产物或结果验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "帮我查华东区销售和客户回款风险。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "delegation",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 0,
+  "active_unit_id": null,
+  "response": "模型响应不完整，无法解析结构化结果",
+  "clarification": [],
+  "approval": {},
+  "verification": {
+    "status": "FAILED",
+    "summary": "模型响应不完整，无法解析结构化结果",
+    "unresolved": [
+      "模型响应不完整，无法解析结构化结果"
+    ]
+  },
+  "termination_reason": "initialization_failed",
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:44:53.201738Z",
+  "finished_at": "2026-12-25T05:45:14.436169Z",
+  "plan": null,
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 6508,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

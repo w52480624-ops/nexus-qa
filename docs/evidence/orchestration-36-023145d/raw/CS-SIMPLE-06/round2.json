@@ -1,0 +1,68 @@
+{
+  "scenario_id": "CS-SIMPLE-06",
+  "title": "无需执行任务的简单分析",
+  "category": "简单会话对照",
+  "repeat": 2,
+  "user_role": "普通用户",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_pid": 59474
+  },
+  "started_at": "2026-12-25T04:51:54.213967+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "销售额从80万涨到100万，环比增长多少？有什么风险？用三句话说明。",
+      "user_message_id": "03df88af-b987-4607-95e4-e1be76314ee1",
+      "reply_message_id": "1747a1d2-a496-4403-87ad-e23a2c66658f",
+      "turn_id": "1747a1d2-a496-4403-87ad-e23a2c66658f",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 4116,
+      "completion_tokens": 191,
+      "tool_calls": [],
+      "assistant_text": "环比增长 25%，即（100 − 80）÷ 80；这个数本身很简单，真正需要确认的是这个月环比增长 25% 这个数字是否可信。\n\n三个风险：一是来源和口径不清。这 20 万的增量是来自一两张大单、降价冲量，还是赊销发货；如果是赊销发货，就还要看应收账款，它可能只是账面收入，不代表现金回来。二是只看单月环比容易被基数误导，上月是否有缺货、停工或退货，才让基数偏低；建议同时看近 3–6 个月趋势，并对比上年同期。三是增长的质量，收入涨 25% 而毛利率、回款周期如果同步恶化，等于用利润和现金换规模。\n\n建议接下来补两个数：本月毛利率和新增应收余额，就能判断这 25% 是健康的还是透支的。",
+      "assistant_len": 295,
+      "run": null,
+      "elapsed_s": 4.8,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "9233",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-06-r2-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "无"
+    ],
+    "permission": [
+      "普通用户"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "c2af7e66-ecb3-4011-8c24-4d8b87bf61c5",
+  "conversation_created_at": null
+}

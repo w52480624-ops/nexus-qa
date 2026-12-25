@@ -1,0 +1,289 @@
+{
+  "id": "3aa2ad40-b644-45a7-be2a-e35bf400ce0a",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "d5518acf100140fc922949264b288fb2",
+  "source_conversation_id": "9378f04a-b689-4cd7-bf08-9f9965363bae",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "帮我查一下指定客户合同和回款记录。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要多步执行、产物或结果验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "帮我查一下指定客户合同和回款记录。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "delegation",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_3",
+        "skill_id": "data-summary",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "bdc63e56673a0eb993a05c0e6ea6e245eba91f312086e4ed2c56d33dde7e87f5",
+        "skill_version": 1,
+        "timeout_seconds": 30
+      },
+      {
+        "unit_id": "unit_4",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_4": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:40:23.138638Z",
+  "finished_at": null,
+  "plan": {
+    "id": "7df22fac-7c19-4720-83d8-ed649d23fcab",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "查明指定客户的合同清单与对应回款记录，核对每份合同的应收金额、已回款金额与回款进度，并输出可核对的汇总报告。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "用户需求原文仅为“查一下指定客户合同和回款记录”，未给出客户名称、编号、时间范围。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用只读工具覆盖：文件检索与读取（files_list/files_search/files_read、data_excel_preview/data_csv_preview/data_pdf_extract）、数据库查询（data_sql_query），无合同管理或回款系统接口。",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用 Skill：data-summary（对数值列表求合计与均值，依赖 system_calc）、report-writer（写入工作区 Markdown 报告，依赖 files_write）。",
+          "reference": "fact-3"
+        }
+      ],
+      "risks": [
+        "若客户主体识别错误，汇总数据将指向错误客户，需在报告中显式标注客户标识与匹配依据。",
+        "多文件多表存在重复记录时，直接加总会导致重复计算。"
+      ],
+      "assumptions": [
+        "合同与回款记录以工作区文件（Excel/CSV/PDF）或同库数据表形式存在，且至少含客户名称/编号字段。",
+        "“回款记录”理解为与合同对应的实收款项明细（日期、金额、合同编号/客户）。",
+        "统计范围默认取数据源中在库的全部记录，不做时间切分；金额单位沿用源数据单位（默认人民币元）。"
+      ],
+      "conclusions": [
+        "可用工具中没有合同/回款等业务系统的直连接口，合同与回款数据只能来自工作区文件或可查询的数据库表，因此首单元必须先定位数据源。",
+        "用户未给出客户名称或编号，因此先盘点数据源中已存在的客户主体并按客户归集，再据此锁定目标客户，避免因缺少细节而中断任务。"
+      ],
+      "open_checks": [
+        "请确认目标客户的准确名称或客户编号（如存在多个候选，报告将列出候选并标注匹配依据）。",
+        "确认回款口径是否包含预收款与退款冲抵。",
+        "确认金额单位与是否含税。"
+      ],
+      "uncertainties": [
+        "目标客户的具体名称或编号未提供，可能在数据源中存在同名/多主体需区分。",
+        "数据源位置与格式未知（文件 / 数据表 / PDF 扫描件），可能影响解析方式。",
+        "回款是否含预收款、退款冲抵、分期账期口径未知。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "一次取齐：定位工作区内可能的合同文件与回款文件（或数据库表），并输出数据源中出现的客户主体清单（含候选目标客户的匹配依据），供后续单元复用，不再重复搜索。",
+        "risk": "L1",
+        "title": "定位数据源与客户主体清单",
+        "tools": [
+          "files_list",
+          "files_search"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_list": {
+            "path": ".",
+            "required": [],
+            "recursive": true,
+            "properties": {}
+          },
+          "files_search": {
+            "limit": 50,
+            "query": "合同 回款 收款 客户 应付 应收 contract payment",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "列出全部候选文件路径及其类型（xlsx/csv/pdf/其他），至少区分出合同类与回款类文件。",
+          "输出客户主体清单（名称/编号），并对每个候选标注来源文件与出现次数。",
+          "明确记录未找到任何合同或回款数据源时该事实及检索范围。"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "基于 unit_1 确认的数据源清单，提取目标客户的合同明细（合同编号、客户、签订日期、合同金额/应收金额）与回款明细（回款日期、金额、对应合同编号），并去除重复记录，形成可核对的明细清单；若客户名称不唯一，则输出全部候选主体的明细并显式标注。",
+        "risk": "L1",
+        "title": "提取合同与回款明细",
+        "tools": [
+          "data_excel_preview",
+          "data_csv_preview",
+          "data_pdf_extract",
+          "files_read",
+          "data_sql_query"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "data_sql_query": {
+            "max_rows": 500,
+            "required": [],
+            "properties": {}
+          },
+          "data_csv_preview": {
+            "max_rows": 200,
+            "required": [],
+            "properties": {}
+          },
+          "data_pdf_extract": {
+            "required": [],
+            "max_pages": 20,
+            "properties": {}
+          },
+          "data_excel_preview": {
+            "max_rows": 200,
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "对 unit_1 每个被判定为合同类或回款类的文件/表，均给出已读取的表头字段列表与实际取到的记录条数。",
+          "输出合同明细表：至少含合同编号、客户、合同/应收金额；输出回款明细表：至少含回款日期、金额、关联合同编号或客户。",
+          "记录重复记录的判定与去重处理方式（如按合同编号+回款日期+金额去重）。",
+          "明确标注每笔金额的单位与币种来源字段。"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "复用 unit_2 已确认的明细，对目标客户计算合同金额合计、已回款金额合计、回款平均值与未回款余额，输出可逐项核对的数值结果。",
+        "risk": "L0",
+        "title": "汇总回款与欠款指标",
+        "tools": [
+          "system_calc"
+        ],
+        "skill_id": "data-summary",
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "operation": "sum_mean",
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "label": "目标客户合同与回款金额汇总",
+          "values": [
+            0
+          ]
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "输出合同金额合计、已回款金额合计、回款均值（含参与计算的记录条数），数值与 unit_2 明细可逐笔核对。",
+          "输出未回款余额 = 合同金额合计 − 已回款金额合计，并列出未结清合同清单。",
+          "若存在多候选客户主体，分别输出各主体的汇总数值并标注主体标识。"
+        ],
+        "skill_timeout_seconds": 30
+      },
+      {
+        "id": "unit_4",
+        "goal": "把 unit_1–unit_3 已核对的客户标识、合同明细、回款明细与汇总指标写入工作区 Markdown 报告，返回报告路径。",
+        "risk": "L1",
+        "title": "写入核对报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_1",
+          "unit_2",
+          "unit_3"
+        ],
+        "parameters": {
+          "files_write": {
+            "path": "reports/",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "指定客户合同与回款核对报告",
+          "content": "客户标识与匹配依据、合同明细、回款明细、合计与未回款余额、数据源与口径说明、待确认事项。"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "返回明确的 report_path 与 title。",
+          "报告包含：客户标识与匹配依据、合同明细表、回款明细表、合同金额/已回款/未回款余额及回款率。",
+          "报告列出数据源文件、统计口径（单位/币种/时间范围）与待确认事项清单。"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:40:23.165150Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 4011,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

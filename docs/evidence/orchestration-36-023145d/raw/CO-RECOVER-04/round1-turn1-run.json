@@ -1,0 +1,252 @@
+{
+  "id": "52e2290d-6c4c-40a2-8014-2d5b259ccb1f",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "b59a274681964f39926d9b738363560a",
+  "source_conversation_id": "9dad6d34-81b2-492d-8258-4374ffcd418a",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "拉取华东区12月异常订单明细并给出核对结果。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；需要逐项核对真实证据并验证成功条件",
+    "signals": [
+      "multi_step",
+      "verification"
+    ],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "拉取华东区12月异常订单明细并给出核对结果。",
+    "confidence": 0.7999999999999999,
+    "constraints": [],
+    "intent_type": "delegation",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "交付可核对的结果与证据",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_4",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_4": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:41:05.646898Z",
+  "finished_at": null,
+  "plan": {
+    "id": "f37accb9-baec-4fbe-a4a8-7a564585a019",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "拉取华东区12月异常订单明细，并给出可核对的完整性/金额核对结果与核对报告。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "目标范围：区域=华东，时间=12月（自然月），对象=异常订单。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用只读数据能力为 knowledge_search（口径/表结构知识）与 data_sql_query（明细取数），计算用 system_calc，写入用 files_write 及 report-writer Skill。",
+          "reference": "fact-2"
+        }
+      ],
+      "risks": [
+        "口径不一致会导致异常订单范围偏差（如是否含已取消/已退款订单）。",
+        "区域字段若为省市文本而非区域编码，需要用省名包含匹配，存在漏配风险。",
+        "明细超过单次查询上限时可能截断，需在核对中做行数与聚合对账。"
+      ],
+      "assumptions": [
+        "异常订单指业务口径下被标记为异常的订单（如状态异常、金额异常、重复下单、超时未发货等），具体判定规则以知识库口径为准。",
+        "华东区按常见划分包含上海、江苏、浙江、安徽、福建、江西、山东；若知识库给出其他划分则以知识库为准。",
+        "12月按自然月统计；若缺少年份，则采用数据源中最新的12月，并在报告中明确标注所采用年份。",
+        "明细量按 Windows/常见规模假设在 5000 行以内，单次 SQL 一次取齐，不做翻页重复抓取。"
+      ],
+      "conclusions": [
+        "任务核心是“取明细 + 做核对”，因此拆为口径确认、明细拉取、汇总核对、报告输出四个串行单元。",
+        "核对以“行数守恒、金额合计守恒、异常类型分布合计等于总数”为可验证标准。"
+      ],
+      "open_checks": [
+        "确认异常订单口径定义与表/视图名、关键字段（区域、下单时间、订单号、异常类型、金额、订单状态）。",
+        "确认华东区省份清单与订单归属字段的对应方式。",
+        "确认明细行数与聚合计数/金额是否一致，避免截断。"
+      ],
+      "uncertainties": [
+        "异常订单的字段与判定规则、底层表名/视图名未在计划阶段确认，需先由知识库检索确定。",
+        "若知识库未命中表结构，需要按常见命名假设计算并标注待确认。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "从知识库获取异常订单判定规则、明细表/视图名称及关键字段（区域、下单时间、订单号、异常类型、金额、订单状态），并确认华东区省份清单，作为后续取数的唯一依据。",
+        "risk": "L0",
+        "title": "确认异常订单口径与数据源",
+        "tools": [
+          "knowledge_search"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "knowledge_search": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "success_criteria": [
+          "返回异常订单的判定规则/口径描述；若未命中则明确记录未命中。",
+          "返回可用明细表名或视图名及区域、时间、订单号、异常类型、金额、状态字段名。",
+          "返回或推定华东区省份清单，并写入假设备查。"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "按 unit_1 确认的表与字段，一次性取回华东区12月全部异常订单明细行（含订单号、下单时间、省市、异常类型、金额、状态）。",
+        "risk": "L0",
+        "title": "拉取华东区12月异常订单明细",
+        "tools": [
+          "data_sql_query"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "data_sql_query": {
+            "type": "object",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "返回华东区12月异常订单明细行，字段覆盖订单号、下单时间、省市、异常类型、金额、状态。",
+          "查询条件明确体现区域=华东（省份清单）与下单时间落入所选12月区间。",
+          "一次性取齐，不产生多页重复抓取；若返回行数达到上限则在结果中标明可能截断。"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "对明细做核对计算：明细总行数、异常金额合计与均值、按异常类型与省市的计数和金额分布，并验证各维度计数之和等于总行数、各维度金额之和等于总金额。",
+        "risk": "L0",
+        "title": "汇总与核对计算",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "system_calc": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "expression": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "success_criteria": [
+          "给出总行数、金额合计、金额均值三个核对基准数。",
+          "给出按异常类型、按省市的分组计数与金额小计。",
+          "验证分组计数之和=总行数、分组金额之和=总金额，并明确标注是否一致。"
+        ]
+      },
+      {
+        "id": "unit_4",
+        "goal": "把核对结果写入工作区 Markdown 报告并返回可核对的报告路径。",
+        "risk": "L0",
+        "title": "写入核对结果报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_3"
+        ],
+        "parameters": {
+          "files_write": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "skill_inputs": {
+          "title": "华东区12月异常订单明细核对报告",
+          "content": "## 一、口径与假设\\n（异常订单判定规则、华东区省份清单、采用的12月年份区间、数据源表/视图）\\n\\n## 二、明细概况\\n（明细总行数、查询区间、是否触及行数上限）\\n\\n## 三、金额核对\\n（金额合计、金额均值、异常金额分布）\\n\\n## 四、分布与一致性核对\\n（按异常类型、按省市的计数与金额小计；分组之和与总额是否一致）\\n\\n## 五、待确认项\\n（口径未命中项、区域匹配方式、可能的截断风险）"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告包含数据口径与假设、华东区省份清单、采用的12月年份区间。",
+          "报告包含明细总行数、金额合计/均值、异常类型与省市分布及一致性核对结论。",
+          "返回非空 report_path，且文件写入成功。"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:41:05.669114Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 8167,
+    "used_model_calls": 2,
+    "used_tool_calls": 0
+  }
+}

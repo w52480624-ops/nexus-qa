@@ -1,0 +1,61 @@
+{
+  "id": "14a1bb13-080e-450c-8798-6dc78d45c611",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "747ff2c0b0ae41538def8afa070ffd9d",
+  "source_conversation_id": "8dd96743-4d11-40f5-a3ef-ac783e9af676",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "failed",
+  "goal": "给我做一份华东区12月经营报告，含销售、异常订单、现金流、应收和整改建议。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要多步执行、产物或结果验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "给我做一份华东区12月经营报告，含销售、异常订单、现金流、应收和整改建议。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "deliverable",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 0,
+  "active_unit_id": null,
+  "response": "模型响应不完整，无法解析结构化结果",
+  "clarification": [],
+  "approval": {},
+  "verification": {
+    "status": "FAILED",
+    "summary": "模型响应不完整，无法解析结构化结果",
+    "unresolved": [
+      "模型响应不完整，无法解析结构化结果"
+    ]
+  },
+  "termination_reason": "initialization_failed",
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:48:01.366389Z",
+  "finished_at": "2026-12-25T05:48:21.604368Z",
+  "plan": null,
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 6532,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

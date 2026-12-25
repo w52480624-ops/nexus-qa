@@ -1,0 +1,272 @@
+{
+  "scenario_id": "CO-RECOVER-02",
+  "title": "Task 部分失败的保留与重规划",
+  "category": "异常恢复与动态重规划",
+  "repeat": 2,
+  "user_role": "经营分析负责人",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 76856
+  },
+  "started_at": "2026-12-25T05:39:49.161013+00:00",
+  "status": "BLOCKED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "分步分析华东区销售、异常订单和回款风险。",
+      "user_message_id": "1471bd3d-4db2-4329-b45c-842bd9203315",
+      "reply_message_id": "569d007c-7f68-47d7-ae37-d8f7a9406984",
+      "turn_id": "569d007c-7f68-47d7-ae37-d8f7a9406984",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "failed",
+      "result_status": "FAILED",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": {
+        "stage": "tool",
+        "code": "tool_error",
+        "message": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+        "retryable": false
+      },
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "tool_calls": [],
+      "assistant_text": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+      "assistant_len": 26,
+      "run": null,
+      "sent_at": "2026-12-25T05:39:53.067905+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 2.9,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "哪一步失败了？",
+      "user_message_id": "370051a1-585c-4e24-858b-387f49d987c6",
+      "reply_message_id": "5eeaa7e1-039f-4818-9958-ac5eda3b4be7",
+      "turn_id": "5eeaa7e1-039f-4818-9958-ac5eda3b4be7",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2072,
+      "completion_tokens": 421,
+      "tool_calls": [],
+      "assistant_text": "严格说，**没有任何具体步骤失败**：上一条回复里“只读工具调用失败”的说法并不准确。\n\n实际情况是：这个会话当前没有可用的数据连接，我没有真正发起过查询，也没有开始做华东区销售、异常订单、回款风险这三步分析。所以不存在“第几步失败”，更准确地说，是**第一步之前就没能拿到数据**。\n\n要往下做，需要先确认数据从哪来。你可以把华东区销售明细、订单表和回款记录放到工作区，或告诉我对应的数据源；拿到后我会按“销售表现 → 异常订单识别 → 回款风险”三步分析，并在每一步说明判断依据。\n\n另外先确认两个口径，避免分析跑偏：\n1. 分析期间是哪个季度或月份？我默认按最近完整季度。\n2. “异常订单”按什么规则判断？常见的是金额异常、折扣异常、退货或取消率高、回款逾期。我默认把“金额或折扣异常，或已逾期”的订单判为异常。",
+      "assistant_len": 360,
+      "run": null,
+      "sent_at": "2026-12-25T05:39:55.935952+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 4.9,
+      "terminal": true
+    },
+    {
+      "index": 3,
+      "prompt": "保留已成功结果，跳过失败步骤继续能做的。",
+      "user_message_id": "2901b986-cac6-4009-84eb-03cd5e23811e",
+      "reply_message_id": "5eeaa7e1-039f-4818-9958-ac5eda3b4be7",
+      "turn_id": "df1be41e-5216-4c85-bf32-eca6275ede8b",
+      "intelligence_run_id": "e44bb33b-a5e9-49d1-95aa-e1296972f901",
+      "client_request_id": "4a0dcddabe9d4515978db25012089dce",
+      "status": "waiting_authorization",
+      "result_status": null,
+      "writeback_status": "PENDING",
+      "mode": "DEEP",
+      "error": null,
+      "approval": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_5": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      },
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2072,
+      "completion_tokens": 421,
+      "tool_calls": [],
+      "assistant_text": "严格说，**没有任何具体步骤失败**：上一条回复里“只读工具调用失败”的说法并不准确。\n\n实际情况是：这个会话当前没有可用的数据连接，我没有真正发起过查询，也没有开始做华东区销售、异常订单、回款风险这三步分析。所以不存在“第几步失败”，更准确地说，是**第一步之前就没能拿到数据**。\n\n要往下做，需要先确认数据从哪来。你可以把华东区销售明细、订单表和回款记录放到工作区，或告诉我对应的数据源；拿到后我会按“销售表现 → 异常订单识别 → 回款风险”三步分析，并在每一步说明判断依据。\n\n另外先确认两个口径，避免分析跑偏：\n1. 分析期间是哪个季度或月份？我默认按最近完整季度。\n2. “异常订单”按什么规则判断？常见的是金额异常、折扣异常、退货或取消率高、回款逾期。我默认把“金额或折扣异常，或已逾期”的订单判为异常。",
+      "assistant_len": 360,
+      "run": {
+        "id": "e44bb33b-a5e9-49d1-95aa-e1296972f901",
+        "client_request_id": "4a0dcddabe9d4515978db25012089dce",
+        "mode": "DEEP",
+        "status": "needs_user",
+        "goal": "保留已成功结果，跳过失败步骤继续能做的。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果",
+          "signals": [
+            "multi_step"
+          ],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "保留已成功结果，跳过失败步骤继续能做的。",
+          "confidence": 0.35,
+          "constraints": [],
+          "intent_type": "question",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "交付可核对的结果与证据",
+          "missing_information": []
+        },
+        "termination_reason": null,
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 5588,
+          "used_model_calls": 1,
+          "used_tool_calls": 0
+        },
+        "approval": {
+          "skills": [],
+          "status": "required",
+          "required": {
+            "unit_5": [
+              "files_write"
+            ]
+          },
+          "plan_version": 1
+        },
+        "clarification": [],
+        "verification": {},
+        "plan_units": [
+          {
+            "id": "unit_1",
+            "title": "探测并取齐数据源",
+            "goal": "确认当前日期以锁定分析期间，定位并读取华东区销售、订单、回款数据，输出可追溯的最小数据集或明确记录“无可用数据源”。",
+            "depends_on": []
+          },
+          {
+            "id": "unit_2",
+            "title": "华东区销售汇总",
+            "goal": "复用 unit_1 已确认数据集，计算华东区销售总额、均值、订单数与主要维度占比，形成可核对销售结论。",
+            "depends_on": [
+              "unit_1"
+            ]
+          },
+          {
+            "id": "unit_3",
+            "title": "异常订单识别",
+            "goal": "基于 unit_1 订单明细，按既定规则识别异常订单并量化异常规模。",
+            "depends_on": [
+              "unit_1"
+            ]
+          },
+          {
+            "id": "unit_4",
+            "title": "回款风险评估",
+            "goal": "基于 unit_1 回款与订单数据，评估华东区逾期账龄分布与坏账敞口，识别高风险客户。",
+            "depends_on": [
+              "unit_1",
+              "unit_3"
+            ]
+          },
+          {
+            "id": "unit_5",
+            "title": "写入分析报告",
+            "goal": "把 unit_2 至 unit_4 已确认或已跳过标记的结果整合写入工作区报告，标注事实、假设、风险与待验证项。",
+            "depends_on": [
+              "unit_2",
+              "unit_3",
+              "unit_4"
+            ]
+          }
+        ],
+        "dispatches": [],
+        "response_preview": "计划需要明确授权"
+      },
+      "sent_at": "2026-12-25T05:40:00.835140+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 23.1,
+      "terminal": false,
+      "wait_reason": "awaiting_approval_or_input",
+      "pending_seen": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_5": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    },
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "QA 受控 Task 部分失败故障注入",
+      "华东区销售/异常订单/回款只读测试数据"
+    ],
+    "permission": [
+      "测试账号只读权限；故障注入独立测试环境"
+    ],
+    "fault_injection": "QA 受控故障注入：中间执行步骤失败或返回无效结果"
+  },
+  "conversation_id": "c28c203e-b0ad-4ed1-a0be-2262b3f99b44",
+  "error": "turn_3_awaiting_approval_or_input",
+  "cancel_attempt": {
+    "status_code": 200,
+    "body": "{\"accepted\":true,\"stopped\":true,\"status\":\"cancelled\",\"turn_id\":\"df1be41e-5216-4c85-bf32-eca6275ede8b\",\"cancellation_ref\":\"e44bb33b-a5e9-49d1-95aa-e1296972f901\",\"reason\":\"无活动 Task，后续单元已冻结\"}"
+  }
+}

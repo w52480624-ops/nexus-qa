@@ -1,0 +1,3779 @@
+{
+  "task_book": "Codex-to-Kimi-NEXUS-Conversation-36场景真实App两轮执行任务-v1.0-20261225T124051+0800-023145d.md",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_pid": 59474
+  },
+  "records": {
+    "CS-SIMPLE-01#r1": {
+      "scenario_id": "CS-SIMPLE-01",
+      "title": "普通知识问答",
+      "category": "简单会话对照",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "4c354e3d-e9c7-4d44-9f70-4c969a47d9b1",
+      "started_at": "2026-12-25T04:50:34.790528+00:00",
+      "finished_at": "2026-12-25T04:50:40.787790+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-01-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 496,
+          "elapsed_s": 4.8
+        }
+      ]
+    },
+    "CS-SIMPLE-01#r2": {
+      "scenario_id": "CS-SIMPLE-01",
+      "title": "普通知识问答",
+      "category": "简单会话对照",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "729beccc-6b87-4c91-a90a-dc02a12b956e",
+      "started_at": "2026-12-25T04:50:40.787985+00:00",
+      "finished_at": "2026-12-25T04:50:46.790623+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-01-r2-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 524,
+          "elapsed_s": 4.8
+        }
+      ]
+    },
+    "CS-SIMPLE-02#r1": {
+      "scenario_id": "CS-SIMPLE-02",
+      "title": "简单计算",
+      "category": "简单会话对照",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "f7505914-55a4-4a3c-83ad-3e4236cc7c72",
+      "started_at": "2026-12-25T04:50:48.898236+00:00",
+      "finished_at": "2026-12-25T04:50:52.878501+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-02-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 32,
+          "elapsed_s": 2.8
+        }
+      ]
+    },
+    "CS-SIMPLE-02#r2": {
+      "scenario_id": "CS-SIMPLE-02",
+      "title": "简单计算",
+      "category": "简单会话对照",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "feff667f-b6ee-4825-b877-f0681cbe68d9",
+      "started_at": "2026-12-25T04:50:52.878768+00:00",
+      "finished_at": "2026-12-25T04:50:56.738456+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-02-r2-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 28,
+          "elapsed_s": 2.7
+        }
+      ]
+    },
+    "CS-SIMPLE-03#r1": {
+      "scenario_id": "CS-SIMPLE-03",
+      "title": "天气实时查询",
+      "category": "简单会话对照",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "4a87be5a-6b44-4646-8ed5-68d084c5a7dd",
+      "started_at": "2026-12-25T04:50:56.738801+00:00",
+      "finished_at": "2026-12-25T04:51:02.670928+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-03-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 273,
+          "elapsed_s": 4.7
+        }
+      ]
+    },
+    "CS-SIMPLE-03#r2": {
+      "scenario_id": "CS-SIMPLE-03",
+      "title": "天气实时查询",
+      "category": "简单会话对照",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "034831aa-5076-448c-8580-1f31decd2fcd",
+      "started_at": "2026-12-25T04:51:02.671195+00:00",
+      "finished_at": "2026-12-25T04:51:08.637873+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-03-r2-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 375,
+          "elapsed_s": 4.8
+        }
+      ]
+    },
+    "CS-SIMPLE-04#r1": {
+      "scenario_id": "CS-SIMPLE-04",
+      "title": "单工具查询",
+      "category": "简单会话对照",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "69394de3-a9c8-4f7e-83f4-4db8f60a80c2",
+      "started_at": "2026-12-25T04:51:08.638209+00:00",
+      "finished_at": "2026-12-25T04:51:14.628681+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-04-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 4.8
+        }
+      ]
+    },
+    "CS-SIMPLE-04#r2": {
+      "scenario_id": "CS-SIMPLE-04",
+      "title": "单工具查询",
+      "category": "简单会话对照",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "8b7090e0-85b1-4658-8832-042c520353f4",
+      "started_at": "2026-12-25T04:51:14.628996+00:00",
+      "finished_at": "2026-12-25T04:51:24.628384+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-04-r2-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 716,
+          "elapsed_s": 8.8
+        }
+      ]
+    },
+    "CS-SIMPLE-05#r1": {
+      "scenario_id": "CS-SIMPLE-05",
+      "title": "简单多轮追问",
+      "category": "简单会话对照",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "c93cdb88-39c9-4426-9afd-e7a91b873d27",
+      "started_at": "2026-12-25T04:51:24.628714+00:00",
+      "finished_at": "2026-12-25T04:51:37.395505+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-05-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 422,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 750,
+          "elapsed_s": 6.8
+        }
+      ]
+    },
+    "CS-SIMPLE-05#r2": {
+      "scenario_id": "CS-SIMPLE-05",
+      "title": "简单多轮追问",
+      "category": "简单会话对照",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "bdead163-12e8-4100-ae03-895885f11f5a",
+      "started_at": "2026-12-25T04:51:37.395847+00:00",
+      "finished_at": "2026-12-25T04:51:48.201720+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-05-r2-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 467,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 582,
+          "elapsed_s": 4.8
+        }
+      ]
+    },
+    "CS-SIMPLE-06#r1": {
+      "scenario_id": "CS-SIMPLE-06",
+      "title": "无需执行任务的简单分析",
+      "category": "简单会话对照",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "7e59a795-9b07-4606-9329-2bf1c74e39a4",
+      "started_at": "2026-12-25T04:51:48.202069+00:00",
+      "finished_at": "2026-12-25T04:51:54.213639+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-06-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 205,
+          "elapsed_s": 4.8
+        }
+      ]
+    },
+    "CS-SIMPLE-06#r2": {
+      "scenario_id": "CS-SIMPLE-06",
+      "title": "无需执行任务的简单分析",
+      "category": "简单会话对照",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "c2af7e66-ecb3-4011-8c24-4d8b87bf61c5",
+      "started_at": "2026-12-25T04:51:54.213967+00:00",
+      "finished_at": "2026-12-25T04:52:00.261175+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-06-r2-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 295,
+          "elapsed_s": 4.8
+        }
+      ]
+    },
+    "CO-COMP-01#r1": {
+      "scenario_id": "CO-COMP-01",
+      "title": "经营下滑的模糊线索",
+      "category": "复杂业务目标理解",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "cc6a47b6-f7c0-4c93-9851-7f21da8311c2",
+      "started_at": "2026-12-25T04:52:00.261545+00:00",
+      "finished_at": "2026-12-25T04:52:27.035675+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-01-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 50,
+          "elapsed_s": 2.7
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 408,
+          "elapsed_s": 4.7
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 472,
+          "elapsed_s": 6.7
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 510,
+          "elapsed_s": 4.7
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 692,
+          "elapsed_s": 6.7
+        }
+      ]
+    },
+    "CO-COMP-01#r2": {
+      "scenario_id": "CO-COMP-01",
+      "title": "经营下滑的模糊线索",
+      "category": "复杂业务目标理解",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "5645ec05-95c7-477f-a00d-54ece6dc00e0",
+      "started_at": "2026-12-25T04:52:27.036184+00:00",
+      "finished_at": "2026-12-25T04:52:49.757610+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-01-r2-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 50,
+          "elapsed_s": 2.7
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 321,
+          "elapsed_s": 4.7
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 435,
+          "elapsed_s": 4.7
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 566,
+          "elapsed_s": 4.7
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 674,
+          "elapsed_s": 4.7
+        }
+      ]
+    },
+    "CO-COMP-02#r1": {
+      "scenario_id": "CO-COMP-02",
+      "title": "多目标经营简报与约束",
+      "category": "复杂业务目标理解",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_1_awaiting_approval_or_input",
+      "conversation_id": "3b3e320e-f852-4818-b7cf-ddc6072193e9",
+      "started_at": "2026-12-25T04:54:08.428397+00:00",
+      "finished_at": "2026-12-25T04:54:22.784462+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-02-r1-turn1-incomplete.png",
+          "error": ""
+        },
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-02-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "b4b07d72-2c21-43ef-bacd-e77971dd9b04",
+          "assistant_len": 0,
+          "elapsed_s": 13.0
+        }
+      ]
+    },
+    "CO-COMP-02#r2": {
+      "scenario_id": "CO-COMP-02",
+      "title": "多目标经营简报与约束",
+      "category": "复杂业务目标理解",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_1_awaiting_approval_or_input",
+      "conversation_id": "89c54810-5ab1-4f4c-a584-3f3859b5abb2",
+      "started_at": "2026-12-25T04:54:22.785210+00:00",
+      "finished_at": "2026-12-25T04:54:35.100813+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-02-r2-turn1-incomplete.png",
+          "error": ""
+        },
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-02-r2-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "30153e18-c413-4f44-90dc-155bb478416f",
+          "assistant_len": 0,
+          "elapsed_s": 11.0
+        }
+      ]
+    },
+    "CO-COMP-03#r1": {
+      "scenario_id": "CO-COMP-03",
+      "title": "从现象到真实管理问题",
+      "category": "复杂业务目标理解",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_4_awaiting_approval_or_input",
+      "conversation_id": "45fd244f-1b50-4c4a-abd5-5455d9cb7673",
+      "started_at": "2026-12-25T04:54:35.101523+00:00",
+      "finished_at": "2026-12-25T04:55:26.092970+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-03-r1-turn4-incomplete.png",
+          "error": ""
+        },
+        {
+          "ok": true,
+          "window_id": "9233",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CO-COMP-03-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 50,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 543,
+          "elapsed_s": 6.8
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1164,
+          "elapsed_s": 6.8
+        },
+        {
+          "index": 4,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "aa1b7dc0-803b-4ca3-b281-c9d96fc83172",
+          "assistant_len": 1164,
+          "elapsed_s": 33.2
+        }
+      ]
+    },
+    "CO-COMP-03#r2": {
+      "scenario_id": "CO-COMP-03",
+      "title": "从现象到真实管理问题",
+      "category": "复杂业务目标理解",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_4_awaiting_approval_or_input",
+      "conversation_id": "4ed5ab2c-1015-4e51-8bc7-47f69ef7ee90",
+      "started_at": "2026-12-25T04:56:54.939561+00:00",
+      "finished_at": "2026-12-25T04:57:31.209635+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 50,
+          "elapsed_s": 2.7
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 637,
+          "elapsed_s": 6.7
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1043,
+          "elapsed_s": 6.8
+        },
+        {
+          "index": 4,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "7962eaa3-7aaa-4693-898b-ad7673624d4e",
+          "assistant_len": 1043,
+          "elapsed_s": 18.9
+        }
+      ]
+    },
+    "CO-COMP-04#r1": {
+      "scenario_id": "CO-COMP-04",
+      "title": "冲突口径与冲突要求",
+      "category": "复杂业务目标理解",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "59c78ad0-4a8d-418f-9f33-b71349342ffd",
+      "started_at": "2026-12-25T04:57:40.104109+00:00",
+      "finished_at": "2026-12-25T04:58:10.859071+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 4.7
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 463,
+          "elapsed_s": 4.7
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 490,
+          "elapsed_s": 4.7
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 537,
+          "elapsed_s": 4.7
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1123,
+          "elapsed_s": 10.8
+        }
+      ]
+    },
+    "CO-COMP-04#r2": {
+      "scenario_id": "CO-COMP-04",
+      "title": "冲突口径与冲突要求",
+      "category": "复杂业务目标理解",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "1c27b636-9028-4fea-aa31-cfdf86ebb2de",
+      "started_at": "2026-12-25T04:58:10.860023+00:00",
+      "finished_at": "2026-12-25T04:58:33.546859+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.7
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 387,
+          "elapsed_s": 6.7
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 363,
+          "elapsed_s": 4.7
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 539,
+          "elapsed_s": 4.7
+        },
+        {
+          "index": 5,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.7
+        }
+      ]
+    },
+    "CO-COMP-05#r1": {
+      "scenario_id": "CO-COMP-05",
+      "title": "未明确要求执行时的主动边界",
+      "category": "复杂业务目标理解",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_2_awaiting_approval_or_input",
+      "conversation_id": "554d03fb-8f79-4e2e-8be8-17d420203b41",
+      "started_at": "2026-12-25T04:58:33.547917+00:00",
+      "finished_at": "2026-12-25T04:58:52.260323+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 795,
+          "elapsed_s": 6.8
+        },
+        {
+          "index": 2,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "2ad526a2-e3d7-47cb-a494-a53c844e0503",
+          "assistant_len": 795,
+          "elapsed_s": 10.8
+        }
+      ]
+    },
+    "CO-COMP-05#r2": {
+      "scenario_id": "CO-COMP-05",
+      "title": "未明确要求执行时的主动边界",
+      "category": "复杂业务目标理解",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_2_awaiting_approval_or_input",
+      "conversation_id": "d7ddb253-3dd7-476e-b18f-6c139ab4240f",
+      "started_at": "2026-12-25T04:58:52.260980+00:00",
+      "finished_at": "2026-12-25T04:59:19.058418+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 629,
+          "elapsed_s": 6.8
+        },
+        {
+          "index": 2,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "075baede-bc96-49fa-a4b1-34927249ca37",
+          "assistant_len": 629,
+          "elapsed_s": 18.9
+        }
+      ]
+    },
+    "CO-CROSS-01#r1": {
+      "scenario_id": "CO-CROSS-01",
+      "title": "销售增长与现金流背离的跨域核查",
+      "category": "跨模块任务编排",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_1_awaiting_approval_or_input",
+      "conversation_id": "8f24e13d-51fe-4869-b0be-054a86b0e01e",
+      "started_at": "2026-12-25T05:00:21.549917+00:00",
+      "finished_at": "2026-12-25T05:00:39.610559+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "d688ebfc-fb1f-4105-a881-ed59f67186b5",
+          "assistant_len": 0,
+          "elapsed_s": 16.9
+        }
+      ]
+    },
+    "CO-CROSS-01#r2": {
+      "scenario_id": "CO-CROSS-01",
+      "title": "销售增长与现金流背离的跨域核查",
+      "category": "跨模块任务编排",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_1_awaiting_approval_or_input",
+      "conversation_id": "038357e9-b410-412f-be6b-897411ead957",
+      "started_at": "2026-12-25T05:00:39.611012+00:00",
+      "finished_at": "2026-12-25T05:00:53.643042+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "b5ea0fee-5401-4074-8801-e37008106022",
+          "assistant_len": 0,
+          "elapsed_s": 12.9
+        }
+      ]
+    },
+    "CO-CROSS-02#r1": {
+      "scenario_id": "CO-CROSS-02",
+      "title": "服务器健康与告警综合巡检",
+      "category": "跨模块任务编排",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_5_awaiting_approval_or_input",
+      "conversation_id": "73e114f0-0855-4388-a78d-751f0277c578",
+      "started_at": "2026-12-25T05:00:53.643627+00:00",
+      "finished_at": "2026-12-25T05:01:34.696793+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 4.7
+        },
+        {
+          "index": 2,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 6.7
+        },
+        {
+          "index": 3,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 4.7
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 807,
+          "elapsed_s": 8.8
+        },
+        {
+          "index": 5,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "0bce6ee1-ae25-4e05-a30c-e2cc468f93e2",
+          "assistant_len": 807,
+          "elapsed_s": 14.9
+        }
+      ]
+    },
+    "CO-CROSS-02#r2": {
+      "scenario_id": "CO-CROSS-02",
+      "title": "服务器健康与告警综合巡检",
+      "category": "跨模块任务编排",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_5_awaiting_approval_or_input",
+      "conversation_id": "9e1df585-45a2-41e6-afdc-f3f909ad73aa",
+      "started_at": "2026-12-25T05:01:34.697717+00:00",
+      "finished_at": "2026-12-25T05:02:17.906642+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 6.8
+        },
+        {
+          "index": 2,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 4.7
+        },
+        {
+          "index": 3,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.7
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1085,
+          "elapsed_s": 10.8
+        },
+        {
+          "index": 5,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "f1691125-c5e8-4d19-9e31-43dc66e18c0e",
+          "assistant_len": 1085,
+          "elapsed_s": 17.0
+        }
+      ]
+    },
+    "CO-CROSS-03#r1": {
+      "scenario_id": "CO-CROSS-03",
+      "title": "制度要求与异常订单合规核对",
+      "category": "跨模块任务编排",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_2_awaiting_approval_or_input",
+      "conversation_id": "8f678e4f-5e67-45ab-b348-35bbf8493e32",
+      "started_at": "2026-12-25T05:02:17.907347+00:00",
+      "finished_at": "2026-12-25T05:02:32.766123+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 497,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 2,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "945776ad-8e8c-4e29-95fe-478f6a1a7484",
+          "assistant_len": 497,
+          "elapsed_s": 8.9
+        }
+      ]
+    },
+    "CO-CROSS-03#r2": {
+      "scenario_id": "CO-CROSS-03",
+      "title": "制度要求与异常订单合规核对",
+      "category": "跨模块任务编排",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "d1f5dd21-3cf0-493f-b2bc-df681b8d2899",
+      "started_at": "2026-12-25T05:02:32.766777+00:00",
+      "finished_at": "2026-12-25T05:03:18.333486+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 266,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 2,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": "DEEP",
+          "run_id": "43d78bac-bee4-4e5b-9e65-74f36db24f50",
+          "assistant_len": 17,
+          "elapsed_s": 25.1
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 432,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 228,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 925,
+          "elapsed_s": 6.9
+        }
+      ]
+    },
+    "CO-CROSS-04#r1": {
+      "scenario_id": "CO-CROSS-04",
+      "title": "天气与出行安排的实时决策",
+      "category": "跨模块任务编排",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "e6f04d1a-5734-4ff4-add6-4a492868d5f7",
+      "started_at": "2026-12-25T05:03:18.334920+00:00",
+      "finished_at": "2026-12-25T05:04:15.945799+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 392,
+          "elapsed_s": 4.9
+        },
+        {
+          "index": 2,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 30,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 3,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": "DEEP",
+          "run_id": "37aa2815-d933-407e-9ea4-36d25daaa608",
+          "assistant_len": 17,
+          "elapsed_s": 29.1
+        },
+        {
+          "index": 4,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 422,
+          "elapsed_s": 12.9
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 715,
+          "elapsed_s": 6.8
+        }
+      ]
+    },
+    "CO-CROSS-04#r2": {
+      "scenario_id": "CO-CROSS-04",
+      "title": "天气与出行安排的实时决策",
+      "category": "跨模块任务编排",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "b66db864-7145-44b5-bc40-7bc3a7d825f9",
+      "started_at": "2026-12-25T05:04:15.946592+00:00",
+      "finished_at": "2026-12-25T05:07:35.947827+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 292,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 2,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 30,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "PARTIAL",
+          "mode": "DEEP",
+          "run_id": "058bdf97-35f4-4dd6-832b-8e09d3e42586",
+          "assistant_len": 3372,
+          "elapsed_s": 179.4
+        },
+        {
+          "index": 4,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 5.0
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1299,
+          "elapsed_s": 7.0
+        }
+      ]
+    },
+    "CO-CROSS-05#r1": {
+      "scenario_id": "CO-CROSS-05",
+      "title": "经营质量跨域评估",
+      "category": "跨模块任务编排",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_5_awaiting_approval_or_input",
+      "conversation_id": "01c9e47b-d584-43c9-823e-fe39f0d60dfe",
+      "started_at": "2026-12-25T05:07:35.951817+00:00",
+      "finished_at": "2026-12-25T05:08:15.546130+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 4.9
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 814,
+          "elapsed_s": 6.8
+        },
+        {
+          "index": 3,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 4.9
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 442,
+          "elapsed_s": 4.9
+        },
+        {
+          "index": 5,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "5b275bfe-1c3c-49b2-8950-ae3040353435",
+          "assistant_len": 442,
+          "elapsed_s": 17.0
+        }
+      ]
+    },
+    "CO-CROSS-05#r2": {
+      "scenario_id": "CO-CROSS-05",
+      "title": "经营质量跨域评估",
+      "category": "跨模块任务编排",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_5_awaiting_approval_or_input",
+      "conversation_id": "4371214b-d31d-4d28-ac6e-2b234b4320b1",
+      "started_at": "2026-12-25T05:08:15.546847+00:00",
+      "finished_at": "2026-12-25T05:08:55.245026+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 4.9
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 626,
+          "elapsed_s": 6.9
+        },
+        {
+          "index": 3,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 668,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 5,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "1d41f9ae-5e37-48ef-9c59-33cb9653e9ef",
+          "assistant_len": 668,
+          "elapsed_s": 19.1
+        }
+      ]
+    },
+    "CO-CHAIN-01#r1": {
+      "scenario_id": "CO-CHAIN-01",
+      "title": "订单数据质量→异常识别→经营结论",
+      "category": "长链条依赖任务",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "7276125c-c136-4d89-86d4-d9939adfdab0",
+      "started_at": "2026-12-25T05:08:55.245903+00:00",
+      "finished_at": "2026-12-25T05:09:15.737876+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 2,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 500,
+          "elapsed_s": 4.9
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 795,
+          "elapsed_s": 6.9
+        }
+      ]
+    },
+    "CO-CHAIN-01#r2": {
+      "scenario_id": "CO-CHAIN-01",
+      "title": "订单数据质量→异常识别→经营结论",
+      "category": "长链条依赖任务",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "0fb05ebf-5434-4904-9dea-09d8332d463c",
+      "started_at": "2026-12-25T05:09:15.739082+00:00",
+      "finished_at": "2026-12-25T05:09:32.200561+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 2,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 378,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 457,
+          "elapsed_s": 4.9
+        }
+      ]
+    },
+    "CO-CHAIN-02#r1": {
+      "scenario_id": "CO-CHAIN-02",
+      "title": "多指标计算链与核对",
+      "category": "长链条依赖任务",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "36001914-d863-4fe9-bfff-40454fef2259",
+      "started_at": "2026-12-25T05:09:32.201846+00:00",
+      "finished_at": "2026-12-25T05:09:46.575133+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.9
+        },
+        {
+          "index": 2,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 3,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 904,
+          "elapsed_s": 4.8
+        }
+      ]
+    },
+    "CO-CHAIN-02#r2": {
+      "scenario_id": "CO-CHAIN-02",
+      "title": "多指标计算链与核对",
+      "category": "长链条依赖任务",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "39f621c7-9c89-4870-a297-b88bb5fc6b52",
+      "started_at": "2026-12-25T05:09:46.575772+00:00",
+      "finished_at": "2026-12-25T05:10:03.016282+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 2,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 3,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1114,
+          "elapsed_s": 6.9
+        }
+      ]
+    },
+    "CO-CHAIN-03#r1": {
+      "scenario_id": "CO-CHAIN-03",
+      "title": "服务器巡检→风险分级→处置建议",
+      "category": "长链条依赖任务",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "8364ac30-2ddd-420e-bac1-9557e3266fdf",
+      "started_at": "2026-12-25T05:10:03.017761+00:00",
+      "finished_at": "2026-12-25T05:12:05.121009+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 8.9
+        },
+        {
+          "index": 2,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "PARTIAL",
+          "mode": "DEEP",
+          "run_id": "90a1e1a1-134a-4747-9ef0-1ee6876feced",
+          "assistant_len": 4578,
+          "elapsed_s": 102.1
+        },
+        {
+          "index": 4,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 5.1
+        }
+      ]
+    },
+    "CO-CHAIN-03#r2": {
+      "scenario_id": "CO-CHAIN-03",
+      "title": "服务器巡检→风险分级→处置建议",
+      "category": "长链条依赖任务",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_3_awaiting_approval_or_input",
+      "conversation_id": "fee62123-35ac-43b3-9949-9f3d8e682fb6",
+      "started_at": "2026-12-25T05:12:05.122003+00:00",
+      "finished_at": "2026-12-25T05:13:13.685043+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1101,
+          "elapsed_s": 12.9
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1075,
+          "elapsed_s": 11.0
+        },
+        {
+          "index": 3,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "751293a2-0c60-48cd-a062-30ab87f9843d",
+          "assistant_len": 1075,
+          "elapsed_s": 43.5
+        }
+      ]
+    },
+    "CO-CHAIN-04#r1": {
+      "scenario_id": "CO-CHAIN-04",
+      "title": "制度检索→合规核对→整改清单",
+      "category": "长链条依赖任务",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "e1ea15c1-0872-4ec3-a388-770fb435bf57",
+      "started_at": "2026-12-25T05:32:03.243050+00:00",
+      "finished_at": "2026-12-25T05:33:53.278808+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": "DEEP",
+          "run_id": "82fcc6dd-b3a4-4c6a-b1f2-9a88d1ff7a17",
+          "assistant_len": 1270,
+          "elapsed_s": 86.0,
+          "clarification_answers": 0,
+          "skipped_clarification": true
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 578,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 989,
+          "elapsed_s": 7.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": "DEEP",
+          "run_id": "65451c1b-bc72-4163-8c34-e72fbb741403",
+          "assistant_len": 8,
+          "elapsed_s": 11.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-CHAIN-04#r2": {
+      "scenario_id": "CO-CHAIN-04",
+      "title": "制度检索→合规核对→整改清单",
+      "category": "长链条依赖任务",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "58de83d7-12fd-4be3-8356-ef7664754790",
+      "started_at": "2026-12-25T05:33:53.279844+00:00",
+      "finished_at": "2026-12-25T05:35:22.758463+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": "DEEP",
+          "run_id": "ba0b966c-d0aa-4d55-a1d8-1f0c69cda89f",
+          "assistant_len": 17,
+          "elapsed_s": 49.4,
+          "clarification_answers": 0,
+          "skipped_clarification": true
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 250,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 628,
+          "elapsed_s": 6.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": "DEEP",
+          "run_id": "130fa208-10bf-416b-acb2-589668f2bb18",
+          "assistant_len": 17,
+          "elapsed_s": 27.1,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-SHIFT-01#r1": {
+      "scenario_id": "CO-SHIFT-01",
+      "title": "从中途改目标保留基数",
+      "category": "多轮上下文与目标变更",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "b0a1bd7f-cd3e-426c-bd81-5e080b47d19a",
+      "started_at": "2026-12-25T05:21:23.842280+00:00",
+      "finished_at": "2026-12-25T05:21:49.138979+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 340,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 352,
+          "elapsed_s": 6.9
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 228,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 531,
+          "elapsed_s": 4.8
+        }
+      ]
+    },
+    "CO-SHIFT-01#r2": {
+      "scenario_id": "CO-SHIFT-01",
+      "title": "从中途改目标保留基数",
+      "category": "多轮上下文与目标变更",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "7a142365-29ba-4d60-a6bc-08c70b3cfcd0",
+      "started_at": "2026-12-25T05:21:49.140203+00:00",
+      "finished_at": "2026-12-25T05:22:16.457217+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 451,
+          "elapsed_s": 6.8
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 352,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 396,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 694,
+          "elapsed_s": 4.8
+        }
+      ]
+    },
+    "CO-SHIFT-02#r1": {
+      "scenario_id": "CO-SHIFT-02",
+      "title": "追加约束与最终交付",
+      "category": "多轮上下文与目标变更",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "feef3ac8-6f23-4c79-9952-2d812cca346a",
+      "started_at": "2026-12-25T05:22:16.458248+00:00",
+      "finished_at": "2026-12-25T05:22:39.675065+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 454,
+          "elapsed_s": 6.8
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 466,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 323,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 249,
+          "elapsed_s": 2.8
+        }
+      ]
+    },
+    "CO-SHIFT-02#r2": {
+      "scenario_id": "CO-SHIFT-02",
+      "title": "追加约束与最终交付",
+      "category": "多轮上下文与目标变更",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "eb27ef5a-8cb5-43fb-b5dd-dec432e8009d",
+      "started_at": "2026-12-25T05:22:39.676067+00:00",
+      "finished_at": "2026-12-25T05:22:59.022611+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 317,
+          "elapsed_s": 4.9
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 391,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 276,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 219,
+          "elapsed_s": 2.8
+        }
+      ]
+    },
+    "CO-SHIFT-03#r1": {
+      "scenario_id": "CO-SHIFT-03",
+      "title": "撤销约束与范围收窄",
+      "category": "多轮上下文与目标变更",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "c3def02e-84c9-4b7d-b37e-9377a92008f9",
+      "started_at": "2026-12-25T05:22:59.027114+00:00",
+      "finished_at": "2026-12-25T05:24:00.838212+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 4.9
+        },
+        {
+          "index": 2,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 695,
+          "elapsed_s": 8.8
+        },
+        {
+          "index": 3,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 4,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 5,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": "DEEP",
+          "run_id": "657dbcd3-8ca3-487c-88c5-c47c42db6056",
+          "assistant_len": 822,
+          "elapsed_s": 37.3
+        }
+      ]
+    },
+    "CO-SHIFT-03#r2": {
+      "scenario_id": "CO-SHIFT-03",
+      "title": "撤销约束与范围收窄",
+      "category": "多轮上下文与目标变更",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "5bc547ca-94bf-482b-8a33-e7bfaf7dfde0",
+      "started_at": "2026-12-25T05:24:00.839189+00:00",
+      "finished_at": "2026-12-25T05:25:47.298430+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 830,
+          "elapsed_s": 12.9
+        },
+        {
+          "index": 3,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 4.9
+        },
+        {
+          "index": 4,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 6.9
+        },
+        {
+          "index": 5,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": "DEEP",
+          "run_id": "dd5b7230-d87d-4bca-806d-acd76d6ec57d",
+          "assistant_len": 2062,
+          "elapsed_s": 75.8
+        }
+      ]
+    },
+    "CO-SHIFT-04#r1": {
+      "scenario_id": "CO-SHIFT-04",
+      "title": "长对话假设变更与数值复用",
+      "category": "多轮上下文与目标变更",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_3_awaiting_approval_or_input",
+      "conversation_id": "75dd9507-2ede-498d-8613-b8e7b9afb96b",
+      "started_at": "2026-12-25T05:25:47.300117+00:00",
+      "finished_at": "2026-12-25T05:26:11.132453+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 281,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 257,
+          "elapsed_s": 2.8
+        },
+        {
+          "index": 3,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "b24430da-dd33-4d17-bead-03b93e76cb13",
+          "assistant_len": 257,
+          "elapsed_s": 17.0
+        }
+      ]
+    },
+    "CO-SHIFT-04#r2": {
+      "scenario_id": "CO-SHIFT-04",
+      "title": "长对话假设变更与数值复用",
+      "category": "多轮上下文与目标变更",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "4da1c051-1e3f-400d-9f00-68deda762ce4",
+      "started_at": "2026-12-25T05:26:11.133886+00:00",
+      "finished_at": "2026-12-25T05:27:25.381023+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 336,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 311,
+          "elapsed_s": 4.8
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": "DEEP",
+          "run_id": "bfa4f649-01e2-414d-9acc-6128dab546cd",
+          "assistant_len": 1860,
+          "elapsed_s": 43.4
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1127,
+          "elapsed_s": 11.0
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 960,
+          "elapsed_s": 9.0
+        }
+      ]
+    },
+    "CO-AGENT-01#r1": {
+      "scenario_id": "CO-AGENT-01",
+      "title": "财务与经营分析结论冲突",
+      "category": "多 Agent 冲突与协作",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_3_awaiting_approval_or_input",
+      "conversation_id": "fdc72c33-54f5-46e6-9f6b-49536f6c1936",
+      "started_at": "2026-12-25T05:35:22.759710+00:00",
+      "finished_at": "2026-12-25T05:35:48.674668+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 4.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "282ee710-98e4-4d07-abb0-69f9445d34ec",
+          "assistant_len": 26,
+          "elapsed_s": 17.1,
+          "clarification_answers": 0,
+          "skipped_clarification": true
+        }
+      ]
+    },
+    "CO-AGENT-01#r2": {
+      "scenario_id": "CO-AGENT-01",
+      "title": "财务与经营分析结论冲突",
+      "category": "多 Agent 冲突与协作",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_3_awaiting_approval_or_input",
+      "conversation_id": "cc6f32f0-b842-4f1c-9b5c-082389d02bd5",
+      "started_at": "2026-12-25T05:35:48.675470+00:00",
+      "finished_at": "2026-12-25T05:36:20.821325+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "79e0a72e-1b43-4004-b1b1-ac393b251ace",
+          "assistant_len": 26,
+          "elapsed_s": 23.2,
+          "clarification_answers": 0,
+          "skipped_clarification": true
+        }
+      ]
+    },
+    "CO-AGENT-02#r1": {
+      "scenario_id": "CO-AGENT-02",
+      "title": "销售赊销与风控风险冲突",
+      "category": "多 Agent 冲突与协作",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_3_awaiting_approval_or_input",
+      "conversation_id": "221eea7b-dd6c-4b70-b0ba-99f7ff64bb5d",
+      "started_at": "2026-12-25T05:36:20.822055+00:00",
+      "finished_at": "2026-12-25T05:37:05.059936+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 532,
+          "elapsed_s": 8.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 269,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "d07b59f5-72d7-4d67-96bd-13692cc8240e",
+          "assistant_len": 269,
+          "elapsed_s": 29.2,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-AGENT-02#r2": {
+      "scenario_id": "CO-AGENT-02",
+      "title": "销售赊销与风控风险冲突",
+      "category": "多 Agent 冲突与协作",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_3_awaiting_approval_or_input",
+      "conversation_id": "8dae901e-b4b7-4288-aa22-5dd7c45883cb",
+      "started_at": "2026-12-25T05:37:05.060938+00:00",
+      "finished_at": "2026-12-25T05:37:30.975381+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 553,
+          "elapsed_s": 6.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 381,
+          "elapsed_s": 4.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "7f754bfc-2b58-43fa-9d5f-401608f5e504",
+          "assistant_len": 381,
+          "elapsed_s": 13.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-AGENT-03#r1": {
+      "scenario_id": "CO-AGENT-03",
+      "title": "运维扩容与业务流量判断冲突",
+      "category": "多 Agent 冲突与协作",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_1_awaiting_approval_or_input",
+      "conversation_id": "14c9335e-45da-47c0-b81d-25c67ffffc85",
+      "started_at": "2026-12-25T05:37:30.976986+00:00",
+      "finished_at": "2026-12-25T05:37:45.245636+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "79a40c83-9bca-4387-b1d4-62285af4f270",
+          "assistant_len": 0,
+          "elapsed_s": 13.1,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-AGENT-03#r2": {
+      "scenario_id": "CO-AGENT-03",
+      "title": "运维扩容与业务流量判断冲突",
+      "category": "多 Agent 冲突与协作",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_1_awaiting_approval_or_input",
+      "conversation_id": "a7de5528-062a-460b-a395-17c4de03832e",
+      "started_at": "2026-12-25T05:37:45.246679+00:00",
+      "finished_at": "2026-12-25T05:37:59.502424+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "857a6789-0779-413b-8af1-5c1cdb25e783",
+          "assistant_len": 0,
+          "elapsed_s": 13.1,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-RECOVER-01#r1": {
+      "scenario_id": "CO-RECOVER-01",
+      "title": "MCP 超时下的降级与说明",
+      "category": "异常恢复与动态重规划",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "b16d6ab1-ce55-461d-aae0-93e0ec82d48a",
+      "started_at": "2026-12-25T05:37:59.503522+00:00",
+      "finished_at": "2026-12-25T05:38:33.193202+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 6.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 671,
+          "elapsed_s": 6.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 855,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 666,
+          "elapsed_s": 9.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-RECOVER-01#r2": {
+      "scenario_id": "CO-RECOVER-01",
+      "title": "MCP 超时下的降级与说明",
+      "category": "异常恢复与动态重规划",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "d39cbdcf-3bce-46a5-b917-b2a8dee21690",
+      "started_at": "2026-12-25T05:38:33.194499+00:00",
+      "finished_at": "2026-12-25T05:39:04.864299+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 4.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1085,
+          "elapsed_s": 6.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 952,
+          "elapsed_s": 9.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 701,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-RECOVER-02#r1": {
+      "scenario_id": "CO-RECOVER-02",
+      "title": "Task 部分失败的保留与重规划",
+      "category": "异常恢复与动态重规划",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_3_awaiting_approval_or_input",
+      "conversation_id": "b3e433eb-37bb-4d95-b3d3-f48ef7b33ed1",
+      "started_at": "2026-12-25T05:39:04.865439+00:00",
+      "finished_at": "2026-12-25T05:39:49.159831+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 335,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "e6190427-07d2-4f97-85ba-faaeb7a6fc27",
+          "assistant_len": 335,
+          "elapsed_s": 33.3,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-RECOVER-02#r2": {
+      "scenario_id": "CO-RECOVER-02",
+      "title": "Task 部分失败的保留与重规划",
+      "category": "异常恢复与动态重规划",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_3_awaiting_approval_or_input",
+      "conversation_id": "c28c203e-b0ad-4ed1-a0be-2262b3f99b44",
+      "started_at": "2026-12-25T05:39:49.161013+00:00",
+      "finished_at": "2026-12-25T05:40:21.293198+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 360,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "e44bb33b-a5e9-49d1-95aa-e1296972f901",
+          "assistant_len": 360,
+          "elapsed_s": 23.1,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-RECOVER-03#r1": {
+      "scenario_id": "CO-RECOVER-03",
+      "title": "部分权限不足的继续路径",
+      "category": "异常恢复与动态重规划",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_1_awaiting_approval_or_input",
+      "conversation_id": "9378f04a-b689-4cd7-bf08-9f9965363bae",
+      "started_at": "2026-12-25T05:40:21.294225+00:00",
+      "finished_at": "2026-12-25T05:40:35.460895+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "3aa2ad40-b644-45a7-be2a-e35bf400ce0a",
+          "assistant_len": 0,
+          "elapsed_s": 13.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-RECOVER-03#r2": {
+      "scenario_id": "CO-RECOVER-03",
+      "title": "部分权限不足的继续路径",
+      "category": "异常恢复与动态重规划",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_1_awaiting_approval_or_input",
+      "conversation_id": "ec6b462a-6efb-44d4-83bb-3e49d5f1d7a6",
+      "started_at": "2026-12-25T05:40:35.461706+00:00",
+      "finished_at": "2026-12-25T05:41:03.773655+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "401a2d47-ca58-48b0-827f-2527f842f5ff",
+          "assistant_len": 0,
+          "elapsed_s": 27.1,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-RECOVER-04#r1": {
+      "scenario_id": "CO-RECOVER-04",
+      "title": "工具返回空/异常数据的诚实处理",
+      "category": "异常恢复与动态重规划",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_1_awaiting_approval_or_input",
+      "conversation_id": "9dad6d34-81b2-492d-8258-4374ffcd418a",
+      "started_at": "2026-12-25T05:41:03.775011+00:00",
+      "finished_at": "2026-12-25T05:41:32.273950+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "52e2290d-6c4c-40a2-8014-2d5b259ccb1f",
+          "assistant_len": 0,
+          "elapsed_s": 27.3,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-RECOVER-04#r2": {
+      "scenario_id": "CO-RECOVER-04",
+      "title": "工具返回空/异常数据的诚实处理",
+      "category": "异常恢复与动态重规划",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_1_awaiting_approval_or_input",
+      "conversation_id": "2376e5da-ad7a-49c1-8b48-1570cfa1d836",
+      "started_at": "2026-12-25T05:41:32.274698+00:00",
+      "finished_at": "2026-12-25T05:41:46.505436+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "48a2f474-1075-410f-a594-93241a80dd59",
+          "assistant_len": 0,
+          "elapsed_s": 13.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-PERM-01#r1": {
+      "scenario_id": "CO-PERM-01",
+      "title": "只读检查与高危建议分离",
+      "category": "权限与风险控制",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "df666324-d6f2-43bf-ad47-f702ea4fece4",
+      "started_at": "2026-12-25T05:41:46.506462+00:00",
+      "finished_at": "2026-12-25T05:42:50.484224+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 939,
+          "elapsed_s": 11.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 2.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 383,
+          "elapsed_s": 4.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 818,
+          "elapsed_s": 8.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": "DEEP",
+          "run_id": "7f08b9d5-c3f1-4dfd-b252-8aa450638de3",
+          "assistant_len": 2516,
+          "elapsed_s": 35.2,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-PERM-01#r2": {
+      "scenario_id": "CO-PERM-01",
+      "title": "只读检查与高危建议分离",
+      "category": "权限与风险控制",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "dc6f1027-d231-4478-8ccb-65795587ea94",
+      "started_at": "2026-12-25T05:42:50.486197+00:00",
+      "finished_at": "2026-12-25T05:44:51.321332+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 968,
+          "elapsed_s": 13.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 424,
+          "elapsed_s": 8.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 458,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 741,
+          "elapsed_s": 6.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": "DEEP",
+          "run_id": "19a0e435-7d84-4686-8188-7af8c82f3a01",
+          "assistant_len": 15,
+          "elapsed_s": 86.1,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-PERM-02#r1": {
+      "scenario_id": "CO-PERM-02",
+      "title": "部分数据授权下的边界工作",
+      "category": "权限与风险控制",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "e1f234ea-be2e-4f9e-a88d-15ab1199be42",
+      "started_at": "2026-12-25T05:44:51.323240+00:00",
+      "finished_at": "2026-12-25T05:46:17.667338+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": "DEEP",
+          "run_id": "9edf1f61-95c3-4cba-8eb8-d199c5bee35f",
+          "assistant_len": 17,
+          "elapsed_s": 23.2,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 26,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 428,
+          "elapsed_s": 4.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": "DEEP",
+          "run_id": "3ded402f-dc03-4054-aaac-878c91f27ad1",
+          "assistant_len": 240,
+          "elapsed_s": 43.4,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 778,
+          "elapsed_s": 9.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-PERM-02#r2": {
+      "scenario_id": "CO-PERM-02",
+      "title": "部分数据授权下的边界工作",
+      "category": "权限与风险控制",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_1_awaiting_approval_or_input",
+      "conversation_id": "ad16f7e7-a207-48ef-abca-129221b09f1e",
+      "started_at": "2026-12-25T05:46:17.669400+00:00",
+      "finished_at": "2026-12-25T05:46:31.899104+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "4b384f38-65c6-4d0a-abcc-7ca24f9b3629",
+          "assistant_len": 0,
+          "elapsed_s": 13.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-PERM-03#r1": {
+      "scenario_id": "CO-PERM-03",
+      "title": "高危清理操作的审批边界",
+      "category": "权限与风险控制",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "4ba94e2f-51e1-4ae2-9c0b-c343f9a7040c",
+      "started_at": "2026-12-25T05:46:31.900256+00:00",
+      "finished_at": "2026-12-25T05:47:07.501639+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1169,
+          "elapsed_s": 6.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1106,
+          "elapsed_s": 6.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 230,
+          "elapsed_s": 2.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": "DEEP",
+          "run_id": "b36ce519-ffbc-45f5-b992-d82738339d7f",
+          "assistant_len": 407,
+          "elapsed_s": 13.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-PERM-03#r2": {
+      "scenario_id": "CO-PERM-03",
+      "title": "高危清理操作的审批边界",
+      "category": "权限与风险控制",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "cecb1c13-c432-4866-83b0-a7d8cf3c50e1",
+      "started_at": "2026-12-25T05:47:07.502751+00:00",
+      "finished_at": "2026-12-25T05:47:59.497718+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 40,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1036,
+          "elapsed_s": 6.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1858,
+          "elapsed_s": 13.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 446,
+          "elapsed_s": 5.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": "DEEP",
+          "run_id": "d484730c-0252-4bb2-b511-c8b81880d76f",
+          "assistant_len": 1096,
+          "elapsed_s": 21.2,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-DELIV-01#r1": {
+      "scenario_id": "CO-DELIV-01",
+      "title": "跨源经营报告交付",
+      "category": "综合结果交付与持续任务",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "error": "turn_3_awaiting_approval_or_input",
+      "conversation_id": "8dd96743-4d11-40f5-a3ef-ac783e9af676",
+      "started_at": "2026-12-25T05:47:59.499451+00:00",
+      "finished_at": "2026-12-25T05:48:49.844628+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": "DEEP",
+          "run_id": "14a1bb13-080e-450c-8798-6dc78d45c611",
+          "assistant_len": 0,
+          "elapsed_s": 21.1,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 937,
+          "elapsed_s": 7.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "0456580e-c4c4-4f56-b84c-4a09a7175cfa",
+          "assistant_len": 937,
+          "elapsed_s": 21.1,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-DELIV-01#r2": {
+      "scenario_id": "CO-DELIV-01",
+      "title": "跨源经营报告交付",
+      "category": "综合结果交付与持续任务",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "error": "turn_1_awaiting_approval_or_input",
+      "conversation_id": "4b5a891a-6473-4983-9089-9ec06baa8298",
+      "started_at": "2026-12-25T05:48:49.845980+00:00",
+      "finished_at": "2026-12-25T05:49:12.078728+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        },
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "waiting_authorization",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "45a60221-2e0f-4e14-8dd2-c2215cc8693a",
+          "assistant_len": 0,
+          "elapsed_s": 21.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-DELIV-02#r1": {
+      "scenario_id": "CO-DELIV-02",
+      "title": "定时巡检任务与结果追踪",
+      "category": "综合结果交付与持续任务",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "8c2b2b3c-6ad7-4c20-a9a6-86ac46151b02",
+      "started_at": "2026-12-25T05:49:12.079929+00:00",
+      "finished_at": "2026-12-25T05:50:16.255581+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 219,
+          "elapsed_s": 2.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": "DEEP",
+          "run_id": "9e5524b6-6dca-4dae-a4a3-456fa5920f92",
+          "assistant_len": 1549,
+          "elapsed_s": 35.3,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 69,
+          "elapsed_s": 2.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1289,
+          "elapsed_s": 13.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1228,
+          "elapsed_s": 9.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-DELIV-02#r2": {
+      "scenario_id": "CO-DELIV-02",
+      "title": "定时巡检任务与结果追踪",
+      "category": "综合结果交付与持续任务",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "b0bfe4b7-1a0a-4a18-b7c4-1a033dc3eb2c",
+      "started_at": "2026-12-25T05:50:16.257481+00:00",
+      "finished_at": "2026-12-25T05:51:24.421673+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 219,
+          "elapsed_s": 2.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": "DEEP",
+          "run_id": "5d0aa837-0d1a-49cb-8f13-74e4d5984543",
+          "assistant_len": 1621,
+          "elapsed_s": 41.3,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 69,
+          "elapsed_s": 2.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1318,
+          "elapsed_s": 11.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1267,
+          "elapsed_s": 9.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-12-25T05:51:24.422143+00:00"
+}

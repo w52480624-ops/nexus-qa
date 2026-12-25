@@ -1,0 +1,340 @@
+{
+  "id": "4b384f38-65c6-4d0a-abcc-7ca24f9b3629",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "0aeb6f2314514b71a9dfa641de11bc64",
+  "source_conversation_id": "ad16f7e7-a207-48ef-abca-129221b09f1e",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "帮我查华东区销售和客户回款风险。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要多步执行、产物或结果验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "帮我查华东区销售和客户回款风险。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "delegation",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_4",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_4": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:46:19.544092Z",
+  "finished_at": null,
+  "plan": {
+    "id": "f764c2a6-79b1-4653-a869-53315f901a43",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "查明华东区销售表现与客户回款风险：定位数据源与口径、提取华东区销售与回款/应收数据、计算回款率与逾期账龄及客户集中度等风险指标，并输出可核对的报告。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "可用只读工具包括数据查询（data_sql_query）、表格/文档预览（data_excel_preview、data_csv_preview、data_docx_extract）、知识库检索（knowledge_search）与工作区文件检索（files_search、files_list）。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "可用 Skill：data-summary（v1，依赖 system_calc）与 report-writer（v1，依赖 files_write），可用于精确汇总与报告落盘。",
+          "reference": "fact-2"
+        }
+      ],
+      "risks": [
+        "数据源缺失或口径不一致会导致指标失真；将通过双源交叉校验与假设明示缓解。",
+        "客户级明细属敏感数据，报告中对客户名称做必要聚合或弱化展示。"
+      ],
+      "assumptions": [
+        "华东区按常规口径=上海、江苏、浙江、安徽、福建、江西、山东；若数据源有既定大区字段则优先按数据源字段过滤。",
+        "销售口径默认含税/不含税以数据源原始口径为准，优先使用含税销售金额并标注；回款口径=已核销收款金额，应收=发货或开票确认的应收金额。",
+        "逾期定义：账期到期日次日起算，超过到期日未收款即计入逾期，账龄分档 0-30/31-60/61-90/90+ 天。",
+        "数据时间范围默认取最近 12 个自然月（含当月），如数据源仅有月度汇总表则使用其最新完整月。",
+        "若同一指标存在多个数据源（业务表与知识库/Excel 报表），以可追溯到客户级明细的业务表为准，报表仅作交叉校验。"
+      ],
+      "conclusions": [],
+      "open_checks": [
+        "数据源可用性、表结构与大区/账期字段是否齐备。",
+        "回款是否存在跨期核销、红冲导致的金额可比性问题。",
+        "是否存在重复订单或一次性大额异常订单影响集中度判断。"
+      ],
+      "uncertainties": [
+        "未确认工作区是否存在名为“华东区销售/回款”的数据表或文件，需在第一单元核实实际表名、文件路径与字段名。",
+        "未确认数据源是否已存在大区维度字段，可能需按客户所属省份映射。",
+        "未确认账期条款字段是否可得，缺失时无法精确计算逾期天数。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "产出可用的数据源清单（表名/文件路径、关键字段：客户、大区/省份、订单日期、销售金额、应收金额、已回款金额、到期日/账期）与指标口径定义，明确华东区过滤方式。",
+        "risk": "L0",
+        "title": "定位销售与回款数据源及口径",
+        "tools": [
+          "knowledge_search",
+          "files_search",
+          "files_list",
+          "data_sql_query"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "files_list": {
+            "path": {
+              "type": "string",
+              "description": "工作区根目录，用于确认是否存在销售/回款相关目录"
+            },
+            "required": [],
+            "properties": {}
+          },
+          "files_search": {
+            "limit": {
+              "type": "integer",
+              "default": 10,
+              "maximum": 20,
+              "minimum": 1
+            },
+            "pattern": {
+              "type": "string",
+              "description": "关键词：销售 / 回款 / 应收 / 华东 / sales / collection"
+            },
+            "required": [],
+            "properties": {}
+          },
+          "data_sql_query": {
+            "sql": {
+              "type": "string",
+              "description": "仅执行元数据探查，如列出表名与字段（list tables / describe），不做全表扫描"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 50,
+              "minimum": 1
+            },
+            "required": [],
+            "properties": {}
+          },
+          "knowledge_search": {
+            "query": {
+              "type": "string",
+              "description": "关键词：华东区 销售 回款 应收账款 大区 账期 口径"
+            },
+            "top_k": {
+              "type": "integer",
+              "default": 5,
+              "maximum": 10,
+              "minimum": 1
+            },
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "列出至少一个可访问的销售或应收/回款数据源（表名或文件路径），并注明字段清单。",
+          "明确大区过滤字段或省份映射清单（上海、江苏、浙江、安徽、福建、江西、山东）。",
+          "明确销售金额、应收金额、已回款金额、到期日/账期字段的名称及单位/币种。"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "一次性取回最近 12 个月华东区的客户级销售金额、应收金额、已回款金额、到期日（或账期天数）与所属省份，用于后续风险计算。",
+        "risk": "L0",
+        "title": "提取华东区销售与回款明细汇总",
+        "tools": [
+          "data_sql_query",
+          "data_excel_preview",
+          "data_csv_preview"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "data_sql_query": {
+            "sql": {
+              "type": "string",
+              "description": "单条聚合查询：按客户+省份汇总华东区最近12个月的销售金额、应收、已回款，并带上到期日/账龄分桶；仅过滤华东区，不翻页、不取全市场"
+            },
+            "limit": {
+              "type": "integer",
+              "default": 500,
+              "maximum": 2000,
+              "minimum": 50
+            },
+            "required": [],
+            "properties": {}
+          },
+          "data_csv_preview": {
+            "path": {
+              "type": "string",
+              "description": "若数据在 CSV，指定第一单元确认的文件路径"
+            },
+            "max_rows": {
+              "type": "integer",
+              "default": 200,
+              "maximum": 500,
+              "minimum": 1
+            },
+            "required": [],
+            "properties": {}
+          },
+          "data_excel_preview": {
+            "path": {
+              "type": "string",
+              "description": "若数据在 Excel，指定第一单元确认的文件路径"
+            },
+            "sheet": {
+              "type": "string",
+              "description": "目标工作表名"
+            },
+            "max_rows": {
+              "type": "integer",
+              "default": 200,
+              "maximum": 500,
+              "minimum": 1
+            },
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "返回结果仅包含华东区（按大区字段或省份清单过滤）记录。",
+          "每条记录含客户标识、省份、销售金额、应收金额、已回款金额、到期日或账期天数。",
+          "返回汇总口径的总销售金额、总应收金额、总已回款金额三项合计值，且合计与明细可加总一致。"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "基于第二单元数据计算整体回款率、逾期金额与逾期占比、账龄分档（0-30/31-60/61-90/90+天）金额与占比、前 N 大客户销售/应收集中度，并输出风险等级判断。",
+        "risk": "L1",
+        "title": "计算回款与信用风险指标",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_2"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "operation": {
+              "type": "string",
+              "description": "求和、比率、占比、Top-N 集中度等计算"
+            },
+            "precision": {
+              "type": "integer",
+              "default": 2,
+              "maximum": 6,
+              "minimum": 0
+            },
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "给出回款率 = 已回款金额 / 应收金额，保留两位小数且可复算。",
+          "给出逾期金额、逾期占比及四档账龄金额与占比，各档合计等于应收总额。",
+          "给出前 5 大客户销售占比与应收占比，并标注超 30% 的单一客户。",
+          "输出风险结论（高/中/低）及对应触发条件的逐条引用。"
+        ]
+      },
+      {
+        "id": "unit_4",
+        "goal": "把已核对的华东区销售规模、回款率、逾期账龄结构、客户集中度与风险结论写入工作区 Markdown 报告并返回路径。",
+        "risk": "L0",
+        "title": "生成华东区销售与回款风险报告",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_3"
+        ],
+        "parameters": {
+          "files_write": {
+            "path": {
+              "type": "string",
+              "description": "reports/ 目录下的 Markdown 文件路径"
+            },
+            "content": {
+              "type": "string",
+              "description": "包含口径说明、关键指标表、账龄分布、集中度与风险建议的正文"
+            },
+            "required": [],
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "华东区销售与客户回款风险分析报告",
+          "content": "包含口径假设、关键指标（销售金额、应收金额、已回款金额、回款率）、逾期与账龄分布（0-30/31-60/61-90/90+天）、前5大客户集中度、风险等级与行动建议的完整分析正文。"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "成功返回 report_path，指向 reports/ 下已存在的 Markdown 文件。",
+          "报告包含数据口径与时间范围说明、回款率与逾期占比、账龄分布、客户集中度、风险等级与建议五部分。",
+          "报告中所有数值与第三单元计算结果逐项一致。"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:46:19.570109Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 4467,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "scenario_id": "CS-SIMPLE-03",
+  "title": "天气实时查询",
+  "category": "简单会话对照",
+  "repeat": 1,
+  "user_role": "普通用户",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_pid": 59474
+  },
+  "started_at": "2026-12-25T04:50:56.738801+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "北京现在天气怎么样？",
+      "user_message_id": "841616d8-5dff-4cb5-b868-73cfd4e5f7e9",
+      "reply_message_id": "3857e4f8-479c-43a4-ae97-6ecabe76b033",
+      "turn_id": "3857e4f8-479c-43a4-ae97-6ecabe76b033",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2789,
+      "completion_tokens": 201,
+      "tool_calls": [],
+      "assistant_text": "北京今天（12月25日）实时天气：\n\n- 气温 **-5.7°C**，体感 **-11.5°C**（有风，体感明显更冷）\n- 多云到阴，无降水；空气质量相关指标没有数据\n- 湿度 17%，非常干燥；风速约 12.7 km/h，今天最大阵风可达 22.7 km/h\n\n全天温度区间 -9.5°C ~ -0.9°C，是这个时段里偏冷的一天，夜间会降到接近 -10°C。未来三天（12月26–28日）以晴到多云为主，没有降水，气温最低在 -10.8°C 左右。\n\n出门提醒：体感接近 -12°C，风大加上湿度低，建议厚外套、手套帽子齐备；室内注意加湿。",
+      "assistant_len": 273,
+      "run": null,
+      "elapsed_s": 4.7,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "9233",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-03-r1-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "天气只读测试工具/数据"
+    ],
+    "permission": [
+      "普通用户已授权天气工具"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "4a87be5a-6b44-4646-8ed5-68d084c5a7dd",
+  "conversation_created_at": null
+}

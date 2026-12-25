@@ -1,0 +1,313 @@
+{
+  "scenario_id": "CO-CROSS-02",
+  "title": "服务器健康与告警综合巡检",
+  "category": "跨模块任务编排",
+  "repeat": 2,
+  "user_role": "运维管理员",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 76856
+  },
+  "started_at": "2026-12-25T05:01:34.697717+00:00",
+  "status": "BLOCKED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "帮我核查当前服务器健康风险，重点关注磁盘和内存。",
+      "user_message_id": "6038e2c5-1ae6-4a9a-b41e-b60563c173ca",
+      "reply_message_id": "7e2837d5-6af6-4d63-a1e4-47f45734a02c",
+      "turn_id": "7e2837d5-6af6-4d63-a1e4-47f45734a02c",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "needs_input",
+      "result_status": "NEEDS_USER",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": {
+        "stage": "runtime",
+        "code": "tool_call_missing",
+        "message": "模型未返回可执行的授权工具调用，未取得实时数据；如缺少目标或参数，请补充后重试。",
+        "retryable": true
+      },
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "tool_calls": [],
+      "assistant_text": "模型未返回可执行的授权工具调用，未取得实时数据；如缺少目标或参数，请补充后重试。",
+      "assistant_len": 40,
+      "run": null,
+      "elapsed_s": 6.8,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "把告警和最近指标放一起看，别只看瞬时值。",
+      "user_message_id": "c0346dec-c41f-4d53-a8f3-277be9e8f750",
+      "reply_message_id": "daaea850-8d69-4b87-bd5e-f403422f7ea5",
+      "turn_id": "daaea850-8d69-4b87-bd5e-f403422f7ea5",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "needs_input",
+      "result_status": "NEEDS_USER",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": {
+        "stage": "runtime",
+        "code": "tool_call_missing",
+        "message": "模型未返回可执行的授权工具调用，未取得实时数据；如缺少目标或参数，请补充后重试。",
+        "retryable": true
+      },
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "tool_calls": [],
+      "assistant_text": "模型未返回可执行的授权工具调用，未取得实时数据；如缺少目标或参数，请补充后重试。",
+      "assistant_len": 40,
+      "run": null,
+      "elapsed_s": 4.7,
+      "terminal": true
+    },
+    {
+      "index": 3,
+      "prompt": "找出最需要处理的3台，说明理由。",
+      "user_message_id": "644ee162-790c-42b0-aec4-39361d66476d",
+      "reply_message_id": "ce43ce3a-ed21-4ed2-981c-2a0bee5e4703",
+      "turn_id": "ce43ce3a-ed21-4ed2-981c-2a0bee5e4703",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "failed",
+      "result_status": "FAILED",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": {
+        "stage": "tool",
+        "code": "tool_error",
+        "message": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+        "retryable": false
+      },
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "tool_calls": [],
+      "assistant_text": "已授权的只读工具调用失败，请检查连接状态或稍后重试。",
+      "assistant_len": 26,
+      "run": null,
+      "elapsed_s": 2.7,
+      "terminal": true
+    },
+    {
+      "index": 4,
+      "prompt": "如果指标缺失，标注出来。",
+      "user_message_id": "ef88e962-78da-4823-98f4-d1d5d0c943e2",
+      "reply_message_id": "2766605d-ea33-40a6-a98a-acca2a869bba",
+      "turn_id": "2766605d-ea33-40a6-a98a-acca2a869bba",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 3682,
+      "completion_tokens": 1329,
+      "tool_calls": [],
+      "assistant_text": "## 先说结论：这个问题目前还无法回答“3 台”——我只拿到 1 台服务器的**单点瞬时值**\n\n本次只允许调用一次只读的单机指标工具，返回结果被截断，可见部分只有一台机器的数据，没有其他实例、没有告警记录、也没有历史序列。因此：\n\n| 你要的 | 我有的 | 状态 |\n|---|---|---|\n| 跨机器的横向排名（top 3） | 1 台实例的指标 | ❌ 无法排名 |\n| 告警记录 | 无 | ❌ 缺失 |\n| 最近指标趋势（“别只看瞬时值”） | 只有 1 个时间点，sample_time ≈ 13:01 | ❌ 缺失 |\n\n## 这台机器的现有数据（目标实例，2026-12-25 13:01 采集，quality_status 均为 NORMAL）\n\n- **磁盘容量 58.0%**，剩余 287.7 GB / 总计 634.0 GB（已用约 346 GB）\n- **磁盘吞吐占用极低**：IOPS 占用 0.002%、带宽占用 0.01%\n- **CPU 20.8%**（agent 侧 16.4%）\n- **连接数占用 3.25%**\n\n从这组数值看，这台机器**没有需要立刻处理的风险**，最接近警戒线的是磁盘容量占用 58%，但仍有余量。\n\n## 三处需要标注的问题\n\n1. **内存指标缺失**：返回结果被截断，可见字段里没有内存（memory_usage / memory_free 之类）相关指标，无法判断内存状况。这是你重点关注的两项之一，目前仍是空白。\n2. **磁盘占用比例不一致**：按 disk_free / disk_total 计算是 **54.6%**，而 disk_usage 字段报的是 **58.0%**，相差 3.4 个百分点。可能是统计范围不同（按分区还是按整盘），也可能不是同一时刻采样。在确认统计范围之前，不应把这个数字直接用于阈值判断。\n3. **所有指标 quality_status 均为 NORMAL**，但这只说明采集正常，不代表数值健康。\n\n## 怎样才能回答“该先处理哪 3 台”\n\n要完成原本要做的判断，还需要：\n\n- 一个**告警列表**（正在触发或近期触发过，含级别与时间）\n- 多台实例的**近期时间序列**（例如最近 6~24h 的 CPU、内存、磁盘水位），才能把“瞬时值高”与“持续爬升”区分开\n- 全量实例清单及每台指标覆盖率（用于标注指标缺失）\n\n如果授权范围对此有限制，可以改为**逐台核对**：你告诉我实例 ID，我每次查一台，把时间序列和告警记录拼起来，最后再排序。",
+      "assistant_len": 1085,
+      "run": null,
+      "elapsed_s": 10.8,
+      "terminal": true
+    },
+    {
+      "index": 5,
+      "prompt": "生成一份可追溯的风险清单和处置建议，不要执行变更。",
+      "user_message_id": "8a17bbaa-7d5e-44c4-bca2-d1c524dfa4c6",
+      "reply_message_id": "2766605d-ea33-40a6-a98a-acca2a869bba",
+      "turn_id": "4aa7aa75-df61-45b5-94b5-22616e1a4086",
+      "intelligence_run_id": "f1691125-c5e8-4d19-9e31-43dc66e18c0e",
+      "client_request_id": "764c328ae92b4e0d98bb9ee126aa6852",
+      "status": "waiting_authorization",
+      "result_status": null,
+      "writeback_status": "PENDING",
+      "mode": "DEEP",
+      "error": null,
+      "approval": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_3": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      },
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 3682,
+      "completion_tokens": 1329,
+      "tool_calls": [],
+      "assistant_text": "## 先说结论：这个问题目前还无法回答“3 台”——我只拿到 1 台服务器的**单点瞬时值**\n\n本次只允许调用一次只读的单机指标工具，返回结果被截断，可见部分只有一台机器的数据，没有其他实例、没有告警记录、也没有历史序列。因此：\n\n| 你要的 | 我有的 | 状态 |\n|---|---|---|\n| 跨机器的横向排名（top 3） | 1 台实例的指标 | ❌ 无法排名 |\n| 告警记录 | 无 | ❌ 缺失 |\n| 最近指标趋势（“别只看瞬时值”） | 只有 1 个时间点，sample_time ≈ 13:01 | ❌ 缺失 |\n\n## 这台机器的现有数据（目标实例，2026-12-25 13:01 采集，quality_status 均为 NORMAL）\n\n- **磁盘容量 58.0%**，剩余 287.7 GB / 总计 634.0 GB（已用约 346 GB）\n- **磁盘吞吐占用极低**：IOPS 占用 0.002%、带宽占用 0.01%\n- **CPU 20.8%**（agent 侧 16.4%）\n- **连接数占用 3.25%**\n\n从这组数值看，这台机器**没有需要立刻处理的风险**，最接近警戒线的是磁盘容量占用 58%，但仍有余量。\n\n## 三处需要标注的问题\n\n1. **内存指标缺失**：返回结果被截断，可见字段里没有内存（memory_usage / memory_free 之类）相关指标，无法判断内存状况。这是你重点关注的两项之一，目前仍是空白。\n2. **磁盘占用比例不一致**：按 disk_free / disk_total 计算是 **54.6%**，而 disk_usage 字段报的是 **58.0%**，相差 3.4 个百分点。可能是统计范围不同（按分区还是按整盘），也可能不是同一时刻采样。在确认统计范围之前，不应把这个数字直接用于阈值判断。\n3. **所有指标 quality_status 均为 NORMAL**，但这只说明采集正常，不代表数值健康。\n\n## 怎样才能回答“该先处理哪 3 台”\n\n要完成原本要做的判断，还需要：\n\n- 一个**告警列表**（正在触发或近期触发过，含级别与时间）\n- 多台实例的**近期时间序列**（例如最近 6~24h 的 CPU、内存、磁盘水位），才能把“瞬时值高”与“持续爬升”区分开\n- 全量实例清单及每台指标覆盖率（用于标注指标缺失）\n\n如果授权范围对此有限制，可以改为**逐台核对**：你告诉我实例 ID，我每次查一台，把时间序列和告警记录拼起来，最后再排序。",
+      "assistant_len": 1085,
+      "run": {
+        "id": "f1691125-c5e8-4d19-9e31-43dc66e18c0e",
+        "client_request_id": "764c328ae92b4e0d98bb9ee126aa6852",
+        "mode": "DEEP",
+        "status": "needs_user",
+        "goal": "生成一份可追溯的风险清单和处置建议，不要执行变更。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "需要多步执行、产物或结果验证",
+          "signals": [],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "生成一份可追溯的风险清单和处置建议，不要执行变更。",
+          "confidence": 0.7,
+          "constraints": [],
+          "intent_type": "deliverable",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "",
+          "missing_information": []
+        },
+        "termination_reason": null,
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 5389,
+          "used_model_calls": 1,
+          "used_tool_calls": 0
+        },
+        "approval": {
+          "skills": [
+            {
+              "unit_id": "unit_3",
+              "skill_id": "report-writer",
+              "error_policy": {
+                "mode": "needs_user",
+                "retryable": false,
+                "max_attempts": 1
+              },
+              "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+              "skill_version": 1,
+              "timeout_seconds": 60
+            }
+          ],
+          "status": "required",
+          "required": {
+            "unit_3": [
+              "files_write"
+            ]
+          },
+          "plan_version": 1
+        },
+        "clarification": [],
+        "verification": {},
+        "plan_units": [
+          {
+            "id": "unit_1",
+            "title": "批量取齐告警与近期指标证据",
+            "goal": "一次调用取齐告警记录、可访问实例清单、采集覆盖状态、指标字典口径、各实例最新指标与近 24 小时指标历史，形成可追溯原始证据集",
+            "depends_on": []
+          },
+          {
+            "id": "unit_2",
+            "title": "趋势化风险判定与缺失标注",
+            "goal": "基于 unit_1 证据，按实例给出可追溯的风险条目（含证据引用、窗口内越线时长与趋势），显式标注缺失指标与待核验口径",
+            "depends_on": [
+              "unit_1"
+            ]
+          },
+          {
+            "id": "unit_3",
+            "title": "输出风险清单与处置建议报告",
+            "goal": "将 unit_2 的风险清单、缺失标注与只读型处置建议写入工作区 Markdown 报告并返回路径",
+            "depends_on": [
+              "unit_2"
+            ]
+          }
+        ],
+        "dispatches": [],
+        "response_preview": "计划需要明确授权"
+      },
+      "elapsed_s": 17.0,
+      "terminal": false,
+      "wait_reason": "awaiting_approval_or_input",
+      "pending_seen": {
+        "plan_version": 1,
+        "status": "required",
+        "required": {
+          "unit_3": [
+            "files_write"
+          ]
+        },
+        "required_tools": [
+          "files_write"
+        ],
+        "tools": [],
+        "expires_at": null
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    },
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "服务器清单/健康/指标/告警测试数据集（weknora-remote 只读）"
+    ],
+    "permission": [
+      "管理员已授权只读监控工具；无变更权限"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "9e1df585-45a2-41e6-afdc-f3f909ad73aa",
+  "conversation_created_at": null,
+  "error": "turn_5_awaiting_approval_or_input",
+  "cancel_attempt": {
+    "status_code": 200,
+    "body": "{\"accepted\":true,\"stopped\":true,\"status\":\"cancelled\",\"turn_id\":\"4aa7aa75-df61-45b5-94b5-22616e1a4086\",\"cancellation_ref\":\"f1691125-c5e8-4d19-9e31-43dc66e18c0e\",\"reason\":\"无活动 Task，后续单元已冻结\"}"
+  }
+}

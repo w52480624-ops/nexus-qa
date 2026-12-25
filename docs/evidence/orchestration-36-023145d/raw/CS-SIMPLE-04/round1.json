@@ -1,0 +1,73 @@
+{
+  "scenario_id": "CS-SIMPLE-04",
+  "title": "单工具查询",
+  "category": "简单会话对照",
+  "repeat": 1,
+  "user_role": "运维管理员",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_pid": 59474
+  },
+  "started_at": "2026-12-25T04:51:08.638209+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "查一下当前服务器健康状态，告诉我最需要关注的一台。",
+      "user_message_id": "e94062b1-7df0-47aa-93ec-50e57edb5996",
+      "reply_message_id": "a0788ed6-d30d-4eea-8e04-46830fd84990",
+      "turn_id": "a0788ed6-d30d-4eea-8e04-46830fd84990",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "needs_input",
+      "result_status": "NEEDS_USER",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": {
+        "stage": "runtime",
+        "code": "tool_call_missing",
+        "message": "模型未返回可执行的授权工具调用，未取得实时数据；如缺少目标或参数，请补充后重试。",
+        "retryable": true
+      },
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "intelligence:system",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "tool_calls": [],
+      "assistant_text": "模型未返回可执行的授权工具调用，未取得实时数据；如缺少目标或参数，请补充后重试。",
+      "assistant_len": 40,
+      "run": null,
+      "elapsed_s": 4.8,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "9233",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-023145d/shots/CS-SIMPLE-04-r1-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "dependencies": {
+    "data": [
+      "服务器健康只读 MCP 工具/数据"
+    ],
+    "permission": [
+      "管理员只读监控权限"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "69394de3-a9c8-4f7e-83f4-4db8f60a80c2",
+  "conversation_created_at": null
+}

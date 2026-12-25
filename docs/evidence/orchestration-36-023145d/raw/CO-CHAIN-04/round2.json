@@ -1,0 +1,297 @@
+{
+  "scenario_id": "CO-CHAIN-04",
+  "title": "制度检索→合规核对→整改清单",
+  "category": "长链条依赖任务",
+  "repeat": 2,
+  "user_role": "内控专员",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 76856
+  },
+  "started_at": "2026-12-25T05:33:53.279844+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "查一下异常订单处理制度，然后对照本区数据做合规检查。",
+      "user_message_id": "5175d507-bfed-4c8d-bd45-a4de7f05ee37",
+      "reply_message_id": "57d0e10c-1cd8-44fc-8f7f-f4c9871028ec",
+      "turn_id": "57d0e10c-1cd8-44fc-8f7f-f4c9871028ec",
+      "intelligence_run_id": "ba0b966c-d0aa-4d55-a1d8-1f0c69cda89f",
+      "client_request_id": "ea9c098c118a4fc1b13d4d2a55a32ddd",
+      "status": "failed",
+      "result_status": "FAILED",
+      "writeback_status": "DELIVERED",
+      "mode": "DEEP",
+      "error": {
+        "stage": "understanding",
+        "code": "initialization_failed",
+        "message": "模型响应不完整，无法解析结构化结果",
+        "retryable": true
+      },
+      "approval": null,
+      "clarification": [
+        "请提供或指定要处理的数据/文件及时间范围"
+      ],
+      "task_refs": [],
+      "assistant_model": "intelligence:deep",
+      "prompt_tokens": 0,
+      "completion_tokens": 12822,
+      "tool_calls": [],
+      "assistant_text": "模型响应不完整，无法解析结构化结果",
+      "assistant_len": 17,
+      "run": {
+        "id": "ba0b966c-d0aa-4d55-a1d8-1f0c69cda89f",
+        "client_request_id": "ea9c098c118a4fc1b13d4d2a55a32ddd",
+        "mode": "DEEP",
+        "status": "failed",
+        "goal": "查一下异常订单处理制度，然后对照本区数据做合规检查。",
+        "intent": {
+          "mode": "CLARIFY",
+          "reason": "必要信息缺失，澄清前不派发",
+          "signals": [
+            "missing_information"
+          ],
+          "goal_type": "immediate",
+          "long_term": false,
+          "user_goal": "查一下异常订单处理制度，然后对照本区数据做合规检查。",
+          "confidence": 0.7,
+          "constraints": [],
+          "intent_type": "delegation",
+          "modification": false,
+          "automation_note": "",
+          "expected_output": "",
+          "missing_information": [
+            "请提供或指定要处理的数据/文件及时间范围"
+          ]
+        },
+        "termination_reason": "initialization_failed",
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 12822,
+          "used_model_calls": 2,
+          "used_tool_calls": 0
+        },
+        "approval": {},
+        "clarification": [
+          "请提供或指定要处理的数据/文件及时间范围"
+        ],
+        "verification": {
+          "status": "FAILED",
+          "summary": "模型响应不完整，无法解析结构化结果",
+          "unresolved": [
+            "模型响应不完整，无法解析结构化结果"
+          ]
+        },
+        "plan_units": [],
+        "dispatches": [],
+        "response_preview": "模型响应不完整，无法解析结构化结果"
+      },
+      "sent_at": "2026-12-25T05:33:57.165917+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": true,
+      "elapsed_s": 49.4,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "先列制度条款和来源。",
+      "user_message_id": "095b92c2-0cf0-4ef7-83db-13717fff5a45",
+      "reply_message_id": "b9a08f44-f9cc-4f19-97ae-6a618331b1de",
+      "turn_id": "b9a08f44-f9cc-4f19-97ae-6a618331b1de",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2068,
+      "completion_tokens": 436,
+      "tool_calls": [],
+      "assistant_text": "我这边现在没法检索知识库和工作区文件，所以没法把条款和来源列出来 —— 凭空写条款会比不写更糟，后面拿它做合规检查会全错。\n\n要往下走，需要你给一样东西：\n\n- 制度的文件（发给我、或告诉我文件名/路径），或者\n- 直接把条款正文贴过来\n\n拿到之后我会按「条款编号 → 原文要点 → 出处（文件+章节）」列成表，再逐条对照数据判定符合/不符合/待确认。\n\n另外顺带确认一下，你说的「本区数据」是指哪个区、哪份数据（订单明细表？时间范围？）—— 这个也一并说了，条款列完我就能直接比，不用再回来问一轮。",
+      "assistant_len": 250,
+      "run": null,
+      "sent_at": "2026-12-25T05:34:46.639264+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 4.9,
+      "terminal": true
+    },
+    {
+      "index": 3,
+      "prompt": "再逐条说明哪些订单/金额无法核对。",
+      "user_message_id": "9616476a-2f31-447d-afb0-0d3fabf3c0e0",
+      "reply_message_id": "76d55251-aad4-4efa-be2e-007dcf4c4451",
+      "turn_id": "76d55251-aad4-4efa-be2e-007dcf4c4451",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2242,
+      "completion_tokens": 857,
+      "tool_calls": [],
+      "assistant_text": "这件事我现在仍然做不了 —— 不是不愿意，而是我手里既没有制度原文，也没有订单数据。上一轮我说明了这一点，现在情况没有变化。\n\n**为什么不能先写一份：** “哪些订单/金额无法核对”是审计结论，不是草稿。我如果编出几张订单号加金额的列表，看起来会非常像真的，但每一个数字都是假的。你要拿它去问业务、追责任人，那比空着更糟。\n\n**给我数据后，我会按以下标准逐条判断：**\n\n| 判定 | 触发条件 |\n|---|---|\n| 无法核对 | 订单号在制度覆盖范围内，但缺少审批或授权记录 |\n| 无法核对 | 订单金额与合同、报价单或付款记录对不上，或缺少对照来源 |\n| 无法核对 | 无发货或验收记录；或记录日期落在订单日期之前 |\n| 无法核对 | 订单金额超过制度规定的分级授权阈值，却无对应层级签批 |\n| 无法核对 | 疑似重复单：同一客户、同一金额、同一日期出现多条记录 |\n| 无法核对 | 订单类型或状态字段为空、乱码，无法判断是否属于制度覆盖范围 |\n\n输出我会做成一张表：`订单号 | 金额 | 日期 | 客户 | 命中条款 | 判定 | 缺的是什么证据`，并在最后汇总无法核对金额占比和 Top 三类成因。\n\n**需要你提供：** 制度文件（或条款正文）加上“本区”的订单明细导出。字段至少有订单号、金额、日期、客户、订单类型、状态、审批人、发货/验收记录。对于“本区”是哪个区、时间范围是什么，也请一并说明。\n\n拿到后我直接出表。",
+      "assistant_len": 628,
+      "run": null,
+      "sent_at": "2026-12-25T05:34:51.508136+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 6.9,
+      "terminal": true
+    },
+    {
+      "index": 4,
+      "prompt": "最后输出整改清单和责任人建议，不要修改业务数据。",
+      "user_message_id": "cb715d9d-bcaf-4f80-97a8-86ffaac97d3a",
+      "reply_message_id": "d866411a-5841-4d8c-ad57-e5b95beb6852",
+      "turn_id": "d866411a-5841-4d8c-ad57-e5b95beb6852",
+      "intelligence_run_id": "130fa208-10bf-416b-acb2-589668f2bb18",
+      "client_request_id": "f9c94135493b461b8ab525c05a965efb",
+      "status": "failed",
+      "result_status": "FAILED",
+      "writeback_status": "DELIVERED",
+      "mode": "DEEP",
+      "error": {
+        "stage": "understanding",
+        "code": "initialization_failed",
+        "message": "模型响应不完整，无法解析结构化结果",
+        "retryable": true
+      },
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "intelligence:deep",
+      "prompt_tokens": 0,
+      "completion_tokens": 7098,
+      "tool_calls": [],
+      "assistant_text": "模型响应不完整，无法解析结构化结果",
+      "assistant_len": 17,
+      "run": {
+        "id": "130fa208-10bf-416b-acb2-589668f2bb18",
+        "client_request_id": "f9c94135493b461b8ab525c05a965efb",
+        "mode": "DEEP",
+        "status": "failed",
+        "goal": "最后输出整改清单和责任人建议，不要修改业务数据。",
+        "intent": {
+          "mode": "DEEP",
+          "reason": "存在步骤、依赖或验证要求，需要多步执行并核对结果；含写入/发送等风险操作，执行前需要核权与必要授权；识别为对既有目标或产物的修改意图",
+          "signals": [
+            "modification",
+            "multi_step",
+            "risk"
+          ],
+          "goal_type": "modification",
+          "long_term": false,
+          "user_goal": "最后输出整改清单和责任人建议，不要修改业务数据。",
+          "confidence": 0.45,
+          "constraints": [],
+          "intent_type": "question",
+          "modification": true,
+          "automation_note": "",
+          "expected_output": "交付可核对的结果与证据",
+          "missing_information": []
+        },
+        "termination_reason": "initialization_failed",
+        "replan_count": 0,
+        "validation_count": 0,
+        "budget": {
+          "max_tokens": 300000,
+          "max_model_calls": 20,
+          "max_tool_calls": 40,
+          "max_seconds": 1800,
+          "max_replans": 1,
+          "max_validations": 2,
+          "reserved_tokens": 0,
+          "reserved_model_calls": 0,
+          "reserved_tool_calls": 0,
+          "used_tokens": 7098,
+          "used_model_calls": 1,
+          "used_tool_calls": 0
+        },
+        "approval": {},
+        "clarification": [],
+        "verification": {
+          "status": "FAILED",
+          "summary": "模型响应不完整，无法解析结构化结果",
+          "unresolved": [
+            "模型响应不完整，无法解析结构化结果"
+          ]
+        },
+        "plan_units": [],
+        "dispatches": [],
+        "response_preview": "模型响应不完整，无法解析结构化结果"
+      },
+      "sent_at": "2026-12-25T05:34:58.427396+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 27.1,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [
+    {
+      "turn": 1,
+      "questions": [
+        "请提供或指定要处理的数据/文件及时间范围"
+      ],
+      "detail": [
+        "请提供或指定要处理的数据/文件及时间范围"
+      ],
+      "skipped": true,
+      "skip_info": "pressed 0"
+    }
+  ],
+  "dependencies": {
+    "data": [
+      "异常订单制度文档",
+      "华东区12月异常订单测试数据"
+    ],
+    "permission": [
+      "内控测试账号只读制度与订单数据；无写入权限"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "58de83d7-12fd-4be3-8356-ef7664754790"
+}

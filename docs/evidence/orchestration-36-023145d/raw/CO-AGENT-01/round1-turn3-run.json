@@ -1,0 +1,252 @@
+{
+  "id": "282ee710-98e4-4d07-abb0-69f9445d34ec",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "96231b66497b42b9aa8016f7c07dab87",
+  "source_conversation_id": "fdc72c33-54f5-46e6-9f6b-49536f6c1936",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "needs_user",
+  "goal": "找原始数据核实，不要简单投票。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "用户选择按当前描述继续，使用明确假设并验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "找原始数据核实，不要简单投票。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "delegation",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 1,
+  "active_unit_id": null,
+  "response": "计划需要明确授权",
+  "clarification": [
+    "请提供或指定要处理的数据/文件及时间范围"
+  ],
+  "approval": {
+    "skills": [
+      {
+        "unit_id": "unit_3",
+        "skill_id": "report-writer",
+        "error_policy": {
+          "mode": "needs_user",
+          "retryable": false,
+          "max_attempts": 1
+        },
+        "manifest_hash": "88dc1da73eebfca5dcae7e5fe65fb391bd20842b259cdcb6b81c041d991a7c80",
+        "skill_version": 1,
+        "timeout_seconds": 60
+      }
+    ],
+    "status": "required",
+    "required": {
+      "unit_3": [
+        "files_write"
+      ]
+    },
+    "plan_version": 1
+  },
+  "verification": {},
+  "termination_reason": null,
+  "replan_count": 0,
+  "rerun_of": null,
+  "validation_count": 0,
+  "started_at": "2026-12-25T05:35:32.181423Z",
+  "finished_at": null,
+  "plan": {
+    "id": "982c87c8-3ed1-4bd9-b89a-eea2b60869f9",
+    "version": 1,
+    "schema_version": "1.0",
+    "goal": "用原始财务报表数据（现金流量表、利润表、资产负债表、单体/明细报表）核实\"经营现金流正常\"与\"应收风险上升\"两边主张，明确各自口径与依据，给出基于数据的差异归因与结论，而非简单二选一。",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "待核实的原始数据源：现金流量表（经营活动现金流量净额、销售商品提供劳务收到的现金）、利润表（营业收入、净利润、税金及附加）、资产负债表（应收账款、应收票据、应收款项融资、合同资产、坏账准备/信用减值损失）、明细报表（应收账款账龄结构、前五大欠款方）。",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "两部门主张属待验证陈述，尚未由原始数据确认。",
+          "reference": "fact-2"
+        }
+      ],
+      "risks": [
+        "口径混用（应收账款 vs 应收账款+票据+合同资产）可能人为放大或缩小风险信号。",
+        "仅用单一期间余额而非平均余额计算周转天数，可能导致结论对期末时点异常敏感。",
+        "将经营现金流净额为正直接等同\"正常\"，可能掩盖结构性问题（如靠延付应付账款、税费返还、一次性收益）。"
+      ],
+      "assumptions": [
+        "取数期间采用被测主体最新可得的完整报告期（年度或最近一期年报+同比期间），如工具返回多个期间，优先取最新一期及其可比的同比期间，不翻页、不抓全行业。",
+        "\"经营现金流正常\"按通用口径理解为：经营活动产生的现金流量净额为净流入，且同比未显著恶化、与净利润匹配度未明显背离。",
+        "\"应收风险上升\"按通用口径理解为：应收账款及票据、合同资产合计增速快于营业收入增速，或账龄结构恶化、坏账计提比例上升、回款率下降中至少两项成立。",
+        "\"应收账款周转天数\"按 期末应收账款（含票据）÷ 营业收入 × 期间天数 计算，因工具若仅提供期末余额而不提供平均余额，则用期末余额并标注口径。"
+      ],
+      "conclusions": [
+        "两边主张并不必然矛盾：\"经营现金流正常\"通常看经营活动现金流量净额及其绝对水平/同比，而\"应收风险上升\"通常看应收账款（含票据、合同资产）规模增速、增速与营收增速之差、账龄迁徙、坏账计提比例、现金回款率；需用同一报告期的三张报表同时对冲验证。",
+        "核实的关键在于回款质量：若销售商品、提供劳务收到的现金/营业收入、经营活动现金流量净额/净利润未恶化，而应收账款增速显著快于营收，则两方各自成立但需加权定性；若回款率与应收账款周转天数同步恶化，则\"经营现金流正常\"很可能是靠延付供应商、税费返还、票据贴现或一次性科目支撑，结论应偏向应收风险。",
+        "最终结论必须落在可核对的原始科目与计算指标上，不以部门意见表态为依据。"
+      ],
+      "open_checks": [
+        "核对经营活动现金流量净额的构成明细，确认是否有非经常性/一次性流入支撑。",
+        "核对坏账准备计提比例与信用减值损失同比变化，确认计提是否充分、是否存在计提滞后。",
+        "核对账龄结构（1年以内占比）与单一集中度，确认风险是否为结构性。",
+        "核对营业收入增速与应收账款增速的差额及收现比趋势。"
+      ],
+      "uncertainties": [
+        "工具是否支持同时取多期数据未知；若仅返回单期，同比结论将改为方向性说明并列入 open_checks。",
+        "应收账款是否包含应收票据、应收款项融资、合同资产的口径需按指标字典确认，否则规模比较可能产生口径差。",
+        "现金流量表中是否包含已贴现票据、票据保证金等重分类项未知，影响回款质量判断。"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "取得同一报告期的现金流量表、利润表、资产负债表以及应收账款明细/单体报表，并一次性取回指标字典以确认关键科目口径定义，形成可核对的原始科目清单。",
+        "risk": "L0",
+        "title": "一次性取齐三张报表与应收明细原始数据",
+        "tools": [
+          "mcp__weknora-remote__get_metric_dictionary",
+          "mcp__weknora-remote__get_cash_flow_statement",
+          "mcp__weknora-remote__get_income_statement",
+          "mcp__weknora-remote__get_balance_sheet",
+          "mcp__weknora-remote__get_individual_report"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "mcp__weknora-remote__get_balance_sheet": {
+            "period": "latest",
+            "required": [],
+            "properties": {},
+            "period_type": "annual"
+          },
+          "mcp__weknora-remote__get_income_statement": {
+            "period": "latest",
+            "required": [],
+            "properties": {},
+            "period_type": "annual"
+          },
+          "mcp__weknora-remote__get_individual_report": {
+            "period": "latest",
+            "required": [],
+            "properties": {},
+            "period_type": "annual"
+          },
+          "mcp__weknora-remote__get_metric_dictionary": {},
+          "mcp__weknora-remote__get_cash_flow_statement": {
+            "period": "latest",
+            "required": [],
+            "properties": {},
+            "period_type": "annual"
+          }
+        },
+        "success_criteria": [
+          "四个报表工具均返回至少一个完整报告期的原始科目数值，且期次一致（同为最新期）。",
+          "已取得指标字典中关于经营活动现金流量净额、销售商品提供劳务收到的现金、应收账款/应收票据/合同资产、坏账准备的口径定义。",
+          "已取出以下科目数值：经营活动现金流量净额、销售商品提供劳务收到的现金、营业收入、净利润、应收账款、应收票据、合同资产、坏账准备/信用减值损失、应付账款。",
+          "若存在明细报表，已取得账龄结构或前五大应收对象数据；若工具无该口径，明确记录为不可得而非编造。"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "基于 unit_1 已确认的原始科目，用精确计算得出可核对的指标集合：收现比、经营现金流与净利润匹配度、应收账款（含票据/合同资产）增速与营业收入增速之差、应收账款周转天数、坏账计提比例，并逐项判断指向哪一方主张。",
+        "risk": "L0",
+        "title": "计算回款质量与应收风险指标",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "system_calc": {
+            "required": [],
+            "precision": 4,
+            "operations": [
+              "divide",
+              "subtract",
+              "percentage_change",
+              "ratio"
+            ],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "已计算收现比＝销售商品提供劳务收到的现金÷营业收入，并给出数值与口径说明。",
+          "已计算经营活动现金流量净额÷净利润，并与单位_1取到的两者绝对额一并列出。",
+          "已计算应收账款（含票据、合同资产，按口径字典定义）增速与营业收入增速，并给出两者差额。",
+          "已计算应收账款周转天数与坏账准备计提比例，并注明是否使用期末余额替代平均余额。",
+          "每个指标均标注支持哪一方主张（支持财务/支持经营分析/中性），无指标被省略或凭空给出。"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "把两方依据、口径差异与核实结果写成可核对的正式报告，明确两方主张在原始数据下各自成立/不成立的部分及需跟踪项，并输出报告文件路径。",
+        "risk": "L1",
+        "title": "口径归因与结论报告写入",
+        "tools": [
+          "files_write"
+        ],
+        "skill_id": "report-writer",
+        "depends_on": [
+          "unit_1",
+          "unit_2"
+        ],
+        "parameters": {
+          "files_write": {
+            "format": "markdown",
+            "required": [],
+            "directory": "reports",
+            "properties": {}
+          }
+        },
+        "skill_inputs": {
+          "title": "经营现金流与应收风险口径核实报告",
+          "content": "待由 unit_1 原始科目与 unit_2 指标计算结果填充：两方主张与口径、原始科目数值、指标计算结果与判定、差异归因、不确定项与待验证项。"
+        },
+        "skill_version": 1,
+        "success_criteria": [
+          "报告包含两方主张的原话、各自口径定义与所列依据（逐条）。",
+          "报告逐项列出原始科目数值及其来源报表，可回溯至 unit_1 的取数结果。",
+          "报告给出至少三条指标计算结果与判定（支持哪一方），并对矛盾点给出归因（如延付供应商、票据贴现、一次性流入、账龄迁徙、计提滞后）。",
+          "报告显式列出不确定项与待验证项，且不出现未取得数据的推测性数值。",
+          "报告已写入工作区并返回可访问的 report_path 与 title。"
+        ],
+        "skill_timeout_seconds": 60
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": null,
+    "affected_units": [],
+    "created_at": "2026-12-25T05:35:34.344409Z"
+  },
+  "dispatches": [],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 4323,
+    "used_model_calls": 1,
+    "used_tool_calls": 0
+  }
+}
