@@ -1,0 +1,72 @@
+{
+  "scenario_id": "CS-SIMPLE-03",
+  "title": "天气实时查询",
+  "category": "简单会话对照",
+  "repeat": 1,
+  "user_role": "普通用户",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 22344
+  },
+  "started_at": "2026-12-25T14:00:24.809356+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "北京现在天气怎么样？",
+      "user_message_id": "89308c14-7754-4386-aed4-88d3b5602c19",
+      "reply_message_id": "58ff613a-8afa-403d-9136-91b5af41bb0d",
+      "turn_id": "58ff613a-8afa-403d-9136-91b5af41bb0d",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2805,
+      "completion_tokens": 218,
+      "tool_calls": [],
+      "assistant_text": "北京今天（12 月 25 日）的天气如下：\n\n- **当前天气**：气温 -9.5℃，体感温度 -14.7℃；天空晴朗，没有降水；相对湿度 28%，偏北风约 8.7 km/h。\n- **今天的整体气温**：最高 -0.9℃，最低 -9.7℃；空气干燥，全天没有降水概率。\n- **需要注意**：明天（26 日）会更冷，最低气温约为 -12℃，将是这几天中最冷的一天；早晚出门时要注意保暖。\n\n数据来源为 Open-Meteo，数据时间为本次查询时间。",
+      "assistant_len": 225,
+      "run": null,
+      "sent_at": "2026-12-25T14:00:28.579010+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 4.8,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "天气只读测试工具/数据"
+    ],
+    "permission": [
+      "普通用户已授权天气工具"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "ec2eea15-36c4-4d11-b1ac-cab787853222"
+}

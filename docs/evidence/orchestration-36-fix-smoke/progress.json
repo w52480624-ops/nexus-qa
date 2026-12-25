@@ -1,0 +1,301 @@
+{
+  "task_book": "Codex-to-Kimi-NEXUS-Conversation-36场景真实App两轮执行任务-v1.0-20261225T124051+0800-023145d.md",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 22344
+  },
+  "records": {
+    "CS-SIMPLE-04#r1": {
+      "scenario_id": "CS-SIMPLE-04",
+      "title": "单工具查询",
+      "category": "简单会话对照",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "0ea21492-5ffb-41c8-b4df-75daa54af173",
+      "started_at": "2026-12-25T14:01:37.071390+00:00",
+      "finished_at": "2026-12-25T14:01:47.132189+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 980,
+          "elapsed_s": 8.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-COMP-01#r1": {
+      "scenario_id": "CO-COMP-01",
+      "title": "经营下滑的模糊线索",
+      "category": "复杂业务目标理解",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "46fd85db-21dc-4ea9-8c44-4ff362b03ffc",
+      "started_at": "2026-12-25T13:56:30.726587+00:00",
+      "finished_at": "2026-12-25T13:58:03.046894+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": "DEEP",
+          "run_id": "7acb76bf-af06-42d1-a4ce-e9c4ce954dae",
+          "assistant_len": 2947,
+          "elapsed_s": 63.6,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 556,
+          "elapsed_s": 6.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 705,
+          "elapsed_s": 6.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 806,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 955,
+          "elapsed_s": 9.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-COMP-02#r1": {
+      "scenario_id": "CO-COMP-02",
+      "title": "多目标经营简报与约束",
+      "category": "复杂业务目标理解",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "7deb1fc5-0594-4a6d-99b8-413868e39317",
+      "started_at": "2026-12-25T14:01:51.331285+00:00",
+      "finished_at": "2026-12-25T14:03:16.094284+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "PARTIAL",
+          "mode": "DEEP",
+          "run_id": "056a6a56-11e1-4f29-b499-04f55f6dace5",
+          "assistant_len": 2957,
+          "elapsed_s": 53.4,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "PARTIAL",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1393,
+          "elapsed_s": 11.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 461,
+          "elapsed_s": 5.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 378,
+          "elapsed_s": 5.1,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1476,
+          "elapsed_s": 9.1,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-COMP-04#r1": {
+      "scenario_id": "CO-COMP-04",
+      "title": "冲突口径与冲突要求",
+      "category": "复杂业务目标理解",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "759494f8-6897-43b7-bc32-a626aa638a6e",
+      "started_at": "2026-12-25T14:03:16.094679+00:00",
+      "finished_at": "2026-12-25T14:03:45.493830+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 514,
+          "elapsed_s": 6.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 363,
+          "elapsed_s": 4.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 369,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 421,
+          "elapsed_s": 4.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1148,
+          "elapsed_s": 6.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CS-SIMPLE-03#r1": {
+      "scenario_id": "CS-SIMPLE-03",
+      "title": "天气实时查询",
+      "category": "简单会话对照",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "ec2eea15-36c4-4d11-b1ac-cab787853222",
+      "started_at": "2026-12-25T14:00:24.809356+00:00",
+      "finished_at": "2026-12-25T14:00:30.691936+00:00",
+      "screenshots": [
+        {
+          "ok": false,
+          "error": "no window"
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 225,
+          "elapsed_s": 4.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-12-25T14:03:45.493986+00:00"
+}

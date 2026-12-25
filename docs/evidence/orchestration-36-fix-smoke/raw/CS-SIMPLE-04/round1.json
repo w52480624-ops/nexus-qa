@@ -1,0 +1,72 @@
+{
+  "scenario_id": "CS-SIMPLE-04",
+  "title": "单工具查询",
+  "category": "简单会话对照",
+  "repeat": 1,
+  "user_role": "运维管理员",
+  "candidate": {
+    "head": "023145d911ebaa2ea0795113a01b8d50d7a01a25",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "backend_build": "073e4aa49b7e",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://localhost:18088",
+    "db": "nexus_candidate_20261225",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 App 的浅紫背景 Dock 图标测试副本）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "cc250fc",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 22344
+  },
+  "started_at": "2026-12-25T14:01:37.071390+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "查一下当前服务器健康状态，告诉我最需要关注的一台。",
+      "user_message_id": "b967dc6e-d362-49f9-9432-1de65f13f61f",
+      "reply_message_id": "5ed0e1fb-753f-4008-9e29-a1fc35f44019",
+      "turn_id": "5ed0e1fb-753f-4008-9e29-a1fc35f44019",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 5237,
+      "completion_tokens": 1355,
+      "tool_calls": [],
+      "assistant_text": "已拉取最新一批实例指标（采样时间 2026-12-25 22:00，所有指标 `quality_status` 均为 NORMAL，无告警项）。\n\n**最需要关注的是实例1。**\n\n| 指标 | 实例1 | 实例2 |\n|---|---|---|\n| CPU 使用率 | 14.6% | 1.17% |\n| 内存使用率 | 52.2% | 数据被截断 |\n| 磁盘使用率 | 59.0%（已用 328 GB / 634 GB） | 数据被截断 |\n| 磁盘剩余 | 262 GB | 44.0 GB |\n| 连接数使用率 | 3.17% | 0.08% |\n| 内网流量 | 约 2.4 MB/s 进 / 2.5 MB/s 出 | 被截断 |\n\n**判断依据**：实例1 承担主要业务负载，CPU 使用率是实例2 的 12 倍，连接数和内网流量也都在它身上；实例2 CPU 不到 1.2%，基本闲置。不过实例1 的余量还很充裕，CPU、内存、磁盘都在合理水位，**当前没有紧急问题**，如果要关注，它只是相对更值得先看的那一台。\n\n**三个需要提醒的数据缺口，建议核实后再决定是否提前干预**：\n\n1. **实例2 磁盘只剩 44 GB，总容量未知**（返回结果在第 30 条左右被截断）。如果这块盘本来就小，44 GB 可能已接近需要处理的水平；如果它和实例1 同样是 600 GB 级，那就不必着急。这是本次最值得补充查看的一个数。\n2. **实例1 的内存指标存在定义不一致**：`memory_usage` 显示 52.23%（已用 8.65 GB / 共 16.6 GB），但 `memory_free` 只报 151 MB。两者按同一统计定义无法对应。`memory_free` 很可能统计的不是可用内存，而是不含缓存的实际空闲内存。我在按 52% 判断“健康”时用的是后者，如果实际可用内存真的只剩 150 MB，结论就要反过来。建议找运维确认该字段的统计定义。\n3. **只有单个时间点的快照**，看不到趋势。实例1 的 CPU 14.6% 是稳态，还是刚从一个高负载状态降下来，这里分不出来。要看健康状态，拉近 1 小时或 24 小时的序列会更可靠。\n\n是否需要我拉一下实例2 完整的磁盘指标，或者查看实例1 最近一小时的 CPU、内存曲线？",
+      "assistant_len": 980,
+      "run": null,
+      "sent_at": "2026-12-25T14:01:40.973658+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 8.9,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": false,
+      "error": "no window"
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "服务器健康只读 MCP 工具/数据"
+    ],
+    "permission": [
+      "管理员只读监控权限"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "0ea21492-5ffb-41c8-b4df-75daa54af173"
+}
