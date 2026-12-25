@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-12-25T11:13:41+08:00",
+  "source_production_web_run": {
+    "run_id": "40d557f9-02fc-4287-8a82-b5e1e2c65975",
+    "status": "partial",
+    "termination_reason": "validation_budget_exhausted",
+    "validation_count": 2,
+    "replan_count": 1,
+    "audit_reason": "验证未通过：验证结果缺少事实依据：验证通过项缺少支持性事实证据；随后 replan；新计划因 validation_count==max 无验证额度",
+    "fact_root_cause": "unit_3 等报告 task-summary 为长报告，缺口段包含“无数据”，evidence_looks_failed 整段扫描误判失败证据"
+  },
+  "candidate_runs": [
+    {
+      "run_id": "7a20dc89-3b6a-4f7d-b115-1a90c9560dbd",
+      "conversation_id": "61e7bf3a-f89d-4005-a6af-2620bb7c8b7d",
+      "status": "failed",
+      "termination_reason": "budget_exhausted",
+      "budget_detail": "tool_calls",
+      "validation_count": 1,
+      "replan_count": 1,
+      "used_tool_calls": 40,
+      "final_len": 2510,
+      "note": "验证配额问题已消除（validation_count=1，非 validation_budget_exhausted）；该复杂变体触达 tool_calls=40/40 上限，最终消息仍含可用报告正文和真实缺口说明"
+    },
+    {
+      "run_id": "5e556844-8cab-4483-adc0-1c11c08751f1",
+      "conversation_id": "f0210593-46bf-486d-8e7d-bf24bfc3beb2",
+      "status": "needs_user",
+      "validation_count": 1,
+      "replan_count": 0,
+      "final_len": 4675,
+      "note": "数据缺失场景：交付实际可用报告正文 + 缺口/真实状态；后续补丁已进一步清理内部单元/状态 token"
+    },
+    {
+      "run_id": "0a5f1c1f-80fb-42ba-881a-9ae8cabcb2f9",
+      "conversation_id": "7207b0c3-323e-4c11-b176-4bf01831251c",
+      "status": "success",
+      "validation_count": 1,
+      "replan_count": 0,
+      "final_len": 2388,
+      "note": "DEEP success 最终流交付实际报告正文，含数据表/异常订单/建议，无 unit_id/内部状态/工具名"
+    },
+    {
+      "run_id": "95ee190f-6a4c-4bb6-b3aa-8d500c0b4ce0",
+      "conversation_id": "371e2408-3fa8-4488-b585-26a04c99a5f0",
+      "status": "partial",
+      "termination_reason": null,
+      "validation_count": 2,
+      "replan_count": 1,
+      "used_tokens": 50868,
+      "used_model_calls": 9,
+      "used_tool_calls": 4,
+      "final_len": 2571,
+      "note": "最新候选构建 797d1d6ee231：验证 2/2 与重规划 1/1 正常完成，不再 validation_budget_exhausted；最终消息为实际报告正文 + 通用部分完成说明，无内部单元/状态/验证诊断 token"
+    }
+  ],
+  "controlled_tests": [
+    "backend/tests/test_conversation_postrelease_fixes.py: 7 tests（长报告证据、反馈重试、无浪费重规划、短暂供应商故障、正常成功1次验证、报告投递与内部信息过滤、部分完成 fallback）",
+    "相关后端回归 236 passed；前端 tsc + vitest 183 passed；候选隔离 selftest --chat 19 项通过"
+  ]
+}
