@@ -1,0 +1,164 @@
+{
+  "id": "dfde0650-a347-4487-aa61-a0779d102b13",
+  "title": "北京现在天气怎么样？",
+  "message_count": 2,
+  "archived_at": null,
+  "messages": [
+    {
+      "id": "23ce1c22-32a1-4d91-b19b-764e6384b789",
+      "role": "user",
+      "content": "北京现在天气怎么样？",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-25T14:12:23.543016Z",
+      "tool_calls": []
+    },
+    {
+      "id": "99fcd07d-e8bd-4b7f-9bf9-7685f7c4fcbf",
+      "role": "assistant",
+      "content": "**北京，今天（12 月 25 日）夜里**：晴，气温 -9.5℃，体感 -14.7℃，湿度 28%，风速约 8.7 km/h，没有降水。\n\n今天白天最高气温 -0.9℃，夜间最低气温 -9.7℃。晴空无云加上风，夜里体感比实际气温低 5℃ 左右，是典型的干冷天，早晚出门需要注意保暖。\n\n明天（12 月 26 日）会更冷一些，最低气温 -12.3℃，最高气温 -2.5℃，仍然没有降水；后天开始回暖，最高气温回到 0℃ 以上。\n\n来源：Open-Meteo，数据时间为本次查询时间。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "**北京，今天（12 月 25 日）夜里**：晴，气温 -9.5℃，体感 -14.7℃，湿度 28%，风速约 8.7 km/h，没有降水。\n\n今天白天最高气温 -0.9℃，夜间最低气温 -9.7℃。晴空无云加上风，夜里体感比实际气温低 5℃ 左右，是典型的干冷天，早晚出门需要注意保暖。\n\n明天（12 月 26 日）会更冷一些，最低气温 -12.3℃，最高气温 -2.5℃，仍然没有降水；后天开始回暖，最高气温回到 0℃ 以上。\n\n来源：Open-Meteo，数据时间为本次查询时间。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "99fcd07d-e8bd-4b7f-9bf9-7685f7c4fcbf",
+            "observed_at": "2026-12-25T14:12:26.604338Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "**北京，今天（12 月 25 日）夜里**：晴，气温 -9.5℃，体感 -14.7℃，湿度 28%，风速约 8.7 km/h，没有降水。\n\n今天白天最高气温 -0.9℃，夜间最低气温 -9.7℃。晴空无云加上风，夜里体感比实际气温低 5℃ 左右，是典型的干冷天，早晚出门需要注意保暖。\n\n明天（12 月 26 日）会更冷一些，最低气温 -12.3℃，最高气温 -2.5℃，仍然没有降水；后天开始回暖，最高气温回到 0℃ 以上。\n\n来源：Open-Meteo，数据时间为本次查询时间。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "99fcd07d-e8bd-4b7f-9bf9-7685f7c4fcbf",
+            "observed_at": "2026-12-25T14:12:26.604338Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "deepseek-flash",
+      "prompt_tokens": 2805,
+      "completion_tokens": 232,
+      "latency_ms": null,
+      "created_at": "2026-12-25T14:12:26.597775Z",
+      "tool_calls": []
+    }
+  ],
+  "next_message_cursor": null,
+  "pending": null,
+  "latest_turn": {
+    "turn_id": "99fcd07d-e8bd-4b7f-9bf9-7685f7c4fcbf",
+    "conversation_id": "dfde0650-a347-4487-aa61-a0779d102b13",
+    "user_message_id": "23ce1c22-32a1-4d91-b19b-764e6384b789",
+    "reply_message_id": "99fcd07d-e8bd-4b7f-9bf9-7685f7c4fcbf",
+    "status": "completed",
+    "result_status": "SUCCESS",
+    "writeback_status": "DELIVERED",
+    "intelligence_run_id": null,
+    "mode": null,
+    "goal": "北京现在天气怎么样？",
+    "task_refs": [],
+    "approval": null,
+    "clarification": [],
+    "error": null,
+    "result": {
+      "error": null,
+      "model": "deepseek-flash",
+      "route": "TOOL",
+      "usage": {
+        "total_tokens": 3037,
+        "cached_tokens": 2176,
+        "prompt_tokens": 2805,
+        "reasoning_tokens": 77,
+        "completion_tokens": 232
+      },
+      "reason": "明确天气请求使用确定性只读天气能力，不依赖模型选择工具",
+      "status": "completed",
+      "summary": "**北京，今天（12 月 25 日）夜里**：晴，气温 -9.5℃，体感 -14.7℃，湿度 28%，风速约 8.7 km/h，没有降水。\n\n今天白天最高气温 -0.9℃，夜间最低气温 -9.7℃。晴空无云加上风，夜里体感比实际气温低 5℃ 左右，是典型的干冷天，早晚出门需要注意保暖。\n\n明天（12 月 26 日）会更冷一些，最低气温 -12.3℃，最高气温 -2.5℃，仍然没有降水；后天开始回暖，最高气温回到 0℃ 以上。\n\n来源：Open-Meteo，数据时间为本次查询时间。",
+      "tool_calls": 1,
+      "diagnostics": {
+        "route": "TOOL",
+        "turn_id": "99fcd07d-e8bd-4b7f-9bf9-7685f7c4fcbf",
+        "request_id": "3ea0c7348f224281a76a32018415be71",
+        "tool_calls": 1,
+        "final_state": "completed",
+        "model_calls": 1,
+        "limit_reason": null,
+        "model_source": "user_config",
+        "data_capability": "weather",
+        "stream_termination": "completed",
+        "agent_model_configured": false
+      },
+      "model_calls": 1,
+      "model_source": "user_config",
+      "weather_city": "北京",
+      "evidence_refs": [
+        {
+          "id": "99fcd07d-e8bd-4b7f-9bf9-7685f7c4fcbf:weather-e4d071cca2",
+          "status": "success",
+          "reusable": false,
+          "observed_at": "2026-12-25T14:12:25.250701+00:00",
+          "reuse_reason": "该来源不在安全复用白名单",
+          "reuse_status": "unsupported_source"
+        }
+      ],
+      "result_status": "SUCCESS",
+      "weather_reused": false,
+      "data_capability": "weather",
+      "stream_termination": "completed",
+      "weather_day_offset": 0,
+      "conversation_budget": {
+        "attempts": {
+          "conversation:99fcd07d-e8bd-4b7f-9bf9-7685f7c4fcbf:dc074ca9957f:1": {
+            "status": "settled",
+            "settled_at": "2026-12-25T14:12:26.592561+00:00",
+            "reserved_at": "2026-12-25T14:12:25.255330+00:00",
+            "input_tokens": 6526,
+            "usage_confirmed": true,
+            "actual_input_tokens": 2805,
+            "actual_output_tokens": 232,
+            "reserved_output_tokens": 3000
+          }
+        },
+        "max_output_tokens": 3000
+      },
+      "tool_activity_count": 1,
+      "agent_model_configured": false,
+      "weather_compare_yesterday": false
+    },
+    "cursor": 11516,
+    "created_at": "2026-12-25T14:12:23.543016Z",
+    "updated_at": "2026-12-25T14:12:26.597775Z",
+    "finished_at": "2026-12-25T14:12:26.604572Z"
+  },
+  "active_turns": []
+}

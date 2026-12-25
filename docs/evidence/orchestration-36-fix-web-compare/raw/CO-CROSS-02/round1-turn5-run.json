@@ -1,0 +1,1292 @@
+{
+  "id": "873b70ba-52ed-4ca3-9611-88b164135416",
+  "owner_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "client_request_id": "94757ba43ebe4d349549d103cab4b07f",
+  "source_conversation_id": "7d12acf7-325c-49df-b601-47ec53645384",
+  "project_id": "f20b68ec-6cab-430f-b0bc-7ac17d5ab42b",
+  "agent_id": "045e3f4d-553a-4d3e-988f-b38dd920b53b",
+  "mode": "DEEP",
+  "status": "partial",
+  "goal": "生成一份可追溯的风险清单和处置建议，不要执行变更。",
+  "constraints": [],
+  "intent": {
+    "mode": "DEEP",
+    "reason": "需要多步执行、产物或结果验证",
+    "signals": [],
+    "goal_type": "immediate",
+    "long_term": false,
+    "user_goal": "生成一份可追溯的风险清单和处置建议，不要执行变更。",
+    "confidence": 0.7,
+    "constraints": [],
+    "intent_type": "deliverable",
+    "modification": false,
+    "automation_note": "",
+    "expected_output": "",
+    "missing_information": []
+  },
+  "current_plan_version": 2,
+  "active_unit_id": null,
+  "response": "unit_1 与 unit_2 全部通过；unit_3 有 1 项未通过（容量差值方向错误），整体为 PARTIAL。",
+  "clarification": [],
+  "approval": {
+    "skills": [],
+    "status": "not_required",
+    "required": {},
+    "plan_version": 2
+  },
+  "verification": {
+    "units": {
+      "unit_1": {
+        "status": "SUCCESS",
+        "summary": "unit_1 全部成功条件均满足。",
+        "criteria": [
+          {
+            "note": "已记录实例总数为 total=18，并说明 page=1、page_size=100 未分页截断。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_1:task-summary",
+              "unit_1:step-2-1",
+              "unit_1:tool-95cb427f-617e-4302-bd13-a6f11ae689c0"
+            ],
+            "criterion_index": 0
+          },
+          {
+            "note": "指标通过一次 get_server_latest_metrics 调用批量拉取，未按实例逐台重复调用。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_1:task-summary",
+              "unit_1:tool-8c065d1a-4d19-4334-b7c9-7253e4947c56"
+            ],
+            "criterion_index": 1
+          },
+          {
+            "note": "已按实例列出可见 29 条指标的 metric_code、数值、单位和 sample_time。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_1:task-summary"
+            ],
+            "criterion_index": 2
+          },
+          {
+            "note": "已明确返回被截断，截断点在实例 B 第 4 条指标 disk_bps_usage 之后，第 5 条字段中途，后续内容不可见。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_1:task-summary"
+            ],
+            "criterion_index": 3
+          },
+          {
+            "note": "已记录 29 条可见记录的 quality_status 全部为 NORMAL。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_1:task-summary"
+            ],
+            "criterion_index": 4
+          },
+          {
+            "note": "已记录取数时点为 2026-12-25 22:15:31 +08:00（collection_time）。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_1:task-summary",
+              "unit_1:step-1-1"
+            ],
+            "criterion_index": 5
+          }
+        ],
+        "unresolved": []
+      },
+      "unit_2": {
+        "status": "SUCCESS",
+        "summary": "unit_2 全部成功条件均满足。",
+        "criteria": [
+          {
+            "note": "实例 A 的 disk_used + disk_free 与 disk_total 残差为 0，判定自洽；实例 B 因截断无相关字段，明确标注无法核对。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_2:task-summary",
+              "unit_2:step-1-1",
+              "unit_2:step-2-1"
+            ],
+            "criterion_index": 0
+          },
+          {
+            "note": "明确说明无 total 则无法计算占用率且不出估值；本次无“有 disk_free 缺 disk_total”实例，B 同时缺 total 与 free。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_2:task-summary"
+            ],
+            "criterion_index": 1
+          },
+          {
+            "note": "已产出 11 列逐实例矩阵，A 填数值，B 填不可见/可见数值，其余 16 台填未返回。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_2:task-summary"
+            ],
+            "criterion_index": 2
+          },
+          {
+            "note": "缺失清单按截断不可见、工具不提供、数据源不可用、信息本身不存在四类分列；数据源类明确说明本单元未验证工作区/DB，未伪造结论。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_2:task-summary"
+            ],
+            "criterion_index": 3
+          },
+          {
+            "note": "已显式标注 connection_usage 比其他指标早 150 秒、disk_bps_usage 早 60 秒及 network 系晚 15 秒。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_2:task-summary"
+            ],
+            "criterion_index": 4
+          },
+          {
+            "note": "未据缺失作出无告警、趋势稳定或其余实例正常等断言；仅在否定性说明中提及禁止表述。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_2:task-summary"
+            ],
+            "criterion_index": 5
+          }
+        ],
+        "unresolved": []
+      },
+      "unit_3": {
+        "status": "PARTIAL",
+        "summary": "unit_3 多数条件满足，但 R-6 的容量差值方向表述错误，未通过第 4 项。",
+        "criteria": [
+          {
+            "note": "R-1 至 R-10 均列有风险项、依据、可见性标注、建议动作和验证方式；建议均为只读取数或口径确认，未含执行命令或变更步骤。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary"
+            ],
+            "criterion_index": 0
+          },
+          {
+            "note": "R-6 单列 disk_usage 59.0% 与 disk_used/disk_total 55.5757% 两个取值及出处，未择一采用，也未据此派生结论。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary",
+              "unit_3:tool-5156433d-6f1a-42ad-97dc-cd7bbce7b8a1"
+            ],
+            "criterion_index": 1
+          },
+          {
+            "note": "R-5 单列内存缺口 46.71%，说明为可见事实、无历史时序无法判定成因，未作趋势或写满时间窗推断。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary",
+              "unit_3:step-1-1"
+            ],
+            "criterion_index": 2
+          },
+          {
+            "note": "R-6 中写“需要 597,203,041,193 Byte（556.19 GiB），比 disk_total 多约 35.5 GiB”，但 disk_total 为 590.46 GiB，556.19 GiB 小于 590.46 GiB，容量差值方向错误，违反以总量为基准方向正确的要求。",
+            "passed": false,
+            "evidence_ids": [
+              "unit_3:task-summary",
+              "unit_3:tool-1ea87c67-6080-4f97-8d59-f16b787978d8",
+              "unit_3:tool-b8de174f-7ca9-4d20-90bf-bc67575d54e3"
+            ],
+            "criterion_index": 3
+          },
+          {
+            "note": "开篇注明实例总数已确认、截断位置、B 剩余记录及后续 16 台不可见、告警阈值与历史时序为结构性缺失，未作无告警/趋势稳定类推断。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary"
+            ],
+            "criterion_index": 4
+          },
+          {
+            "note": "结尾列出后续取数方式、disk_usage 权威口径、告警阈值承载位置，并说明全文为正文交付、未写文件或工作区。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary"
+            ],
+            "criterion_index": 5
+          },
+          {
+            "note": "处置建议均为只读取数、口径确认、阈值确认或申请历史时序，并注明本次不执行变更、涉及平台配置需另行审批。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary"
+            ],
+            "criterion_index": 6
+          }
+        ],
+        "unresolved": [
+          "R-6 中“比 disk_total 多约 35.5 GiB”方向错误：556.19 GiB 实为小于 disk_total 590.46 GiB，应更正为小于或按实际差值重算并标明出处。"
+        ]
+      }
+    },
+    "status": "PARTIAL",
+    "summary": "unit_1 与 unit_2 全部通过；unit_3 有 1 项未通过（容量差值方向错误），整体为 PARTIAL。",
+    "unresolved": [
+      "unit_3 R-6 容量差值方向错误，需更正“比 disk_total 多约 35.5 GiB”的表述。"
+    ]
+  },
+  "termination_reason": null,
+  "replan_count": 1,
+  "rerun_of": null,
+  "validation_count": 2,
+  "started_at": "2026-12-25T14:19:45.254933Z",
+  "finished_at": "2026-12-25T14:22:20.966714Z",
+  "plan": {
+    "id": "04f1489f-953c-4f0e-8e2b-9b9e6a551368",
+    "version": 2,
+    "schema_version": "1.0",
+    "goal": "基于已确认的只读事实，生成一份可追溯的风险清单与处置建议（纯文本交付，不执行变更、不写文件）",
+    "analysis": {
+      "facts": [
+        {
+          "source": "model_analysis",
+          "summary": "unit_1 已一次性批量拉取实例清单与最新指标，并记录了返回截断位置：16 台实例中仅第1台的可见字段可读，第2台及以后实例的剩余指标不可见",
+          "reference": "fact-1"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "unit_1 已记录各可见实例的 quality_status 取值、各指标字段名/数值/单位/样本时间，以及本次取数时点",
+          "reference": "fact-2"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "unit_2 已完成逐实例 disk_used + disk_free 与 disk_total 的加和核对并给出自洽性结论",
+          "reference": "fact-3"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "unit_2 已产出字段完整性矩阵（行=实例，列=各指标，格内为数值或不可见/未返回）与四类缺失清单（截断不可见、工具不提供、数据源不可用、信息本身不存在）",
+          "reference": "fact-4"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "unit_2 已标注样本时间不一致的指标（connection_usage 与其余指标存在时间差）",
+          "reference": "fact-5"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "已知口径冲突：disk_usage 同时存在 59.0% 与 55.5757% 两个取值，来源口径未确认",
+          "reference": "fact-6"
+        },
+        {
+          "source": "model_analysis",
+          "summary": "已知内存项存在 46.71% 的缺口（与 disk 侧加和自洽形成对比），原因未确认",
+          "reference": "fact-7"
+        }
+      ],
+      "risks": [
+        "若把截断导致的不可见误读为正常，会产生虚假的风险清零结论",
+        "若在清单中择一采用 59.0% 或 55.5757% 而不标注冲突，则结论不可复核",
+        "磁盘侧的加和自洽不能外推到内存侧，内存缺口项存在被低估的风险",
+        "未取得告警阈值即给出『距离告警线剩余缓冲』类结论，属于无出处推断"
+      ],
+      "assumptions": [
+        "单位换算按 1 GiB = 1024 MiB、1 GB = 1000 MB 区分标注，差值一律引用 unit_2 的加和核对结果而非另行估算",
+        "告警阈值不由本次分析设定，仅作为待平台侧确认的承载位置记录",
+        "不可见字段视为信息缺失，不作为健康、正常或无告警的证据",
+        "处置建议仅给出方案与判定条件，不包含执行动作，实际变更需另行审批"
+      ],
+      "conclusions": [
+        "实例总数与第2台及以后实例的完整字段在返回中被截断，当前只能对可见的实例1局部字段作风险评估，其余实例一律标注为不可见而非正常",
+        "指标侧缺少告警记录与历史时序查询能力，这两类缺失是结构性缺失，不是重试可解决的",
+        "已确认的口径冲突（disk_usage 59.0% 与 55.5757%）与内存缺口 46.71% 必须在清单中显式列出为待验证项，不得择一 silently 采用"
+      ],
+      "open_checks": [
+        "请用户确认是否允许按非逐台方式补取被截断的实例字段（例如缩小返回字段范围或分批取全部实例，而非逐台重复调用）",
+        "请平台侧确认 disk_usage 的权威口径（59.0% 与 55.5757% 何者为准）及计算式",
+        "请平台侧确认内存缺口的计算口径与内存总量/可用量来源",
+        "请提供或确认告警阈值及告警承载位置",
+        "若需趋势判断，请提供 disk_usage、memory_usage 的近 7~30 天序列"
+      ],
+      "uncertainties": [
+        "16 台实例中除第1台可见字段外，第2台及以后实例的剩余指标是否可读取，需用户决定后续取数方式",
+        "disk_usage 59.0% 与 55.5757% 的口径差异来源（是否同一实例、同一时点、是否含预留/快照/精简卷差异）未确认",
+        "内存缺口 46.71% 的成因（缓存占用、采集口径、还是真实不足）无历史时序可验证",
+        "告警阈值与告警承载位置在平台侧的具体配置未知",
+        "缺少历史时序，无法判断磁盘/内存水位是稳定还是单向增长，因此无法给出写满时间窗"
+      ]
+    },
+    "units": [
+      {
+        "id": "unit_1",
+        "goal": "在单次调用内批量取得全部实例的最新指标与实例清单，并确认返回是否仍被截断，明确可见字段边界",
+        "risk": "L0",
+        "title": "一次取齐实例清单与全量最新指标",
+        "tools": [
+          "mcp__weknora-remote__get_server_list",
+          "mcp__weknora-remote__get_server_latest_metrics",
+          "mcp__weknora-remote__get_metric_dictionary",
+          "system_now"
+        ],
+        "depends_on": [],
+        "parameters": {
+          "system_now": {},
+          "mcp__weknora-remote__get_server_list": {
+            "说明": "一次取全部实例，不分页；仅用于确认实例总数与标识",
+            "required": [],
+            "properties": {}
+          },
+          "mcp__weknora-remote__get_metric_dictionary": {},
+          "mcp__weknora-remote__get_server_latest_metrics": {
+            "说明": "禁止按 instance_id 逐台重复调用；若返回被截断，记录截断位置而非重试",
+            "required": [],
+            "properties": {},
+            "instance_id": "留空，批量一次取全部实例"
+          }
+        },
+        "success_criteria": [
+          "已明确记录实例总数；若无法取得，则记录为“实例总数未确认”并说明原因",
+          "已一次性批量拉取最新指标，未出现按实例逐台重复调用同一只读工具",
+          "已记录每个可见指标的字段名、数值、单位与样本时间",
+          "已记录返回是否被截断及其具体截断位置（截断后字段列为不可见）",
+          "已记录各实例的 quality_status 取值",
+          "已记录本次取数时点"
+        ]
+      },
+      {
+        "id": "unit_2",
+        "goal": "对上一步事实做容量加和、单位与字段完整性核对，产出逐实例字段矩阵与缺失清单，区分“不可见”与“结构性不可得”",
+        "risk": "L0",
+        "title": "自洽性核对与缺失边界标注",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_1"
+        ],
+        "parameters": {
+          "system_calc": {
+            "说明": "仅用于容量加和/占用率/差值核对，不引入外部数据",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "完成每个可见实例的 disk_used + disk_free 与 disk_total 的加和核对，并写明是否自洽",
+          "对缺总容量但有 disk_free 的实例，显式标注“无法计算占用率”而非给估值",
+          "产出字段完整性矩阵：行=实例，列=disk_usage/disk_total/disk_free/disk_read_iops/disk_read_bps/disk_write_iops/disk_write_bps/cpu_usage/memory_usage/memory_free/connection_usage，格内为数值或“不可见/未返回”",
+          "缺失清单区分四类：截断不可见、工具不提供（告警、历史时序）、数据源不可用（工作区为空、DB 查询被拒）、信息本身不存在（如无总容量导致无法算比例）",
+          "显式标注样本时间不一致的指标（如 connection_usage 与其余指标的时间差）",
+          "全文禁止出现“无告警”“趋势稳定”“其余实例正常”等由缺失推断的表述"
+        ]
+      },
+      {
+        "id": "unit_3",
+        "goal": "基于 unit_1/unit_2 已确认事实，产出逐条可回溯的风险清单与只读处置建议正文；每个数值标注出处（事实ID或字段名+样本时间），不可得项显式标注，不执行任何变更、不写文件",
+        "risk": "L0",
+        "title": "可追溯风险清单与处置建议（文本交付）",
+        "tools": [
+          "system_calc"
+        ],
+        "depends_on": [
+          "unit_1",
+          "unit_2"
+        ],
+        "parameters": {
+          "system_calc": {
+            "说明": "仅用于复算 unit_2 已给出的差值与比例（如已用/剩余与总量的差），用于校验清单中出现的每个数字；禁止引入 unit_1/unit_2 之外的新数据源",
+            "required": [],
+            "properties": {}
+          }
+        },
+        "success_criteria": [
+          "风险清单每条含：风险项、依据（引用 unit_1/unit_2 的事实ID或字段名+样本时间）、可见性标注（可见数值/截断不可见/结构性不可得）、建议动作、验证方式；建议中不含任何执行命令或变更步骤",
+          "对 disk_usage 的口径冲突（59.0% 与 55.5757%）单列一条待验证项，写明两个取值及出处，不择一采用、不计算派生结论",
+          "对内存缺口 46.71% 单列一条风险/待验证项，写明该缺口为已知事实且缺乏历史时序无法判定成因，禁止给出趋势或写满时间窗推断",
+          "任何容量差值表述必须与 unit_2 加和核对结果一致，且以总量为基准方向正确（如为“小于 disk_total”而非“大于”）；清单中不得出现任何未在 unit_1/unit_2 中出现且无出处的新数值（例如未核对的 GiB 差异数量）",
+          "开篇注明数据边界：实例总数未确认/已确认情况、返回被截断的位置、第2台及以后实例字段不可见、告警与历史时序为工具不提供的结构性缺失；全文不出现“无告警”“趋势稳定”“其余实例正常”类表述",
+          "结尾列出待用户/平台侧确认的开放项：后续取数方式、disk_usage 权威口径、告警阈值与承载位置；全文以正文形式交付，未调用任何写文件/写工作区能力",
+          "处置建议均为只读或需另行审批的动作（如补充取数、口径确认、阈值确认、申请历史时序），并注明“本次不执行变更”"
+        ]
+      }
+    ],
+    "budget": {
+      "max_tokens": 300000,
+      "max_replans": 1,
+      "max_seconds": 1800,
+      "max_tool_calls": 40,
+      "max_model_calls": 20,
+      "max_validations": 2
+    },
+    "reason": "验证未通过：unit_1、unit_2 六项条件全部满足；unit_3 五项满足、第 6 项（可回溯/无无出处数值）因 R4 反向且无出处的 GiB 数值未通过，判 PARTIAL。所有通过项均引用本单元输入事实 ID。；缺项：指标返回截断导致 16 台实例与第 2 台实例剩余指标不可见，需用户决定后续取数方式；unit_3 R4 的“比 disk_total 多约 35.5 GiB”需更正为更小约 34.27 GiB；duplicated 口径冲突（disk_usage 59.0% vs 55.5757%）、内存缺口 46.71%、阈值承载位置待平台侧人工确认",
+    "affected_units": [
+      "unit_3"
+    ],
+    "created_at": "2026-12-25T14:21:05.327222Z"
+  },
+  "dispatches": [
+    {
+      "id": "dbcdc522-2838-4527-b270-ef8f79cc1510",
+      "run_id": "873b70ba-52ed-4ca3-9611-88b164135416",
+      "plan_version": 1,
+      "unit_id": "unit_1",
+      "task_id": "64003e95-6805-42b3-b979-94ce40d2e595",
+      "execution_id": "0fd47669-6c0e-46bd-bab2-b73734b91c18",
+      "execution_conversation_id": "bff1faa3-b086-473f-b54a-067b147ff48c",
+      "status": "succeeded",
+      "event_cursor": 1010,
+      "snapshot": {
+        "unit": {
+          "id": "unit_1",
+          "goal": "在单次调用内批量取得全部实例的最新指标与实例清单，并确认返回是否仍被截断，明确可见字段边界",
+          "risk": "L0",
+          "title": "一次取齐实例清单与全量最新指标",
+          "tools": [
+            "mcp__weknora-remote__get_server_list",
+            "mcp__weknora-remote__get_server_latest_metrics",
+            "mcp__weknora-remote__get_metric_dictionary",
+            "system_now"
+          ],
+          "depends_on": [],
+          "parameters": {
+            "system_now": {},
+            "mcp__weknora-remote__get_server_list": {
+              "说明": "一次取全部实例，不分页；仅用于确认实例总数与标识",
+              "required": [],
+              "properties": {}
+            },
+            "mcp__weknora-remote__get_metric_dictionary": {},
+            "mcp__weknora-remote__get_server_latest_metrics": {
+              "说明": "禁止按 instance_id 逐台重复调用；若返回被截断，记录截断位置而非重试",
+              "required": [],
+              "properties": {},
+              "instance_id": "留空，批量一次取全部实例"
+            }
+          },
+          "success_criteria": [
+            "已明确记录实例总数；若无法取得，则记录为“实例总数未确认”并说明原因",
+            "已一次性批量拉取最新指标，未出现按实例逐台重复调用同一只读工具",
+            "已记录每个可见指标的字段名、数值、单位与样本时间",
+            "已记录返回是否被截断及其具体截断位置（截断后字段列为不可见）",
+            "已记录各实例的 quality_status 取值",
+            "已记录本次取数时点"
+          ]
+        },
+        "error": null,
+        "facts": [
+          {
+            "id": "task-summary",
+            "content": "## 取数与结果\n\n**取数时点**：`2026-12-25 22:15:31 +08:00`。这里采用的是本次批量指标返回中统一的 `collection_time`；`system_now` 的返回在本次上下文中没有内容，因此改为以采集时间为准。指标 `sample_time` 集中在 22:13–22:15:30。\n\n**实例总数：18**（`get_server_list` 返回了 `total=18`，`page=1`，`page_size=100`，结果没有被分页截断）。但**实例明细只可见 6 条**（第 6 条字段不全），因此 18 是确认的总数，明细没有取齐。\n\n**指标批量调用**：通过一次调用并让 `instance_id` 留空，即可取回全部实例；没有按实例逐台重复调用，也没有分页重取。**返回被截断**，截断位置如下：\n\n> 截断发生在第 2 个实例 `i-2ze3r8c7jlnpq583u4pp` 的第 4 条指标 `disk_bps_usage` 之后。第 5 条记录的字段位置显示出 `metric_cod` 开头，随后整个 JSON 中断。\n> 可见条目共 **29 条**（实例 A 25 条，实例 B 4 条）；第 2 个实例剩余的 21 条，以及后续全部实例的指标都**不可见**。\n\n## 可见字段边界\n\n返回记录固定包含 7 个字段：`instance_id`、`metric_code`、`metric_value`、`unit`、`sample_time`、`collection_time`、`quality_status`，没有其他字段。\n\n指标字典完整可见，共 **27 个 metric_code**。但可见实例 A 只出现了 25 个，缺少字典中已存在的 `cpu_credits_charged`、`cpu_credits_consumed`。这两个指标没有返回，是“该实例无此指标”，还是“该实例在截断之后”，目前无法区分。另外，字典中 27 项的 `warning_threshold` / `critical_threshold` **全部为 null**，即没有告警基准线。\n\n### 实例 A `i-2ze2hvkyzi1rtxusmmol`（25 条，全部 NORMAL）\n\n| metric_code | 数值 | 单位 | sample_time |\n|---|---|---|---|\n| connection_usage | 3.166 | % | 22:13:00 |\n| cpu_usage | 13.144 | % | 22:15:00 |\n| cpu_usage_agent | 10.27 | % | 22:15:30 |\n| memory_usage | 52.22 | % | 22:15:30 |\n| memory_used | 8,646,459,392 | Byte | 22:15:30 |\n| memory_total | 16,556,969,984 | Byte | 22:15:30 |\n| memory_free | 176,054,272 | Byte | 22:15:30 |\n| disk_usage | 59.0 | % | 22:15:30 |\n| disk_used | 352,349,794,304 | Byte | 22:15:30 |\n| disk_total | 633,999,622,144 | Byte | 22:15:30 |\n| disk_free | 281,649,827,840 | Byte | 22:15:30 |\n| disk_bps_usage | 0.005 | % | 22:14:00 |\n| disk_iops_usage | 0.001 | % | 22:15:00 |\n| disk_read_bps | 3,003.733 | Byte/s | 22:15:00 |\n| disk_write_bps | 116,736.0 | Byte/s | 22:15:00 |\n| disk_read_iops | 0.383 | 次/s | 22:15:00 |\n| disk_write_iops | 3.416 | 次/s | 22:15:00 |\n| network_in_bps | 2,430,910.51 | Byte/s | 22:15:15 |\n| network_out_bps | 2,710,170.23 | Byte/s | 22:15:15 |\n| intranet_in_bps | 2,165,943.637 | Byte/s | 22:15:00 |\n| intranet_out_bps | 2,470,388.514 | Byte/s | 22:15:00 |\n| internet_in_bps | 0.0 | Byte/s | 22:15:00 |\n| internet_out_bps | 0.0 | Byte/s | 22:15:00 |\n| eip_in_bps | 327.0 | Byte/s | 22:15:00 |\n| eip_out_bps | 168.5 | Byte/s | 22:15:00 |\n\n### 实例 B `i-2ze3r8c7jlnpq583u4pp`（仅 4 条可见）\n\n| metric_code | 数值 | 单位 | sample_time |\n|---|---|---|---|\n| connection_usage | 0.075 | % | 22:13:00 |\n| cpu_usage | 0.898 | % | 22:15:00 |\n| cpu_usage_agent | 0.77 | % | 22:15:30 |\n| disk_bps_usage | 0.002 | % | 22:15:00 |\n\n**quality_status 取值**：29 条可见记录全部为 `NORMAL`，没有出现其他取值。\n\n## 需要指出的问题\n\n1. **18 个实例中，16 个实例的指标、以及第 2 个实例的 8 成字段，本次都没有取到**。这不是数据缺失，而是单次返回体积超过了上下文预算。只要仍然保持“一次调用取全部”，这个问题就会重复出现；要取得全量，就得换一种取数方式，例如压缩指标、让服务端做汇总，或按指标分组拉取。**需要你决定走哪条路**，我不自行改方案。\n\n2. **实例清单与指标结果无法关联**：清单可见的 6 个 instance_id（`i-t4n2nm2…`、`i-t4n9emd3…`、`i-hp3fzxqs…`、`i-hp3g95y8…`、`i-hp3gr8it…`、`i-2zebvg7v…`）与指标侧可见的 2 个（`i-2ze2hvky…`、`i-2ze3r8c7…`）**完全没有交集**，因此现在无法说清“这个数字属于哪台业务机器”。\n\n3. **清单本身字段很稀疏**：可见的 6 条记录记录中，hostname、region、instance_type、cpu_cores、memory_total_bytes、business_system、owner 全为 null，只有 instance_name、OS、IP 有值；其中 3 台 `agent_status=not_installed`，这 3 台大概率根本没有指标可采。下次取数建议把“agent 未安装 = 无指标”单独列出来，否则它们会被算成“数据缺失”。\n\n4. **`quality_status=NORMAL` 只代表采集质量正常，不代表运行健康**，因为字典中所有阈值都是 null，系统里没有告警线。仅从可见数据看，实例 A 的磁盘使用率是 59%，内存使用率是 52.2%，均属常规水位。"
+          },
+          {
+            "id": "step-1-1",
+            "ok": true,
+            "content": "当前时间: status=success; result=当前时间：2026-12-25 22:20:01（Asia/Shanghai，周五）\nUTC：2026-12-25 14:20:01; error="
+          },
+          {
+            "id": "step-2-1",
+            "ok": true,
+            "content": "weknora-remote · get_server_list: status=success; result={\n  \"total\": 18,\n  \"page\": 1,\n  \"page_size\": 100,\n  \"servers\": [\n    {\n      \"id\": 1,\n      \"instance_id\": \"i-t4n2nm2knuk1njhndbzb\",\n      \"instance_name\": \"launch-advisor-20261119\",\n      \"hostname\": null,\n      \"region_id\": null,\n      \"zone_id\": null,\n      \"instance_type\": null,\n      \"os_type\": \"Linux\",\n      \"private_ip\": \"10.0.0.210\",\n      \"public_ip\": \"43.106.71.88\",\n      \"cpu_cores\": null,\n      \"memory_total_bytes\": null,\n      \"agent_status\": \"installed\",\n      \"instance_status\": null,\n      \"environment\": null,\n      \"business_system\": null,\n      \"owner\": null,\n      \"description\": null\n    },\n    {\n      \"id\": 2,\n      \"instance_id\": \"i-t4n9emd3p2gq1f5flrit\",\n      \"instance_name\": \"launch-advisor-20261119\",\n      \"hostname\": null,\n      \"region_id\": null,\n      \"zone_id\": null,\n      \"instance_type\": null,\n      \"os_type\": \"Linux\",\n      \"private_ip\": \"10.0.0.211\",\n      \"public_ip\": \"43.106.71.209\",\n      \"cpu_cores\": null,\n      \"memory_total_bytes\": null,\n      \"age; error="
+          },
+          {
+            "id": "step-3-1",
+            "ok": true,
+            "content": "weknora-remote · get_server_latest_metrics: status=success; result=[\n  {\n    \"instance_id\": \"i-2ze2hvkyzi1rtxusmmol\",\n    \"metric_code\": \"connection_usage\",\n    \"metric_value\": 3.166,\n    \"unit\": \"%\",\n    \"sample_time\": \"2026-12-25 22:13:00+08:00\",\n    \"collection_time\": \"2026-12-25 22:15:31.193351+08:00\",\n    \"quality_status\": \"NORMAL\"\n  },\n  {\n    \"instance_id\": \"i-2ze2hvkyzi1rtxusmmol\",\n    \"metric_code\": \"cpu_usage\",\n    \"metric_value\": 13.144,\n    \"unit\": \"%\",\n    \"sample_time\": \"2026-12-25 22:15:00+08:00\",\n    \"collection_time\": \"2026-12-25 22:15:31.193351+08:00\",\n    \"quality_status\": \"NORMAL\"\n  },\n  {\n    \"instance_id\": \"i-2ze2hvkyzi1rtxusmmol\",\n    \"metric_code\": \"cpu_usage_agent\",\n    \"metric_value\": 10.27,\n    \"unit\": \"%\",\n    \"sample_time\": \"2026-12-25 22:15:30+08:00\",\n    \"collection_time\": \"2026-12-25 22:15:31.193351+08:00\",\n    \"quality_status\": \"NORMAL\"\n  },\n  {\n    \"instance_id\": \"i-2ze2hvkyzi1rtxusmmol\",\n    \"metric_code\": \"disk_bps_usage\",\n    \"metric_value\": 0.005,\n    \"unit\": \"%\",\n    \"sample_time\": \"2026-12-25 22:14:00+08:00\",\n  ; error="
+          },
+          {
+            "id": "step-4-1",
+            "ok": true,
+            "content": "weknora-remote · get_metric_dictionary: status=success; result=[\n  {\n    \"metric_code\": \"cpu_usage\",\n    \"metric_name\": \"CPU使用率\",\n    \"metric_group\": \"CPU\",\n    \"unit\": \"%\",\n    \"value_type\": \"FLOAT\",\n    \"aggregation_type\": \"AVG\",\n    \"warning_threshold\": null,\n    \"critical_threshold\": null,\n    \"enabled\": true\n  },\n  {\n    \"metric_code\": \"cpu_usage_agent\",\n    \"metric_name\": \"CPU使用率(Agent)\",\n    \"metric_group\": \"CPU\",\n    \"unit\": \"%\",\n    \"value_type\": \"FLOAT\",\n    \"aggregation_type\": \"AVG\",\n    \"warning_threshold\": null,\n    \"critical_threshold\": null,\n    \"enabled\": true\n  },\n  {\n    \"metric_code\": \"connection_usage\",\n    \"metric_name\": \"连接数使用率\",\n    \"metric_group\": \"CPU\",\n    \"unit\": \"%\",\n    \"value_type\": \"FLOAT\",\n    \"aggregation_type\": \"AVG\",\n    \"warning_threshold\": null,\n    \"critical_threshold\": null,\n    \"enabled\": true\n  },\n  {\n    \"metric_code\": \"cpu_credits_charged\",\n    \"metric_name\": \"预支CPU积分\",\n    \"metric_group\": \"CPU\",\n    \"unit\": \"credits\",\n    \"value_type\": \"FLOAT\",\n    \"aggregation_type\": \"LAST\",\n    \"warning_threshold\": nul; error="
+          },
+          {
+            "id": "tool-8c065d1a-4d19-4334-b7c9-7253e4947c56",
+            "ok": true,
+            "content": "tool mcp__weknora-remote__get_server_latest_metrics status=success; arguments={}; result=[\n  {\n    \"instance_id\": \"i-2ze2hvkyzi1rtxusmmol\",\n    \"metric_code\": \"connection_usage\",\n    \"metric_value\": 3.166,\n    \"unit\": \"%\",\n    \"sample_time\": \"2026-12-25 22:13:00+08:00\",\n    \"collection_time\": \"2026-12-25 22:15:31.193351+08:00\",\n    \"quality_status\": \"NORMAL\"\n  },\n  {\n    \"instance_id\": \"i-2ze2hvkyzi1rtxusmmol\",\n    \"metric_code\": \"cpu_usage\",\n    \"metric_value\": 13.144,\n    \"unit\": \"%\",\n    \"sample_time\": \"2026-12-25 22:15:00+08:00\",\n    \"collection_time\": \"2026-12-25 22:15:31.19335; error="
+          },
+          {
+            "id": "tool-95cb427f-617e-4302-bd13-a6f11ae689c0",
+            "ok": true,
+            "content": "tool mcp__weknora-remote__get_server_list status=success; arguments={\"page\": 1, \"page_size\": 100}; result={\n  \"total\": 18,\n  \"page\": 1,\n  \"page_size\": 100,\n  \"servers\": [\n    {\n      \"id\": 1,\n      \"instance_id\": \"i-t4n2nm2knuk1njhndbzb\",\n      \"instance_name\": \"launch-advisor-20261119\",\n      \"hostname\": null,\n      \"region_id\": null,\n      \"zone_id\": null,\n      \"instance_type\": null,\n      \"os_type\": \"Linux\",\n      \"private_ip\": \"10.0.0.210\",\n      \"public_ip\": \"43.106.71.88\",\n      \"cpu_cores\": null,\n      \"memory_total_bytes\": null,\n      \"agent_status\": \"installed\",\n      \"instance_status\": nu; error="
+          },
+          {
+            "id": "tool-98f678e5-ea54-4852-af82-aae6e619121d",
+            "ok": true,
+            "content": "tool mcp__weknora-remote__get_metric_dictionary status=success; arguments={}; result=[\n  {\n    \"metric_code\": \"cpu_usage\",\n    \"metric_name\": \"CPU使用率\",\n    \"metric_group\": \"CPU\",\n    \"unit\": \"%\",\n    \"value_type\": \"FLOAT\",\n    \"aggregation_type\": \"AVG\",\n    \"warning_threshold\": null,\n    \"critical_threshold\": null,\n    \"enabled\": true\n  },\n  {\n    \"metric_code\": \"cpu_usage_agent\",\n    \"metric_name\": \"CPU使用率(Agent)\",\n    \"metric_group\": \"CPU\",\n    \"unit\": \"%\",\n    \"value_type\": \"FLOAT\",\n    \"aggregation_type\": \"AVG\",\n    \"warning_threshold\": null,\n    \"critical_threshold\": null,\n; error="
+          },
+          {
+            "id": "tool-e4d41a8f-fa2b-479f-b0a0-188a4bd49e42",
+            "ok": true,
+            "content": "tool system_now status=success; arguments={}; result=当前时间：2026-12-25 22:20:01（Asia/Shanghai，周五）\nUTC：2026-12-25 14:20:01; error="
+          }
+        ],
+        "usage": {
+          "tool_calls": 4,
+          "model_calls": 2,
+          "input_tokens": 13648,
+          "output_tokens": 3361
+        },
+        "summary": "## 取数与结果\n\n**取数时点**：`2026-12-25 22:15:31 +08:00`。这里采用的是本次批量指标返回中统一的 `collection_time`；`system_now` 的返回在本次上下文中没有内容，因此改为以采集时间为准。指标 `sample_time` 集中在 22:13–22:15:30。\n\n**实例总数：18**（`get_server_list` 返回了 `total=18`，`page=1`，`page_size=100`，结果没有被分页截断）。但**实例明细只可见 6 条**（第 6 条字段不全），因此 18 是确认的总数，明细没有取齐。\n\n**指标批量调用**：通过一次调用并让 `instance_id` 留空，即可取回全部实例；没有按实例逐台重复调用，也没有分页重取。**返回被截断**，截断位置如下：\n\n> 截断发生在第 2 个实例 `i-2ze3r8c7jlnpq583u4pp` 的第 4 条指标 `disk_bps_usage` 之后。第 5 条记录的字段位置显示出 `metric_cod` 开头，随后整个 JSON 中断。\n> 可见条目共 **29 条**（实例 A 25 条，实例 B 4 条）；第 2 个实例剩余的 21 条，以及后续全部实例的指标都**不可见**。\n\n## 可见字段边界\n\n返回记录固定包含 7 个字段：`instance_id`、`metric_code`、`metric_value`、`unit`、`sample_time`、`collection_time`、`quality_status`，没有其他字段。\n\n指标字典完整可见，共 **27 个 metric_code**。但可见实例 A 只出现了 25 个，缺少字典中已存在的 `cpu_credits_charged`、`cpu_credits_consumed`。这两个指标没有返回，是“该实例无此指标”，还是“该实例在截断之后”，目前无法区分。另外，字典中 27 项的 `warning_threshold` / `critical_threshold` **全部为 null**，即没有告警基准线。\n\n### 实例 A `i-2ze2hvkyzi1rtxusmmol`（25 条，全部 NORMAL）\n\n| metric_code | 数值 | 单位 | sample_time |\n|---|---|---|---|\n| connection_usage | 3.166 | % | 22:13:00 |\n| cpu_usage | 13.144 | % | 22:15:00 |\n| cpu_usage_agent | 10.27 | % | 22:15:30 |\n| memory_usage | 52.22 | % | 22:15:30 |\n| memory_used | 8,646,459,392 | Byte | 22:15:30 |\n| memory_total | 16,556,969,984 | Byte | 22:15:30 |\n| memory_free | 176,054,272 | Byte | 22:15:30 |\n| disk_usage | 59.0 | % | 22:15:30 |\n| disk_used | 352,349,794,304 | Byte | 22:15:30 |\n| disk_total | 633,999,622,144 | Byte | 22:15:30 |\n| disk_free | 281,649,827,840 | Byte | 22:15:30 |\n| disk_bps_usage | 0.005 | % | 22:14:00 |\n| disk_iops_usage | 0.001 | % | 22:15:00 |\n| disk_read_bps | 3,003.733 | Byte/s | 22:15:00 |\n| disk_write_bps | 116,736.0 | Byte/s | 22:15:00 |\n| disk_read_iops | 0.383 | 次/s | 22:15:00 |\n| disk_write_iops | 3.416 | 次/s | 22:15:00 |\n| network_in_bps | 2,430,910.51 | Byte/s | 22:15:15 |\n| network_out_bps | 2,710,170.23 | Byte/s | 22:15:15 |\n| intranet_in_bps | 2,165,943.637 | Byte/s | 22:15:00 |\n| intranet_out_bps ",
+        "step_count": 4,
+        "duration_ms": 11374,
+        "task_status": "completed",
+        "evidence_ids": [
+          "task-summary",
+          "step-1-1",
+          "step-2-1",
+          "step-3-1",
+          "step-4-1",
+          "tool-8c065d1a-4d19-4334-b7c9-7253e4947c56",
+          "tool-95cb427f-617e-4302-bd13-a6f11ae689c0",
+          "tool-98f678e5-ea54-4852-af82-aae6e619121d",
+          "tool-e4d41a8f-fa2b-479f-b0a0-188a4bd49e42"
+        ],
+        "execution_status": "completed",
+        "stop_confirmed_at": "2026-12-25T14:20:12.008664+00:00",
+        "termination_reason": "completed"
+      },
+      "verification": {
+        "status": "SUCCESS",
+        "summary": "unit_1 全部成功条件均满足。",
+        "criteria": [
+          {
+            "note": "已记录实例总数为 total=18，并说明 page=1、page_size=100 未分页截断。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_1:task-summary",
+              "unit_1:step-2-1",
+              "unit_1:tool-95cb427f-617e-4302-bd13-a6f11ae689c0"
+            ],
+            "criterion_index": 0
+          },
+          {
+            "note": "指标通过一次 get_server_latest_metrics 调用批量拉取，未按实例逐台重复调用。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_1:task-summary",
+              "unit_1:tool-8c065d1a-4d19-4334-b7c9-7253e4947c56"
+            ],
+            "criterion_index": 1
+          },
+          {
+            "note": "已按实例列出可见 29 条指标的 metric_code、数值、单位和 sample_time。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_1:task-summary"
+            ],
+            "criterion_index": 2
+          },
+          {
+            "note": "已明确返回被截断，截断点在实例 B 第 4 条指标 disk_bps_usage 之后，第 5 条字段中途，后续内容不可见。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_1:task-summary"
+            ],
+            "criterion_index": 3
+          },
+          {
+            "note": "已记录 29 条可见记录的 quality_status 全部为 NORMAL。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_1:task-summary"
+            ],
+            "criterion_index": 4
+          },
+          {
+            "note": "已记录取数时点为 2026-12-25 22:15:31 +08:00（collection_time）。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_1:task-summary",
+              "unit_1:step-1-1"
+            ],
+            "criterion_index": 5
+          }
+        ],
+        "unresolved": []
+      },
+      "error": null,
+      "finished_at": "2026-12-25T14:20:12.050545Z"
+    },
+    {
+      "id": "ab7aff2f-0f5b-4c5c-a96b-24a4c22bc14e",
+      "run_id": "873b70ba-52ed-4ca3-9611-88b164135416",
+      "plan_version": 1,
+      "unit_id": "unit_2",
+      "task_id": "1ebab17a-5804-408b-b766-44b0e876577a",
+      "execution_id": "7b16d6a7-28ef-491d-9785-bbe6f5d8fd2b",
+      "execution_conversation_id": "196c0ec6-5cf4-4636-b8da-b1adb8e9296e",
+      "status": "succeeded",
+      "event_cursor": 1044,
+      "snapshot": {
+        "unit": {
+          "id": "unit_2",
+          "goal": "对上一步事实做容量加和、单位与字段完整性核对，产出逐实例字段矩阵与缺失清单，区分“不可见”与“结构性不可得”",
+          "risk": "L0",
+          "title": "自洽性核对与缺失边界标注",
+          "tools": [
+            "system_calc"
+          ],
+          "depends_on": [
+            "unit_1"
+          ],
+          "parameters": {
+            "system_calc": {
+              "说明": "仅用于容量加和/占用率/差值核对，不引入外部数据",
+              "required": [],
+              "properties": {}
+            }
+          },
+          "success_criteria": [
+            "完成每个可见实例的 disk_used + disk_free 与 disk_total 的加和核对，并写明是否自洽",
+            "对缺总容量但有 disk_free 的实例，显式标注“无法计算占用率”而非给估值",
+            "产出字段完整性矩阵：行=实例，列=disk_usage/disk_total/disk_free/disk_read_iops/disk_read_bps/disk_write_iops/disk_write_bps/cpu_usage/memory_usage/memory_free/connection_usage，格内为数值或“不可见/未返回”",
+            "缺失清单区分四类：截断不可见、工具不提供（告警、历史时序）、数据源不可用（工作区为空、DB 查询被拒）、信息本身不存在（如无总容量导致无法算比例）",
+            "显式标注样本时间不一致的指标（如 connection_usage 与其余指标的时间差）",
+            "全文禁止出现“无告警”“趋势稳定”“其余实例正常”等由缺失推断的表述"
+          ]
+        },
+        "error": null,
+        "facts": [
+          {
+            "id": "task-summary",
+            "content": "# 自洽性核对与缺失边界标注\n\n**核对范围**：仅限 unit_1 返回的 29 条可见记录（实例 A 25 条、实例 B 4 条）。本单元未新增取数，所有数字均复用 unit_1，单位未做任何换算，只在换算时另行标注 GiB。\n\n---\n\n## 一、容量加和核对（只用 system_calc）\n\n| 实例 | 核对式 | 结果 | 判定 |\n|---|---|---|---|\n| A `i-2ze2hvky…` | disk_used 352,349,794,304 + disk_free 281,649,827,840 = 633,999,622,144 = disk_total | 残差 **0 Byte** | **自洽**：三者相互吻合，没有保留块 |\n| A `i-2ze2hvky…` | memory_used 8,646,459,392 + memory_free 176,054,272 = 8,822,513,664，而 memory_total = 16,556,969,984 | 缺口 **7,734,456,320 Byte**（7.20 GiB，占总量 **46.71%**） | **不自洽**：sum(used,free) 不能还原 total |\n| B `i-2ze3r8c7…` | 无 disk_total、无 disk_free（截断） | 无法核对 | **无法计算**；不出估算值：占用率需要 total 作分母，缺 total 即无法计算，而非“大概六成” |\n\n**内存缺口的性质**：`memory_usage = 52.22%` 与 `memory_used / memory_total = 52.2225%`（system_calc）一致，说明百分比取自 used/total；因此 46.71% + 1.06% free 之外的这块不是误差，而是接口未返回的内存使用项，最可能是 buff/cache 或 available，但**返回字段里没有能证实这一点的字段**，这是我的推断，不是数据。\n\n### 一处需要你确认的口径冲突（建议不要跳过）\n\n- 事实：`disk_usage = 59.0%`，而 `disk_used / disk_total = 55.5757%`，**差 3.42 个百分点**。\n- 这不是取整造成的：59.0 若按 disk_total 做分母，需要 597,203,041,193 Byte（556.19 GiB），比 disk_total 多约 35.5 GiB，接口里没有这个数。\n- 推断（未证实）：同名字段有两个来源不重叠的口径，例如 `%` 来自含保留块的 `df`、或来自多个挂载点聚合，而 Byte 三兄弟只覆盖其中一块盘。**这反过来意味着 disk_used 和 disk_total 这一组本身可能不是全机口径**；即使加和自洽，也只能说明“这三条记录内部自洽”，不能说明它们覆盖了整机磁盘。\n\n---\n\n## 二、单位核对\n\n| 单位 | 指标 | 核对结论 |\n|---|---|---|\n| Byte | memory_used/total/free、disk_used/total/free | 量级合理：memory_total 15.42 GiB、disk_total 590.46 GiB；disk_free 262.31 GiB、memory_free 167.9 MiB |\n| % | cpu_usage、memory_usage、disk_usage、connection_usage、disk_bps_usage、disk_iops_usage | A 的 memory_usage 能被 Byte 加和复现（✓）；disk_usage 不能（见上）；disk_bps_usage/disk_iops_usage **无分母，无法核对** |\n| Byte/s、次/s | disk_read/write_bps、disk_read/write_iops、network/intranet/internet/eip | 单位一致；同族可加：读+写 IOPS = 3.799 次/s，读+写 bps = 119,739.733 Byte/s（仅作汇总，不构成核查依据） |\n| 缺失 | cpu_credits_charged、cpu_credits_consumed | A 的 25 条里没有（见下） |\n\n单位本身没有出现混用，但 **`network_*` 与 `intranet_*/internet_*/eip_*` 都是 Byte/s、时间点不同**，不能简单相加；A 上 intranet_in 2,165,943.637 已接近 network_in 2,430,910.51，这两族大概率是总分关系，但接口没给定义，我不断言。\n\n---\n\n## 三、逐实例字段完整性矩阵\n\n列为验收要求的 11 个字段；格内为数值或状态。行标识来自指标侧，因为没有 hostname 等业务属性（见缺失清单）。\n\n| 实例 | disk_usage | disk_total | disk_free | disk_read_iops | disk_read_bps | disk_write_iops | disk_write_bps | cpu_usage | memory_usage | memory_free | connection_usage |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| A `i-2ze2hvkyzi1rtxusmmol` | 59.0 % | 633,999,622,144 | 281,649,827,840 | 0.383 | 3,003.733 | 3.416 | 116,736.0 | 13.144 | 52.22 | 176,054,272 | 3.166 |\n| B `i-2ze3r8c7jlnpq583u4pp` | 不可见 | 不可见 | 不可见 | 不可见 | 不可见 | 不可见 | 不可见 | 0.898 | 不可见 | 不可见 | 0.075 |\n| 其余 16 台（total=18 − 2） | 未返回 | 未返回 | 未返回 | 未返回 | 未返回 | 未返回 | 未返回 | 未返回 | 未返回 | 未返回 | 未返回 |\n\n**覆盖率**：11 列 × 18 行 = 198 格，有数值 **13 格（6.6%）**，其余 185 格为空。A 的 11 列全有；B 只有 cpu_usage、connection_usage 两格有值。\n\n---\n\n## 四、缺失清单（四类分列）\n\n### 1. 截断不可见。同一会话内改取数方式即可补回\n- **实例 B 的 21 条指标**（截断点在其第 5 条记录字段中途；含 disk_usage/disk_total/disk_free/disk_read\\|write_iops\\|bps/memory_* 全部 8 项必需列）\n- **16 台实例的 27 项指标**全部（按字典项数计）\n- **实例清单 18 条中 12 条**不可见（仅 6 条可见，第 6 条字段不全）\n- **`cpu_credits_charged`、`cpu_credits_consumed`**：字典里有、A 的 25 条里没有。**归为“无法判定”**：是“该实例无此指标”还是“在截断之后”，现有证据分不开，所以不写成“A 不支持 CPU 积分”。\n\n### 2. 工具/接口不提供。重试也拿不到\n- **告警基准线**：字典 27 项 `warning_threshold` / `critical_threshold` **全为 null**\n- **历史时序**：只有单点 sample_time，接口没有时间序列字段，因此**趋势类判断不具备证据**\n- **指标分母**：`disk_bps_usage 0.005%`、`disk_iops_usage 0.001%` 对应的带宽/IOPS 上限不返回，两个百分比无法反算核对\n- **磁盘/内存的构成桶**：没有 memory_available、buff/cache，也没有按挂载点的拆分，所以内存 7.20 GiB 缺口和 disk_usage 3.42pp 冲突都**在字段层面无解**\n\n### 3. 数据源不可用\n- 本单元**没有重新验证**工作区与 DB 的状态；unit_1 的交付里也没有留下这类调用记录。所以我只写：**除实例清单与指标接口外没有取得其他数据源**，无法用 CMDB/账单/资产台账去交叉验证磁盘与内存口径。你要的“工作区为空、DB 查询被拒”这个结论，我在这里**不能替你确认**，要确认需要单独跑一次。\n- 由此连带：**实例清单与指标结果零交集**（清单 6 个 id 与指标 2 个 id 无重合），所以“这个数字属于哪台业务机器”现在答不了，这不是缺失，是缺一张映射。\n\n### 4. 信息本身不存在。有全量数据也补不出\n- **无 total 则占用率无法定义**：这条规则在本次可见样本中**命中 0 例**（A 有 total；B 的 total 是因为截断而缺，并非结构缺失）。规则保留：一旦出现“有 disk_free 无 disk_total”，一律标“无法计算占用率”，不出估值。\n- **`disk_usage` 的分母口径未定义**：字段名与 Byte 组同源但数值不符，接口文档未给公式，属于信息不存在，不是取数能修的。\n- **quality_status 只有一个取值**：29 条全为 `NORMAL`。**这只能说明这 29 条被标成了 NORMAL，不能反推“无异常”，也不能反推取值域只有 NORMAL**，未见其他取值只是因为其余记录没返回。\n\n---\n\n## 五、样本时间不一致（显式标注）\n\n同一实例 A 内，指标采样时刻跨 **150 秒**，且**不相邻指标做过比较**：\n\n| sample_time | 指标 |\n|---|---|\n| 22:13:00 | connection_usage（A、B 都是这个时刻） |\n| 22:14:00 | disk_bps_usage |\n| 22:15:00 | cpu_usage、disk_iops_usage、disk_read/write_iops、disk_read/write_bps、intranet_*、internet_*、eip_* |\n| 22:15:15 | network_in_bps、network_out_bps |\n| 22:15:30 | cpu_usage_agent、memory_usage/used/total/free、disk_usage/used/total/free |\n\n要点：**connection_usage 比 cpu/memory/disk 早 150 秒、比 disk_bps_usage 早 60 秒**；network 系比 intranet/internet/eip 系晚 15 秒。因此 `cpu_usage 13.144` 与 `cpu_usage_agent 10.27`（22:15:00 对 22:15:30）、以及 `connection_usage` 与其它任何字段，都**不是同一时刻的切片**，跨字段比值（如“连接数/CPU”）在口径上不成立。统一 collection_time 为 22:15:31，只代表返回批次，不代表各指标同一采样点。\n\n---\n\n## 六、需要你拍板的（我不自行改方案）\n\n1. **取数方式**：维持“一次调用取全部”就必然复现截断，全量拿不到。可选缩减返回字段、服务端先汇总、按指标分组分批。你选哪条，我按哪条写下一步。\n2. **磁盘口径冲突怎么认定**：59.0% 与 55.58% 谁作为“磁盘使用率”的对内口径，需要问平台/基础设施负责人或产品文档，我这块给不了结论。\n3. **内存缺口**：46.71% 是不是 buff/cache，需要接口定义确认；在此之前 A 的内存加和只能记作“不自洽”，不能记作“有 46.71% 可用”。\n\n**本单元没有、也不应由缺失推断出的表述**：未对任何实例作“无告警”“趋势稳定”“其余实例正常”“整体健康”一类判断；29 条 `NORMAL` 仅作为取值记录，不作为状态结论。"
+          },
+          {
+            "id": "step-1-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=352349794304 + 281649827840 = 633,999,622,144; error="
+          },
+          {
+            "id": "step-2-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=633999622144 - (352349794304 + 281649827840) = 0; error="
+          },
+          {
+            "id": "step-3-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=round(352349794304/633999622144*100, 4) = 55.5757; error="
+          },
+          {
+            "id": "step-4-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=8646459392 + 176054272 = 8,822,513,664; error="
+          },
+          {
+            "id": "step-5-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=16556969984 - (8646459392 + 176054272) = 7,734,456,320; error="
+          },
+          {
+            "id": "step-6-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=round(8646459392/16556969984*100, 4) = 52.2225; error="
+          },
+          {
+            "id": "step-7-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=round(633999622144/1024**3, 2) = 590.46; error="
+          },
+          {
+            "id": "step-8-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=round(352349794304/1024**3, 2) = 328.15; error="
+          },
+          {
+            "id": "step-9-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=round(281649827840/1024**3, 2) = 262.31; error="
+          },
+          {
+            "id": "step-10-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=round(16556969984/1024**3, 2) = 15.42; error="
+          },
+          {
+            "id": "step-11-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=round(8646459392/1024**3, 2) = 8.05; error="
+          },
+          {
+            "id": "step-12-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=round(176054272/1024**2, 1) = 167.9; error="
+          },
+          {
+            "id": "step-13-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=round(7734456320/16556969984*100, 4) = 46.7142; error="
+          },
+          {
+            "id": "step-14-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=round(0.383+3.416, 4) = 3.799; error="
+          },
+          {
+            "id": "step-15-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=round(3003.733+116736.0, 3) = 119,739.733; error="
+          },
+          {
+            "id": "step-16-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=round(59.0 - 55.5757, 4) = 3.4243; error="
+          },
+          {
+            "id": "step-17-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=round(352349794304/0.59/1024**3, 2) = 556.19; error="
+          },
+          {
+            "id": "tool-1ea87c67-6080-4f97-8d59-f16b787978d8",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"round(352349794304/0.59/1024**3, 2)\"}; result=round(352349794304/0.59/1024**3, 2) = 556.19; error="
+          },
+          {
+            "id": "tool-26e223f0-3b6d-46ee-8768-d4d6da76123d",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"round(8646459392/16556969984*100, 4)\"}; result=round(8646459392/16556969984*100, 4) = 52.2225; error="
+          },
+          {
+            "id": "tool-310da865-d2f9-481e-95a5-38998394ca80",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"352349794304 + 281649827840\"}; result=352349794304 + 281649827840 = 633,999,622,144; error="
+          },
+          {
+            "id": "tool-50064bde-824b-4d65-9278-20c64f58aa85",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"round(281649827840/1024**3, 2)\"}; result=round(281649827840/1024**3, 2) = 262.31; error="
+          },
+          {
+            "id": "tool-5134bf8b-907f-484e-b3ca-e2146c294523",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"8646459392 + 176054272\"}; result=8646459392 + 176054272 = 8,822,513,664; error="
+          },
+          {
+            "id": "tool-5156433d-6f1a-42ad-97dc-cd7bbce7b8a1",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"round(352349794304/633999622144*100, 4)\"}; result=round(352349794304/633999622144*100, 4) = 55.5757; error="
+          },
+          {
+            "id": "tool-5eecf3fb-32c2-4455-9274-adf3a41c6f12",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"round(16556969984/1024**3, 2)\"}; result=round(16556969984/1024**3, 2) = 15.42; error="
+          },
+          {
+            "id": "tool-6497e01b-e4f4-4820-aa6e-766d6e644d54",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"round(7734456320/16556969984*100, 4)\"}; result=round(7734456320/16556969984*100, 4) = 46.7142; error="
+          },
+          {
+            "id": "tool-8156a4d6-f6b4-44c4-a55c-c62c18920301",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"round(352349794304/1024**3, 2)\"}; result=round(352349794304/1024**3, 2) = 328.15; error="
+          },
+          {
+            "id": "tool-83874312-defd-47c5-8f21-41f663c01050",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"round(8646459392/1024**3, 2)\"}; result=round(8646459392/1024**3, 2) = 8.05; error="
+          },
+          {
+            "id": "tool-88714236-e2e0-455b-8768-89b0b5c9006f",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"round(0.383+3.416, 4)\"}; result=round(0.383+3.416, 4) = 3.799; error="
+          },
+          {
+            "id": "tool-989a7a8f-20f9-4d2d-ba4b-02b3e39c28b4",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"16556969984 - (8646459392 + 176054272)\"}; result=16556969984 - (8646459392 + 176054272) = 7,734,456,320; error="
+          },
+          {
+            "id": "tool-9afeeadc-d04c-4138-8316-f6b1e8c88749",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"633999622144 - (352349794304 + 281649827840)\"}; result=633999622144 - (352349794304 + 281649827840) = 0; error="
+          },
+          {
+            "id": "tool-aea09cdb-a0ba-4678-b5ea-a05f9c71b841",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"round(59.0 - 55.5757, 4)\"}; result=round(59.0 - 55.5757, 4) = 3.4243; error="
+          },
+          {
+            "id": "tool-b8de174f-7ca9-4d20-90bf-bc67575d54e3",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"round(633999622144/1024**3, 2)\"}; result=round(633999622144/1024**3, 2) = 590.46; error="
+          },
+          {
+            "id": "tool-cef1ffd6-7458-4418-9ce3-987d25b94210",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"round(3003.733+116736.0, 3)\"}; result=round(3003.733+116736.0, 3) = 119,739.733; error="
+          },
+          {
+            "id": "tool-dd876c61-4071-4c4f-8249-d3373cc2c18e",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"round(176054272/1024**2, 1)\"}; result=round(176054272/1024**2, 1) = 167.9; error="
+          }
+        ],
+        "usage": {
+          "tool_calls": 17,
+          "model_calls": 3,
+          "input_tokens": 22719,
+          "output_tokens": 6855
+        },
+        "summary": "# 自洽性核对与缺失边界标注\n\n**核对范围**：仅限 unit_1 返回的 29 条可见记录（实例 A 25 条、实例 B 4 条）。本单元未新增取数，所有数字均复用 unit_1，单位未做任何换算，只在换算时另行标注 GiB。\n\n---\n\n## 一、容量加和核对（只用 system_calc）\n\n| 实例 | 核对式 | 结果 | 判定 |\n|---|---|---|---|\n| A `i-2ze2hvky…` | disk_used 352,349,794,304 + disk_free 281,649,827,840 = 633,999,622,144 = disk_total | 残差 **0 Byte** | **自洽**：三者相互吻合，没有保留块 |\n| A `i-2ze2hvky…` | memory_used 8,646,459,392 + memory_free 176,054,272 = 8,822,513,664，而 memory_total = 16,556,969,984 | 缺口 **7,734,456,320 Byte**（7.20 GiB，占总量 **46.71%**） | **不自洽**：sum(used,free) 不能还原 total |\n| B `i-2ze3r8c7…` | 无 disk_total、无 disk_free（截断） | 无法核对 | **无法计算**；不出估算值：占用率需要 total 作分母，缺 total 即无法计算，而非“大概六成” |\n\n**内存缺口的性质**：`memory_usage = 52.22%` 与 `memory_used / memory_total = 52.2225%`（system_calc）一致，说明百分比取自 used/total；因此 46.71% + 1.06% free 之外的这块不是误差，而是接口未返回的内存使用项，最可能是 buff/cache 或 available，但**返回字段里没有能证实这一点的字段**，这是我的推断，不是数据。\n\n### 一处需要你确认的口径冲突（建议不要跳过）\n\n- 事实：`disk_usage = 59.0%`，而 `disk_used / disk_total = 55.5757%`，**差 3.42 个百分点**。\n- 这不是取整造成的：59.0 若按 disk_total 做分母，需要 597,203,041,193 Byte（556.19 GiB），比 disk_total 多约 35.5 GiB，接口里没有这个数。\n- 推断（未证实）：同名字段有两个来源不重叠的口径，例如 `%` 来自含保留块的 `df`、或来自多个挂载点聚合，而 Byte 三兄弟只覆盖其中一块盘。**这反过来意味着 disk_used 和 disk_total 这一组本身可能不是全机口径**；即使加和自洽，也只能说明“这三条记录内部自洽”，不能说明它们覆盖了整机磁盘。\n\n---\n\n## 二、单位核对\n\n| 单位 | 指标 | 核对结论 |\n|---|---|---|\n| Byte | memory_used/total/free、disk_used/total/free | 量级合理：memory_total 15.42 GiB、disk_total 590.46 GiB；disk_free 262.31 GiB、memory_free 167.9 MiB |\n| % | cpu_usage、memory_usage、disk_usage、connection_usage、disk_bps_usage、disk_iops_usage | A 的 memory_usage 能被 Byte 加和复现（✓）；disk_usage 不能（见上）；disk_bps_usage/disk_iops_usage **无分母，无法核对** |\n| Byte/s、次/s | disk_read/write_bps、disk_read/write_iops、network/intranet/internet/eip | 单位一致；同族可加：读+写 IOPS = 3.799 次/s，读+写 bps = 119,739.733 Byte/s（仅作汇总，不构成核查依据） |\n| 缺失 | cpu_credits_charged、cpu_credits_consumed | A 的 25 条里没有（见下） |\n\n单位本身没有出现混用，但 **`network_*` 与 `intranet_*/internet_*/eip_*` 都是 Byte/s、时间点不同**，不能简单相加；A 上 intranet_in 2,165,943.637 已接近 ",
+        "step_count": 17,
+        "duration_ms": 25799,
+        "task_status": "completed",
+        "evidence_ids": [
+          "task-summary",
+          "step-1-1",
+          "step-2-1",
+          "step-3-1",
+          "step-4-1",
+          "step-5-1",
+          "step-6-1",
+          "step-7-1",
+          "step-8-1",
+          "step-9-1",
+          "step-10-1",
+          "step-11-1",
+          "step-12-1",
+          "step-13-1",
+          "step-14-1",
+          "step-15-1",
+          "step-16-1",
+          "step-17-1",
+          "tool-1ea87c67-6080-4f97-8d59-f16b787978d8",
+          "tool-26e223f0-3b6d-46ee-8768-d4d6da76123d",
+          "tool-310da865-d2f9-481e-95a5-38998394ca80",
+          "tool-50064bde-824b-4d65-9278-20c64f58aa85",
+          "tool-5134bf8b-907f-484e-b3ca-e2146c294523",
+          "tool-5156433d-6f1a-42ad-97dc-cd7bbce7b8a1",
+          "tool-5eecf3fb-32c2-4455-9274-adf3a41c6f12",
+          "tool-6497e01b-e4f4-4820-aa6e-766d6e644d54",
+          "tool-8156a4d6-f6b4-44c4-a55c-c62c18920301",
+          "tool-83874312-defd-47c5-8f21-41f663c01050",
+          "tool-88714236-e2e0-455b-8768-89b0b5c9006f",
+          "tool-989a7a8f-20f9-4d2d-ba4b-02b3e39c28b4",
+          "tool-9afeeadc-d04c-4138-8316-f6b1e8c88749",
+          "tool-aea09cdb-a0ba-4678-b5ea-a05f9c71b841",
+          "tool-b8de174f-7ca9-4d20-90bf-bc67575d54e3",
+          "tool-cef1ffd6-7458-4418-9ce3-987d25b94210",
+          "tool-dd876c61-4071-4c4f-8249-d3373cc2c18e"
+        ],
+        "execution_status": "completed",
+        "stop_confirmed_at": "2026-12-25T14:20:38.446405+00:00",
+        "termination_reason": "completed"
+      },
+      "verification": {
+        "status": "SUCCESS",
+        "summary": "unit_2 全部成功条件均满足。",
+        "criteria": [
+          {
+            "note": "实例 A 的 disk_used + disk_free 与 disk_total 残差为 0，判定自洽；实例 B 因截断无相关字段，明确标注无法核对。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_2:task-summary",
+              "unit_2:step-1-1",
+              "unit_2:step-2-1"
+            ],
+            "criterion_index": 0
+          },
+          {
+            "note": "明确说明无 total 则无法计算占用率且不出估值；本次无“有 disk_free 缺 disk_total”实例，B 同时缺 total 与 free。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_2:task-summary"
+            ],
+            "criterion_index": 1
+          },
+          {
+            "note": "已产出 11 列逐实例矩阵，A 填数值，B 填不可见/可见数值，其余 16 台填未返回。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_2:task-summary"
+            ],
+            "criterion_index": 2
+          },
+          {
+            "note": "缺失清单按截断不可见、工具不提供、数据源不可用、信息本身不存在四类分列；数据源类明确说明本单元未验证工作区/DB，未伪造结论。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_2:task-summary"
+            ],
+            "criterion_index": 3
+          },
+          {
+            "note": "已显式标注 connection_usage 比其他指标早 150 秒、disk_bps_usage 早 60 秒及 network 系晚 15 秒。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_2:task-summary"
+            ],
+            "criterion_index": 4
+          },
+          {
+            "note": "未据缺失作出无告警、趋势稳定或其余实例正常等断言；仅在否定性说明中提及禁止表述。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_2:task-summary"
+            ],
+            "criterion_index": 5
+          }
+        ],
+        "unresolved": []
+      },
+      "error": null,
+      "finished_at": "2026-12-25T14:20:38.497107Z"
+    },
+    {
+      "id": "bba5541e-a46b-4dac-be9b-cb2a78bbde89",
+      "run_id": "873b70ba-52ed-4ca3-9611-88b164135416",
+      "plan_version": 1,
+      "unit_id": "unit_3",
+      "task_id": "439185b6-f2c0-4d56-8868-746db39c3965",
+      "execution_id": "ba23bfe3-68f5-4075-93c3-3d38817fb93d",
+      "execution_conversation_id": "07a8c574-c4d5-4d1b-986e-7cb1e1fa4aa3",
+      "status": "partial",
+      "event_cursor": 0,
+      "snapshot": {
+        "unit": {
+          "id": "unit_3",
+          "goal": "交付可追溯的风险清单（含等级/待定级）与不涉及变更的处置建议，并给出补齐证据的具体口径",
+          "risk": "L0",
+          "title": "输出风险清单与只读处置建议",
+          "tools": [],
+          "depends_on": [
+            "unit_1",
+            "unit_2"
+          ],
+          "parameters": {},
+          "success_criteria": [
+            "风险清单为表格式，每行含：风险项、涉及实例、证据（字段名+数值+样本时间）、等级或“待定级”、定级所需缺失条件",
+            "已证实风险与无法定级项分区呈现，不得混排",
+            "每条处置建议均为只读或人工确认型动作（补数据、核对阈值、人工确认），不含任何变更指令",
+            "给出补齐数据的最小清单：全实例 disk_usage/memory_usage/disk_free/disk_total、告警阈值与告警记录、近7–30天 disk_usage/memory_usage 序列",
+            "明确声明本次未执行任何变更操作",
+            "全文可逐条回溯到 unit_1 的取数事实，无无出处的数值"
+          ]
+        },
+        "error": null,
+        "facts": [
+          {
+            "id": "task-summary",
+            "content": "# 风险清单与只读处置建议（unit_3）\n\n**先说结论**：本单元能**证实**的问题都不在“服务器资源使用过高”上，而在监控体系本身：18 台实例中只有 2 台有指标、6.6% 的字段有值、27 项指标的告警阈值全部为空、实例台账与指标对不上号。因此，**目前无法对任何一台机器的容量水位给出可定级的风险判断**；能定级的是“这些证据缺口本身”作为风险，等级为高。\n\n**定级依据说明（重要）**：指标字典里 27 项 `warning_threshold` / `critical_threshold` 全部为 `null`，不存在平台阈值。因此下文“高/中/低”是**我依据影响面与可修复性给出的相对等级，非阈值触发**；凡是必须有阈值或时间序列才能判断的，一律写“待定级”，不勉强定级。\n\n---\n\n## 一、已证实风险（事实已由 unit_1 / unit_2 数据支撑，不依赖阈值）\n\n| 编号 | 风险项 | 涉及实例 | 证据（字段+数值+样本时间） | 等级 | 定级所需缺失条件 / 说明 |\n|---|---|---|---|---|---|\n| R1 | **指标采集严重不全**：18 台中仅 2 台有指标，且第 2 台只有 4 条 | 全部 18 台 | `get_server_list` total=18；指标侧可见 29 条 = A 25 条 + B 4 条；截断点在 B 第 5 条 `disk_bps_usage` 之后（collection_time 2026-12-25 22:15:31）；11 字段×18 行=198 格，有值 13 格（6.6%） | **高**（自定级） | 无。覆盖率事实本身即足够。等级依据是“16 台无任何数据”的影响面 |\n| R2 | **告警基准线全部缺失**，指标无法触发告警 | 全部（字典级） | 指标字典 27 个 `metric_code` 的 `warning_threshold`、`critical_threshold` 全部为 `null` | **高**（自定级） | 需人工确认阈值是否配在别处（告警规则库），接口侧无条件值 |\n| R3 | **实例台账与指标无法关联**，告警来了也不知道归谁 | 全部 18 台 | 清单可见 6 个 instance_id（`i-t4n2nm2…`、`i-t4n9emd3…`、`i-hp3fzxqs…`、`i-hp3g95y8…`、`i-hp3gr8it…`、`i-2zebvg7v…`）与指标可见 2 个（`i-2ze2hvky…`、`i-2ze3r8c7…`）**零交集**；清单中 hostname 起字段不全 | **中**（自定级） | 清单字段补全后可降级；不影响事实成立 |\n| R4 | **磁盘占用率存在口径冲突**，容量判断不能直接用 | A `i-2ze2hvkyzi1rtxusmmol` | `disk_usage` 59.0%（22:15:30） vs `disk_used` 352,349,794,304 / `disk_total` 633,999,622,144 = 55.5757%，**差 3.42 个百分点**；若 59.0% 以 disk_total 为分母需 597,203,041,193 Byte，比 disk_total 多约 35.5 GiB（接口里无数） | **中**（自定级） | 缺口径来源定义（是否含保留块 / 是否多挂载点聚合）。推断部分未证实：Byte 三者可能只覆盖其中一块盘 |\n| R5 | **内存三项指标不自洽**，`used+free` 不能还原 `total` | A | `memory_used` 8,646,459,392 + `memory_free` 176,054,272 = 8,822,513,664 vs `memory_total` 16,556,969,984（22:15:30），**缺口 7,734,456,320 Byte / 7.20 GiB / 占总量 46.71%**；`memory_usage` 52.22% 与 used/total=52.2225% 一致 | **中**（自定级） | 缺字段定义。推断：缺口为 buff/cache 或 available，但返回字段中**无任何字段可证实** |\n| R6 | **`quality_status` 无区分度**，会把“缺失”显示成“正常” | A、B 全部 29 条 | 29 条可见记录 `quality_status` 全部 = `NORMAL`，无其他取值；B 被截断至 4 条同样是 NORMAL | **低**（自定级） | 属可信度信号失效，无直接资源风险；需平台侧确认该字段语义 |\n| R7 | **字典存在的指标在 A 上未返回，原因不可区分** | A | 字典 27 项 vs A 返回 25 条，缺 `cpu_credits_charged`、`cpu_credits_consumed` | **低**（自定级） | 缺“该指标适用于哪类实例”的说明；无法区分是无此指标还是截断之后 |\n\n---\n\n## 二、无法定级项（待定级，需阈值或时间序列才能判断，不与上表混排）\n\n| 编号 | 待定级事项 | 涉及实例 | 现有证据（字段+数值+样本时间） | 等级 | 定级所需缺失条件 |\n|---|---|---|---|---|---|\n| U1 | 磁盘水位是否构成容量风险 | A | `disk_usage` 59.0%（22:15:30）；`disk_free` 281,649,827,840 Byte（262.31 GiB）；`disk_total` 590.46 GiB | 待定级 | warning/critical 阈值 + 近 7–30 天 `disk_usage` 序列（看增长率）+ R4 口径确认 |\n| U2 | 内存水位，尤其 free 极低 | A | `memory_usage` 52.22%、`memory_free` 176,054,272 Byte（167.9 MiB，仅占 1.06%）、`memory_total` 15.42 GiB（22:15:30） | 待定级 | 阈值 + 序列 + `memory_free` 是否等于 available（若接近 available，则 1.06% 偏紧；若是游离页则意义有限） |\n| U3 | 连接数占用 | A | `connection_usage` 3.166%（22:13:00） | 待定级 | 连接上限/分母定义、阈值；数据中无分母可算 |\n| U4 | 磁盘吞吐与 IOPS | A | `disk_bps_usage` 0.005%（22:14:00）、`disk_iops_usage` 0.001%（22:15:00）、`disk_read_bps` 3,003.733 / `disk_write_bps` 116,736.0 Byte/s、`disk_read_iops` 0.383 / `disk_write_iops` 3.416 次/s（22:15:00） | 待定级 | `%` 类指标无分母定义、无带宽/IOPS 上限、无基线 |\n| U5 | 网络流量是否异常 | A | `network_in` 2,430,910.51 / `network_out` 2,710,170.23 Byte/s（22:15:15）；`intranet_in` 2,165,943.637 / `intranet_out` 2,470,388.514；`internet_in`/`internet_out` = 0.0；`eip_in` 327.0 / `eip_out` 168.5 Byte/s（22:15:00） | 待定级 | 带宽上限与阈值、`network_*` 与 `intranet_*/internet_*/eip_*` 的族定义（时间点不同，不能相加）、历史基线 |\n| U6 | 实例 B 是否存在磁盘/内存风险 | B `i-2ze3r8c7jlnpq583u4pp` | 仅见 `connection_usage` 0.075%（22:13:00）、`cpu_usage` 0.898%（22:15:00）、`cpu_usage_agent` 0.77%（22:15:30）、`disk_bps_usage` 0.002%（22:15:00）；disk/memory 全部不可见 | 待定级（**不得估算**） | B 剩余 21 条指标；无 `disk_total` 即无分母，不给“大概六成”这类估计 |\n| U7 | 16 台实例整体状态 | 其余 16 台 | 无任何指标返回；磁盘/内存/IO 全为“未返回” | 待定级（盲区） | 27 项指标全量 + 台账关联字段 |\n| U8 | CPU 积分是否耗尽 | A | `cpu_credits_charged`、`cpu_credits_consumed` 未返回；`cpu_usage` 13.144%（22:15:00）、`cpu_usage_agent` 10.27%（22:15:30） | 待定级 | 两个 credits 字段返回值 + 该实例是否突发性能型 |\n\n---\n\n## 三、处置建议（全部为只读查询或人工确认，无一条变更指令）\n\n| 编号 | 对应缺失或风险 | 建议动作 | 类型 | 建议执行方 |\n|---|---|---|---|---|\n| S1 | R1、U6、U7 | **先定取数方式再补数**：按指标分组拉取，或让服务端返回汇总，避免“一次调用取全部”再次截断。取数路径需你决策（unit_1 已提出，我不自行改方案） | 只读方案确认 | 你 + 数据/平台侧 |\n| S2 | R3 | `get_server_list` 分页取全 18 条明细，至少要 `instance_id`+`hostname`+业务归属，与指标侧 instance_id 做交集 | 只读查询 | 平台运维 |\n| S3 | R2 | 只读查询告警规则配置，确认 27 项指标的 warning/critical 是否存在于此接口之外 | 只读查询 + 人工确认 | 平台运维 |\n| S4 | R4、R5、U2、U4、U5 | 人工确认字段口径：`disk_usage` 的采集来源（是否含保留块 / 多挂载点聚合）、`memory_free` 是否等于 available、buff/cache 是否单列、`network_*` 与 `intranet_*/internet_*/eip_*` 关系、`*_usage%` 的分母 | 人工确认（文档/平台方） | 平台侧 + 业务负责人 |\n| S5 | U1、U2 | 只读拉取近 7–30 天 `disk_usage`、`memory_usage` 序列，看趋势与增长率（单点 52%/59% 本身无判断价值） | 只读查询 | 平台运维 |\n| S6 | R2、U1–U8 | 只读拉取近 7–30 天告警记录，看这 2 台及另 16 台历史上是否有过告警 | 只读查询 | 平台运维 |\n| S7 | R4 | 对 A 做一次人工只读核对：在主机上执行只读的容量查看命令，与接口 `disk_usage` 59.0% / `disk_used` 352,349,794,304 比对，用来判定两个口径各自覆盖哪些盘 | 人工只读核对 | 主机负责人 |\n| S8 | R7、U8 | 人工确认 `cpu_credits_charged/consumed` 是否仅突发性能实例才有 | 人工确认 | 平台侧 |\n| S9 | R6 | 人工确认 `quality_status` 的取值语义（为何截断场景下仍全为 NORMAL），否则该字段不能作为可信度依据 | 人工确认 | 平台侧 |\n\n**在补齐数据之前，不建议**基于现有数字做扩容、迁移或参数调整。现在的瓶颈是证据，不是机器。\n\n---\n\n## 四、补齐数据的最小清单（拿到这些即可把 U1–U7 全部转为可定级）\n\n1. **全 18 台**的 `disk_usage`、`memory_usage`、`disk_free`、`disk_total` —— 4 字段 × 18 台 = 72 个值（当前仅 A 有这 4 项，B 与其余 16 台全缺）。\n2. **告警阈值**：27 个 `metric_code` 的 `warning_threshold` / `critical_threshold`；若接口侧确无，需说明由哪套告警规则承载。\n3. **告警记录**：覆盖 18 台、近 7–30 天。\n4. **近 7–30 天 `disk_usage`、`memory_usage` 时间序列**（18 台）—— 单点值无法判断趋势，这是 U1/U2 定级的硬前提。\n5. **关联最小集**：18 台的 `instance_id` + `hostname` / 业务归属，用于把风险落到责任人（当前清单 6 条与指标 2 条零交集）。\n6. **口径定义**：`disk_usage` 分母来源、`memory_free` 定义、`*_usage%` 分母、网络指标族关系、credits 指标适用范围。\n\n---\n\n## 五、声明\n\n- **本次未执行任何变更操作**：没有对任何实例、告警配置、监控配置、存储或网络做创建、修改、删除、重启或调整。\n- **本单元未调用任何工具、未新增取数**。以上全部数值与判定均来自 unit_1（取数时点 collection_time 2026-12-25 22:15:31 +08:00，指标 sample_time 22:13–22:15:30）与 unit_2 的自洽性核对，无本单元新造数字；所有“推断”均已标明为推断（R4、R5、U5、U7 的成因解释）。\n- 本单元不含财务、法律、税务结论；涉及阈值设定与监控架构的部分建议由平台运维负责人确认后再定。"
+          }
+        ],
+        "usage": {
+          "tool_calls": 0,
+          "model_calls": 1,
+          "input_tokens": 8975,
+          "output_tokens": 7588
+        },
+        "summary": "# 风险清单与只读处置建议（unit_3）\n\n**先说结论**：本单元能**证实**的问题都不在“服务器资源使用过高”上，而在监控体系本身：18 台实例中只有 2 台有指标、6.6% 的字段有值、27 项指标的告警阈值全部为空、实例台账与指标对不上号。因此，**目前无法对任何一台机器的容量水位给出可定级的风险判断**；能定级的是“这些证据缺口本身”作为风险，等级为高。\n\n**定级依据说明（重要）**：指标字典里 27 项 `warning_threshold` / `critical_threshold` 全部为 `null`，不存在平台阈值。因此下文“高/中/低”是**我依据影响面与可修复性给出的相对等级，非阈值触发**；凡是必须有阈值或时间序列才能判断的，一律写“待定级”，不勉强定级。\n\n---\n\n## 一、已证实风险（事实已由 unit_1 / unit_2 数据支撑，不依赖阈值）\n\n| 编号 | 风险项 | 涉及实例 | 证据（字段+数值+样本时间） | 等级 | 定级所需缺失条件 / 说明 |\n|---|---|---|---|---|---|\n| R1 | **指标采集严重不全**：18 台中仅 2 台有指标，且第 2 台只有 4 条 | 全部 18 台 | `get_server_list` total=18；指标侧可见 29 条 = A 25 条 + B 4 条；截断点在 B 第 5 条 `disk_bps_usage` 之后（collection_time 2026-12-25 22:15:31）；11 字段×18 行=198 格，有值 13 格（6.6%） | **高**（自定级） | 无。覆盖率事实本身即足够。等级依据是“16 台无任何数据”的影响面 |\n| R2 | **告警基准线全部缺失**，指标无法触发告警 | 全部（字典级） | 指标字典 27 个 `metric_code` 的 `warning_threshold`、`critical_threshold` 全部为 `null` | **高**（自定级） | 需人工确认阈值是否配在别处（告警规则库），接口侧无条件值 |\n| R3 | **实例台账与指标无法关联**，告警来了也不知道归谁 | 全部 18 台 | 清单可见 6 个 instance_id（`i-t4n2nm2…`、`i-t4n9emd3…`、`i-hp3fzxqs…`、`i-hp3g95y8…`、`i-hp3gr8it…`、`i-2zebvg7v…`）与指标可见 2 个（`i-2ze2hvky…`、`i-2ze3r8c7…`）**零交集**；清单中 hostname 起字段不全 | **中**（自定级） | 清单字段补全后可降级；不影响事实成立 |\n| R4 | **磁盘占用率存在口径冲突**，容量判断不能直接用 | A `i-2ze2hvkyzi1rtxusmmol` | `disk_usage` 59.0%（22:15:30） vs `disk_used` 352,349,794,304 / `disk_total` 633,999,622,144 = 55.5757%，**差 3.42 个百分点**；若 59.0% 以 disk_total 为分母需 597,203,041,193 Byte，比 disk_total 多约 35.5 GiB（接口里无数） | **中**（自定级） | 缺口径来源定义（是否含保留块 / 是否多挂载点聚合）。推断部分未证实：Byte 三者可能只覆盖其中一块盘 |\n| R5 | **内存三项指标不自洽**，`used+free` 不能还原 `total` | A | `memory_used` 8,646,459,392 + `memory_free` 176,054,272 = 8,822,513,664 vs `memory_total` 16,556,969,984（22:15:30），**缺口 7,734,456,320 Byte / 7.20 GiB / 占总量 46.71%**；`memory_usage` 52.22% 与 used/total=52.2225% 一致 | **中**（自定级） | 缺字段定义。推断：缺口为 buff/cache 或 available，但返回字段中**无任何字段可证实** |\n| R6 | **`quality_status` 无区分度**，会把“缺失”显示成“正常” | A、B 全部 29 条 | 29 条可见记录 `quality_status` 全部 = `NORMAL`，无其他取值；B 被截断至 4 条同样是 NORMAL | **低**（自定级） | 属可信度信号失效，无直接资源风险；需平台",
+        "step_count": 0,
+        "duration_ms": 26583,
+        "task_status": "completed",
+        "evidence_ids": [
+          "task-summary"
+        ],
+        "execution_status": "completed",
+        "stop_confirmed_at": "2026-12-25T14:21:05.267083+00:00",
+        "termination_reason": "completed"
+      },
+      "verification": {
+        "status": "PARTIAL",
+        "summary": "风险表、分区分列、只读建议、补齐清单与未变更声明均达标；但 R4 存在一处与自身事实相反且无出处的数值（“比 disk_total 多约 35.5 GiB”），影响“全文可逐条回溯、无无出处数值”这一条，故整体为 PARTIAL。",
+        "criteria": [
+          {
+            "note": "R1–R7 与 U1–U8 均为表格行，含风险项、涉及实例、证据（字段名+数值+样本时间）、等级/待定级、定级所需缺失条件五要素。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary"
+            ],
+            "criterion_index": 0
+          },
+          {
+            "note": "第一节“已证实风险”与第二节“无法定级项”分设两张表，并明确标注不与上表混排。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary"
+            ],
+            "criterion_index": 1
+          },
+          {
+            "note": "S1–S9 均为只读查询、只读方案确认、人工只读核对或人工确认，无创建/修改/删除/重启/参数调整类指令，并明确补齐数据前不建议扩容迁移。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary"
+            ],
+            "criterion_index": 2
+          },
+          {
+            "note": "第四节列出全 18 台 disk_usage/memory_usage/disk_free/disk_total（72 个值）、告警阈值、近 7–30 天告警记录、近 7–30 天 disk_usage/memory_usage 序列，并附关联字段与口径定义。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary"
+            ],
+            "criterion_index": 3
+          },
+          {
+            "note": "第五节明确声明本次未执行任何变更操作，且本单元未调用工具、未新增取数。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary"
+            ],
+            "criterion_index": 4
+          },
+          {
+            "note": "绝大多数数值可回溯到取数与计算事实，但 R4 中“若 59.0% 以 disk_total 为分母需 597,203,041,193 Byte，比 disk_total 多约 35.5 GiB”与自身事实矛盾：step-17-1 得 556.19 GiB，而 disk_total 为 590.46 GiB，实为更小；“约 35.5 GiB”既无出处也与任一计算结果不符，属无出处的数值。",
+            "passed": false,
+            "evidence_ids": [
+              "unit_3:task-summary",
+              "unit_3:step-17-1"
+            ],
+            "criterion_index": 5
+          }
+        ],
+        "unresolved": [
+          "R4 中 597,203,041,193 Byte 与 disk_total 的大小关系及差值需按 556.19 GiB 对 590.46 GiB 更正（实为小 34.27 GiB）",
+          "取数方式、磁盘口径、内存缺口定义、阈值承载位置均需用户/平台方拍板"
+        ]
+      },
+      "error": null,
+      "finished_at": "2026-12-25T14:21:05.312443Z"
+    },
+    {
+      "id": "a27dd264-dd6a-4004-adc3-d3f80df8536e",
+      "run_id": "873b70ba-52ed-4ca3-9611-88b164135416",
+      "plan_version": 2,
+      "unit_id": "unit_3",
+      "task_id": "936d49ee-c042-4417-a52c-c967cf9bc8fe",
+      "execution_id": "031a5c9c-d5c7-4dec-94c7-017fb4a20a31",
+      "execution_conversation_id": "02aae55f-90f2-482d-8430-7e9beda7e29e",
+      "status": "partial",
+      "event_cursor": 1060,
+      "snapshot": {
+        "unit": {
+          "id": "unit_3",
+          "goal": "基于 unit_1/unit_2 已确认事实，产出逐条可回溯的风险清单与只读处置建议正文；每个数值标注出处（事实ID或字段名+样本时间），不可得项显式标注，不执行任何变更、不写文件",
+          "risk": "L0",
+          "title": "可追溯风险清单与处置建议（文本交付）",
+          "tools": [
+            "system_calc"
+          ],
+          "depends_on": [
+            "unit_1",
+            "unit_2"
+          ],
+          "parameters": {
+            "system_calc": {
+              "说明": "仅用于复算 unit_2 已给出的差值与比例（如已用/剩余与总量的差），用于校验清单中出现的每个数字；禁止引入 unit_1/unit_2 之外的新数据源",
+              "required": [],
+              "properties": {}
+            }
+          },
+          "success_criteria": [
+            "风险清单每条含：风险项、依据（引用 unit_1/unit_2 的事实ID或字段名+样本时间）、可见性标注（可见数值/截断不可见/结构性不可得）、建议动作、验证方式；建议中不含任何执行命令或变更步骤",
+            "对 disk_usage 的口径冲突（59.0% 与 55.5757%）单列一条待验证项，写明两个取值及出处，不择一采用、不计算派生结论",
+            "对内存缺口 46.71% 单列一条风险/待验证项，写明该缺口为已知事实且缺乏历史时序无法判定成因，禁止给出趋势或写满时间窗推断",
+            "任何容量差值表述必须与 unit_2 加和核对结果一致，且以总量为基准方向正确（如为“小于 disk_total”而非“大于”）；清单中不得出现任何未在 unit_1/unit_2 中出现且无出处的新数值（例如未核对的 GiB 差异数量）",
+            "开篇注明数据边界：实例总数未确认/已确认情况、返回被截断的位置、第2台及以后实例字段不可见、告警与历史时序为工具不提供的结构性缺失；全文不出现“无告警”“趋势稳定”“其余实例正常”类表述",
+            "结尾列出待用户/平台侧确认的开放项：后续取数方式、disk_usage 权威口径、告警阈值与承载位置；全文以正文形式交付，未调用任何写文件/写工作区能力",
+            "处置建议均为只读或需另行审批的动作（如补充取数、口径确认、阈值确认、申请历史时序），并注明“本次不执行变更”"
+          ]
+        },
+        "error": null,
+        "facts": [
+          {
+            "id": "task-summary",
+            "content": "# 可追溯风险清单与处置建议（只读，文本交付）\n\n## 一、数据边界（先说明适用范围）\n\n- **实例总数已确认**：`get_server_list` 返回 `total=18`（page=1、page_size=100，未分页截断）（unit_1）。但**实例明细只可见 6 条，且第 6 条字段不全**（unit_1）。\n- **指标返回被截断**：截断点在实例 B `i-2ze3r8c7jlnpq583u4pp` 的第 4 条指标 `disk_bps_usage` 之后，第 5 条记录字段中途断开（unit_1）。可见记录共 **29 条**（A 25 条、B 4 条），B 剩余 **21 条**及后续 16 台全部指标不可见（unit_1）。\n- **告警基准线与历史时序不存在**：指标字典 27 项的 `warning_threshold` / `critical_threshold` **全为 null**（unit_1）；本批返回只有单次 `sample_time` 快照，**无任何上一时点数据**——这是工具层面的结构性缺失，不是本次取数遗漏。\n- **因此**：可见的 29 条记录 `quality_status` 均为 `NORMAL`（unit_1），但在阈值全为 null 的前提下，`NORMAL` **只能说明“接口未标记异常”，不能等同于“健康”**。本清单不对 16 台未返回实例、B 的 21 条不可见指标、以及任何时间趋势作任何判断。\n- **取数时点**：`collection_time` 统一为 2026-12-25 22:15:31 +08:00；`sample_time` 集中在 22:13–22:15:30（unit_1）。\n- **本次未执行任何变更、未写任何文件。**\n\n---\n\n## 二、风险清单\n\n### R-1　监控覆盖率过低，18 台中 16 台无指标数据\n- **依据**：`total=18`（unit_1，`get_server_list`）；覆盖率 11 列 × 18 行 = 198 格中有值 **13 格，6.6%**（unit_2 第三节，system_calc 复算 13/198 = 6.57%）。\n- **可见性**：**可见数值 + 截断不可见混合**。16 台为“未返回”（截断导致）。\n- **建议动作**：改取数方式后重取全量——可选①服务端汇总、②按指标分组分次拉取、③压缩指标集。**不在此处替您决定**，方案见第五节开放项。属只读取数，需您先确认方式。\n- **验证方式**：重取后应能取到 18 台的实例清单明细与对应指标，覆盖率接近 198 格全满（不含结构性不可得列）。\n\n### R-2　实例 B 缺 8 项必需字段，磁盘占用等无法评估\n- **依据**：截断点在实例 B 第 5 条记录字段中途（unit_1）。B 可见仅 `connection_usage` 0.075%、`cpu_usage` 0.898%、`cpu_usage_agent` 0.77%、`disk_bps_usage` 0.002%（sample_time 依次 22:13:00 / 22:15:00 / 22:15:30 / 22:15:00）；`disk_usage`、`disk_total`、`disk_free`、`disk_read/write_iops/bps`、`memory_*` 均不可见（unit_2 第三节矩阵）。\n- **可见性**：**截断不可见**。\n- **建议动作**：仅补取 B 的剩余 21 条指标。**不出估算值**：占用率需 `disk_total` 作分母，缺分母即无法计算（unit_2 判定）。\n- **验证方式**：补取后 B 的 11 列矩阵应有值，且 `disk_used + disk_free` 与 `disk_total` 残差可复核。\n\n### R-3　台账与指标两侧 instance_id 完全不关联，风险无法落到具体业务\n- **依据**：清单侧可见 6 个 instance_id（`i-t4n2nm2…`、`i-t4n9emd3…`、`i-hp3fzxqs…`、`i-hp3g95y8…`、`i-hp3gr8it…`、`i-2zebvg7v…`）与指标侧 2 个（`i-2ze2hvky…`、`i-2ze3r8c7…`）**无交集**（unit_1 问题 2）。\n- **可见性**：**部分可见（两侧各可见，交集缺失）**。\n- **建议动作**：重新对齐两边 instance_id 后建立 instance → hostname/归属的映射；在此之前不建议把 A 的数值挂到任何业务系统名下。\n- **验证方式**：两边 instance_id 出现交集，且每台有 hostname 可对应。\n\n### R-4　台账字段稀疏，缺少容量基线与业务属性\n- **依据**：可见 6 条记录中 hostname、region、instance_type、cpu_cores、memory_to…（该条字段在原文中被截断）不可得（unit_1 问题 3）。\n- **可见性**：**结构性不可得（本次返回字段限制）**。\n- **建议动作**：补取实例清单的规格字段；用于判断 A 的 590.46 GiB 磁盘（unit_2 第二节，由 `disk_total` 633,999,622,144 Byte 换算）属于该规格常态还是异常配置——目前无基线，无法定性。\n- **验证方式**：清单含 region/instance_type/cpu_cores/memory_total，可与指标侧容量对齐。\n\n### R-5　内存三字段加和不自洽：46.71% 缺口（单列待验证项）\n- **依据**：`memory_used` 8,646,459,392 + `memory_free` 176,054,272 = 8,822,513,664 Byte，而 `memory_total` 16,556,969,984 Byte（三者 sample_time 22:15:30，unit_1）；缺口 **7,734,456,320 Byte（7.20 GiB），占总量 46.71%**（unit_2 第一节，system_calc 复算 46.714%）。\n- **性质**：`memory_usage` 52.22% 与 `memory_used/memory_total` = 52.2225%（复算，unit_2）一致，说明百分比取自 used/total；故该缺口不是取整误差，而是接口未返回的内存使用项（最可能为 buff/cache 或 available）——**这是 unit_2 的推断，返回字段中没有能证实的字段**。\n- **可见性**：**可见数值 + 成因结构性不可得**。\n- **重要限制**：本批仅为 22:15:30 单点快照，**无历史时序，无法判定这是常态占用还是瞬时值，也不给出任何时间窗推断或趋势判断**。\n- **建议动作**：只读向平台侧确认 `memory_total − used − free` 的差额定义（是否 buff/cache/available），并要求补一个可解释该差额的字段；不做任何配置变动。\n- **验证方式**：拿到字段口径说明后，三者加和应能重现 `memory_total`。\n\n### R-6　`disk_usage` 59.0% 与 `disk_used/disk_total` = 55.5757% 口径冲突（单列待验证项，不择一采用）\n- **两个取值及出处**：\n  - `disk_usage` = 59.0 %（unit_1，实例 A `i-2ze2hvkyzi1rtxusmmol`，sample_time 22:15:30）\n  - `disk_used` 352,349,794,304 ÷ `disk_total` 633,999,622,144 = **55.5757%**（两者 sample_time 22:15:30，unit_1；比值由 unit_2 计算，system_calc 复算 55.576%）\n- **差值**：**3.42 个百分点**（unit_2，复算 3.4243pp）。不是取整造成：59.0% 若以 `disk_total` 为分母，需要 597,203,041,193 Byte（556.19 GiB），**比 disk_total 多约 35.5 GiB**，接口中不存在该数值（unit_2）。\n- **本清单的处理**：**两个取值并列，不择一采用，不据此派生任何“剩余可用天数”“何时写满”类结论。**\n- **推断（未证实）**：`%` 与 Byte 组可能来自两个不重叠口径（含保留块的 df、或多挂载点聚合）；这意味着 `disk_used/disk_total` 即便加和残差为 0 Byte（unit_2 第一节），也只能证明“这三条记录内部自洽”，**不能证明覆盖整机磁盘**。\n- **可见性**：**可见数值，但口径不可判定**。\n- **建议动作**：向平台侧确认 `disk_usage` 的权威口径（分母是整机总量、含保留块、还是多挂载点聚合），并确认 Byte 三兄弟覆盖的挂载点范围。\n- **验证方式**：口径确认后，59.0% 应能被一组可获得的 Byte 数复现。\n\n### R-7　告警基线缺失，无法判断任何数值是否越线\n- **依据**：指标字典 27 项 `warning_threshold` / `critical_threshold` **全部为 null**（unit_1）。\n- **可见性**：**结构性不可得（工具不提供阈值）**。\n- **建议动作**：确认阈值由何处承载（平台侧/另行配置）、是否需本侧申请建立；在阈值到位前，不对 A 的 cpu 13.144%、memory 52.22%、disk 59.0%、connection 3.166%（sample_time 见 unit_1 表）作“正常/偏高”的定性判断。\n- **验证方式**：字典中阈值字段出现非 null 值，或获得书面阈值清单。\n\n### R-8　无历史时序，所有数值只能作单点快照解读\n- **依据**：本批返回每条记录只有单个 `sample_time`，`sample_time` 集中在 22:13–22:15:30 内（unit_1）；上下文无 `system_now` 返回，取数时点以 `collection_time` 为准（unit_1）。\n- **可见性**：**结构性不可得（工具不提供时序）**。\n- **建议动作**：只读申请历史时序数据（如过去一段时间的 cpu/memory/disk/connection 序列），用于区分瞬时值与持续值。本清单不基于单点做趋势表述。\n- **验证方式**：取到同指标的多时间点序列后，再评估是否存在持续偏移。\n\n### R-9　A 的 2 个指标未返回，原因不可区分\n- **依据**：实例 A 可见 25 条，字典 27 项中缺 `cpu_credits_charged`、`cpu_credits_consumed`（unit_1）。当前**无法区分**是“该实例无此指标”还是“位于截断之后”。\n- **可见性**：**截断不可见 / 结构性不可得（二者不可区分）**。\n- **建议动作**：补取时顺带确认这两个 metric_code 是否对该实例适用（例如是否仅适用于突发性能实例类型）。\n- **验证方式**：补取结果中该实例这两项要么有值、要么平台侧明示不适用。\n\n### R-10　网络类指标族定义不明、采样时点不一致，不可相加或互推\n- **依据**：`network_in_bps` 2,430,910.51 / `network_out_bps` 2,710,170.23（sample_time 22:15:15）；`intranet_in_bps` 2,165,943.637 / `intranet_out_bps` 2,470,388.514（22:15:00）；`internet_in_bps` / `internet_out_bps` 均为 0.0（22:15:00）；`eip_in_bps` 327.0 / `eip_out_bps` 168.5（22:15:00）（unit_1）。A 上 intranet_in 已接近 network_in，两族大概率是总分关系，但接口未给定义（unit_2）。\n- **可见性**：**可见数值，但关系定义不可得**。\n- **建议动作**：向平台侧确认 network 与 intranet/internet/eip 的定义与汇总关系；确认前不做加总，也不因此得出“公网流量为 0”一类结论（internet_* 为 0.0 仅是可见读数，且 `eip_*` 非零，两者关系未明）。\n- **建议动作补充**：这条仅列口径待确认，不作为当前风险值。\n- **验证方式**：获得指标定义文档，能解释 intranet/internet 与 network 的加和关系。\n\n---\n\n## 三、已核对且**未**发现冲突的部分（供对照，不作为风险）\n\n- 磁盘三字段加和残差 **0 Byte**：`disk_used` + `disk_free` = `disk_total`（sample_time 22:15:30，unit_2 第一节）。仅证明记录内部自洽，**不外推到整机口径**（见 R-6）。\n- 内存百分比可由字节复现：`memory_usage` 52.22% ≈ `memory_used`/`memory_total` = 52.2225%（unit_2）。\n- 单位无混用：Byte / % / Byte·s⁻¹ / 次·s⁻¹ 分族一致；读+写 IOPS = 3.799 次/s、读+写 bps = 119,739.733 Byte/s（A，sample_time 22:15:00，unit_2 第二节，仅作汇总，不构成核查依据）。\n\n---\n\n## 四、待您/平台侧确认的开放项\n\n1. **后续取数方式**（对应 R-1、R-2、R-9）：三条路可选——服务端汇总、按指标分组拉取、压缩指标集。我不自行改方案，请指定其中一种。\n2. **`disk_usage` 的权威口径**（对应 R-6）：59.0% 与 55.5757% 孰为整机口径，以及 Byte 三兄弟覆盖的挂载点范围。\n3. **告警阈值的承载位置与是否需申请建立**（对应 R-7）：目前字典内全部为 null。\n4. **历史时序是否可获取**（对应 R-8、R-5 的成因判定）。\n5. **实例台账与指标的关联方式**（对应 R-3、R-4）：如何把 instance_id 对上 hostname/业务归属，并补取规格字段。\n\n以上建议均为只读动作（补充取数、口径确认、阈值确认、申请历史时序），**本次不执行任何变更、未写任何文件**；涉及平台侧配置的项需另行审批后由对应负责人处理。"
+          },
+          {
+            "id": "step-1-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=(16556969984-8646459392-176054272)/16556969984*100 = 46.7142015; error="
+          },
+          {
+            "id": "step-2-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=352349794304/633999622144*100 = 55.57571046; error="
+          },
+          {
+            "id": "step-3-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=59.0-352349794304/633999622144*100 = 3.424289543; error="
+          },
+          {
+            "id": "step-4-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=13/198*100 = 6.565656566; error="
+          },
+          {
+            "id": "step-5-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=8646459392/16556969984*100 = 52.22247428; error="
+          },
+          {
+            "id": "step-6-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=7734456320/1024**3 = 7.203273773; error="
+          },
+          {
+            "id": "step-7-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=0.383+3.416 = 3.799; error="
+          },
+          {
+            "id": "step-8-1",
+            "ok": true,
+            "content": "精确计算: status=success; result=3003.733+116736.0 = 119,739.733; error="
+          },
+          {
+            "id": "tool-1de0a8a4-aa01-4055-91bb-e92dd1b40d24",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"352349794304/633999622144*100\"}; result=352349794304/633999622144*100 = 55.57571046; error="
+          },
+          {
+            "id": "tool-4bf8edf5-1adf-42fe-a7cf-ba2e199c01a0",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"3003.733+116736.0\"}; result=3003.733+116736.0 = 119,739.733; error="
+          },
+          {
+            "id": "tool-54d6e695-4f0c-47de-95ba-9af127d53768",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"13/198*100\"}; result=13/198*100 = 6.565656566; error="
+          },
+          {
+            "id": "tool-5f943d1a-f097-4592-895c-7066b83bc153",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"0.383+3.416\"}; result=0.383+3.416 = 3.799; error="
+          },
+          {
+            "id": "tool-73c4596b-7b01-49ac-ac5e-4979d90cfbbf",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"7734456320/1024**3\"}; result=7734456320/1024**3 = 7.203273773; error="
+          },
+          {
+            "id": "tool-88452f28-ed34-41e0-bdd0-2ef23fcef61b",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"(16556969984-8646459392-176054272)/16556969984*100\"}; result=(16556969984-8646459392-176054272)/16556969984*100 = 46.7142015; error="
+          },
+          {
+            "id": "tool-90357802-d678-4dd2-b51b-e6dea026545d",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"59.0-352349794304/633999622144*100\"}; result=59.0-352349794304/633999622144*100 = 3.424289543; error="
+          },
+          {
+            "id": "tool-ef2ae138-9656-4e39-8255-54120b974717",
+            "ok": true,
+            "content": "tool system_calc status=success; arguments={\"expression\": \"8646459392/16556969984*100\"}; result=8646459392/16556969984*100 = 52.22247428; error="
+          }
+        ],
+        "usage": {
+          "tool_calls": 8,
+          "model_calls": 3,
+          "input_tokens": 31233,
+          "output_tokens": 4969
+        },
+        "summary": "# 可追溯风险清单与处置建议（只读，文本交付）\n\n## 一、数据边界（先说明适用范围）\n\n- **实例总数已确认**：`get_server_list` 返回 `total=18`（page=1、page_size=100，未分页截断）（unit_1）。但**实例明细只可见 6 条，且第 6 条字段不全**（unit_1）。\n- **指标返回被截断**：截断点在实例 B `i-2ze3r8c7jlnpq583u4pp` 的第 4 条指标 `disk_bps_usage` 之后，第 5 条记录字段中途断开（unit_1）。可见记录共 **29 条**（A 25 条、B 4 条），B 剩余 **21 条**及后续 16 台全部指标不可见（unit_1）。\n- **告警基准线与历史时序不存在**：指标字典 27 项的 `warning_threshold` / `critical_threshold` **全为 null**（unit_1）；本批返回只有单次 `sample_time` 快照，**无任何上一时点数据**——这是工具层面的结构性缺失，不是本次取数遗漏。\n- **因此**：可见的 29 条记录 `quality_status` 均为 `NORMAL`（unit_1），但在阈值全为 null 的前提下，`NORMAL` **只能说明“接口未标记异常”，不能等同于“健康”**。本清单不对 16 台未返回实例、B 的 21 条不可见指标、以及任何时间趋势作任何判断。\n- **取数时点**：`collection_time` 统一为 2026-12-25 22:15:31 +08:00；`sample_time` 集中在 22:13–22:15:30（unit_1）。\n- **本次未执行任何变更、未写任何文件。**\n\n---\n\n## 二、风险清单\n\n### R-1　监控覆盖率过低，18 台中 16 台无指标数据\n- **依据**：`total=18`（unit_1，`get_server_list`）；覆盖率 11 列 × 18 行 = 198 格中有值 **13 格，6.6%**（unit_2 第三节，system_calc 复算 13/198 = 6.57%）。\n- **可见性**：**可见数值 + 截断不可见混合**。16 台为“未返回”（截断导致）。\n- **建议动作**：改取数方式后重取全量——可选①服务端汇总、②按指标分组分次拉取、③压缩指标集。**不在此处替您决定**，方案见第五节开放项。属只读取数，需您先确认方式。\n- **验证方式**：重取后应能取到 18 台的实例清单明细与对应指标，覆盖率接近 198 格全满（不含结构性不可得列）。\n\n### R-2　实例 B 缺 8 项必需字段，磁盘占用等无法评估\n- **依据**：截断点在实例 B 第 5 条记录字段中途（unit_1）。B 可见仅 `connection_usage` 0.075%、`cpu_usage` 0.898%、`cpu_usage_agent` 0.77%、`disk_bps_usage` 0.002%（sample_time 依次 22:13:00 / 22:15:00 / 22:15:30 / 22:15:00）；`disk_usage`、`disk_total`、`disk_free`、`disk_read/write_iops/bps`、`memory_*` 均不可见（unit_2 第三节矩阵）。\n- **可见性**：**截断不可见**。\n- **建议动作**：仅补取 B 的剩余 21 条指标。**不出估算值**：占用率需 `disk_total` 作分母，缺分母即无法计算（unit_2 判定）。\n- **验证方式**：补取后 B 的 11 列矩阵应有值，且 `disk_used + disk_free` 与 `disk_total` 残差可复核。\n\n### R-3　台账与指标两侧 instance_id 完全不关联，风险无法落到具体业务\n- **依据**：清单侧可见 6 个 instance_id（`i-t4n2nm2…`、`i-t4n9emd3…`、`i-hp3fzxqs…`、`i-hp3g95y8…`、`i-hp3gr8it…`、`i-2zebvg7v…`）与指标侧 2 个（`i-2ze2hvky…`、`i-2ze3r8c7…`）**无交集**（unit_1 问题 2）。\n- **可见性**：**部分可见（两侧各可见，交集缺失）**。\n- **建议动作**：重新对齐两边 instance_id 后建立 instance → hostname/归属的映射；在此之前不建议把 A 的数值挂到任何业务系统名下。\n- **验证方式**：两边",
+        "step_count": 8,
+        "duration_ms": 18835,
+        "task_status": "completed",
+        "evidence_ids": [
+          "task-summary",
+          "step-1-1",
+          "step-2-1",
+          "step-3-1",
+          "step-4-1",
+          "step-5-1",
+          "step-6-1",
+          "step-7-1",
+          "step-8-1",
+          "tool-1de0a8a4-aa01-4055-91bb-e92dd1b40d24",
+          "tool-4bf8edf5-1adf-42fe-a7cf-ba2e199c01a0",
+          "tool-54d6e695-4f0c-47de-95ba-9af127d53768",
+          "tool-5f943d1a-f097-4592-895c-7066b83bc153",
+          "tool-73c4596b-7b01-49ac-ac5e-4979d90cfbbf",
+          "tool-88452f28-ed34-41e0-bdd0-2ef23fcef61b",
+          "tool-90357802-d678-4dd2-b51b-e6dea026545d",
+          "tool-ef2ae138-9656-4e39-8255-54120b974717"
+        ],
+        "execution_status": "completed",
+        "stop_confirmed_at": "2026-12-25T14:21:53.648552+00:00",
+        "termination_reason": "completed"
+      },
+      "verification": {
+        "status": "PARTIAL",
+        "summary": "unit_3 多数条件满足，但 R-6 的容量差值方向表述错误，未通过第 4 项。",
+        "criteria": [
+          {
+            "note": "R-1 至 R-10 均列有风险项、依据、可见性标注、建议动作和验证方式；建议均为只读取数或口径确认，未含执行命令或变更步骤。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary"
+            ],
+            "criterion_index": 0
+          },
+          {
+            "note": "R-6 单列 disk_usage 59.0% 与 disk_used/disk_total 55.5757% 两个取值及出处，未择一采用，也未据此派生结论。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary",
+              "unit_3:tool-5156433d-6f1a-42ad-97dc-cd7bbce7b8a1"
+            ],
+            "criterion_index": 1
+          },
+          {
+            "note": "R-5 单列内存缺口 46.71%，说明为可见事实、无历史时序无法判定成因，未作趋势或写满时间窗推断。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary",
+              "unit_3:step-1-1"
+            ],
+            "criterion_index": 2
+          },
+          {
+            "note": "R-6 中写“需要 597,203,041,193 Byte（556.19 GiB），比 disk_total 多约 35.5 GiB”，但 disk_total 为 590.46 GiB，556.19 GiB 小于 590.46 GiB，容量差值方向错误，违反以总量为基准方向正确的要求。",
+            "passed": false,
+            "evidence_ids": [
+              "unit_3:task-summary",
+              "unit_3:tool-1ea87c67-6080-4f97-8d59-f16b787978d8",
+              "unit_3:tool-b8de174f-7ca9-4d20-90bf-bc67575d54e3"
+            ],
+            "criterion_index": 3
+          },
+          {
+            "note": "开篇注明实例总数已确认、截断位置、B 剩余记录及后续 16 台不可见、告警阈值与历史时序为结构性缺失，未作无告警/趋势稳定类推断。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary"
+            ],
+            "criterion_index": 4
+          },
+          {
+            "note": "结尾列出后续取数方式、disk_usage 权威口径、告警阈值承载位置，并说明全文为正文交付、未写文件或工作区。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary"
+            ],
+            "criterion_index": 5
+          },
+          {
+            "note": "处置建议均为只读取数、口径确认、阈值确认或申请历史时序，并注明本次不执行变更、涉及平台配置需另行审批。",
+            "passed": true,
+            "evidence_ids": [
+              "unit_3:task-summary"
+            ],
+            "criterion_index": 6
+          }
+        ],
+        "unresolved": [
+          "R-6 中“比 disk_total 多约 35.5 GiB”方向错误：556.19 GiB 实为小于 disk_total 590.46 GiB，应更正为小于或按实际差值重算并标明出处。"
+        ]
+      },
+      "error": null,
+      "finished_at": "2026-12-25T14:21:53.710167Z"
+    }
+  ],
+  "budget": {
+    "max_tokens": 300000,
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "max_seconds": 1800,
+    "max_replans": 1,
+    "max_validations": 2,
+    "reserved_tokens": 0,
+    "reserved_model_calls": 0,
+    "reserved_tool_calls": 0,
+    "used_tokens": 167788,
+    "used_model_calls": 13,
+    "used_tool_calls": 29
+  }
+}

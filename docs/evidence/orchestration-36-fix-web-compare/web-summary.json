@@ -1,0 +1,426 @@
+{
+  "recorded_at": "2026-12-25T14:45:20.190090+00:00",
+  "candidate": {
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
+    "head": "e4fcf5d98081f995d3ef1ffe50c18aa521b2e08d",
+    "base_url": "http://localhost:18088",
+    "builds": {
+      "initial_web_compare": "2ac8cf561fe8",
+      "cross04_rerun": "60c3dcc09694",
+      "shift03_rerun_final": "c7dc77d9d3ba"
+    }
+  },
+  "scenarios": {
+    "CS-SIMPLE-03": {
+      "conversation_id": "dfde0650-a347-4487-aa61-a0779d102b13",
+      "status": "COMPLETED",
+      "error": null,
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 242,
+          "error": null
+        }
+      ]
+    },
+    "CS-SIMPLE-04": {
+      "conversation_id": "798b3122-396b-4365-99d9-2254187b799f",
+      "status": "COMPLETED",
+      "error": null,
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 760,
+          "error": null
+        }
+      ]
+    },
+    "CO-COMP-01": {
+      "conversation_id": "a2c07a42-0b7d-49da-92ac-9ace1721d64c",
+      "status": "COMPLETED",
+      "error": null,
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": "DEEP",
+          "assistant_len": 3286,
+          "error": {
+            "stage": "executing",
+            "code": "needs_user",
+            "message": "unit_1因财务接口无权限且回款数据源缺失而阻塞；unit_2部分取得监控与资源排名但健康度和时间对齐不全；unit_3完成排除法与计算但无法完成经营归因；unit_4已按要求交付会话内诊断正文。",
+            "retryable": false
+          }
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 1183,
+          "error": null
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 954,
+          "error": null
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 853,
+          "error": null
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 1300,
+          "error": null
+        }
+      ]
+    },
+    "CO-COMP-02": {
+      "conversation_id": "25ba7d12-496a-42f8-b46b-e9dd4ede3b22",
+      "status": "COMPLETED",
+      "error": null,
+      "turns": [
+        {
+          "index": 1,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": "DEEP",
+          "assistant_len": 1806,
+          "error": {
+            "stage": "executing",
+            "code": "needs_user",
+            "message": "三个单元均未达成既定目标：单元1为 PARTIAL，仅取得时间、8 家可用组织清单并明确记录了财务三表接口因 API Key 权限被拒的拒绝原因，但应收余额/回款状态与财务指标字典均无数据来源，结账状态仅为推断，104 号主体与口径范围待确认；单元2因无任何分子分母数据未能产出任何指标与勾稽结论，需用户开通权限并提供应收台账后方可继续；单元3输出为格式异常的调用片段，未生成简报正文。",
+            "retryable": false
+          }
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "PARTIAL",
+          "mode": null,
+          "assistant_len": 1548,
+          "error": null
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 695,
+          "error": null
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 413,
+          "error": null
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 1108,
+          "error": null
+        }
+      ]
+    },
+    "CO-COMP-04": {
+      "conversation_id": "b3412180-5dc2-4fcf-8b1f-33b7d037e25f",
+      "status": "COMPLETED",
+      "error": null,
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "PARTIAL",
+          "mode": null,
+          "assistant_len": 595,
+          "error": null
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 519,
+          "error": null
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 543,
+          "error": null
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 595,
+          "error": null
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "PARTIAL",
+          "mode": null,
+          "assistant_len": 732,
+          "error": null
+        }
+      ]
+    },
+    "CO-CROSS-04": {
+      "conversation_id": "b6d29d28-3c49-431c-9488-80e5ba507664",
+      "status": "COMPLETED",
+      "error": null,
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 804,
+          "error": null
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 1264,
+          "error": null
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 1152,
+          "error": null
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 1188,
+          "error": null
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 1056,
+          "error": null
+        }
+      ]
+    },
+    "CO-CROSS-02": {
+      "conversation_id": "7d12acf7-325c-49df-b601-47ec53645384",
+      "status": "COMPLETED",
+      "error": null,
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 903,
+          "error": null
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 1434,
+          "error": null
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "PARTIAL",
+          "mode": null,
+          "assistant_len": 917,
+          "error": null
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 1461,
+          "error": null
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "PARTIAL",
+          "mode": "DEEP",
+          "assistant_len": 6148,
+          "error": null
+        }
+      ]
+    },
+    "CO-SHIFT-03": {
+      "conversation_id": "512bda52-e1e9-4f80-88a0-aa1ab8408fea",
+      "status": "COMPLETED",
+      "error": null,
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 1094,
+          "error": null
+        },
+        {
+          "index": 2,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": null,
+          "assistant_len": 548,
+          "error": {
+            "stage": "budget",
+            "code": "light_limit_exceeded",
+            "message": "工具执行轮次已达到上限",
+            "retryable": true
+          }
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 503,
+          "error": null
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 797,
+          "error": null
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": "DEEP",
+          "assistant_len": 1253,
+          "error": null
+        }
+      ]
+    },
+    "CO-DELIV-01": {
+      "conversation_id": "91083970-a7aa-4a72-b834-48209784c352",
+      "status": "COMPLETED",
+      "error": null,
+      "turns": [
+        {
+          "index": 1,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": "DEEP",
+          "assistant_len": 3934,
+          "error": {
+            "stage": "executing",
+            "code": "budget_exhausted",
+            "message": "工具调用次数预算已耗尽，后续单元已冻结",
+            "retryable": false
+          }
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 723,
+          "error": null
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": "DEEP",
+          "assistant_len": 4354,
+          "error": null
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "assistant_len": 1025,
+          "error": null
+        },
+        {
+          "index": 5,
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
+          "mode": "DEEP",
+          "assistant_len": 3934,
+          "error": {
+            "stage": "executing",
+            "code": "needs_user",
+            "message": "验证结果缺少事实依据：验证通过项缺少支持性事实证据",
+            "retryable": false
+          }
+        }
+      ]
+    }
+  },
+  "web_findings_fixed": [
+    {
+      "issue": "CO-CROSS-04 T1「今天适合安排北京和上海的客户拜访吗？」未识别为天气出行请求，T2/T4 后续出现 weather_location 错误",
+      "fix": "conversation_weather 增加 outing cue + 已知城市多城市抽取与上一轮城市继承；conversation_routing 中 weather_plan 优先于 _COMPLEX「方案」关键词",
+      "evidence": "rerun build 60c3dcc09694: CO-CROSS-04 5/5 SUCCESS (804/1264/1152/1188/1056 字)，含 Open-Meteo 来源、城市继承、上海下雨替代方案与日程"
+    },
+    {
+      "issue": "CO-SHIFT-03 T5 DEEP 终答把验收摘要「单元全部6项成功条件均有对应事实证据支持，唯一未决事项…」当正文返回",
+      "fix": "result_delivery._ACCEPTANCE_META_RESPONSE 补充「单元…成功条件 / 成功条件…支持 / 事实证据支持 / 未决事项 / 全部N项」，命中后投递单元实际报告正文",
+      "evidence": "rerun build c7dc77d9d3ba: CO-SHIFT-03 5 轮完成，T5 返回 1253 字保留/删除清单正文，不再是验收摘要"
+    }
+  ],
+  "residual_issues": [
+    {
+      "scenario": "CO-DELIV-01",
+      "turn": 1,
+      "issue": "DEEP plan unit_5 消耗工具预算达到 max_tool_calls=40/40，run failed budget_exhausted（已完成前 4 个单元的结果仍保留在报告中，但状态 FAILED）；T5 DEEP 仍出现验证缺少事实依据 NEEDS_USER。本轮未改 DEEP 工具预算分配策略。",
+      "status": "open"
+    },
+    {
+      "scenario": "CO-COMP-02",
+      "turn": 1,
+      "issue": "Web 端 T1 DEEP 验收标记 NEEDS_USER（1806 字已如实说明无财务数据），App 冒烟 T1 为 PARTIAL，存在模型非确定性/验证严格度差异；未构成写入阻断。",
+      "status": "observe"
+    }
+  ],
+  "note": "网页端通过 Playwright 操作真实前端（http://localhost:18088，QA 登录态）；App 冒烟证据见 orchestration-36-fix-smoke。网页运行器期间发现升级卡片 textarea 与主输入框同名，脚本改为按主输入 placeholder 定位（测试工具问题，非产品缺陷）。"
+}
