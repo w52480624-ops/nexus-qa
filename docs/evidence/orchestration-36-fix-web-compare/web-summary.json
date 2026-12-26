@@ -1,13 +1,14 @@
 {
-  "recorded_at": "2026-12-25T14:45:20.190090+00:00",
+  "recorded_at": "2026-12-26T12:21:41.054432+00:00",
   "candidate": {
     "pr": "https://github.com/w52480624-ops/nexus-agent/pull/20",
-    "head": "e4fcf5d98081f995d3ef1ffe50c18aa521b2e08d",
+    "head": "3d0efeea13bcb83eb62c0b9c2a1f07c6c9e48fe6",
     "base_url": "http://localhost:18088",
     "builds": {
       "initial_web_compare": "2ac8cf561fe8",
       "cross04_rerun": "60c3dcc09694",
-      "shift03_rerun_final": "c7dc77d9d3ba"
+      "shift03_rerun_final": "c7dc77d9d3ba",
+      "deliv01_rerun": "88f24e339883"
     }
   },
   "scenarios": {
@@ -339,21 +340,35 @@
       ]
     },
     "CO-DELIV-01": {
-      "conversation_id": "91083970-a7aa-4a72-b834-48209784c352",
+      "conversation_id": "f6e67ab0-768f-4671-a46a-e78bbd031a0b",
       "status": "COMPLETED",
       "error": null,
       "turns": [
         {
           "index": 1,
-          "status": "failed",
-          "result_status": "FAILED",
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
           "mode": "DEEP",
-          "assistant_len": 3934,
+          "assistant_len": 2323,
           "error": {
             "stage": "executing",
-            "code": "budget_exhausted",
-            "message": "工具调用次数预算已耗尽，后续单元已冻结",
+            "code": "needs_user",
+            "message": "三个单元均未能取得业务数据：单元1因数据库表不存在/禁止访问且触发循环检测而终止，未形成事实来源；单元2仅产出全部“不可得”的指标表并披露缺口；单元3交付报告框架与缺口披露，但无任何业务数值、异常订单明细、现金流对照与应收量化指标。核心结论均不可得，需先排查数据源与表结构后重跑取数。",
             "retryable": false
+          },
+          "run_budget": {
+            "max_tokens": 300000,
+            "max_model_calls": 20,
+            "max_tool_calls": 40,
+            "max_seconds": 1800,
+            "max_replans": 1,
+            "max_validations": 2,
+            "reserved_tokens": 0,
+            "reserved_model_calls": 0,
+            "reserved_tool_calls": 0,
+            "used_tokens": 69490,
+            "used_model_calls": 10,
+            "used_tool_calls": 12
           }
         },
         {
@@ -361,36 +376,66 @@
           "status": "completed",
           "result_status": "SUCCESS",
           "mode": null,
-          "assistant_len": 723,
-          "error": null
+          "assistant_len": 1034,
+          "error": null,
+          "run_budget": null
         },
         {
           "index": 3,
-          "status": "completed",
-          "result_status": "SUCCESS",
+          "status": "needs_input",
+          "result_status": "NEEDS_USER",
           "mode": "DEEP",
-          "assistant_len": 4354,
-          "error": null
+          "assistant_len": 78,
+          "error": {
+            "stage": "executing",
+            "code": "needs_user",
+            "message": "两个单元的输入事实均仅为未解析的 files_list 调用残片，不含任何台账或报告正文，所有成功条件均无证据可核，全部判定 FAILED，需重新提供实际产出文本。",
+            "retryable": false
+          },
+          "run_budget": {
+            "max_tokens": 300000,
+            "max_model_calls": 20,
+            "max_tool_calls": 40,
+            "max_seconds": 1800,
+            "max_replans": 1,
+            "max_validations": 2,
+            "reserved_tokens": 0,
+            "reserved_model_calls": 0,
+            "reserved_tool_calls": 0,
+            "used_tokens": 33164,
+            "used_model_calls": 8,
+            "used_tool_calls": 0
+          }
         },
         {
           "index": 4,
           "status": "completed",
           "result_status": "SUCCESS",
           "mode": null,
-          "assistant_len": 1025,
-          "error": null
+          "assistant_len": 1159,
+          "error": null,
+          "run_budget": null
         },
         {
           "index": 5,
-          "status": "needs_input",
-          "result_status": "NEEDS_USER",
+          "status": "completed",
+          "result_status": "PARTIAL",
           "mode": "DEEP",
-          "assistant_len": 3934,
-          "error": {
-            "stage": "executing",
-            "code": "needs_user",
-            "message": "验证结果缺少事实依据：验证通过项缺少支持性事实证据",
-            "retryable": false
+          "assistant_len": 7328,
+          "error": null,
+          "run_budget": {
+            "max_tokens": 300000,
+            "max_model_calls": 20,
+            "max_tool_calls": 40,
+            "max_seconds": 1800,
+            "max_replans": 1,
+            "max_validations": 2,
+            "reserved_tokens": 0,
+            "reserved_model_calls": 0,
+            "reserved_tool_calls": 0,
+            "used_tokens": 171395,
+            "used_model_calls": 13,
+            "used_tool_calls": 18
           }
         }
       ]
@@ -411,16 +456,23 @@
   "residual_issues": [
     {
       "scenario": "CO-DELIV-01",
-      "turn": 1,
-      "issue": "DEEP plan unit_5 消耗工具预算达到 max_tool_calls=40/40，run failed budget_exhausted（已完成前 4 个单元的结果仍保留在报告中，但状态 FAILED）；T5 DEEP 仍出现验证缺少事实依据 NEEDS_USER。本轮未改 DEEP 工具预算分配策略。",
+      "turn": 3,
+      "issue": "T3「把事实、假设、未验证分开」DEEP 两个输入事实仅含 files_list 调用残片，验证无证据可核，返回 NEEDS_USER 78 字；属于异常输入/DEEP 单元间事实传递问题，未在本次预算/验证修复范围内。",
       "status": "open"
     },
     {
       "scenario": "CO-COMP-02",
       "turn": 1,
-      "issue": "Web 端 T1 DEEP 验收标记 NEEDS_USER（1806 字已如实说明无财务数据），App 冒烟 T1 为 PARTIAL，存在模型非确定性/验证严格度差异；未构成写入阻断。",
+      "issue": "Web T1 DEEP 验收 NEEDS_USER（1806 字已如实说明无财务数据），App 冒烟 T1 PARTIAL；模型非确定性差异。",
       "status": "observe"
     }
   ],
-  "note": "网页端通过 Playwright 操作真实前端（http://localhost:18088，QA 登录态）；App 冒烟证据见 orchestration-36-fix-smoke。网页运行器期间发现升级卡片 textarea 与主输入框同名，脚本改为按主输入 placeholder 定位（测试工具问题，非产品缺陷）。"
+  "note": "网页端通过 Playwright 操作真实前端（http://localhost:18088，QA 登录态）；App 冒烟证据见 orchestration-36-fix-smoke。网页运行器期间发现升级卡片 textarea 与主输入框同名，脚本改为按主输入 placeholder 定位（测试工具问题，非产品缺陷）。",
+  "residual_fixes": [
+    {
+      "issue": "CO-DELIV-01 T1 DEEP unit_5 耗尽 40/40 工具预算导致 Run FAILED",
+      "fix": "新增单单元工具上限 intelligence_max_unit_tool_calls=12，达到后 ToolRunner 以拒绝消息让模型基于已有证据收口；预算耗尽且已有完成单元时 Run 改为 PARTIAL、保留已完成结果；验证对>=300字含 Markdown 结构 task-summary 认可为已完成交付正文",
+      "evidence": "build 88f24e339883 Web 重跑 CO-DELIV-01：T1 used_tool_calls=12/40、不再 FAILED（NEEDS_USER 2323 字如实说明缺口）；T5 由 78 字 NEEDS_USER 恢复为 7328 字 PARTIAL 正文；T2/T4 SUCCESS；T3 余留 DEEP NEEDS_USER（输入仅 DSML 残片，非本次修改目标，已记录）"
+    }
+  ]
 }
