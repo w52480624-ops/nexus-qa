@@ -1,0 +1,8 @@
+{
+  "source": "docs/evidence/orchestration-36-pr21-20261227/raw/CO-DELIV-01/round1-turn1-run.json",
+  "system_calc_facts": 35,
+  "distinct_raw_expressions": 35,
+  "distinct_normalized_expressions": 35,
+  "same_input_duplicates": [],
+  "conclusion": "旧候选 CO-DELIV-01 的 35 条 system_calc 事实对应 35 个互不相同的表达式；该次失败不是同输入重复被误判，而是单 Task 高调用量触发单元上限/长度终止。保留不同参数的合法计算与真实零值，仅对同一规范化输入（键序/空白等价）复用或拦截。"
+}

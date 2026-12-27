@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-27T20:16:18+08:00",
+  "formal_web": {
+    "url": "http://127.0.0.1:8000/api/v1/health",
+    "build": "1ce26f45f833",
+    "unchanged": true
+  },
+  "formal_app": {
+    "path": "/Applications/NEXUS Agent.app",
+    "pid": 31304,
+    "bundle_version": "743498e",
+    "running": true,
+    "unchanged": true
+  },
+  "fix_worktree": {
+    "path": "/Users/wangchao/nexus-agent-fix36-20261227",
+    "branch": "fix/conversation-36-defects-20261227",
+    "base_head": "c0a19ae5820f53f4004e0690990b62759c786f66",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/21"
+  },
+  "scope": "仅定向单元/接口测试；未执行 36 场景两轮、未执行全仓测试、未执行六模块、未改正式环境。"
+}

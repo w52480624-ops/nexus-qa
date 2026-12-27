@@ -1,0 +1,9 @@
+{
+  "database": "nexus_test",
+  "automations_table_total": 0,
+  "test_created_automations_remaining": 0,
+  "test_prefix_remaining": 0,
+  "test_named_remaining": 0,
+  "cleanup_method": "tests/test_conversation_pr21_seven_fixes.py 的 _cleanup_automations() 在 finally/测试末删除 AutomationVersion 与 Automation；测试使用 nexus_test 隔离测试库，未触发真实自动化调度。",
+  "trigger_automation": "本轮未触发任何自动化运行；时区继承仅核对创建的 next_due_at 与配置时区。"
+}
