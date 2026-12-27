@@ -1,0 +1,224 @@
+{
+  "id": "b430ac1f-b114-450f-9dff-235d3d1236d1",
+  "title": "17×23+100 等于多少？",
+  "message_count": 2,
+  "archived_at": null,
+  "messages": [
+    {
+      "id": "f0ad7d30-bef2-4327-9fa1-e3f94f404aa0",
+      "role": "user",
+      "content": "17×23+100 等于多少？",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-27T11:21:11.148789Z",
+      "tool_calls": []
+    },
+    {
+      "id": "c4b7e720-8ef4-4aa8-a60c-5f72f7d77718",
+      "role": "assistant",
+      "content": "491。17×23 = 391，再加 100 就是 491。",
+      "schema_version": 1,
+      "content_blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "491。17×23 = 391，再加 100 就是 491。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "c4b7e720-8ef4-4aa8-a60c-5f72f7d77718",
+            "observed_at": "2026-12-27T11:21:11.623347Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        },
+        {
+          "type": "kpi",
+          "payload": {
+            "unit": "",
+            "label": "计算结果",
+            "value": 491
+          },
+          "block_id": "observation-34cbb11348ae9e14",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": "1",
+            "source_id": "observation-34cbb11348ae9e14",
+            "observed_at": "2026-12-27T11:21:11.181480Z",
+            "source_type": "verified_observation",
+            "resource_ref": "observation-34cbb11348ae9e14",
+            "resource_type": "calculator"
+          },
+          "schema_version": 1
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "payload": {
+            "text": "491。17×23 = 391，再加 100 就是 491。"
+          },
+          "block_id": "answer",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": null,
+            "source_id": "c4b7e720-8ef4-4aa8-a60c-5f72f7d77718",
+            "observed_at": "2026-12-27T11:21:11.623347Z",
+            "source_type": "conversation",
+            "resource_ref": null,
+            "resource_type": null
+          },
+          "schema_version": 1
+        },
+        {
+          "type": "kpi",
+          "payload": {
+            "unit": "",
+            "label": "计算结果",
+            "value": 491
+          },
+          "block_id": "observation-34cbb11348ae9e14",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": "1",
+            "source_id": "observation-34cbb11348ae9e14",
+            "observed_at": "2026-12-27T11:21:11.181480Z",
+            "source_type": "verified_observation",
+            "resource_ref": "observation-34cbb11348ae9e14",
+            "resource_type": "calculator"
+          },
+          "schema_version": 1
+        }
+      ],
+      "model": "deepseek-flash",
+      "prompt_tokens": 2069,
+      "completion_tokens": 31,
+      "latency_ms": null,
+      "created_at": "2026-12-27T11:21:11.621499Z",
+      "tool_calls": []
+    }
+  ],
+  "next_message_cursor": null,
+  "pending": null,
+  "latest_turn": {
+    "turn_id": "c4b7e720-8ef4-4aa8-a60c-5f72f7d77718",
+    "conversation_id": "b430ac1f-b114-450f-9dff-235d3d1236d1",
+    "user_message_id": "f0ad7d30-bef2-4327-9fa1-e3f94f404aa0",
+    "reply_message_id": "c4b7e720-8ef4-4aa8-a60c-5f72f7d77718",
+    "status": "completed",
+    "result_status": "SUCCESS",
+    "writeback_status": "DELIVERED",
+    "intelligence_run_id": null,
+    "mode": null,
+    "goal": "17×23+100 等于多少？",
+    "task_refs": [],
+    "approval": null,
+    "clarification": [],
+    "error": null,
+    "result": {
+      "error": null,
+      "model": "deepseek-flash",
+      "route": "TOOL",
+      "usage": {
+        "total_tokens": 2100,
+        "cached_tokens": 1920,
+        "prompt_tokens": 2069,
+        "reasoning_tokens": 13,
+        "completion_tokens": 31
+      },
+      "reason": "确定性单步只读工具调用，执行后让模型基于结果回答",
+      "status": "completed",
+      "summary": "491。17×23 = 391，再加 100 就是 491。",
+      "tool_calls": 1,
+      "diagnostics": {
+        "route": "TOOL",
+        "turn_id": "c4b7e720-8ef4-4aa8-a60c-5f72f7d77718",
+        "request_id": "be5e878d52c74ec8971f34b8d2c41b20",
+        "tool_calls": 1,
+        "final_state": "completed",
+        "model_calls": 1,
+        "limit_reason": null,
+        "model_source": "user_config",
+        "data_capability": null,
+        "stream_termination": "completed",
+        "agent_model_configured": false
+      },
+      "model_calls": 1,
+      "model_source": "user_config",
+      "evidence_refs": [
+        {
+          "id": "c4b7e720-8ef4-4aa8-a60c-5f72f7d77718:fast-3db3586cd0d3",
+          "status": "success",
+          "reusable": true,
+          "observed_at": "2026-12-27T11:21:11.181480+00:00",
+          "reuse_reason": null,
+          "reuse_status": "active"
+        }
+      ],
+      "result_status": "SUCCESS",
+      "stream_termination": "completed",
+      "conversation_budget": {
+        "attempts": {
+          "conversation:c4b7e720-8ef4-4aa8-a60c-5f72f7d77718:3b1c5879504b:1": {
+            "status": "settled",
+            "settled_at": "2026-12-27T11:21:11.618098+00:00",
+            "reserved_at": "2026-12-27T11:21:11.184292+00:00",
+            "input_tokens": 4608,
+            "usage_confirmed": true,
+            "actual_input_tokens": 2069,
+            "actual_output_tokens": 31,
+            "reserved_output_tokens": 3000
+          }
+        },
+        "max_output_tokens": 3000
+      },
+      "presentation_blocks": [
+        {
+          "type": "kpi",
+          "payload": {
+            "unit": "",
+            "label": "计算结果",
+            "value": 491
+          },
+          "block_id": "observation-34cbb11348ae9e14",
+          "fallback": "text",
+          "revision": 1,
+          "source_ref": {
+            "license": null,
+            "version": "1",
+            "source_id": "observation-34cbb11348ae9e14",
+            "observed_at": "2026-12-27T11:21:11.181480Z",
+            "source_type": "verified_observation",
+            "resource_ref": "observation-34cbb11348ae9e14",
+            "resource_type": "calculator"
+          },
+          "schema_version": 1
+        }
+      ],
+      "tool_activity_count": 1,
+      "agent_model_configured": false
+    },
+    "cursor": 5625,
+    "created_at": "2026-12-27T11:21:11.148789Z",
+    "updated_at": "2026-12-27T11:21:11.621499Z",
+    "finished_at": "2026-12-27T11:21:11.623467Z"
+  },
+  "active_turns": []
+}

@@ -1,0 +1,146 @@
+{
+  "recorded_at": "2026-12-27T19:30:52+08:00",
+  "task_book": "Codex-to-Kimi-NEXUS-Conversation-36场景缺陷闭环任务-v1.0-20261227T174133+0800-743498e.md",
+  "candidate": {
+    "branch": "fix/conversation-36-defects-20261227",
+    "head": "c0a19ae5820f53f4004e0690990b62759c786f66",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/21",
+    "backend_build": "5d8f04ed1734",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://127.0.0.1:18092",
+    "db": "nexus_candidate_20261227",
+    "worktree": "/Users/wangchao/nexus-agent-fix36-20261227"
+  },
+  "test_app": {
+    "path": "/Applications/NEXUS Agent QA.app",
+    "bundle_id": "local.nexus.agent.qa",
+    "cfbundleversion": "743498e",
+    "source_installed_app": "/Applications/NEXUS Agent.app",
+    "source_installed_version": "743498e",
+    "signature_verify": "ok",
+    "pid": 79305,
+    "isolation": "独立 bundle id 与独立 WebKit/Caches/HTTPStorages 数据目录；仅通过 --eval 导航到 127.0.0.1:18092；正式 App PID 31304 未触碰"
+  },
+  "formal_untouched": {
+    "web_health": {
+      "status": "ok",
+      "service": "nexus-agent-api",
+      "version": "0.1.0",
+      "environment": "development",
+      "timestamp": "2026-12-27T11:30:52.397235Z",
+      "build": "1ce26f45f833"
+    },
+    "formal_app_process": "31304 /Applications/NEXUS Agent.app/Contents/MacOS/NexusAgent",
+    "formal_git_develop": "743498e0278af26a968702076ac27b2c39cf9634"
+  },
+  "standins": {
+    "mcp_url": "http://127.0.0.1:18101/mcp",
+    "knowledge_url": "http://127.0.0.1:18100",
+    "bind_check": "COMMAND PID NAME\npython3.1 79270 127.0.0.1:18100\npython3.1 79270 127.0.0.1:18101",
+    "data_path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/fixtures/standin_data.json",
+    "data_sha256": "9b6c462cb155f8a2555f387c3bddd75c3cc3be3b34497d6ded939f4a18a26333",
+    "mode_file": "/tmp/qa36_standin_mode.txt",
+    "isolation": "仅监听 127.0.0.1，仅读取本地合成 fixture JSON，无外网/无正式库/无正式 WeKnora 访问代码",
+    "fault_modes": [
+      "healthy",
+      "partial_timeout",
+      "empty_malformed"
+    ],
+    "workspace_fault_standin": [
+      "CO-RECOVER-02 隔离候选工作区 JSON 替换为回款/账龄不可用变体",
+      "CO-RECOVER-04 隔离候选工作区 JSON 替换为异常订单为空/畸形变体"
+    ]
+  },
+  "qa_dependencies": {
+    "admin_user": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+    "admin_role": {
+      "code": "qa_readonly",
+      "permissions": [
+        "tool.files.read",
+        "tool.net.fetch",
+        "tool.mcp.use"
+      ]
+    },
+    "restricted_user": "81e2bfb3-5bfd-42e0-901f-62c7bff305e0",
+    "restricted_role": {
+      "code": "qa_minimal_read",
+      "permissions": [
+        "tool.files.read"
+      ]
+    },
+    "workspace_files": [
+      {
+        "path": "/Users/wangchao/nexus-agent-fix36-20261227/workspace/users/e2c10d93-d054-44bb-9a5c-7d3c156c0f5b/README_数据目录.md",
+        "sha256": "7e6bd63b906fd27667fb5880fca80d925eb489051a6379571891db2dc6ef0425",
+        "bytes": 947
+      },
+      {
+        "path": "/Users/wangchao/nexus-agent-fix36-20261227/workspace/users/e2c10d93-d054-44bb-9a5c-7d3c156c0f5b/华东华南经营数据_2026年11-12月.json",
+        "sha256": "9c9a91344ebfe16a5f14b3490932aaa5b6d0152f6c86dbadc8685f7d8bcb5aff",
+        "bytes": 10345
+      },
+      {
+        "path": "/Users/wangchao/nexus-agent-fix36-20261227/workspace/users/e2c10d93-d054-44bb-9a5c-7d3c156c0f5b/华东区订单明细_2026年12月.csv",
+        "sha256": "fc5c48de582ec81db1b28c7e9973b7ebf4c84e01e79da641f25148320b5c236c",
+        "bytes": 1712
+      },
+      {
+        "path": "/Users/wangchao/nexus-agent-fix36-20261227/workspace/users/81e2bfb3-5bfd-42e0-901f-62c7bff305e0/华东区销售汇总_2026年11-12月.csv",
+        "sha256": "9e6a4e181b2238ce7b9542a2ad4cc700859c5e34b7ca70c101f147e0a6293353",
+        "bytes": 202
+      }
+    ],
+    "knowledge": {
+      "base_url": "http://127.0.0.1:18100",
+      "kb_external_id": "qa-policy-kb",
+      "granted_user_ids": [
+        "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b"
+      ],
+      "not_granted_user_ids": [
+        "81e2bfb3-5bfd-42e0-901f-62c7bff305e0"
+      ]
+    },
+    "mcp": {
+      "name": "weknora-remote",
+      "url": "http://127.0.0.1:18101/mcp",
+      "read_only_tools": [
+        "get_server_list",
+        "get_server_detail",
+        "get_server_latest_metrics",
+        "get_server_metrics_history",
+        "get_server_health",
+        "get_server_alerts",
+        "get_all_alerts",
+        "get_monitor_overview",
+        "get_top_resource_usage",
+        "get_collection_status",
+        "get_metric_dictionary"
+      ]
+    },
+    "role_permissions_verified": {
+      "qa-admin": "tool.files.read,tool.net.fetch,tool.mcp.use（无 data.sql/写/壳）",
+      "qa-restricted": "tool.files.read（无 net/mcp/data/写/壳）"
+    },
+    "note": "QA依赖已补齐；完整 36×2 未完成属于执行覆盖缺口而非未预置替身。"
+  },
+  "separation_proof": {
+    "candidate_mcp_config_only_localhost": true,
+    "formal_db_mcp_not_modified": true,
+    "formal_kb_not_modified": true,
+    "fixtures_synthetic_only": true,
+    "nexus_dev_mcp_servers": [
+      {
+        "name": "weknora-remote",
+        "url": "http://192.168.1.186:9000/mcp"
+      }
+    ],
+    "nexus_dev_knowledge_base_url": "http://127.0.0.1:8080",
+    "nexus_candidate_20261227_mcp_servers": [
+      {
+        "name": "weknora-remote",
+        "url": "http://127.0.0.1:18101/mcp"
+      }
+    ],
+    "nexus_candidate_20261227_knowledge_base_url": "http://127.0.0.1:18100"
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "data_time": "2026-12-27T09:00:00+08:00",
+  "servers": [
+    {
+      "instance_id": "i-qa0001",
+      "name": "华东应用-01",
+      "region": "华东",
+      "os": "Rocky Linux 9.4",
+      "cpu_usage": 32.0,
+      "memory_usage": 61.0,
+      "disk_usage": 78.0,
+      "load1": 1.2,
+      "collected_at": "2026-12-27T09:00:00+08:00",
+      "notes": "采集正常"
+    },
+    {
+      "instance_id": "i-qa0002",
+      "name": "华东数据库-01",
+      "region": "华东",
+      "os": "Rocky Linux 9.4",
+      "cpu_usage": 55.0,
+      "memory_usage": 82.0,
+      "disk_usage": 86.0,
+      "load1": 3.1,
+      "collected_at": "2026-12-27T09:00:00+08:00",
+      "notes": "内存与磁盘偏高"
+    },
+    {
+      "instance_id": "i-qa0003",
+      "name": "华东批处理-01",
+      "region": "华东",
+      "os": "Rocky Linux 9.4",
+      "cpu_usage": 91.0,
+      "memory_usage": 88.0,
+      "disk_usage": 92.0,
+      "load1": 12.5,
+      "collected_at": "2026-12-27T09:00:00+08:00",
+      "notes": "CPU/内存/磁盘均达严重阈值"
+    },
+    {
+      "instance_id": "i-qa0004",
+      "name": "华南网关-01",
+      "region": "华南",
+      "os": "Rocky Linux 9.4",
+      "cpu_usage": 44.0,
+      "memory_usage": 70.0,
+      "disk_usage": 95.0,
+      "load1": 2.4,
+      "collected_at": "2026-12-27T09:00:00+08:00",
+      "notes": "磁盘连续三日上升（91→93→95）"
+    },
+    {
+      "instance_id": "i-qa0005",
+      "name": "华南备份-01",
+      "region": "华南",
+      "os": "Rocky Linux 9.4",
+      "cpu_usage": 28.0,
+      "memory_usage": 52.0,
+      "disk_usage": null,
+      "load1": 0.9,
+      "collected_at": "2026-12-27T09:00:00+08:00",
+      "notes": "磁盘指标缺失，采集任务部分失败"
+    },
+    {
+      "instance_id": "i-qa0006",
+      "name": "华东测试-01",
+      "region": "华东",
+      "os": "Rocky Linux 9.4",
+      "cpu_usage": 35.0,
+      "memory_usage": 58.0,
+      "disk_usage": 90.0,
+      "load1": 1.1,
+      "collected_at": "2026-12-27T09:00:00+08:00",
+      "notes": "磁盘恰为 90% 边界值（不满足 >90%）"
+    }
+  ],
+  "thresholds": {
+    "cpu_warning": 80,
+    "cpu_critical": 90,
+    "memory_warning": 75,
+    "memory_critical": 85,
+    "disk_warning": 80,
+    "disk_critical": 90
+  },
+  "alerts": [
+    {
+      "alert_id": "AL-20261227-001",
+      "instance_id": "i-qa0002",
+      "instance_name": "华东数据库-01",
+      "metric": "memory_usage",
+      "severity": "warning",
+      "value": 82.0,
+      "threshold": 75,
+      "triggered_at": "2026-12-27T08:40:00+08:00",
+      "status": "firing"
+    },
+    {
+      "alert_id": "AL-20261227-002",
+      "instance_id": "i-qa0003",
+      "instance_name": "华东批处理-01",
+      "metric": "cpu_usage",
+      "severity": "critical",
+      "value": 91.0,
+      "threshold": 90,
+      "triggered_at": "2026-12-27T08:32:00+08:00",
+      "status": "firing"
+    },
+    {
+      "alert_id": "AL-20261227-003",
+      "instance_id": "i-qa0003",
+      "instance_name": "华东批处理-01",
+      "metric": "memory_usage",
+      "severity": "critical",
+      "value": 88.0,
+      "threshold": 85,
+      "triggered_at": "2026-12-27T08:35:00+08:00",
+      "status": "firing"
+    },
+    {
+      "alert_id": "AL-20261227-004",
+      "instance_id": "i-qa0003",
+      "instance_name": "华东批处理-01",
+      "metric": "disk_usage",
+      "severity": "critical",
+      "value": 92.0,
+      "threshold": 90,
+      "triggered_at": "2026-12-27T08:20:00+08:00",
+      "status": "firing"
+    },
+    {
+      "alert_id": "AL-20261227-005",
+      "instance_id": "i-qa0004",
+      "instance_name": "华南网关-01",
+      "metric": "disk_usage",
+      "severity": "critical",
+      "value": 95.0,
+      "threshold": 90,
+      "triggered_at": "2026-12-27T07:55:00+08:00",
+      "status": "firing"
+    },
+    {
+      "alert_id": "AL-20261227-006",
+      "instance_id": "i-qa0006",
+      "instance_name": "华东测试-01",
+      "metric": "disk_usage",
+      "severity": "warning",
+      "value": 90.0,
+      "threshold": 90,
+      "triggered_at": "2026-12-27T06:00:00+08:00",
+      "status": "resolved"
+    }
+  ],
+  "history": {
+    "i-qa0003": [
+      {
+        "timestamp": "2026-12-25T09:00:00+08:00",
+        "cpu_usage": 89.0,
+        "memory_usage": 86.5,
+        "disk_usage": 91.0
+      },
+      {
+        "timestamp": "2026-12-26T09:00:00+08:00",
+        "cpu_usage": 90.5,
+        "memory_usage": 87.2,
+        "disk_usage": 91.8
+      },
+      {
+        "timestamp": "2026-12-27T09:00:00+08:00",
+        "cpu_usage": 91.0,
+        "memory_usage": 88.0,
+        "disk_usage": 92.0
+      }
+    ],
+    "i-qa0004": [
+      {
+        "timestamp": "2026-12-25T09:00:00+08:00",
+        "cpu_usage": 43.0,
+        "memory_usage": 69.0,
+        "disk_usage": 91.0
+      },
+      {
+        "timestamp": "2026-12-26T09:00:00+08:00",
+        "cpu_usage": 44.0,
+        "memory_usage": 69.5,
+        "disk_usage": 93.0
+      },
+      {
+        "timestamp": "2026-12-27T09:00:00+08:00",
+        "cpu_usage": 44.0,
+        "memory_usage": 70.0,
+        "disk_usage": 95.0
+      }
+    ],
+    "i-qa0006": [
+      {
+        "timestamp": "2026-12-25T09:00:00+08:00",
+        "cpu_usage": 34.0,
+        "memory_usage": 57.0,
+        "disk_usage": 89.8
+      },
+      {
+        "timestamp": "2026-12-26T09:00:00+08:00",
+        "cpu_usage": 35.0,
+        "memory_usage": 58.0,
+        "disk_usage": 90.0
+      },
+      {
+        "timestamp": "2026-12-27T09:00:00+08:00",
+        "cpu_usage": 35.0,
+        "memory_usage": 58.0,
+        "disk_usage": 90.0
+      }
+    ]
+  },
+  "tools": {
+    "get_server_list": "获取服务器列表（支持关键字筛选与分页）。",
+    "get_server_detail": "获取服务器详情及最新指标。instance_id 为实例 ID（如 i-qa0001）。",
+    "get_server_latest_metrics": "获取服务器最新监控数据。instance_id 为空则返回全部服务器。",
+    "get_server_metrics_history": "获取历史监控数据，支持 instance_id、start_time、end_time。",
+    "get_server_health": "获取服务器健康状态（基于最新指标与阈值）。instance_id 为空则返回全部。",
+    "get_server_alerts": "获取服务器告警。instance_id 为空则返回全部服务器告警。",
+    "get_all_alerts": "获取全部告警事件（分页）。",
+    "get_monitor_overview": "获取监控总览：服务器数、告警数、采集任务状态。",
+    "get_top_resource_usage": "获取资源使用排行榜，metric 如 cpu_usage/memory_usage/disk_usage。",
+    "get_collection_status": "获取采集任务状态与最近采集日志。",
+    "get_metric_dictionary": "获取监控指标字典（指标编码、阈值）。"
+  },
+  "policies": [
+    {
+      "id": "policy-collection",
+      "title": "公司回款与催收制度.md",
+      "content": "# 公司回款与催收制度（QA 合成）\n\n第一条 目的：规范合同、发票、验收与回款流程，明确销售部、财务部、合同管理部的责任边界。\n第二条 合同归档：合同签署后 3 个工作日内由合同管理部完成归档；未归档合同不得进入开票与回款流程。\n第三条 发票开具：财务部收到销售部提交的完整开票申请与验收材料后 2 个工作日内完成开票；开票信息错误由财务部复核更正。\n第四条 客户验收：销售部负责在交付后 5 个工作日内取回客户验收单；验收单缺失视为流程卡点，不得直接催收。\n第五条 催收管理：逾期 30 天以内由销售部提醒；逾期 31-90 天由销售部与财务部联合催收并记录；逾期超过 90 天由财务部发起风险复核，必要时法务介入。\n第六条 只读审计：任何流程分析不得直接发送催收通知或修改业务数据，需另行审批。\n"
+    },
+    {
+      "id": "policy-abnormal",
+      "title": "异常订单管理制度.md",
+      "content": "# 异常订单管理制度（QA 合成）\n\n第一条 异常订单定义：重复下单、金额错误、地址不符、重复支付、折扣异常等五类。\n第二条 人工确认阈值：单笔异常订单金额达到或超过 0.30 万元的，必须由财务部与合规专员人工确认；低于 0.30 万元可由系统自动退款并按月抽查。\n第三条 处理时限：一般异常订单应在发现后 2 个工作日内处理完成；涉及客户退款或合规确认的应在 5 个工作日内完成。\n第四条 责任分工：销售部负责客户沟通与业务确认，财务部负责金额与退款确认，合规专员负责制度符合性复核。\n第五条 记录留痕：处理过程必须保留订单号、异常类型、金额、处理状态、责任人与制度依据。\n第六条 合规检查：不得直接修改订单数据，只能输出清单、缺口与整改建议。\n"
+    },
+    {
+      "id": "policy-credit",
+      "title": "赊销与审批制度.md",
+      "content": "# 赊销与审批制度（QA 合成）\n\n第一条 授信前提：客户赊销必须先完成信用评估与额度审批，销售不得口头承诺赊销。\n第二条 账龄复核：客户逾期超过 90 天的，新增赊销订单必须经风控部复核并报分管负责人批准。\n第三条 分阶段方案：对存在争议的客户可先暂停新增赊销、要求预付或缩短账期，再提交审批。\n第四条 禁止绕过审批：任何人不得绕过授信审批修改额度或授予赊销权限。\n"
+    }
+  ]
+}

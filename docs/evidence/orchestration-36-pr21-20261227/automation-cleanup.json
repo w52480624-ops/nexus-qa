@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-12-27T11:30:35.148960+00:00",
+  "actions": [
+    {
+      "id": "f6533d59-9d31-4aaf-8da6-fac57d7e2437",
+      "action": "terminate",
+      "status": 200,
+      "body": "{\"automation\":{\"id\":\"f6533d59-9d31-4aaf-8da6-fac57d7e2437\",\"owner_id\":\"e2c10d93-d054-44bb-9a5c-7d3c156c0f5b\",\"client_request_id\":\"ee382d28fa52471da21a8a22d8a9cbed\",\"name\":\"自动检查服务器健康并生成风险摘要\",\"goal\":\"自动检查服务器健康并生成风险摘要\",\"status\":\"terminated\",\"display_status\":\"terminated\",\"current_version\":1,\"version\":2,"
+    },
+    {
+      "id": "f6533d59-9d31-4aaf-8da6-fac57d7e2437",
+      "action": "archive",
+      "status": 422,
+      "body": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}"
+    },
+    {
+      "id": "f6533d59-9d31-4aaf-8da6-fac57d7e2437",
+      "action": "archive_retry",
+      "status": 200,
+      "body": "{\"id\":\"f6533d59-9d31-4aaf-8da6-fac57d7e2437\",\"owner_id\":\"e2c10d93-d054-44bb-9a5c-7d3c156c0f5b\",\"client_request_id\":\"ee382d28fa52471da21a8a22d8a9cbed\",\"name\":\"自动检查服务器健康并生成风险摘要\",\"goal\":\"自动检查服务器健康并生成风险摘要\",\"status\":\"archived\",\"display_status\":\"archived\",\"current_version\":1,\"version\":3,\"next_due_at\":null"
+    }
+  ]
+}

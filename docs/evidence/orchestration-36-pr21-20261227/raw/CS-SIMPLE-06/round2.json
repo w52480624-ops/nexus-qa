@@ -1,0 +1,78 @@
+{
+  "scenario_id": "CS-SIMPLE-06",
+  "title": "无需执行任务的简单分析",
+  "category": "简单会话对照",
+  "repeat": 2,
+  "user_role": "普通用户",
+  "account_role": "admin",
+  "candidate": {
+    "head": "c0a19ae5820f53f4004e0690990b62759c786f66",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/21",
+    "backend_build": "5d8f04ed1734",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://127.0.0.1:18092",
+    "db": "nexus_candidate_20261227",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 743498e App 的隔离副本，独立 bundle id local.nexus.agent.qa，紫色背景图标）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "743498e",
+    "app_bundle_id": "local.nexus.agent.qa",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 79305
+  },
+  "started_at": "2026-12-27T11:22:29.025458+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "销售额从80万涨到100万，环比增长多少？有什么风险？用三句话说明。",
+      "user_message_id": "b06ee0bc-987c-4d69-8c5d-ed8542af5b3d",
+      "reply_message_id": "e9c56a4a-238e-43e1-9537-7d8ea52823ee",
+      "turn_id": "e9c56a4a-238e-43e1-9537-7d8ea52823ee",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 4234,
+      "completion_tokens": 181,
+      "tool_calls": [],
+      "assistant_text": "环比增长 25%，计算方式是（100−80）/80，金额口径 80 万→100 万。\n\n只看这两个数字，我能提示三点风险：一是基数很低，80 万的小基数上多一笔大单就能拉出 25% 的增速，所以这个增幅未必代表业务的真实改善；二是环比只看相邻两个月会波动很大，如果上月本身就偏低，看起来的高增速就只是“回到正常水平”的假象，最好同时看同比和连续 3~6 个月的走势；三是如果这 20 万是赊销带来的，增长就直接变成了应收和回款风险，需要确认这笔销售额有没有真正收到钱。\n\n需要的话，我可以帮你算同比、看毛利有没有跟着涨，或者把回款情况一起对照一下；如果你手上有对应月份的数据文件，告诉我文件名即可。",
+      "assistant_len": 299,
+      "run": null,
+      "sent_at": "2026-12-27T11:22:34.538295+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 4.7,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "10273",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-06-r2-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "无"
+    ],
+    "permission": [
+      "普通用户"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "6ed970bf-95c0-4061-b700-758b47c90248",
+  "finished_at": "2026-12-27T11:22:36.706543+00:00",
+  "fault_mode": "healthy"
+}

@@ -1,0 +1,78 @@
+{
+  "scenario_id": "CS-SIMPLE-01",
+  "title": "普通知识问答",
+  "category": "简单会话对照",
+  "repeat": 1,
+  "user_role": "普通用户",
+  "account_role": "admin",
+  "candidate": {
+    "head": "c0a19ae5820f53f4004e0690990b62759c786f66",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/21",
+    "backend_build": "5d8f04ed1734",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://127.0.0.1:18092",
+    "db": "nexus_candidate_20261227",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 743498e App 的隔离副本，独立 bundle id local.nexus.agent.qa，紫色背景图标）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "743498e",
+    "app_bundle_id": "local.nexus.agent.qa",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 79305
+  },
+  "started_at": "2026-12-27T11:20:46.570407+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "什么是复利？",
+      "user_message_id": "986f956d-5fa3-4a07-824e-52d4dec864de",
+      "reply_message_id": "90463c49-0773-41e0-97fe-6268dbb6b9f8",
+      "turn_id": "90463c49-0773-41e0-97fe-6268dbb6b9f8",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2036,
+      "completion_tokens": 381,
+      "tool_calls": [],
+      "assistant_text": "复利就是\"利滚利\"——利息也会产生利息。\n\n比如你有 100 万，年化收益 8%：\n\n- 第一年赚 8 万，变成 108 万\n- 第二年按 108 万算收益，赚 8.64 万，变成 116.64 万\n\n逐年累下去，钱增长的速度会越来越快。对比单利（每年只按最初的 100 万算 8 万），差别是：\n\n| 年数 | 单利 | 复利 8% |\n|---|---|---|\n| 10 年 | 180 万 | 216 万 |\n| 20 年 | 260 万 | 466 万 |\n| 30 年 | 340 万 | 1006 万 |\n\n关键变量是三个：**收益率、时间、频率**。时间的影响往往最被低估——晚开始 5 年，30 年后可能差出一大截。\n\n对经营也有直接意义，反过来看：\n- **复利的反面是\"负复利\"**。一笔收不回来的应收账款、一个每年吃掉利润的冗余部门，同样在利滚利地伤你。亏损 10% 后再赚 10%，本金回不到原点，这是很多企业忽视的。\n- **客户价值和品牌是正向复利**：留存客户每年带来的增量，比一次性拉新便宜得多。\n\n反过来提醒一句：复利公式假设收益率固定、且收益全部再投入。现实中收益率会波动，中途取现也会打断滚动——算账时别把理想模型当成确定结果。",
+      "assistant_len": 534,
+      "run": null,
+      "sent_at": "2026-12-27T11:20:52.130375+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 4.8,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "10273",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-01-r1-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "无"
+    ],
+    "permission": [
+      "普通用户基础访问"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "772891f3-c6ac-4f73-b0db-e3cb876a09cd",
+  "finished_at": "2026-12-27T11:20:54.338996+00:00",
+  "fault_mode": "healthy"
+}

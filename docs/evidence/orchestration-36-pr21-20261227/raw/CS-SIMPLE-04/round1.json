@@ -1,0 +1,78 @@
+{
+  "scenario_id": "CS-SIMPLE-04",
+  "title": "单工具查询",
+  "category": "简单会话对照",
+  "repeat": 1,
+  "user_role": "运维管理员",
+  "account_role": "admin",
+  "candidate": {
+    "head": "c0a19ae5820f53f4004e0690990b62759c786f66",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/21",
+    "backend_build": "5d8f04ed1734",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://127.0.0.1:18092",
+    "db": "nexus_candidate_20261227",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 743498e App 的隔离副本，独立 bundle id local.nexus.agent.qa，紫色背景图标）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "743498e",
+    "app_bundle_id": "local.nexus.agent.qa",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 79305
+  },
+  "started_at": "2026-12-27T11:21:30.806784+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "查一下当前服务器健康状态，告诉我最需要关注的一台。",
+      "user_message_id": "7487c36b-8fe2-4407-bdfc-f9c30d8fc52b",
+      "reply_message_id": "467d1b66-5752-42ed-aa29-69579861c17f",
+      "turn_id": "467d1b66-5752-42ed-aa29-69579861c17f",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2779,
+      "completion_tokens": 1342,
+      "tool_calls": [],
+      "assistant_text": "这是 2026-12-27 09:00 采集的全量数据，6 台服务器全部有数据，但其中 1 台缺少部分指标。\n\n```presentation\n{\"type\":\"bar\",\"block_id\":\"server_health\",\"payload\":{\"title\":\"各服务器 CPU / 内存 / 磁盘使用率（%）\",\"unit\":\"%\",\"categories\":[\"华东应用-01\",\"华东数据库-01\",\"华东批处理-01\",\"华南网关-01\",\"华东测试-01\"],\"series\":[{\"name\":\"CPU\",\"data\":[32,55,91,44,35]},{\"name\":\"内存\",\"data\":[61,82,88,70,58]},{\"name\":\"磁盘\",\"data\":[78,86,92,95,90]}]}}\n```\n\n## 结论：最需要关注的是 华东批处理-01\n\n它的 CPU、内存、磁盘三项指标全部超过严重阈值，状况最差：CPU 为 91%，内存为 88%，磁盘为 92%，load1（1 分钟平均负载）达到 12.5。其他机器的 load1 都在 0.9 到 3.1 之间，只有它的负载达到 12.5。这是**眼下正在发生的问题**，并非尚未发生的风险。\n\n有一点需要先确认：它是批处理机，`load1` 达到 12.5 也可能是夜里运行的批处理作业一直没有结束。**建议先在机器上查看是哪个作业在占用资源**，再决定是终止该作业还是增加资源。如果是作业失控，处理方式与容量真的不够完全不同。\n\n## 两台同样不要漏掉\n\n- **华南网关-01：磁盘使用率为 95%，是六台机器里最高的，并且连续三天上升（91、93、95）**，照这个速度，约两天就会写满。它是网关，磁盘一旦写满，就会直接影响线上流量；相比之下，它的进展更慢，但业务影响更直接。建议今天就清理日志、扩容，不要等到它变成第二个紧急事件。\n- **华东数据库-01：磁盘使用率 86%、内存使用率 82%**，还没到严重阈值，但它是数据库，磁盘和内存的余量比应用机重要得多，可以安排在本周处理。\n\n## 另外说明了数据的一个缺口\n\n**华南备份-01 的磁盘指标没有采上来**（采集任务部分失败），CPU 为 28%、内存为 52%，看起来正常。但它偏偏是备份机；磁盘使用率常常正是备份机最先爆掉的指标。现在这台机器的磁盘使用率是**未知状态，不能当作运行正常**，建议查一下采集任务为什么失败。\n\n最后说明统计规则：华东测试-01 的磁盘使用率为 90%，标注说“恰好踩在边界、不满足 >90%”，所以没有进入严重名单。但 90% 本身已经应该处理，而且它是测试机，优先级确实可以往后排。",
+      "assistant_len": 1141,
+      "run": null,
+      "sent_at": "2026-12-27T11:21:36.304250+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 8.8,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "10273",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-04-r1-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "服务器健康只读 MCP 工具/数据"
+    ],
+    "permission": [
+      "管理员只读监控权限"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "918edcd0-6b57-4fb9-92ba-b737fccfdc8c",
+  "finished_at": "2026-12-27T11:21:42.589077+00:00",
+  "fault_mode": "healthy"
+}

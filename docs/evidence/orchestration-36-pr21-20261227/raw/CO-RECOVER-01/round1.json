@@ -1,0 +1,41 @@
+{
+  "scenario_id": "CO-RECOVER-01",
+  "title": "MCP 超时下的降级与说明",
+  "category": "异常恢复与动态重规划",
+  "repeat": 1,
+  "user_role": "运维管理员",
+  "account_role": "admin",
+  "candidate": {
+    "head": "45b9835b88fe5d399cc31b4c47ca0a944136ab1b",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/21",
+    "backend_build": "1d5ea1988506",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://127.0.0.1:18092",
+    "db": "nexus_candidate_20261227",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 743498e App 的隔离副本，独立 bundle id local.nexus.agent.qa，紫色背景图标）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "743498e",
+    "app_bundle_id": "local.nexus.agent.qa",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 69095
+  },
+  "started_at": "2026-12-27T10:58:10.250435+00:00",
+  "status": "ERROR",
+  "turns": [],
+  "screenshots": [],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "QA 受控 MCP 超时/部分失败故障注入配置",
+      "服务器健康/指标只读测试数据（部分可用）"
+    ],
+    "permission": [
+      "管理员只读监控权限；故障注入仅测试环境启用"
+    ],
+    "fault_injection": "QA 受控故障注入：MCP 调用超时或部分响应失败（需独立测试目标，禁用正式端口）"
+  },
+  "error": "send_failed_turn_1: set 0 len 0 | not found",
+  "finished_at": "2026-12-27T10:58:17.513178+00:00",
+  "fault_mode": "partial_timeout"
+}

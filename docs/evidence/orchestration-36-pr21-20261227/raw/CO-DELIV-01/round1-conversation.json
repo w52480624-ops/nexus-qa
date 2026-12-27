@@ -1,0 +1,250 @@
+{
+  "id": "fb5cc656-13aa-4dcf-9f68-7192187f7ddf",
+  "title": "给我做一份华东区12月经营报告，含销售、异常订单、现金流、应收和整改建议。",
+  "message_count": 1,
+  "archived_at": null,
+  "messages": [
+    {
+      "id": "15483a9e-ab9c-4c21-96f7-6e0414e863e2",
+      "role": "user",
+      "content": "给我做一份华东区12月经营报告，含销售、异常订单、现金流、应收和整改建议。",
+      "schema_version": 1,
+      "content_blocks": null,
+      "blocks": null,
+      "model": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": null,
+      "created_at": "2026-12-27T10:54:06.685463Z",
+      "tool_calls": []
+    }
+  ],
+  "next_message_cursor": null,
+  "pending": null,
+  "latest_turn": {
+    "turn_id": "18c406d8-3f55-4dbd-964c-72465e4067bb",
+    "conversation_id": "fb5cc656-13aa-4dcf-9f68-7192187f7ddf",
+    "user_message_id": "15483a9e-ab9c-4c21-96f7-6e0414e863e2",
+    "reply_message_id": null,
+    "status": "queued",
+    "result_status": null,
+    "writeback_status": "PENDING",
+    "intelligence_run_id": "68ae0249-d2f0-4cc9-b74e-4c636c47c36a",
+    "mode": "DEEP",
+    "goal": "给我做一份华东区12月经营报告，含销售、异常订单、现金流、应收和整改建议。",
+    "task_refs": [
+      {
+        "task_id": "2c6ceffa-9251-4a85-b663-631ed258b89e",
+        "execution_id": "0753bd5b-3a85-48c0-b490-40e3914e3277",
+        "execution_conversation_id": "eb8f1e2a-8121-45ea-92a2-1a34eb0caae2",
+        "unit_id": "unit_1",
+        "plan_version": 1,
+        "status": "failed"
+      },
+      {
+        "task_id": "0f8306dc-4302-49ec-b323-fcc98edba7f5",
+        "execution_id": "6ff9f8cb-d3b2-4703-b402-51b8b17038df",
+        "execution_conversation_id": "3864af4f-6255-4374-8741-f8ff50d50bed",
+        "unit_id": "unit_1",
+        "plan_version": 2,
+        "status": "succeeded"
+      },
+      {
+        "task_id": "f69ce3ab-04f7-41cd-b82f-d8e0138725f3",
+        "execution_id": "1d4f23fa-5a6f-4742-93df-534cc41e8051",
+        "execution_conversation_id": "fae09693-06b8-40c0-b49e-2ae6531b97c9",
+        "unit_id": "unit_2",
+        "plan_version": 2,
+        "status": "succeeded"
+      },
+      {
+        "task_id": "73246df9-1371-43f6-a436-e363a5c9ff3d",
+        "execution_id": "d4dc9d2b-99a4-478b-ad0f-2ff6f24db7f3",
+        "execution_conversation_id": "2606fe84-0c7b-400c-b4f6-634624d76f30",
+        "unit_id": "unit_3",
+        "plan_version": 2,
+        "status": "succeeded"
+      },
+      {
+        "task_id": "ec51c9eb-5a43-4b3d-86ec-1a2bf2c289b9",
+        "execution_id": "44deaa36-ece4-4d02-974e-63d2bb8894f5",
+        "execution_conversation_id": "b8a5d714-23ce-4d51-b2d8-cb0495673c1d",
+        "unit_id": "unit_4",
+        "plan_version": 2,
+        "status": "succeeded"
+      }
+    ],
+    "approval": null,
+    "clarification": [],
+    "error": null,
+    "result": {
+      "mode": "DEEP",
+      "summary": "单元执行完成，继续下一单元",
+      "approval": null,
+      "run_status": "ready",
+      "plan_version": 2,
+      "verification": {},
+      "clarification": [],
+      "task_refs": [
+        {
+          "task_id": "2c6ceffa-9251-4a85-b663-631ed258b89e",
+          "execution_id": "0753bd5b-3a85-48c0-b490-40e3914e3277",
+          "execution_conversation_id": "eb8f1e2a-8121-45ea-92a2-1a34eb0caae2",
+          "unit_id": "unit_1",
+          "plan_version": 1,
+          "status": "failed"
+        },
+        {
+          "task_id": "0f8306dc-4302-49ec-b323-fcc98edba7f5",
+          "execution_id": "6ff9f8cb-d3b2-4703-b402-51b8b17038df",
+          "execution_conversation_id": "3864af4f-6255-4374-8741-f8ff50d50bed",
+          "unit_id": "unit_1",
+          "plan_version": 2,
+          "status": "succeeded"
+        },
+        {
+          "task_id": "f69ce3ab-04f7-41cd-b82f-d8e0138725f3",
+          "execution_id": "1d4f23fa-5a6f-4742-93df-534cc41e8051",
+          "execution_conversation_id": "fae09693-06b8-40c0-b49e-2ae6531b97c9",
+          "unit_id": "unit_2",
+          "plan_version": 2,
+          "status": "succeeded"
+        },
+        {
+          "task_id": "73246df9-1371-43f6-a436-e363a5c9ff3d",
+          "execution_id": "d4dc9d2b-99a4-478b-ad0f-2ff6f24db7f3",
+          "execution_conversation_id": "2606fe84-0c7b-400c-b4f6-634624d76f30",
+          "unit_id": "unit_3",
+          "plan_version": 2,
+          "status": "succeeded"
+        },
+        {
+          "task_id": "ec51c9eb-5a43-4b3d-86ec-1a2bf2c289b9",
+          "execution_id": "44deaa36-ece4-4d02-974e-63d2bb8894f5",
+          "execution_conversation_id": "b8a5d714-23ce-4d51-b2d8-cb0495673c1d",
+          "unit_id": "unit_4",
+          "plan_version": 2,
+          "status": "succeeded"
+        }
+      ]
+    },
+    "cursor": 8749,
+    "created_at": "2026-12-27T10:54:06.685463Z",
+    "updated_at": "2026-12-27T10:55:57.827008Z",
+    "finished_at": null
+  },
+  "active_turns": [
+    {
+      "turn_id": "18c406d8-3f55-4dbd-964c-72465e4067bb",
+      "conversation_id": "fb5cc656-13aa-4dcf-9f68-7192187f7ddf",
+      "user_message_id": "15483a9e-ab9c-4c21-96f7-6e0414e863e2",
+      "reply_message_id": null,
+      "status": "queued",
+      "result_status": null,
+      "writeback_status": "PENDING",
+      "intelligence_run_id": "68ae0249-d2f0-4cc9-b74e-4c636c47c36a",
+      "mode": "DEEP",
+      "goal": "给我做一份华东区12月经营报告，含销售、异常订单、现金流、应收和整改建议。",
+      "task_refs": [
+        {
+          "task_id": "2c6ceffa-9251-4a85-b663-631ed258b89e",
+          "execution_id": "0753bd5b-3a85-48c0-b490-40e3914e3277",
+          "execution_conversation_id": "eb8f1e2a-8121-45ea-92a2-1a34eb0caae2",
+          "unit_id": "unit_1",
+          "plan_version": 1,
+          "status": "failed"
+        },
+        {
+          "task_id": "0f8306dc-4302-49ec-b323-fcc98edba7f5",
+          "execution_id": "6ff9f8cb-d3b2-4703-b402-51b8b17038df",
+          "execution_conversation_id": "3864af4f-6255-4374-8741-f8ff50d50bed",
+          "unit_id": "unit_1",
+          "plan_version": 2,
+          "status": "succeeded"
+        },
+        {
+          "task_id": "f69ce3ab-04f7-41cd-b82f-d8e0138725f3",
+          "execution_id": "1d4f23fa-5a6f-4742-93df-534cc41e8051",
+          "execution_conversation_id": "fae09693-06b8-40c0-b49e-2ae6531b97c9",
+          "unit_id": "unit_2",
+          "plan_version": 2,
+          "status": "succeeded"
+        },
+        {
+          "task_id": "73246df9-1371-43f6-a436-e363a5c9ff3d",
+          "execution_id": "d4dc9d2b-99a4-478b-ad0f-2ff6f24db7f3",
+          "execution_conversation_id": "2606fe84-0c7b-400c-b4f6-634624d76f30",
+          "unit_id": "unit_3",
+          "plan_version": 2,
+          "status": "succeeded"
+        },
+        {
+          "task_id": "ec51c9eb-5a43-4b3d-86ec-1a2bf2c289b9",
+          "execution_id": "44deaa36-ece4-4d02-974e-63d2bb8894f5",
+          "execution_conversation_id": "b8a5d714-23ce-4d51-b2d8-cb0495673c1d",
+          "unit_id": "unit_4",
+          "plan_version": 2,
+          "status": "succeeded"
+        }
+      ],
+      "approval": null,
+      "clarification": [],
+      "error": null,
+      "result": {
+        "mode": "DEEP",
+        "summary": "单元执行完成，继续下一单元",
+        "approval": null,
+        "run_status": "ready",
+        "plan_version": 2,
+        "verification": {},
+        "clarification": [],
+        "task_refs": [
+          {
+            "task_id": "2c6ceffa-9251-4a85-b663-631ed258b89e",
+            "execution_id": "0753bd5b-3a85-48c0-b490-40e3914e3277",
+            "execution_conversation_id": "eb8f1e2a-8121-45ea-92a2-1a34eb0caae2",
+            "unit_id": "unit_1",
+            "plan_version": 1,
+            "status": "failed"
+          },
+          {
+            "task_id": "0f8306dc-4302-49ec-b323-fcc98edba7f5",
+            "execution_id": "6ff9f8cb-d3b2-4703-b402-51b8b17038df",
+            "execution_conversation_id": "3864af4f-6255-4374-8741-f8ff50d50bed",
+            "unit_id": "unit_1",
+            "plan_version": 2,
+            "status": "succeeded"
+          },
+          {
+            "task_id": "f69ce3ab-04f7-41cd-b82f-d8e0138725f3",
+            "execution_id": "1d4f23fa-5a6f-4742-93df-534cc41e8051",
+            "execution_conversation_id": "fae09693-06b8-40c0-b49e-2ae6531b97c9",
+            "unit_id": "unit_2",
+            "plan_version": 2,
+            "status": "succeeded"
+          },
+          {
+            "task_id": "73246df9-1371-43f6-a436-e363a5c9ff3d",
+            "execution_id": "d4dc9d2b-99a4-478b-ad0f-2ff6f24db7f3",
+            "execution_conversation_id": "2606fe84-0c7b-400c-b4f6-634624d76f30",
+            "unit_id": "unit_3",
+            "plan_version": 2,
+            "status": "succeeded"
+          },
+          {
+            "task_id": "ec51c9eb-5a43-4b3d-86ec-1a2bf2c289b9",
+            "execution_id": "44deaa36-ece4-4d02-974e-63d2bb8894f5",
+            "execution_conversation_id": "b8a5d714-23ce-4d51-b2d8-cb0495673c1d",
+            "unit_id": "unit_4",
+            "plan_version": 2,
+            "status": "succeeded"
+          }
+        ]
+      },
+      "cursor": 8749,
+      "created_at": "2026-12-27T10:54:06.685463Z",
+      "updated_at": "2026-12-27T10:55:57.827008Z",
+      "finished_at": null
+    }
+  ]
+}

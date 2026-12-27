@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-12-27T11:20:33.979296+00:00",
+  "worktree": "/Users/wangchao/nexus-agent-fix36-20261227",
+  "db_url_database": "nexus_candidate_20261227",
+  "admin_user_id": "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b",
+  "restricted_user_id": "81e2bfb3-5bfd-42e0-901f-62c7bff305e0",
+  "admin_role": {
+    "code": "qa_readonly",
+    "permissions": [
+      "tool.files.read",
+      "tool.net.fetch",
+      "tool.mcp.use"
+    ]
+  },
+  "restricted_role": {
+    "code": "qa_minimal_read",
+    "permissions": [
+      "tool.files.read"
+    ]
+  },
+  "files": [
+    {
+      "path": "/Users/wangchao/nexus-agent-fix36-20261227/workspace/users/e2c10d93-d054-44bb-9a5c-7d3c156c0f5b/README_数据目录.md",
+      "sha256": "7e6bd63b906fd27667fb5880fca80d925eb489051a6379571891db2dc6ef0425",
+      "bytes": 947
+    },
+    {
+      "path": "/Users/wangchao/nexus-agent-fix36-20261227/workspace/users/e2c10d93-d054-44bb-9a5c-7d3c156c0f5b/华东华南经营数据_2026年11-12月.json",
+      "sha256": "9c9a91344ebfe16a5f14b3490932aaa5b6d0152f6c86dbadc8685f7d8bcb5aff",
+      "bytes": 10345
+    },
+    {
+      "path": "/Users/wangchao/nexus-agent-fix36-20261227/workspace/users/e2c10d93-d054-44bb-9a5c-7d3c156c0f5b/华东区订单明细_2026年12月.csv",
+      "sha256": "fc5c48de582ec81db1b28c7e9973b7ebf4c84e01e79da641f25148320b5c236c",
+      "bytes": 1712
+    },
+    {
+      "path": "/Users/wangchao/nexus-agent-fix36-20261227/workspace/users/81e2bfb3-5bfd-42e0-901f-62c7bff305e0/华东区销售汇总_2026年11-12月.csv",
+      "sha256": "9e6a4e181b2238ce7b9542a2ad4cc700859c5e34b7ca70c101f147e0a6293353",
+      "bytes": 202
+    }
+  ],
+  "standin_data": {
+    "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/fixtures/standin_data.json",
+    "sha256": "9b6c462cb155f8a2555f387c3bddd75c3cc3be3b34497d6ded939f4a18a26333"
+  },
+  "mcp": {
+    "name": "weknora-remote",
+    "url": "http://127.0.0.1:18101/mcp",
+    "read_only_tools": [
+      "get_server_list",
+      "get_server_detail",
+      "get_server_latest_metrics",
+      "get_server_metrics_history",
+      "get_server_health",
+      "get_server_alerts",
+      "get_all_alerts",
+      "get_monitor_overview",
+      "get_top_resource_usage",
+      "get_collection_status",
+      "get_metric_dictionary"
+    ]
+  },
+  "knowledge": {
+    "base_url": "http://127.0.0.1:18100",
+    "kb_external_id": "qa-policy-kb",
+    "granted_user_ids": [
+      "e2c10d93-d054-44bb-9a5c-7d3c156c0f5b"
+    ],
+    "not_granted_user_ids": [
+      "81e2bfb3-5bfd-42e0-901f-62c7bff305e0"
+    ]
+  }
+}

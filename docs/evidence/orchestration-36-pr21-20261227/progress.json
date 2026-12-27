@@ -1,0 +1,770 @@
+{
+  "task_book": "Codex-to-Kimi-NEXUS-Conversation-36场景缺陷闭环任务-v1.0-20261227T174133+0800-743498e.md",
+  "candidate": {
+    "head": "45b9835b88fe5d399cc31b4c47ca0a944136ab1b",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/21",
+    "backend_build": "f2648fa66422",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://127.0.0.1:18092",
+    "db": "nexus_candidate_20261227",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 743498e App 的隔离副本，独立 bundle id local.nexus.agent.qa，紫色背景图标）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "743498e",
+    "app_bundle_id": "local.nexus.agent.qa",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 55119
+  },
+  "records": {
+    "CS-SIMPLE-04#r1": {
+      "scenario_id": "CS-SIMPLE-04",
+      "title": "单工具查询",
+      "category": "简单会话对照",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "918edcd0-6b57-4fb9-92ba-b737fccfdc8c",
+      "started_at": "2026-12-27T11:21:30.806784+00:00",
+      "finished_at": "2026-12-27T11:21:42.589077+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-04-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1141,
+          "elapsed_s": 8.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-CHAIN-02#r1": {
+      "scenario_id": "CO-CHAIN-02",
+      "title": "多指标计算链与核对",
+      "category": "长链条依赖任务",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "66eb5a6a-7b9b-4486-8841-caa73dbab5c0",
+      "started_at": "2026-12-27T10:52:29.509291+00:00",
+      "finished_at": "2026-12-27T10:53:42.093169+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10213",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CO-CHAIN-02-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 2096,
+          "elapsed_s": 12.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "PARTIAL",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 4235,
+          "elapsed_s": 29.0,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1782,
+          "elapsed_s": 18.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1591,
+          "elapsed_s": 8.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-SHIFT-04#r1": {
+      "scenario_id": "CO-SHIFT-04",
+      "title": "长对话假设变更与数值复用",
+      "category": "多轮上下文与目标变更",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "fae62472-fe00-4ce0-8262-e2cf7bf8c246",
+      "started_at": "2026-12-27T11:22:40.171226+00:00",
+      "finished_at": "2026-12-27T11:25:26.874164+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CO-SHIFT-04-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 221,
+          "elapsed_s": 4.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 269,
+          "elapsed_s": 2.7,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "PARTIAL",
+          "mode": "DEEP",
+          "run_id": "2a35e496-1a7a-4c39-b6fc-4a4a3e385d95",
+          "assistant_len": 3429,
+          "elapsed_s": 130.5,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1229,
+          "elapsed_s": 12.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "failed",
+          "result_status": "FAILED",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 28,
+          "elapsed_s": 12.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-DELIV-02#r1": {
+      "scenario_id": "CO-DELIV-02",
+      "title": "定时巡检任务与结果追踪",
+      "category": "综合结果交付与持续任务",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "3ff18310-91fe-4eca-9087-8f93c18521c3",
+      "started_at": "2026-12-27T11:25:26.875875+00:00",
+      "finished_at": "2026-12-27T11:27:20.482860+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CO-DELIV-02-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 663,
+          "elapsed_s": 14.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "PARTIAL",
+          "mode": "DEEP",
+          "run_id": "b6b33356-acb3-4bad-a3b8-5d570dc36c77",
+          "assistant_len": 2858,
+          "elapsed_s": 79.6,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 219,
+          "elapsed_s": 2.7,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1131,
+          "elapsed_s": 8.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 697,
+          "elapsed_s": 4.7,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-DELIV-01#r1": {
+      "scenario_id": "CO-DELIV-01",
+      "title": "跨源经营报告交付",
+      "category": "综合结果交付与持续任务",
+      "repeat": 1,
+      "status": "ERROR",
+      "error": "turn_1_timeout",
+      "conversation_id": "fb5cc656-13aa-4dcf-9f68-7192187f7ddf",
+      "started_at": "2026-12-27T10:53:59.150076+00:00",
+      "finished_at": "2026-12-27T10:58:10.249296+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10213",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CO-DELIV-01-r1-turn1-incomplete.png",
+          "error": ""
+        },
+        {
+          "ok": true,
+          "window_id": "10213",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CO-DELIV-01-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "queued",
+          "result_status": null,
+          "mode": "DEEP",
+          "run_id": "68ae0249-d2f0-4cc9-b74e-4c636c47c36a",
+          "assistant_len": 0,
+          "elapsed_s": 243.9,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-RECOVER-01#r1": {
+      "scenario_id": "CO-RECOVER-01",
+      "title": "MCP 超时下的降级与说明",
+      "category": "异常恢复与动态重规划",
+      "repeat": 1,
+      "status": "ERROR",
+      "error": "send_failed_turn_1: set 0 len 0 | not found",
+      "conversation_id": null,
+      "started_at": "2026-12-27T10:58:10.250435+00:00",
+      "finished_at": "2026-12-27T10:58:17.513178+00:00",
+      "screenshots": [],
+      "turns": []
+    },
+    "CS-SIMPLE-01#r1": {
+      "scenario_id": "CS-SIMPLE-01",
+      "title": "普通知识问答",
+      "category": "简单会话对照",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "772891f3-c6ac-4f73-b0db-e3cb876a09cd",
+      "started_at": "2026-12-27T11:20:46.570407+00:00",
+      "finished_at": "2026-12-27T11:20:54.338996+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-01-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 534,
+          "elapsed_s": 4.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CS-SIMPLE-01#r2": {
+      "scenario_id": "CS-SIMPLE-01",
+      "title": "普通知识问答",
+      "category": "简单会话对照",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "6fdcfc79-8bc0-43f2-bb58-da65385e6153",
+      "started_at": "2026-12-27T11:20:54.339826+00:00",
+      "finished_at": "2026-12-27T11:21:02.056651+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-01-r2-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 393,
+          "elapsed_s": 4.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CS-SIMPLE-02#r1": {
+      "scenario_id": "CS-SIMPLE-02",
+      "title": "简单计算",
+      "category": "简单会话对照",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "f9ee744d-2855-4ed6-ad5a-6d8a23f0bdc5",
+      "started_at": "2026-12-27T11:21:02.057363+00:00",
+      "finished_at": "2026-12-27T11:21:07.721557+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-02-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 23,
+          "elapsed_s": 2.7,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CS-SIMPLE-02#r2": {
+      "scenario_id": "CS-SIMPLE-02",
+      "title": "简单计算",
+      "category": "简单会话对照",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "b430ac1f-b114-450f-9dff-235d3d1236d1",
+      "started_at": "2026-12-27T11:21:07.722180+00:00",
+      "finished_at": "2026-12-27T11:21:13.372378+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-02-r2-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 30,
+          "elapsed_s": 2.7,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CS-SIMPLE-03#r1": {
+      "scenario_id": "CS-SIMPLE-03",
+      "title": "天气实时查询",
+      "category": "简单会话对照",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "3c39b76a-a180-48ef-8c6e-06235392adc8",
+      "started_at": "2026-12-27T11:21:13.373090+00:00",
+      "finished_at": "2026-12-27T11:21:23.105438+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-03-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 308,
+          "elapsed_s": 6.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CS-SIMPLE-03#r2": {
+      "scenario_id": "CS-SIMPLE-03",
+      "title": "天气实时查询",
+      "category": "简单会话对照",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "84fcf628-7231-4eec-909e-3aca00d5c684",
+      "started_at": "2026-12-27T11:21:23.106604+00:00",
+      "finished_at": "2026-12-27T11:21:30.806042+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-03-r2-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 228,
+          "elapsed_s": 4.7,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CS-SIMPLE-04#r2": {
+      "scenario_id": "CS-SIMPLE-04",
+      "title": "单工具查询",
+      "category": "简单会话对照",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "1f6cfb1d-8434-435b-bf63-a96fe1237050",
+      "started_at": "2026-12-27T11:21:42.589768+00:00",
+      "finished_at": "2026-12-27T11:21:52.373824+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-04-r2-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1016,
+          "elapsed_s": 6.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CS-SIMPLE-05#r1": {
+      "scenario_id": "CS-SIMPLE-05",
+      "title": "简单多轮追问",
+      "category": "简单会话对照",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "54d5c25d-721a-4495-bfb5-4e45dd350ca0",
+      "started_at": "2026-12-27T11:21:52.374549+00:00",
+      "finished_at": "2026-12-27T11:22:06.740782+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-05-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 559,
+          "elapsed_s": 4.7,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 749,
+          "elapsed_s": 6.7,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CS-SIMPLE-05#r2": {
+      "scenario_id": "CS-SIMPLE-05",
+      "title": "简单多轮追问",
+      "category": "简单会话对照",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "fef79ebc-4f8c-4455-8ecf-dcee612cb893",
+      "started_at": "2026-12-27T11:22:06.742198+00:00",
+      "finished_at": "2026-12-27T11:22:19.256717+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-05-r2-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 430,
+          "elapsed_s": 4.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 503,
+          "elapsed_s": 4.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CS-SIMPLE-06#r1": {
+      "scenario_id": "CS-SIMPLE-06",
+      "title": "无需执行任务的简单分析",
+      "category": "简单会话对照",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "48437df3-eb5c-4e14-b58f-6ef958511f46",
+      "started_at": "2026-12-27T11:22:19.258219+00:00",
+      "finished_at": "2026-12-27T11:22:29.024161+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-06-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 274,
+          "elapsed_s": 6.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CS-SIMPLE-06#r2": {
+      "scenario_id": "CS-SIMPLE-06",
+      "title": "无需执行任务的简单分析",
+      "category": "简单会话对照",
+      "repeat": 2,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "6ed970bf-95c0-4061-b700-758b47c90248",
+      "started_at": "2026-12-27T11:22:29.025458+00:00",
+      "finished_at": "2026-12-27T11:22:36.706543+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-06-r2-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 299,
+          "elapsed_s": 4.7,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    },
+    "CO-CROSS-04#r1": {
+      "scenario_id": "CO-CROSS-04",
+      "title": "天气与出行安排的实时决策",
+      "category": "跨模块任务编排",
+      "repeat": 1,
+      "status": "COMPLETED",
+      "error": null,
+      "conversation_id": "75ab9d7f-a8bd-48b4-a861-0c7a89c41c61",
+      "started_at": "2026-12-27T11:27:20.484743+00:00",
+      "finished_at": "2026-12-27T11:28:03.341526+00:00",
+      "screenshots": [
+        {
+          "ok": true,
+          "window_id": "10273",
+          "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CO-CROSS-04-r1-final.png",
+          "error": ""
+        }
+      ],
+      "turns": [
+        {
+          "index": 1,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 836,
+          "elapsed_s": 8.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 2,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1254,
+          "elapsed_s": 8.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 3,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1137,
+          "elapsed_s": 4.7,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 4,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1331,
+          "elapsed_s": 6.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        },
+        {
+          "index": 5,
+          "status": "completed",
+          "result_status": "SUCCESS",
+          "mode": null,
+          "run_id": null,
+          "assistant_len": 1355,
+          "elapsed_s": 10.8,
+          "clarification_answers": 0,
+          "skipped_clarification": false
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-12-27T11:28:03.341850+00:00"
+}

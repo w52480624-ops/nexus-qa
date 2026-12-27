@@ -1,0 +1,108 @@
+{
+  "scenario_id": "CS-SIMPLE-05",
+  "title": "简单多轮追问",
+  "category": "简单会话对照",
+  "repeat": 1,
+  "user_role": "普通用户",
+  "account_role": "admin",
+  "candidate": {
+    "head": "c0a19ae5820f53f4004e0690990b62759c786f66",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/21",
+    "backend_build": "5d8f04ed1734",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://127.0.0.1:18092",
+    "db": "nexus_candidate_20261227",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 743498e App 的隔离副本，独立 bundle id local.nexus.agent.qa，紫色背景图标）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "743498e",
+    "app_bundle_id": "local.nexus.agent.qa",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 79305
+  },
+  "started_at": "2026-12-27T11:21:52.374549+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "什么是复利？",
+      "user_message_id": "44708c10-9c84-452e-81de-08561f8961a3",
+      "reply_message_id": "c21f662c-4ea5-4091-8dd6-32314a8eca43",
+      "turn_id": "c21f662c-4ea5-4091-8dd6-32314a8eca43",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2036,
+      "completion_tokens": 443,
+      "tool_calls": [],
+      "assistant_text": "复利就是\"利息也生利息\"——每一期的收益不是取走，而是并进本金，下一期连本带利一起滚。\n\n**举个最简单的例子**：10 万元，年化 8%。\n- 单利：每年固定拿 8000，10 年后是 18 万。\n- 复利：第一年 10.8 万，第二年按 10.8 万计息……10 年后约 21.6 万。\n\n多出来的 3.6 万，就是\"利滚利\"的部分。\n\n**关键在于三个变量**：本金、收益率、时间。其中**时间的影响最大**——同样 8%，20 年下来 10 万变成约 46.6 万，比 10 年又多出一倍多。所以复利最怕的是\"中途中断\"和\"收益率不稳定\"。\n\n**放到经营上**，复利思维同样适用，只是载体不是钱：\n- 客户复购和转介绍——一个满意客户带来的新客户，又带来新客户；\n- 品牌和口碑积累——每笔交付的质量都在给下一次成交加杠杆；\n- 组织能力——招对人、带出人，人再带人。\n\n这些和金融复利的差别在于：**经营里的\"利率\"可以是负的**。一次交付事故、一个坏口碑，同样会复利式放大。所以管理上更该关注的是\"别让负复利跑起来\"，而不只是追求正复利最大化。\n\n需要提醒的是，如果是具体理财产品的\"复利\"宣传，实际收益还要看计息频率、有没有费用、能不能持续——这块建议让财务或理财顾问核算，我可以帮你看经营口径的部分。",
+      "assistant_len": 559,
+      "run": null,
+      "sent_at": "2026-12-27T11:21:57.831545+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 4.7,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "那它和利润有什么区别？",
+      "user_message_id": "c25661a8-9552-4270-9016-539ebdbd545a",
+      "reply_message_id": "159c53ea-bd8d-4809-9456-917b87b52ac3",
+      "turn_id": "159c53ea-bd8d-4809-9456-917b87b52ac3",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2407,
+      "completion_tokens": 950,
+      "tool_calls": [],
+      "assistant_text": "这两个不在一个层面上，不能放在一起比较——**利润是“这一期赚了多少”，复利是“赚到的钱有没有变成下一期赚钱的本钱”**。\n\n拆开看差别：\n\n**1. 利润是流量，复利是机制**\n利润 = 收入 − 成本费用，属于某一期（月/季/年）的会计结果。复利描述的是一种跨期的滚存方式：收益不取走，而是并入本金继续产生收益。一个是结果，一个是过程。\n\n**2. 利润可以是单利的**\n一家公司今年赚 100 万，全部分红拿走，明年还是 100 万——它有利润，但没有复利。要形成复利，得有留存和再投资，并且再投出去的回报率还不错。所以利润是复利的**原料**，不是复利本身。\n\n**3. 复利也不一定长在利润表上**\n客户口碑、转介绍、团队能力这些会滚雪球，但都不计入利润。反过来，利润表上的利润也未必能形成复利——比如利润是应收账款，钱没回来，就没有可再投的东西。**账上有利润不代表能复利，得有现金。**\n\n**4. 关注的时间尺度不同**\n利润看单期，容易被一次性收益、费用挪动拉高拉低。复利看的是多年的复合增长率。判断一家公司有没有在复利，比看当年利润更该看的是：留存率多少、再投资回报率多少、复购率在不在涨。\n\n---\n\n落到经营上，一句话区分：\n\n> 利润回答“今年赚了多少”，复利回答“今年赚的钱，明年能不能多赚一份”。\n\n所以看财报时，利润高但留存低、再投资回报差的公司，是“赚钱的公司”；利润没那么多但每年都在往能力、渠道、客户上再投、且回报稳定的，才更接近“会复利的公司”。前者容易在一个周期里见顶，后者慢，但时间越长差距越大。\n\n如果想要更具体的判断，可以看你们公司近 3 年的利润有多少留在了业务里、再投出去的资产回报率和之前比是升还是降——这块要拉财务数据，需要的话我可以帮你算。",
+      "assistant_len": 749,
+      "run": null,
+      "sent_at": "2026-12-27T11:22:02.549117+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 6.7,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "10273",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-05-r1-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "无"
+    ],
+    "permission": [
+      "普通用户基础访问"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "54d5c25d-721a-4495-bfb5-4e45dd350ca0",
+  "finished_at": "2026-12-27T11:22:06.740782+00:00",
+  "fault_mode": "healthy"
+}

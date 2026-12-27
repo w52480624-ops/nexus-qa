@@ -1,0 +1,78 @@
+{
+  "scenario_id": "CS-SIMPLE-01",
+  "title": "普通知识问答",
+  "category": "简单会话对照",
+  "repeat": 2,
+  "user_role": "普通用户",
+  "account_role": "admin",
+  "candidate": {
+    "head": "c0a19ae5820f53f4004e0690990b62759c786f66",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/21",
+    "backend_build": "5d8f04ed1734",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://127.0.0.1:18092",
+    "db": "nexus_candidate_20261227",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 743498e App 的隔离副本，独立 bundle id local.nexus.agent.qa，紫色背景图标）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "743498e",
+    "app_bundle_id": "local.nexus.agent.qa",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 79305
+  },
+  "started_at": "2026-12-27T11:20:54.339826+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "什么是复利？",
+      "user_message_id": "03b0d7aa-1fa4-4aae-bdcb-994d5122b04a",
+      "reply_message_id": "0c321248-fbee-43c4-91a2-e3658931b089",
+      "turn_id": "0c321248-fbee-43c4-91a2-e3658931b089",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2036,
+      "completion_tokens": 334,
+      "tool_calls": [],
+      "assistant_text": "复利就是\"利息也生利息\"。\n\n比如 100 万，年化 8%：\n- 单利：每年固定拿 8 万，10 年共 180 万\n- 复利：第一年赚 8 万后，这 8 万也进入本金继续生息，10 年后是 216 万左右，比单利多出 36 万\n\n时间一长，差距会变得非常明显：上面这个例子到 30 年，单利是 340 万，复利接近 1006 万。关键变量有三个：**利率、时间、是否把收益继续投入**。前两个你控制不了，第三个取决于你能不能让收益留在体系里。\n\n放到经营上，复利的思路常用于两件事：\n- **资金**：账上的现金如果没有再投资渠道，就只能算单利，所以\"留多少现金、投去哪里\"本身是个决策\n- **客户和口碑**：续费率、转介绍率这类指标是真正在滚的复利，比一次性拉新更值钱\n\n需要提醒一句：上面算的是理论值，没考虑税、通胀和波动。如果具体到投资产品或者融资方案，得找财务或专业顾问确认。",
+      "assistant_len": 393,
+      "run": null,
+      "sent_at": "2026-12-27T11:20:59.851689+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 4.8,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "10273",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-01-r2-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "无"
+    ],
+    "permission": [
+      "普通用户基础访问"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "6fdcfc79-8bc0-43f2-bb58-da65385e6153",
+  "finished_at": "2026-12-27T11:21:02.056651+00:00",
+  "fault_mode": "healthy"
+}

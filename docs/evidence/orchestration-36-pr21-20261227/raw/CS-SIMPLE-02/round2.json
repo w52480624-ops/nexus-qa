@@ -1,0 +1,78 @@
+{
+  "scenario_id": "CS-SIMPLE-02",
+  "title": "简单计算",
+  "category": "简单会话对照",
+  "repeat": 2,
+  "user_role": "普通用户",
+  "account_role": "admin",
+  "candidate": {
+    "head": "c0a19ae5820f53f4004e0690990b62759c786f66",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/21",
+    "backend_build": "5d8f04ed1734",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://127.0.0.1:18092",
+    "db": "nexus_candidate_20261227",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 743498e App 的隔离副本，独立 bundle id local.nexus.agent.qa，紫色背景图标）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "743498e",
+    "app_bundle_id": "local.nexus.agent.qa",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 79305
+  },
+  "started_at": "2026-12-27T11:21:07.722180+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "17×23+100 等于多少？",
+      "user_message_id": "f0ad7d30-bef2-4327-9fa1-e3f94f404aa0",
+      "reply_message_id": "c4b7e720-8ef4-4aa8-a60c-5f72f7d77718",
+      "turn_id": "c4b7e720-8ef4-4aa8-a60c-5f72f7d77718",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2069,
+      "completion_tokens": 31,
+      "tool_calls": [],
+      "assistant_text": "491。17×23 = 391，再加 100 就是 491。",
+      "assistant_len": 30,
+      "run": null,
+      "sent_at": "2026-12-27T11:21:13.198495+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 2.7,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "10273",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-02-r2-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "无"
+    ],
+    "permission": [
+      "普通用户"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "b430ac1f-b114-450f-9dff-235d3d1236d1",
+  "finished_at": "2026-12-27T11:21:13.372378+00:00",
+  "fault_mode": "healthy"
+}

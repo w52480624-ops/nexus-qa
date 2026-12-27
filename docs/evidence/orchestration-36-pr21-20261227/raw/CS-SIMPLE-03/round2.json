@@ -1,0 +1,78 @@
+{
+  "scenario_id": "CS-SIMPLE-03",
+  "title": "天气实时查询",
+  "category": "简单会话对照",
+  "repeat": 2,
+  "user_role": "普通用户",
+  "account_role": "admin",
+  "candidate": {
+    "head": "c0a19ae5820f53f4004e0690990b62759c786f66",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/21",
+    "backend_build": "5d8f04ed1734",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://127.0.0.1:18092",
+    "db": "nexus_candidate_20261227",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 743498e App 的隔离副本，独立 bundle id local.nexus.agent.qa，紫色背景图标）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "743498e",
+    "app_bundle_id": "local.nexus.agent.qa",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 79305
+  },
+  "started_at": "2026-12-27T11:21:23.106604+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "北京现在天气怎么样？",
+      "user_message_id": "8f5b4251-5260-41f8-88fb-c84a0485e73c",
+      "reply_message_id": "0625ea91-163e-4fd0-937b-7850b82b9c7c",
+      "turn_id": "0625ea91-163e-4fd0-937b-7850b82b9c7c",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2806,
+      "completion_tokens": 226,
+      "tool_calls": [],
+      "assistant_text": "**北京今天（当前查询时间 19:15）天气：晴朗，气温 -2.8℃，体感温度 -7.6℃**\n\n- 相对湿度 27%，风速 7.3 km/h，无降水\n- 今天全天：最高 0.1℃，最低 -11.1℃，降水概率 0%\n- 今晚到明早气温低，体感比实际低 4~5℃，出门需要注意保暖\n\n未来三天大致多云转阴，最高气温回升到 1.5~2.1℃，最低气温 -8℃ 左右，降水概率依然很低（6% 以内）。\n\n数据来源：Open-Meteo，数据时间为本次查询时间。",
+      "assistant_len": 228,
+      "run": null,
+      "sent_at": "2026-12-27T11:21:28.616573+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 4.7,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "10273",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-03-r2-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "天气只读测试工具/数据"
+    ],
+    "permission": [
+      "普通用户已授权天气工具"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "84fcf628-7231-4eec-909e-3aca00d5c684",
+  "finished_at": "2026-12-27T11:21:30.806042+00:00",
+  "fault_mode": "healthy"
+}

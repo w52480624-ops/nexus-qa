@@ -1,0 +1,108 @@
+{
+  "scenario_id": "CS-SIMPLE-05",
+  "title": "简单多轮追问",
+  "category": "简单会话对照",
+  "repeat": 2,
+  "user_role": "普通用户",
+  "account_role": "admin",
+  "candidate": {
+    "head": "c0a19ae5820f53f4004e0690990b62759c786f66",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/21",
+    "backend_build": "5d8f04ed1734",
+    "frontend_entry": "assets/index-C8jcn_H6.js",
+    "base_url": "http://127.0.0.1:18092",
+    "db": "nexus_candidate_20261227",
+    "app": "/Applications/NEXUS Agent QA.app（已安装 743498e App 的隔离副本，独立 bundle id local.nexus.agent.qa，紫色背景图标）",
+    "app_source": "/Applications/NEXUS Agent.app",
+    "app_cfbundleversion": "743498e",
+    "app_bundle_id": "local.nexus.agent.qa",
+    "app_dock_icon": "light_purple_background",
+    "app_pid": 79305
+  },
+  "started_at": "2026-12-27T11:22:06.742198+00:00",
+  "status": "COMPLETED",
+  "turns": [
+    {
+      "index": 1,
+      "prompt": "什么是复利？",
+      "user_message_id": "90bf9d32-e8b8-4941-bf1e-3fad6bfea264",
+      "reply_message_id": "2b78ae0e-28f7-4f0c-be36-f6ed4a35e957",
+      "turn_id": "2b78ae0e-28f7-4f0c-be36-f6ed4a35e957",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2036,
+      "completion_tokens": 352,
+      "tool_calls": [],
+      "assistant_text": "复利就是\"利息也生利息\"。\n\n举个例子：100 万本金，年化 8%。\n- 单利：每年固定拿 8 万，10 年共 80 万。\n- 复利：第一年赚 8 万，第二年按 108 万计息……10 年后本金变成约 216 万，比单利多出 36 万。\n\n差距来自两点：**时间够长**、**收益不断滚回去**。年化 8% 的话，大约 9 年本金翻倍（72 法则：72 ÷ 年化收益率 ≈ 翻倍年数）。\n\n放到经营上，复利思维真正有用的地方不是理财，而是那些\"今年投入、明年继续受益\"的事：\n\n- 客户复购和口碑，会带来源源不断的新客\n- 沉淀下来的数据和流程，让每多做一单的成本更低\n- 品牌和渠道关系，长期积累\n\n反过来也一样成立：**复利对负债和坏账同样有效**。拖着的应收账款、滚着的利息费用，时间越长侵蚀越快。\n\n一点提醒：复利公式里的收益率是\"每年都兑现\"的假设。现实中收益有波动、有亏损年份，亏 20% 之后要涨 25% 才回本——所以实际效果往往不如公式漂亮。",
+      "assistant_len": 430,
+      "run": null,
+      "sent_at": "2026-12-27T11:22:12.261828+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 4.8,
+      "terminal": true
+    },
+    {
+      "index": 2,
+      "prompt": "那它和利润有什么区别？",
+      "user_message_id": "3a853e20-707d-4302-9441-e1c857a1ad00",
+      "reply_message_id": "71dd82bc-7bb9-4ef4-a702-29a551b713ea",
+      "turn_id": "71dd82bc-7bb9-4ef4-a702-29a551b713ea",
+      "intelligence_run_id": null,
+      "client_request_id": null,
+      "status": "completed",
+      "result_status": "SUCCESS",
+      "writeback_status": "DELIVERED",
+      "mode": null,
+      "error": null,
+      "approval": null,
+      "clarification": [],
+      "task_refs": [],
+      "assistant_model": "deepseek-flash",
+      "prompt_tokens": 2329,
+      "completion_tokens": 598,
+      "tool_calls": [],
+      "assistant_text": "两者不在同一维度上，所以很难直接比较。\n\n**利润**是会计概念：某个期间赚了多少，等于收入减去成本和费用。它会随期间口径变化，分毛利、营业利润、净利润；只要换个折旧年限，数就能变。它衡量的是“这一期做得好不好”。\n\n**复利**是时间机制：本金产生的收益继续投入，下一轮按更大的本金计算收益。它衡量的是“赚到的钱有没有继续产生收益”。\n\n关系在于：**利润不会自动变成复利**。中间隔一个环节——再投资。利润拿到手以后：\n\n- 投回去继续赚钱 → 有复利\n- 分红、老板拿走 → 没有复利\n- 变成收不回来的应收账款 → 不但没复利，还在亏\n- 投到回报低于资本成本的项目 → 是负复利\n\n所以经营中真正该看的是“可持续增长率”，大致等于 ROE × 利润留存率。这个把利润质量和复利联系起来了：公司 ROE 15%，但每年利润全分掉，复利增长就是 0；利润看着漂亮，但没有滚起来。\n\n两句提醒：\n\n1. **利润可以被会计手法调节，复利骗不了人**。复利要求现金真的回来了，账面上的利润不算。\n2. 说“我们的利润在复利增长”时，通常说的是利润增长率，不是复利。这两个词经常被混着用，说清楚区别比较好。",
+      "assistant_len": 503,
+      "run": null,
+      "sent_at": "2026-12-27T11:22:17.035727+00:00",
+      "clarification_answers": [],
+      "clarification_questions": [],
+      "skipped_clarification": false,
+      "elapsed_s": 4.8,
+      "terminal": true
+    }
+  ],
+  "screenshots": [
+    {
+      "ok": true,
+      "window_id": "10273",
+      "path": "/Users/wangchao/nexus-qa/docs/evidence/orchestration-36-pr21-20261227/shots/CS-SIMPLE-05-r2-final.png",
+      "error": ""
+    }
+  ],
+  "hard_failures": [],
+  "clarification_events": [],
+  "dependencies": {
+    "data": [
+      "无"
+    ],
+    "permission": [
+      "普通用户基础访问"
+    ],
+    "fault_injection": "无"
+  },
+  "conversation_id": "fef79ebc-4f8c-4455-8ecf-dcee612cb893",
+  "finished_at": "2026-12-27T11:22:19.256717+00:00",
+  "fault_mode": "healthy"
+}
