@@ -1,0 +1,7 @@
+{
+  "database": "nexus_test",
+  "automations_table_total": 0,
+  "test_created_automations_remaining": 0,
+  "cleanup_method": "tests/test_conversation_pr21_v14_targeted.py 的 _cleanup_automations() 在 finally 删除本测试创建的 AutomationVersion 与 Automation；所有确认/矛盾/歧义分支均在 nexus_test 隔离库执行。",
+  "trigger_automation": "本轮未触发任何真实自动化调度。"
+}

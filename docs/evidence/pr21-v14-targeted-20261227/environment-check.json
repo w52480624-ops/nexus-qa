@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-27T21:27:24+08:00",
+  "formal_web": {
+    "url": "http://127.0.0.1:8000/api/v1/health",
+    "build": "1ce26f45f833",
+    "unchanged": true
+  },
+  "formal_app": {
+    "path": "/Applications/NEXUS Agent.app",
+    "pid": 31304,
+    "bundle_version": "743498e",
+    "running": true,
+    "unchanged": true
+  },
+  "fix_worktree": {
+    "path": "/Users/wangchao/nexus-agent-fix36-20261227",
+    "branch": "fix/conversation-36-defects-20261227",
+    "base_head": "f8900580053476e4c34effde38cd46383c4c2889",
+    "pr": "https://github.com/w52480624-ops/nexus-agent/pull/21",
+    "final_head": "b652222f751bf1ac73fc322b045bb0e77f278854",
+    "final_head_short": "b652222"
+  },
+  "scope": "仅三处定向验收收口与相邻必要用例；未执行 36 场景、全仓测试、六模块、Linux 实机或正式环境操作。"
+}
