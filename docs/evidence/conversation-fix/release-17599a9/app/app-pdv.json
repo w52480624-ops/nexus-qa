@@ -1,0 +1,96 @@
+{
+  "app_path": "/Applications/NEXUS Agent.app",
+  "app_pid": 29747,
+  "app_version": "17599a9",
+  "health": {
+    "status": "ok",
+    "service": "nexus-agent-api",
+    "version": "0.1.0",
+    "environment": "development",
+    "timestamp": "2026-12-27T13:44:51.273195Z",
+    "build": "9e79067bc4e1"
+  },
+  "email": "qa-release-20261227@nexus.local",
+  "login_page_screenshot": "app-login-page.png",
+  "logged_in_screenshot": "app-logged-in.png",
+  "normal_chat": {
+    "prompt": "请只回复：PDV-APP-普通对话-17599a9。",
+    "new_chat_clicked": true,
+    "sent": true,
+    "conversation_id": "bfd66102-0ca2-4c61-9e84-5a5cabb4200b",
+    "turn_id": "7d75a56e-7b65-4ef5-9c0f-7cefa69a5bab",
+    "state": "completed",
+    "result_status": "SUCCESS",
+    "error_code": null,
+    "result_subset": {
+      "route": "DIRECT",
+      "tool_activity_count": 0,
+      "error": null
+    },
+    "reply": "PDV-APP-普通对话-17599a9",
+    "reply_in_ax": true,
+    "screenshot": "app-normal-chat.png"
+  },
+  "refresh_recovery": {
+    "reload_command_rc": 0,
+    "prompt_still_visible": true,
+    "screenshot": "app-refresh-recovery.png"
+  },
+  "calc": {
+    "prompt": "请计算 27*15，只回复数字结果。",
+    "new_chat_clicked": true,
+    "sent": true,
+    "conversation_id": "4e8116cd-966b-44ed-b233-e96ef5835984",
+    "turn_id": "2b5a39ae-216b-48e4-9e79-72063b7527d1",
+    "state": "completed",
+    "result_status": "SUCCESS",
+    "error_code": null,
+    "result_subset": {
+      "route": "LIGHT",
+      "tool_activity_count": 1,
+      "error": null
+    },
+    "reply": "405",
+    "reply_in_ax": true,
+    "screenshot": "app-calc-27x15.png"
+  },
+  "readonly_failure": {
+    "prompt": "请读取工作区中不存在的文件 pdv-missing-17599a9.txt，并说明内容。",
+    "new_chat_clicked": true,
+    "sent": true,
+    "conversation_id": "27ff9644-5515-4f83-8189-3bb03a1bd137",
+    "turn_id": "6b54cb83-5561-48fc-825b-85e8b09dcad0",
+    "state": "failed",
+    "result_status": "FAILED",
+    "error_code": "tool_error",
+    "result_subset": {
+      "route": "LIGHT",
+      "tool_activity_count": 2,
+      "tool_recovery": true,
+      "error": {
+        "code": "tool_error",
+        "stage": "tool",
+        "message": "读不到这个文件。上一次调用工具时返回的就是\"目标文件或路径不存在\"——我没有拿到 `pdv-missing-17599a9.txt` 的任何内容，也不会去引用别的文件来凑。\n\n可以这样排查：\n\n1. **核对文件名**：有没有拼写、大小写或多余前缀？文件名里带的一段字符像是自动生成的 ID，容易复制错。\n2. **确认文件已上传**：如果是刚准备的文件，可能还没进工作区。传完再告诉我。\n3. **确认位置**：它可能在某个子目录里，不在工作区根目录。你说个大概目录，我去列一下。\n4. **给我替代来源**：如果原文件拿不到，告诉我这份内容别的存放位置（制度库、别的文件名），我换个地方查。\n\n你确认完其中一项，我再重试。",
+        "retryable": false
+      }
+    },
+    "reply": "读不到这个文件。上一次调用工具时返回的就是\"目标文件或路径不存在\"——我没有拿到 `pdv-missing-17599a9.txt` 的任何内容，也不会去引用别的文件来凑。\n\n可以这样排查：\n\n1. **核对文件名**：有没有拼写、大小写或多余前缀？文件名里带的一段字符像是自动生成的 ID，容易复制错。\n2. **确认文件已上传**：如果是刚准备的文件，可能还没进工作区。传完再告诉我。\n3. **确认位置**：它可能在某个子目录里，不在工作区根目录。你说个大概目录，我去列一下。\n4. **给我替代来源**：如果原文件拿不到，告诉我这份内容别的存放位置（制度库、别的文件名），我换个地方查。\n\n你确认完其中一项，我再重试。",
+    "reply_in_ax": true,
+    "screenshot": "app-readonly-failure.png"
+  },
+  "readonly_leak_checks": {
+    "absolute_machine_path": false,
+    "tool_name_present": false,
+    "traceback": false,
+    "sql_raw": false
+  },
+  "checks": {
+    "normal_completed": true,
+    "normal_reply_expected": true,
+    "refresh_recovered": true,
+    "calc_405": true,
+    "readonly_not_success": true,
+    "readonly_no_raw_leak": true
+  },
+  "all_passed": true
+}

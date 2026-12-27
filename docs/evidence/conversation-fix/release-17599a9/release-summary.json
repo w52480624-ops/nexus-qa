@@ -1,0 +1,124 @@
+{
+  "task": "Codex-to-Kimi-NEXUS-Conversation-PR21正式版合并打包升级任务-v1.0-20261227T213556+0800-b652222.md",
+  "pr": "https://github.com/w52480624-ops/nexus-agent/pull/21",
+  "pr_head": "b652222f751bf1ac73fc322b045bb0e77f278854",
+  "merge_commit": "17599a92da169ef2fdbbebbbefe4284c5cd6156c",
+  "merge_commit_short": "17599a9",
+  "base_develop": "743498e0278af26a968702076ac27b2c39cf9634",
+  "remote_develop": "17599a92da169ef2fdbbebbbefe4284c5cd6156c",
+  "rollback_tag": "rollback-before-b652222 @ 743498e0278af26a968702076ac27b2c39cf9634",
+  "rollback_snapshot": "/Users/wangchao/nexus-agent/dist/rollback-before-b652222",
+  "rollback_backup": {
+    "git_bundle": "/Users/wangchao/nexus-backups/git/nexus-agent_20261227_213717.bundle",
+    "db_dev": "/Users/wangchao/nexus-backups/db/nexus_dev_20261227_213716.dump",
+    "db_test": "/Users/wangchao/nexus-backups/db/nexus_test_20261227_213716.dump",
+    "config": "/Users/wangchao/nexus-backups/config/env_20261227_213716.redacted",
+    "formal_webkit": "/Users/wangchao/nexus-backups/formal-webkit-before-17599a9-20261227T2145"
+  },
+  "staging": {
+    "worktree": "/Users/wangchao/nexus-agent-release-staging-17599a9",
+    "db": "nexus_release_17599a9",
+    "port": 18092,
+    "backend_build": "1fc5f7d52c11",
+    "frontend_asset": "assets/index-C8jcn_H6.js",
+    "isolated_app": "/Applications/NEXUS Agent QA.app",
+    "isolated_app_version": "17599a9",
+    "isolated_app_bundle_id": "local.nexus.agent.qa",
+    "api_smoke": {
+      "health_ok": true,
+      "stream_deltas_match_reply": true,
+      "stream_reply_matches_db": true,
+      "stream_has_finalized": true,
+      "reload_preserves_reply": true,
+      "calc_405": true,
+      "readonly_not_success": true,
+      "readonly_no_raw_leak": true
+    },
+    "web_smoke": {
+      "asset_loaded": true,
+      "login_ok": true,
+      "normal_reply_visible": true,
+      "refresh_recovered": true,
+      "no_console_errors": true
+    },
+    "app_smoke": {
+      "initial_loaded": true,
+      "new_chat_clicked": true,
+      "sent": true,
+      "reply_visible": true
+    }
+  },
+  "formal": {
+    "backend_build": "9e79067bc4e1",
+    "backend_pid": 28716,
+    "frontend_asset": "assets/index-Bxwj16Z2.js",
+    "app_path": "/Applications/NEXUS Agent.app",
+    "app_pid": 31444,
+    "app_version": "17599a9",
+    "app_repo_path": "/Users/wangchao/nexus-agent",
+    "app_signature": "adhoc",
+    "dmg_unsigned": {
+      "path": "/Users/wangchao/nexus-agent/dist/NEXUS-Agent-17599a9.dmg",
+      "sha256": "d2d09ffea171f79a176e24540bccef0bd8f2a55423f3a694228af82541964327"
+    },
+    "dmg_signed": {
+      "path": "/Users/wangchao/nexus-agent/dist/NEXUS-Agent-17599a9-adhoc-signed.dmg",
+      "sha256": "5b1bc4604a52604699bc7837fc0b417a22208312e11d30461af23ece30661323"
+    },
+    "old_build": "1ce26f45f833",
+    "old_asset": "assets/index-Bxwj16Z2.js",
+    "old_app": "743498e"
+  },
+  "pdv_app": {
+    "normal_completed": true,
+    "normal_reply_expected": true,
+    "refresh_recovered": true,
+    "calc_405": true,
+    "readonly_not_success": true,
+    "readonly_no_raw_leak": true
+  },
+  "pdv_app_conversations": {
+    "normal": {
+      "conversation_id": "bfd66102-0ca2-4c61-9e84-5a5cabb4200b",
+      "turn_id": "7d75a56e-7b65-4ef5-9c0f-7cefa69a5bab",
+      "state": "completed",
+      "result_status": "SUCCESS"
+    },
+    "calc": {
+      "conversation_id": "4e8116cd-966b-44ed-b233-e96ef5835984",
+      "turn_id": "2b5a39ae-216b-48e4-9e79-72063b7527d1",
+      "state": "completed",
+      "result_status": "SUCCESS"
+    },
+    "readonly": {
+      "conversation_id": "27ff9644-5515-4f83-8189-3bb03a1bd137",
+      "turn_id": "6b54cb83-5561-48fc-825b-85e8b09dcad0",
+      "state": "failed",
+      "result_status": "FAILED"
+    }
+  },
+  "pdv_web": {
+    "asset_loaded": true,
+    "login_ok": true,
+    "normal_reply_visible": true,
+    "refresh_recovered": true,
+    "calc_405": true,
+    "readonly_observed": true,
+    "readonly_no_raw_leak": true,
+    "no_console_errors": true
+  },
+  "pdv_web_conversations": {
+    "normal_url": "http://127.0.0.1:8000/?c=badd88eb-4b6e-4e92-8249-3c5952e70e98",
+    "calc_url": "http://127.0.0.1:8000/?c=abe885d0-c2ba-4c35-8b15-4750bc12782c",
+    "readonly_url": "http://127.0.0.1:8000/?c=f2a921ce-05fc-4184-88ea-f2320adcaa9d"
+  },
+  "restored_original_user": true,
+  "formal_webkit_original_backup": "/Users/wangchao/nexus-backups/formal-webkit-before-17599a9-20261227T2145",
+  "qa_account": "qa-release-20261227@nexus.local (reused, temporary credential rotated, permissions unchanged)",
+  "not_verified": [
+    "Linux 实机暂缓",
+    "36 场景未重跑；57 个此前未执行轮次留后续集成测试",
+    "真实复杂 DEEP 场景未在本轮重新全量复验",
+    "六模块未纳入发布"
+  ]
+}

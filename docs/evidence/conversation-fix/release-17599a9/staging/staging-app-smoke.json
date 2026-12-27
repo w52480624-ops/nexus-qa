@@ -1,0 +1,23 @@
+{
+  "pid": 28285,
+  "app_path": "/Applications/NEXUS Agent QA.app",
+  "app_version": "17599a9",
+  "repo_path": "/Users/wangchao/nexus-agent-release-staging-17599a9",
+  "initial_loaded": {
+    "has_workspace": true,
+    "has_staging_history": true,
+    "user_visible": true
+  },
+  "new_chat_clicked": true,
+  "prompt": "请只回复：staging-app-17599a9-通过。",
+  "sent": true,
+  "reply_visible": true,
+  "reply_count_in_ax": 5,
+  "checks": {
+    "initial_loaded": true,
+    "new_chat_clicked": true,
+    "sent": true,
+    "reply_visible": true
+  },
+  "all_passed": true
+}

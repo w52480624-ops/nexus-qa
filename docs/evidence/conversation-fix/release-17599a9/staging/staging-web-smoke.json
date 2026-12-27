@@ -1,0 +1,37 @@
+{
+  "base": "http://127.0.0.1:18092",
+  "email": "qa-admin@nexus.local",
+  "login_page": {
+    "url": "http://127.0.0.1:18092/",
+    "assets": [
+      "http://127.0.0.1:18092/assets/index-C8jcn_H6.js",
+      "http://127.0.0.1:18092/assets/index-gR_syAAU.css"
+    ],
+    "screenshot": "staging-web-login.png"
+  },
+  "logged_in": {
+    "url": "http://127.0.0.1:18092/",
+    "has_composer": true,
+    "body_excerpt": "NEXUS Agent\n工作台\n任务\n智能编排\n用户\nQA Target Admin\n超级管理员\n新对话\n查看归档\n分组\n工作\n1\n我的项目\n106\n请只回复：staging-web-17599a9-通过。\n请读取工作区中不存在的文件 pdv-missing-17599a9.txt，并说…\n请计算 27*15，只回复数字结果。\n请只回复：staging 17599a9 冒烟通过。\n计算 123*456\n什么是复利？\n计算 27+15\n以后每天上午帮我生成销售报告\n什么是复利？\n请跨系统分析各组织上月利润下降原因并生成月度报告。\n请把这句话改得更简洁：我们计划在明天上午九点召开一次关于第三季度经"
+  },
+  "normal_chat": {
+    "prompt": "请只回复：staging-web-17599a9-通过。",
+    "reply_visible": true,
+    "count_in_body": 4,
+    "url": "http://127.0.0.1:18092/?c=5f3929fe-a71a-42f3-9417-679a222deabc"
+  },
+  "refresh_recovery": {
+    "url": "http://127.0.0.1:18092/?c=5f3929fe-a71a-42f3-9417-679a222deabc",
+    "same_conversation_url": true,
+    "reply_still_visible": true
+  },
+  "console_errors": [],
+  "checks": {
+    "asset_loaded": true,
+    "login_ok": true,
+    "normal_reply_visible": true,
+    "refresh_recovered": true,
+    "no_console_errors": true
+  },
+  "all_passed": true
+}

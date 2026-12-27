@@ -1,0 +1,70 @@
+{
+  "service": {
+    "url": "http://127.0.0.1:8000",
+    "health": {
+      "status": "ok",
+      "service": "nexus-agent-api",
+      "version": "0.1.0",
+      "environment": "development",
+      "timestamp": "2026-12-27T13:47:43.152898Z",
+      "build": "9e79067bc4e1"
+    }
+  },
+  "email": "qa-release-20261227@nexus.local",
+  "web_login_page": {
+    "url": "http://127.0.0.1:8000/",
+    "assets": [
+      "http://127.0.0.1:8000/assets/index-Bxwj16Z2.js",
+      "http://127.0.0.1:8000/assets/index-gR_syAAU.css"
+    ],
+    "screenshot": "web-login-page.png"
+  },
+  "web_logged_in": {
+    "url": "http://127.0.0.1:8000/",
+    "has_composer": true,
+    "screenshot": "web-logged-in.png"
+  },
+  "web_normal_chat": {
+    "prompt": "请只回复：PDV-WEB-普通对话-17599a9。",
+    "reply_visible": true,
+    "url": "http://127.0.0.1:8000/?c=badd88eb-4b6e-4e92-8249-3c5952e70e98",
+    "screenshot": "web-normal-chat.png"
+  },
+  "web_refresh_recovery": {
+    "url": "http://127.0.0.1:8000/?c=badd88eb-4b6e-4e92-8249-3c5952e70e98",
+    "same_conversation_url": true,
+    "reply_still_visible": true,
+    "screenshot": "web-refresh-recovery.png"
+  },
+  "web_calc": {
+    "prompt": "请计算 27*15，只回复数字结果。",
+    "reply_visible": true,
+    "url": "http://127.0.0.1:8000/?c=abe885d0-c2ba-4c35-8b15-4750bc12782c",
+    "screenshot": "web-calc-27x15.png"
+  },
+  "web_readonly_failure": {
+    "prompt": "请读取工作区中不存在的文件 pdv-web-missing-17599a9.txt，并说明内容。",
+    "observed": true,
+    "url": "http://127.0.0.1:8000/?c=f2a921ce-05fc-4184-88ea-f2320adcaa9d",
+    "body_excerpt": "全部可核对指标：两区合计、两区差额、差额占比、异常订单占比与笔均金额，并明确环比口径与待补数据。\n请复核并验证 27+15 的计算过程，并给出简短结论\n调用 system_calc 计算 27+15，并用按位进位法交叉验证，输出算式、结果与简短结论\n请读取工作区中不存在的文件 pdv-web-missing-743498e.tx…\n分步分析并输出经营分析报告：华东区销售额 120 万元，西南区销售额 95 万元…\n北京和上海今天天气怎么样\n请只回复：PDV-WEB-新会话-743498e。\n请只回复：PDV-WEB-普通对话-743498e。\n请只回复：PDV-WEB-普通对话-743498e。\n请只回复：PDV-WEB-普通对话-743498e。\n请只回复：PDV-WEB-普通对话-743498e。\n请只回复：PDV-WEB-普通对话-743498e。\n请只回复：PDV-WEB-普通对话-743498e。\n请只回复：PDV-WEB-普通对话-743498e。\n请只回复：PDV-WEB-普通对话-743498e。\n请读取工作区中不存在的文件 pdv-missing-743498e.txt，并说…\n分步分析并输出经营分析报告：华东区销售额 120 万元，西南区销售额 95 万元…\n基于 unit_1 已确认的指标，直接以文本形式交付完整经营分析报告正文，包含事实、核算结果、环比处理方式、风险提示与三\n用计算器核算出两区合计销售额、两区平均值、两区绝对差额和相对差额、异常订单占比与笔均金额，并给出环比公式及可计算条件判断\n请复核并验证 27+15 的计算过程，并给出简短结论\n给出 27+15 的精确计算结果，并用逐位进位说明验证过程一致，输出简短结论\n北京和上海今天天气怎么样\n请只回复：PDV-APP-新会话-743498e。\n请只回复：PDV-APP-普通对话-743498e。\n请读取工作区中不存在的文件 pdv-web-missing-17599a9.txt，并说明内容。\n\n我无法读取 pdv-web-missing-17599a9.txt，因为工作区里没有找到这个文件。因此，关于文件内容，我没有可以交付的信息，也不会凭空编造。\n\n\n\n\n可能的原因有：文件名拼写不一致（包括大小写、后缀或连字符），文件没有上传到当前工作区，或者位于另一个项目目录中。\n\n\n\n\n你可以按下面任一步操作：\n\n\n\n\n\n确认文件名：把工作区文件列表发给我，或者让我列一下当前目录，核对准确名称。\n\n\n重新上传：如果文件就在本地，请上传后再让我读取。\n\n\n换路径或项目：如果文件在其他目录或其他项目中，请告诉我具体路径或先切换到对应项目，我再读取。\n\n\n\n\n\n你希望我先列一下当前工作区里有哪些文件，帮你找找看吗？\n\n仅工作区\n智能体\n记忆\ndeepseek-flash\n工具\n知识库\n↑\n发送",
+    "screenshot": "web-readonly-failure.png"
+  },
+  "readonly_leak_checks": {
+    "absolute_machine_path": false,
+    "tool_name_present": false,
+    "traceback": false,
+    "sql_raw": false
+  },
+  "console_errors": [],
+  "checks": {
+    "asset_loaded": true,
+    "login_ok": true,
+    "normal_reply_visible": true,
+    "refresh_recovered": true,
+    "calc_405": true,
+    "readonly_observed": true,
+    "readonly_no_raw_leak": true,
+    "no_console_errors": true
+  },
+  "all_passed": true
+}
