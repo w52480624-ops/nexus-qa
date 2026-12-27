@@ -1,0 +1,26 @@
+{
+  "verifier_210_facts": {
+    "declared_limit_chars": 18000,
+    "serialized_chars": 17948,
+    "kept_facts": 138,
+    "total_facts": 210,
+    "omitted_facts": 72
+  },
+  "verifier_huge_criterion": {
+    "declared_limit_chars": 18000,
+    "original_criterion_chars": 19800,
+    "serialized_chars": 883,
+    "bounded_criterion_chars": 800
+  },
+  "batch_calc": {
+    "old_task_shape_expressions": 35,
+    "max_expressions_per_call": 16,
+    "batched_serial_tool_calls": 3,
+    "zero_result_expression": "0*5"
+  },
+  "expression_keys": {
+    "operator_space_equivalent": true,
+    "adjacent_numbers_invalid_distinct_from_12": true,
+    "percent_equivalent": true
+  }
+}

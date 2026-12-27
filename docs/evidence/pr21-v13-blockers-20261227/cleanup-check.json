@@ -1,0 +1,7 @@
+{
+  "database": "nexus_test",
+  "automations_table_total": 0,
+  "test_created_automations_remaining": 0,
+  "cleanup_method": "tests/test_conversation_pr21_v13_blockers.py 的 _cleanup_automations() 在 finally 删除本测试创建的 AutomationVersion 与 Automation；独立短确认/幂等/歧义用例均在 nexus_test 隔离库执行。",
+  "trigger_automation": "本轮未触发任何自动化运行；自动化测试仅验证确认创建、计划选择、时区继承、幂等与无副作用。"
+}
